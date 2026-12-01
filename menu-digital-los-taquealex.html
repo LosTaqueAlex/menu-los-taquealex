@@ -661,10 +661,10 @@ var CATEGORIES = [
     {name:"Coctel de Fruta", price:45, desc:"Porción generosa de fruta de temporada. Elige sabor dulce con chantilly o salado con limón y Tajín.", options:["Dulce (con chantilly)","Salado (con limón y Tajín)"], optionsLabel:"Sabor a elegir"}
   ]},
 { id:"tacos-tortas", name:"Tacos y Tortas", tag:"El corazón de la casa: al pastor, suadero, bistec, campechano y más.", icon:"tacos", color:"#3F7D2E",
-  note:"Todas nuestras tortas llevan <b>chiles toreados</b>.",
+  note:"En los tacos, la <b>cebolla y el cilantro</b> son extras sin costo: agrégalos al armar tu taco si los quieres. Todas nuestras tortas llevan <b>chiles toreados</b>.",
   groups:[
     {title:"Tacos", items:[
-      {name:"Tacos", price:null, priceLabel:"$30 – $32", desc:"Tacos con la carne de tu elección. Agrégales quesillo extra por $8.", variants:[{n:"Pechuga",p:30},{n:"Longaniza",p:30},{n:"Chuleta",p:30},{n:"Pastor",p:30},{n:"Campechanos",p:32},{n:"Suadero",p:32},{n:"Bistec",p:32}], variantsLabel:"Carne a elegir", quesilloExtra:true, conSin:["Cebolla","Cilantro"]},
+      {name:"Tacos", price:null, priceLabel:"$30 – $32", desc:"Tacos con la carne de tu elección. La cebolla y el cilantro no van incluidos: agrégalos como extras sin costo si los quieres. Quesillo extra +$8.", variants:[{n:"Pechuga",p:30},{n:"Longaniza",p:30},{n:"Chuleta",p:30},{n:"Pastor",p:30},{n:"Campechanos",p:32},{n:"Suadero",p:32},{n:"Bistec",p:32}], variantsLabel:"Carne a elegir", quesilloExtra:true, freeExtras:["Cebolla","Cilantro"]},
       {name:"Quesillo Extra (Tacos)", price:8, desc:"Quesillo extra para tus tacos."}
     ]},
     {title:"Tortas", items:[
@@ -689,7 +689,7 @@ var CATEGORIES = [
       {name:"Agua Fresca", price:null, priceLabel:"$25 / $35", desc:"Agua fresca del día, en presentación de 1/2 litro o 1 litro.", variants:[{n:"1/2 Litro",p:25},{n:"1 Litro",p:35}], variantsLabel:"Tamaño a elegir"},
       {name:"Licuado", price:35, desc:"Licuado preparado al momento."}
     ]},
-    {title:"Frías", items:[ {name:"Refresco Vidrio", price:17, desc:"Refresco en botella de vidrio, bien frío."} ]},
+    {title:"Frías", items:[ {name:"Jarritos de Vidrio", price:18, desc:"Jarritos en botella de vidrio, bien fríos."}, {name:"Coca-Cola de Vidrio", price:20, desc:"Coca-Cola en botella de vidrio, bien fría."} ]},
     {title:"Refrescos 600 ml por sabor", items:[
       {name:"Refrescos 600 ml", price:22, priceUnit:"c/u", desc:"Refresco de 600 ml del sabor que prefieras, bien frío.", options:["Sprite lima-limón","Fresca toronja","Senzao guaraná","Fanta naranja","Sidral Mundet manzana"], optionsLabel:"Sabor a elegir", tags:[{t:"Nuevo",c:"new"}]},
       {name:"Coca-Cola 600 ml", price:24, desc:"Coca-Cola de 600 ml, bien fría.", tags:[{t:"Nuevo",c:"new"}]}
@@ -759,7 +759,7 @@ function configuratorHTML(item){
   var ph=""; if(item.price!==null && item.price!==undefined) ph="$"+item.price+(item.priceUnit?' <small>'+esc(item.priceUnit)+'</small>':''); else if(item.priceLabel) ph=esc(item.priceLabel);
   if(ph) h+='<div class="d-price">'+ph+'</div>';
   if(item.desc) h+='<p class="desc">'+esc(item.desc)+'</p>';
-  if(item.variants||item.options||item.salsa||item.reparto||item.extra||item.quesilloExtra) h+='<div class="step-head"><span class="step-num">1</span><span style="font-family:\'Archivo Black\',sans-serif;font-size:.9rem">Elige</span></div>';
+  if(item.variants||item.options||item.salsa||item.reparto||item.extra||item.quesilloExtra||item.freeExtras) h+='<div class="step-head"><span class="step-num">1</span><span style="font-family:\'Archivo Black\',sans-serif;font-size:.9rem">Elige</span></div>';
 
   if(item.variants){
     h+='<div class="cfg-label">'+esc(item.variantsLabel||"Elige una opción")+' <span class="hint">Toca para elegir</span></div><div class="pills" data-group="variant">';
@@ -794,6 +794,12 @@ function configuratorHTML(item){
   if(item.quesilloExtra){
     h+='<div class="cfg-label">Extra</div><div class="toggle-row" data-quesillo><div class="t-txt">🧀 Quesillo extra <small>+$8 por pieza</small></div><button type="button" class="switch" aria-label="Agregar quesillo extra"></button></div>';
   }
+  if(item.freeExtras){
+    h+='<div class="cfg-label">Extras sin costo <span class="hint">El taco no los trae: agrégalos si los quieres</span></div>';
+    item.freeExtras.forEach(function(fe,i){
+      h+='<div class="toggle-row" data-free-extra="'+i+'"><div class="t-txt">Agregar '+esc(fe.toLowerCase())+' <small>Extra sin costo</small></div><button type="button" class="switch" aria-label="Agregar '+esc(fe.toLowerCase())+'"></button></div>';
+    });
+  }
   h+='<div class="step-head"><span class="step-num">2</span><div class="cfg-label">Cantidad</div></div><div class="qty-row"><div class="qty-ctrl"><button type="button" class="qty-btn" data-qty="-1">−</button><span class="qty-val">1</span><button type="button" class="qty-btn" data-qty="1">+</button></div><div class="qty-total"><small>Total de este platillo</small><b class="cfg-total">$0</b></div></div>';
   var specPh = item.name==="Desayuno en Pareja" ? "Ej. Huevos con bistec, chilaquiles con pastor, sin cebolla…" : "Sin cebolla, bien dorado, para llevar…";
   var specHint = item.name==="Desayuno en Pareja" ? "Anota aquí la proteína de Huevos / Chilaquiles" : "Ej. sin cebolla, sin chile…";
@@ -812,7 +818,7 @@ function configuratorHTML(item){
   return h;
 }
 function bindConfigurator(bodyEl, item){
-  var state={ variantIdx:0, optionIdx:0, extraIdx:-1, quesillo:false, qty:1, salsaIdx:0, conSinState: item.conSin ? item.conSin.map(function(){return true;}) : [], repartoCounts: item.reparto ? item.reparto.options.map(function(){return 0;}) : [] };
+  var state={ variantIdx:0, optionIdx:0, extraIdx:-1, quesillo:false, qty:1, salsaIdx:0, conSinState: item.conSin ? item.conSin.map(function(){return true;}) : [], freeExtrasState: item.freeExtras ? item.freeExtras.map(function(){return false;}) : [], repartoCounts: item.reparto ? item.reparto.options.map(function(){return 0;}) : [] };
   var personalizeToggle=bodyEl.querySelector("[data-personalize-toggle]");
   var personalizePanel=bodyEl.querySelector("[data-personalize-panel]");
   var personalizeLabelEl=bodyEl.querySelector("[data-personalize-label]");
@@ -920,6 +926,12 @@ function bindConfigurator(bodyEl, item){
   });
   var qRow=bodyEl.querySelector("[data-quesillo]");
   if(qRow){ qRow.querySelector(".switch").addEventListener("click",function(){ state.quesillo=!state.quesillo; qRow.classList.toggle("active",state.quesillo); refresh(); }); qRow.addEventListener("click",function(e){ if(e.target!==qRow.querySelector(".switch")){ state.quesillo=!state.quesillo; qRow.classList.toggle("active",state.quesillo); refresh(); } }); }
+  bodyEl.querySelectorAll("[data-free-extra]").forEach(function(row){
+    var feIdx=parseInt(row.getAttribute("data-free-extra"),10); var feSw=row.querySelector(".switch");
+    function togFE(){ state.freeExtrasState[feIdx]=!state.freeExtrasState[feIdx]; row.classList.toggle("active",state.freeExtrasState[feIdx]); }
+    feSw.addEventListener("click",function(){ togFE(); });
+    row.addEventListener("click",function(e){ if(e.target!==feSw) togFE(); });
+  });
   if(item.reparto){
     bodyEl.querySelectorAll("[data-rep]").forEach(function(btn){
       btn.addEventListener("click",function(){
@@ -936,10 +948,9 @@ function bindConfigurator(bodyEl, item){
   bodyEl.querySelector(".btn-add").addEventListener("click",function(){
     if(item.reparto && !repartoComplete()){ showToast("Completa tu reparto: te faltan "+(repartoTarget()-repartoSum())); return; }
     var specs=[]; var title=item.name;
-    if(item.variants){ var v=item.variants[state.variantIdx]; specs.push((item.variantsLabel||"Opción")+": "+v.n);
+    if(item.variants){ var v=item.variants[state.variantIdx];
       if(item.name==="Tacos"){ title="Taco de "+v.n; }
-      else if(item.name==="Chilaquiles Solos"){ specs[0]="Tamaño: "+v.n; }
-      else if(item.name==="Agua Fresca"){ specs[0]="Tamaño: "+v.n; }
+      else specs.push(v.n);
     }
     if(item.reparto){
       var target=repartoTarget();
@@ -952,21 +963,15 @@ function bindConfigurator(bodyEl, item){
       }
       if(item.name==="Desayuno en Pareja") specs.push("Si elegiste Huevos o Chilaquiles, la proteína va en Especificaciones");
     }
-    if(item.options){ var o=item.options[state.optionIdx]; specs.push((item.optionsLabel||"A elegir")+": "+o); }
-    if(item.salsa && item.conSinExplicit && item.conSin){ var salsaNames2=["Rojos","Verdes","Divorciados"]; var partsCS2=item.conSin.map(function(ing,i){ return ing+": "+(state.conSinState[i]?"Sí":"No"); }); specs.push("Salsa: "+salsaNames2[state.salsaIdx]+" • "+partsCS2.join(" • ")); }
-    else if(item.salsa){ var salsaNames=["Rojos","Verdes","Divorciados"]; specs.push("Salsa: "+salsaNames[state.salsaIdx]); }
-    if(item.conSin && !(item.salsa && item.conSinExplicit)){
-      if(item.conSinExplicit){
-        var partsCS=item.conSin.map(function(ing,i){ return ing+": "+(state.conSinState[i]?"Sí":"No"); });
-        specs.push(partsCS.join(" • "));
-      } else {
-        var sins=item.conSin.filter(function(ing,i){ return !state.conSinState[i]; });
-        if(sins.length) specs.push("Sin: "+sins.map(function(s){return s.toLowerCase();}).join(", "));
-        else specs.push("Con todo");
-      }
+    if(item.options){ specs.push(item.options[state.optionIdx]); }
+    if(item.salsa){ var salsaNames=["Rojos","Verdes","Divorciados"]; specs.push("Salsa: "+salsaNames[state.salsaIdx]); }
+    if(item.conSin){
+      var sins=item.conSin.filter(function(ing,i){ return !state.conSinState[i]; });
+      if(sins.length) specs.push("SIN "+sins.map(function(s){ return s.toUpperCase(); }).join(", SIN "));
     }
-    if(item.extra && state.extraIdx>=0){ var r=item.extra.rows[state.extraIdx]; specs.push("Proteína extra: "+r.n+" (+$"+r.p+")"); }
-    if(item.quesilloExtra) specs.push("Quesillo extra: "+(state.quesillo?"Sí (+$8)":"No"));
+    if(item.freeExtras){ item.freeExtras.forEach(function(fe,i){ if(state.freeExtrasState[i]) specs.push("+ "+fe); }); }
+    if(item.extra && state.extraIdx>=0){ var r=item.extra.rows[state.extraIdx]; specs.push("+ "+r.n); }
+    if(item.quesilloExtra && state.quesillo) specs.push("+ Quesillo");
     var notes=bodyEl.querySelector(".spec-input").value.trim();
     addToCart({title:title, qty:state.qty, unitPrice:unitPrice(), specs:specs, notes:notes});
     var btn=this; var old=btn.textContent; btn.classList.add("added"); btn.textContent="✓ ¡Agregado al carrito!"; setTimeout(function(){btn.classList.remove("added"); refresh();},1400);
@@ -1071,13 +1076,24 @@ function paymentText(){
 function shortSpec(s){
   var t=String(s);
   if(t.indexOf("Si elegiste Huevos o Chilaquiles, la proteína va en")===0) return "";
-  t=t.replace(/\s*•\s*/g," | ");
-  t=t.replace(/^Quesillo extra: Sí \(\+\$8\)$/,"+ Quesillo (+$8)");
-  t=t.replace(/^Quesillo extra: No$/,"Sin quesillo extra");
-  t=t.replace(/^Proteína extra: (.+) \(\+\$(\d+)\)$/,"$1 +$$$2");
-  t=t.replace(/^(Proteína|Carne|Sabor|Relleno) a elegir: /,"$1: ");
+  if(t.indexOf("•")!==-1){
+    var out=[];
+    t.split(/\s*•\s*/).forEach(function(seg){
+      var m=seg.match(/^(.+): (Sí|No)$/);
+      if(m){ if(m[2]==="No") out.push("SIN "+m[1].toUpperCase()); }
+      else { var c=shortSpec(seg); if(c) out.push(c); }
+    });
+    return out.join(" · ");
+  }
+  if(t==="Con todo") return "";
+  if(t==="Quesillo extra: No") return "";
+  t=t.replace(/^Tamaño: /,"");
+  t=t.replace(/^(Proteína|Carne|Sabor|Relleno) a elegir: /,"");
   t=t.replace(/^Opción: /,"");
-  t=t.replace(/^Sin: /,"Sin ");
+  t=t.replace(/^A elegir: /,"");
+  t=t.replace(/^Quesillo extra: Sí \(\+\$8\)$/,"+ Quesillo");
+  t=t.replace(/^Proteína extra: (.+) \(\+\$\d+\)$/,"+ $1");
+  t=t.replace(/^Sin: (.+)$/,function(_,rest){ return "SIN "+rest.toUpperCase(); });
   return t;
 }
 function paymentShort(total){
@@ -1101,8 +1117,10 @@ function buildOrderText(){
   cart.forEach(function(c){
     lines.push(c.qty+"× "+String(c.title).toUpperCase()+" — $"+(c.unitPrice*c.qty));
     var parts=c.specs.map(shortSpec).filter(function(x){return x;});
+    var titleUp=String(c.title).toUpperCase();
+    parts=parts.filter(function(p){ return !(titleUp.indexOf("TACO DE ")===0 && titleUp===("TACO DE "+p.toUpperCase())); });
     if(c.notes) parts.push("Nota: "+c.notes);
-    if(parts.length) lines.push("   "+parts.join(" | "));
+    if(parts.length) lines.push("   "+parts.join(" · "));
   });
   lines.push("—————————");
   lines.push("Subtotal: $"+st);
