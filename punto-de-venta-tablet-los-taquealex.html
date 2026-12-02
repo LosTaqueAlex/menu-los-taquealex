@@ -141,6 +141,14 @@ td.num,th.num{text-align:right}
 .exp-row .add{flex:0 0 auto;padding:11px 18px}
 .exp-del{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:36px;padding:2px 10px;font-weight:700}
 .ins-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.prop-box{border:1.5px dashed var(--gold);border-radius:12px;padding:14px;background:#FFFBEB;margin:10px 0}
+.prop-box b.apart{color:var(--gold2)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.key-btn{border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:24px;font-weight:800;padding:14px 6px;min-height:62px}
+.key-btn:active{background:var(--soft)}
+.key-btn.util{font-size:18px;background:var(--soft)}
+.extra-display{font-size:34px;font-weight:900;text-align:right;background:var(--soft);border:1.5px solid var(--gold);border-radius:12px;padding:12px 16px;letter-spacing:.02em;min-height:62px}
+.extra-warn{border:1.5px solid var(--ink);border-radius:10px;padding:9px 11px;font-weight:800;font-size:13.5px;background:#fff;text-align:center}
 
 /* ===== Catálogo ===== */
 .cat-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -271,6 +279,10 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
           <div id="ctrlName"><label for="vName">Nombre / mesa (opcional)</label>
             <input id="vName" placeholder="Ej. Mesa 3, Juan…"></div>
         </div>
+        <div style="margin:10px 0 2px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn-ghost" id="extrasOpenBtn" type="button">🧮 Extras sueltos — apartado aparte</button>
+          <span class="small">Cobros sueltos (ej. un cigarro). <b>No entra al corte ni a cocina.</b></span>
+        </div>
         <div class="note hidden" id="vBusy"></div>
         <div id="appForm" class="hidden" style="border:1.5px solid var(--gold);border-radius:var(--radius);padding:18px;margin-top:10px;max-width:560px">
           <h3 id="appFormTitle" style="margin:0 0 4px;font-size:21px">Pedido de app</h3>
@@ -327,8 +339,17 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
       <button class="add" id="expAdd" type="button">+ Agregar gasto</button>
     </div>
     <div id="expList" style="margin-top:8px"></div>
+    <h3>Propinas del día <span class="small">(apartadas — no son venta)</span></h3>
+    <div class="prop-box">
+      <p class="small" style="margin:0 0 8px">Las propinas se <b class="apart">apartan al final</b>: <b>no suman a las ventas</b>, ni a los totales por canal ni por método de pago. Escríbe el total recibido y actualízalo durante el día; queda guardado en esta tablet, en el cierre (propinas_cents) y en el CSV como renglón propio. La voz nunca anuncia propinas.</p>
+      <div class="exp-row">
+        <input id="propAmount" type="number" min="0" step="0.5" inputmode="decimal" placeholder="$ Total de propinas de hoy" style="font-size:19px;font-weight:800;max-width:280px">
+        <button class="add" id="propSave" type="button">Guardar propinas</button>
+      </div>
+      <p class="small" id="propMsg" style="margin:6px 0 0"></p>
+    </div>
     <h3>Cierre de caja — 3:00 PM</h3>
-    <p class="small">El corte suma <b>solo los pedidos ya cobrados</b>: efectivo que debe haber en caja = ventas en efectivo cobradas − 33% apartado de las apps en efectivo ya cobradas − gastos del día. La tarjeta de las apps ya trae su descuento y <b>no</b> se vuelve a quitar. Los pedidos <b>sin cobrar</b> se listan arriba en “Por cobrar” y <b>no</b> suman al efectivo esperado. El cierre pide confirmación porque pueden llegar clientes de última hora.</p>
+    <p class="small">El corte suma <b>solo los pedidos ya cobrados</b>: <b>Efectivo de ventas esperado</b> = ventas en efectivo cobradas − 33% apartado de las apps en efectivo ya cobradas − gastos del día. La tarjeta de las apps ya trae su descuento y <b>no</b> se vuelve a quitar. Los pedidos <b>sin cobrar</b> se listan arriba en “Por cobrar” y <b>no</b> suman al efectivo esperado. Las <b>propinas van apartadas</b>: se muestran aparte como “Propinas en efectivo” y el “Total en caja con propinas” es solo referencia física (ventas + propinas). El cierre pide confirmación porque pueden llegar clientes de última hora.</p>
     <button class="adv" id="closeBtn" type="button">Cerrar caja de hoy</button>
     <p id="closeMsg"></p>
     <button class="add" id="insOpenBtn" type="button" style="background:var(--ink);color:var(--goldsoft)">🧾 Reportar insumos faltantes</button>
@@ -385,6 +406,12 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
 
     <h3>💵 Pago al final (así se trabaja en el local)</h3>
     <p class="small">El cliente pide, recibe sus alimentos y <b>paga al final</b> — en el local, a domicilio al entregar, y en las apps cuando el pago es en efectivo. Por eso al registrar una venta la comanda va a cocina marcada <b>⏳ Por cobrar</b> y se cobra después, con el botón <b>💵 Marcar cobrado</b> de su tarjeta en Cocina o desde la sección <b>Por cobrar</b> de Corte (la pestaña Corte muestra cuántos faltan). Solo los pedidos <b>cobrados</b> suman al corte del día; los pendientes quedan listados y registrados en el cierre. Excepciones que nacen cobradas: quien ya pagó al registrar (ej. transferencia anticipada) y los pedidos de apps pagados con tarjeta, que la plataforma liquida sola. La voz nunca anuncia cobros: los avisos de “por cobrar” son solo visuales.</p>
+
+    <h3>💚 Propinas apartadas</h3>
+    <p class="small">En <b>Corte</b>, el campo “Propinas del día” guarda el total de propinas. En el resumen salen <b>apartadas</b> (“Propinas (apartadas, no son venta)”), sin sumar a ventas, canales ni métodos. El corte distingue “Efectivo de ventas esperado” de “Propinas en efectivo”, y el “Total en caja con propinas” es solo la referencia física. Al cerrar quedan en el cierre como <b>propinas_cents</b> y en el CSV como renglón propio. La voz nunca anuncia propinas.</p>
+
+    <h3>🧮 Extras sueltos (fuera del sistema)</h3>
+    <p class="small">El botón <b>“Extras sueltos”</b> en Venta abre un apartado con teclado numérico grande para anotar cobros sueltos (ej. un cigarro) con concepto opcional y hora. Es solo una libreta de esta tablet, guardada por fecha: <b>no crea pedidos, no va a Cocina, no entra al catálogo y no suma al corte ni a ningún total de ventas</b>. Lleva el rótulo visible “Apartado — no entra al corte ni a cocina” y botón para borrar la lista del día.</p>
 
     <h3>🎉 Promoción de lanzamiento del menú digital</h3>
     <p class="small" id="infoPromo">Consultando…</p>
@@ -449,6 +476,31 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     <button id="insSend" type="button" style="background:var(--green);color:#fff;border:0">📲 Enviar por WhatsApp a Ivan</button>
   </div>
   <button class="btn-ghost" id="insClose" type="button" style="margin-top:10px">Cerrar por ahora</button>
+</dialog>
+
+<!-- Extras sueltos — APARTADO FUERA DEL SISTEMA (solo libreta local) -->
+<dialog id="extraDlg">
+  <h3 style="margin:0">🧮 Extras sueltos</h3>
+  <div class="extra-warn" style="margin:10px 0">Apartado — no entra al corte ni a cocina</div>
+  <p class="small" style="margin:0">Libreta de números solo de esta tablet, para cobros sueltos que <b>no</b> son del menú (ej. un cigarro). <b>No crea pedidos, no va a la base, no suma a ventas ni al corte.</b> Se guarda solo en esta tablet, separado por fecha.</p>
+  <label for="extraConcept">Concepto corto (opcional)</label>
+  <input id="extraConcept" placeholder="Ej. cigarro, dulce…" maxlength="40">
+  <label>Monto ($)</label>
+  <div class="extra-display" id="extraDisplay">$0</div>
+  <div class="keypad" id="extraKeypad" aria-label="Teclado numérico">
+    <button type="button" class="key-btn" data-k="1">1</button><button type="button" class="key-btn" data-k="2">2</button><button type="button" class="key-btn" data-k="3">3</button>
+    <button type="button" class="key-btn" data-k="4">4</button><button type="button" class="key-btn" data-k="5">5</button><button type="button" class="key-btn" data-k="6">6</button>
+    <button type="button" class="key-btn" data-k="7">7</button><button type="button" class="key-btn" data-k="8">8</button><button type="button" class="key-btn" data-k="9">9</button>
+    <button type="button" class="key-btn util" data-k="C">C</button><button type="button" class="key-btn" data-k="0">0</button><button type="button" class="key-btn util" data-k="back">⌫</button>
+    <button type="button" class="key-btn" data-k="00">00</button><button type="button" class="key-btn" data-k=".">.</button><button type="button" class="key-btn" data-k="50">+50</button>
+  </div>
+  <button class="adv green" id="extraAdd" type="button">+ Agregar extra suelto</button>
+  <div id="extraList" style="margin-top:12px"></div>
+  <p style="font-size:17px;font-weight:800;margin:10px 0 0" id="extraTotal"></p>
+  <div class="dlg-actions">
+    <button id="extraClear" type="button">🗑 Borrar lista de hoy</button>
+    <button id="extraClose" type="button" style="background:var(--ink);color:var(--goldsoft);border:0">Cerrar apartado</button>
+  </div>
 </dialog>
 
 <!-- Avisos -->
@@ -529,7 +581,7 @@ var CH_LABEL={menu:"Menú digital",mostrador:"Mostrador",whatsapp:"WhatsApp",mes
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false};
+var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,propinasCents:0,extras:[]};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== SESIÓN DEL EQUIPO (Supabase Auth por REST) ===== */
@@ -657,6 +709,30 @@ function insertOrder(order){
       }
       throw err;
     });
+}
+
+/* ===== PROPINAS APARTADAS + EXTRAS SUELTOS (solo tablet, por fecha) =====
+   Propinas: se capturan en Corte, se guardan en esta tablet por fecha y
+   al cerrar se anexan a day_closures.data como propinas_cents y al CSV.
+   NUNCA suman a ventas, canales ni métodos; la voz nunca las anuncia.
+   Extras sueltos: libreta 100% local (localStorage por fecha). NO toca
+   Supabase, NO crea pedidos, NO va a Cocina ni al corte. */
+function dateKeyLocal(){var d=new Date();function p(n){return (n<10?"0":"")+n}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function loadPropinas(){
+  try{var v=localStorage.getItem("lt_pos_propinas_"+dateKeyLocal());state.propinasCents=v?parseInt(v,10)||0:0}catch(e){state.propinasCents=0}
+  var inp=$("propAmount");
+  if(inp&&state.propinasCents>0)inp.value=(state.propinasCents/100);
+}
+function savePropinasCents(c){
+  state.propinasCents=Math.max(0,Math.round(c||0));
+  try{localStorage.setItem("lt_pos_propinas_"+dateKeyLocal(),String(state.propinasCents))}catch(e){}
+}
+function loadExtras(){
+  try{var raw=localStorage.getItem("lt_pos_extras_"+dateKeyLocal());state.extras=raw?JSON.parse(raw):[]}catch(e){state.extras=[]}
+  if(!Array.isArray(state.extras))state.extras=[];
+}
+function saveExtras(){
+  try{localStorage.setItem("lt_pos_extras_"+dateKeyLocal(),JSON.stringify(state.extras))}catch(e){}
 }
 
 /* ===== Aviso sonoro (se activa con un toque, como pide la tablet) ===== */
@@ -1305,6 +1381,13 @@ function renderCorte(){
   var expected=cash-apart-exp;
   var disc=paidOrders.reduce(function(a,o){return a+(o.discount_cents||0)},0);
   var menuN=paidOrders.filter(function(o){return o.channel==="menu"}).length;
+  var propinas=state.propinasCents||0;
+  var totalCajaConPropinas=expected+propinas;
+  /* Sincroniza el campo de propinas sin pisar lo que se está escribiendo */
+  var propInp=$("propAmount");
+  if(propInp&&document.activeElement!==propInp){
+    propInp.value=propinas>0?(propinas/100):"";
+  }
   $("kpis").innerHTML=
     "<div>Venta cobrada del día<b>"+money(total)+"</b></div>"+
     "<div>Pedidos de hoy<b>"+sold.length+"</b></div>"+
@@ -1315,7 +1398,10 @@ function renderCorte(){
     "<div>33% apps en efectivo cobrado (apartado)<b>−"+money(apart)+"</b></div>"+
     "<div>Gastos del día<b>−"+money(exp)+"</b></div>"+
     "<div>⏳ Sin cobrar al cierre ("+unpaidOrders.length+" pedido"+(unpaidOrders.length===1?"":"s")+")<b>"+money(unpaidTotal)+"</b></div>"+
-    "<div class='hero-k'>Efectivo que debe haber en caja<b>"+money(expected)+"</b></div>";
+    "<div>Propinas (apartadas, no son venta)<b>"+money(propinas)+"</b></div>"+
+    "<div>Propinas en efectivo<b>"+money(propinas)+"</b></div>"+
+    "<div class='hero-k'>Efectivo de ventas esperado<b>"+money(expected)+"</b></div>"+
+    "<div>Total en caja con propinas (referencia)<b>"+money(totalCajaConPropinas)+"</b></div>";
   var by={};paidOrders.forEach(function(o){by[o.channel]=by[o.channel]||{n:0,t:0};by[o.channel].n++;by[o.channel].t+=(o.total_cents||0)});
   var keys=Object.keys(by);
   $("byChannel").innerHTML=keys.length?
@@ -1355,7 +1441,7 @@ function renderCorte(){
   }
   var cp=$("cPill");
   if(cp){cp.textContent=unpaidOrders.length;cp.classList.toggle("hidden",!unpaidOrders.length)}
-  state._corte={total:total,orders:sold.length,appsCash:appsCash,apart:apart,expenses:exp,cash:cash,expected:expected,discount:disc,byChannel:by,promoUsed:state.promoUsed,
+  state._corte={total:total,orders:sold.length,appsCash:appsCash,apart:apart,expenses:exp,cash:cash,expected:expected,efectivo_ventas:expected,propinas_cents:propinas,propinas_en_efectivo:propinas,total_caja_con_propinas:totalCajaConPropinas,discount:disc,byChannel:by,promoUsed:state.promoUsed,
     unpaidCount:unpaidOrders.length,unpaidTotal:unpaidTotal,
     pendientes:unpaidOrders.map(function(o){return{folio:o.folio||o.id,channel:o.channel,customer:o.customer_name||"",total_cents:o.total_cents||0}}),
     ordersDetail:sold.map(function(o){return{folio:o.folio||o.id,channel:o.channel,total_cents:o.total_cents||0,paid:isPaid(o)}})};
@@ -1367,6 +1453,78 @@ $("expAdd").addEventListener("click",function(){
     .then(function(){$("expConcept").value="";$("expAmount").value="";loadExpenses()})
     .catch(function(){alert2("⚠️ Sin conexión","No se pudo guardar el gasto. Anótalo y reintenta.")});
 });
+/* Propinas: guardar/actualizar durante el día (solo tablet + cierre) */
+$("propSave").addEventListener("click",function(){
+  var v=parseFloat($("propAmount").value);
+  if(isNaN(v)||v<0){$("propMsg").innerHTML="<span class='err'>Escribe un monto válido de propinas (0 o más).</span>";return}
+  savePropinasCents(pc(v));
+  $("propMsg").innerHTML="<span class='ok'>✓ Propinas apartadas guardadas: "+money(state.propinasCents)+" — no suman a las ventas.</span>";
+  renderCorte();
+});
+$("propAmount").addEventListener("input",function(){
+  var v=parseFloat(this.value);
+  if(!isNaN(v)&&v>=0){savePropinasCents(pc(v));renderCorte()}
+  else if(this.value===""){savePropinasCents(0);renderCorte()}
+});
+
+/* ===== EXTRAS SUELTOS — libreta local, FUERA del sistema ===== */
+var extraBuf="";
+var extraClearArmed=false;
+function extraDisplaySync(){
+  var el=$("extraDisplay");if(!el)return;
+  if(!extraBuf){el.textContent="$0";return}
+  var n=parseFloat(extraBuf);el.textContent=isNaN(n)?"$0":"$"+extraBuf;
+}
+function renderExtras(){
+  var el=$("extraList");if(!el)return;
+  var tot=state.extras.reduce(function(a,x){return a+(x.amount_cents||0)},0);
+  $("extraTotal").textContent="Total de extras sueltos hoy: "+money(tot)+"  ·  Apartado — no entra al corte ni a cocina";
+  if(!state.extras.length){el.innerHTML="<p class='small'>Sin extras sueltos hoy. Captura un monto con el teclado y toca Agregar.</p>";return}
+  el.innerHTML="";
+  state.extras.forEach(function(x,ix){
+    var row=document.createElement("div");row.className="ins-row";
+    var s=document.createElement("span");
+    var hora="";try{hora=new Date(x.time).toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})}catch(e){}
+    s.innerHTML="<b>"+money(x.amount_cents||0)+"</b>"+(x.concept?" · "+esc(x.concept):"")+(hora?" · <span class='small'>"+esc(hora)+"</span>":"");
+    var b=document.createElement("button");b.type="button";b.className="exp-del";b.textContent="✕ Quitar";
+    b.addEventListener("click",function(){state.extras.splice(ix,1);saveExtras();renderExtras()});
+    row.appendChild(s);row.appendChild(b);el.appendChild(row);
+  });
+}
+function openExtras(){
+  extraBuf="";extraClearArmed=false;
+  var cb=$("extraClear");if(cb)cb.textContent="🗑 Borrar lista de hoy";
+  $("extraConcept").value="";extraDisplaySync();renderExtras();
+  if(!$("extraDlg").open)$("extraDlg").showModal();
+}
+$("extrasOpenBtn").addEventListener("click",openExtras);
+$("extraClose").addEventListener("click",function(){$("extraDlg").close()});
+$("extraKeypad").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-k]");if(!b)return;
+  var k=b.getAttribute("data-k");
+  if(k==="C"){extraBuf=""}
+  else if(k==="back"){extraBuf=extraBuf.slice(0,-1)}
+  else if(k==="50"){var cur=parseFloat(extraBuf)||0;extraBuf=String(cur+50)}
+  else if(k==="."){if(extraBuf.indexOf(".")<0)extraBuf=(extraBuf||"0")+"."}
+  else{
+    if(extraBuf.replace(".","").length>=7)return;
+    if(extraBuf==="0"&&k!=="00")extraBuf=k;else extraBuf+=k;
+  }
+  extraDisplaySync();
+});
+$("extraAdd").addEventListener("click",function(){
+  var amt=parseFloat(extraBuf);
+  if(!amt||amt<=0){alert2("Falta el monto","Captura el monto del extra suelto con el teclado numérico.");return}
+  var concept=$("extraConcept").value.trim();
+  state.extras.push({concept:concept,amount_cents:pc(amt),time:new Date().toISOString()});
+  saveExtras();
+  extraBuf="";$("extraConcept").value="";extraDisplaySync();renderExtras();
+});
+$("extraClear").addEventListener("click",function(){
+  if(!state.extras.length){renderExtras();return}
+  if(!extraClearArmed){extraClearArmed=true;this.textContent="⚠️ ¿Seguro? Toca de nuevo para borrar todo";return}
+  state.extras=[];saveExtras();extraClearArmed=false;this.textContent="🗑 Borrar lista de hoy";renderExtras();
+});
 $("csvBtn").addEventListener("click",function(){
   var c=state._corte||{total:0,apart:0,expenses:0,expected:0,discount:0,byChannel:{}};
   var rows=[["Corte Los Taquealex",new Date().toLocaleDateString("es-MX")],["Concepto","Monto"]];
@@ -1376,7 +1534,10 @@ $("csvBtn").addEventListener("click",function(){
   rows.push(["Apartado 33% apps en efectivo","-"+(c.apart/100).toFixed(2)]);
   rows.push(["Gastos del día","-"+(c.expenses/100).toFixed(2)]);
   state.expenses.forEach(function(e){rows.push(["Gasto: "+e.concept,(e.amount_cents/100).toFixed(2)])});
-  rows.push(["Efectivo esperado en caja (solo cobrados)",(c.expected/100).toFixed(2)]);
+  rows.push(["Efectivo de ventas esperado (solo cobrados)",(c.expected/100).toFixed(2)]);
+  rows.push(["Propinas (apartadas, no son venta)",((c.propinas_cents||0)/100).toFixed(2)]);
+  rows.push(["Propinas en efectivo",((c.propinas_cents||0)/100).toFixed(2)]);
+  rows.push(["Total en caja con propinas (referencia)",(((c.total_caja_con_propinas!=null?c.total_caja_con_propinas:(c.expected||0)+(c.propinas_cents||0)))/100).toFixed(2)]);
   rows.push(["Sin cobrar al cierre",(c.unpaidCount||0)+" pedidos por $"+((c.unpaidTotal||0)/100).toFixed(2)]);
   rows.push([]);
   rows.push(["Detalle de pedidos del día","","",""]);
@@ -1395,7 +1556,8 @@ function checkClose(){
 $("closeBtn").addEventListener("click",function(){
   var pending=state.orders.filter(function(o){return o.status!=="entregado"}).length;
   var uc=(state._corte||{}).unpaidCount||0,ut=(state._corte||{}).unpaidTotal||0;
-  $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Efectivo esperado (solo cobrados): <b>"+money((state._corte||{}).expected||0)+"</b>";
+  var propC=(state._corte||{}).propinas_cents||0;
+  $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Efectivo de ventas esperado (solo cobrados): <b>"+money((state._corte||{}).expected||0)+"</b><br>Propinas (apartadas, no son venta): <b>"+money(propC)+"</b><br>Total en caja con propinas (referencia): <b>"+money(((state._corte||{}).expected||0)+propC)+"</b>";
   $("cfDlg").showModal();
 });
 $("cfYes").addEventListener("click",function(ev){
@@ -1403,7 +1565,7 @@ $("cfYes").addEventListener("click",function(ev){
   var key=new Date().toISOString().slice(0,10);
   sb("day_closures",{method:"POST",body:JSON.stringify({closure_date:key,data:state._corte||{}})})
     .then(function(){
-      $("closeMsg").innerHTML="<span class='ok'>✅ Caja cerrada. Efectivo esperado: "+money((state._corte||{}).expected||0)+"</span>";
+      $("closeMsg").innerHTML="<span class='ok'>✅ Caja cerrada. Efectivo de ventas esperado: "+money((state._corte||{}).expected||0)+" · Propinas apartadas: "+money((state._corte||{}).propinas_cents||0)+"</span>";
       openInsumos(); /* al confirmarse el cierre se abre solo el reporte de insumos faltantes */
     })
     .catch(function(){$("closeMsg").innerHTML="<span class='err'>⚠️ No se pudo guardar el cierre (¿ya se cerró hoy?). Revisa la conexión.</span>"});
@@ -1570,6 +1732,7 @@ function enterApp(){
   $("userEmail").textContent=session.email||"";
   setConn(false,"Conectando…");
   drawV(CAT[0]);renderVCart();
+  loadPropinas();loadExtras();
   loadOrders();loadExpenses();loadPromo();checkClose();
   clearInterval(window._ltPoll);
   window._ltPoll=setInterval(function(){loadOrders();checkClose()},10000);
