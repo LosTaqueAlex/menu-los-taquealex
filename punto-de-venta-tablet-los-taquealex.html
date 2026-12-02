@@ -311,6 +311,24 @@ html.fs-x .kpi b{font-size:26px}
 .low-badge{display:inline-block;background:#C98F04;color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:2px}
 .low-badge.out{background:var(--red)}
 
+/* ===== Estado del repartidor (tarjeta en Cocina) + Ruta de reparto ===== */
+.deliv-card{border:1.5px solid var(--gold);border-radius:var(--radius);padding:14px 16px;margin:0 0 12px;background:#FFFBEB}
+.deliv-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.deliv-title{font-family:Fraunces,serif;font-weight:900;font-size:19px}
+.deliv-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:560px){.deliv-btns{grid-template-columns:1fr}}
+.deliv-btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 8px;font-weight:800;font-size:15.5px;min-height:52px}
+.deliv-btn.on[data-ds="disponible"]{background:var(--green);color:#fff;border-color:var(--green)}
+.deliv-btn.on[data-ds="en_camino"]{background:var(--gold);color:#fff;border-color:var(--gold)}
+.deliv-btn.on[data-ds="sin_repartidor"]{background:var(--red);color:#fff;border-color:var(--red)}
+.route-stop{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.route-num{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--goldsoft);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.route-stop.noloc .route-num{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.route-body{flex:1;min-width:0}
+.route-leg{flex:0 0 auto;text-align:right;font-weight:800;color:var(--gold2);font-size:14.5px}
+@media(max-width:560px){.route-leg{text-align:left}}
+a.adv{display:block;text-align:center;text-decoration:none;line-height:1.3}
+
 /* ===== Animaciones reducidas (ajuste del dueño; además del sistema) ===== */
 html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 @media (prefers-reduced-motion:reduce){
@@ -406,6 +424,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <nav>
       <button type="button" id="dwAnalisis">📊 Análisis</button>
       <button type="button" id="dwConfig">⚙️ Configuración</button>
+      <button type="button" id="dwRuta">🗺️ Ruta de reparto <span class="dw-pill hidden" id="dwRutaPill">0</span></button>
       <button type="button" id="dwCompras">🛒 Compras y gastos</button>
       <button type="button" id="dwTicket">🎫 Leer ticket / nota</button>
       <button type="button" id="dwSupplies">🌽 Insumos y costos <span class="dw-pill hidden" id="dwSupLowPill">0</span></button>
@@ -500,6 +519,18 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 
   <!-- ===== COCINA ===== -->
   <section id="t-cocina" class="hidden">
+    <div class="deliv-card" id="delivCard">
+      <div class="deliv-top"><span class="deliv-title">🛵 Reparto a domicilio</span><span class="small" id="delivCount"></span></div>
+      <p class="small" id="delivCur" style="margin:2px 0 8px"></p>
+      <div class="deliv-btns" role="group" aria-label="Estado del repartidor">
+        <button type="button" class="deliv-btn" data-ds="disponible">✅ Disponible</button>
+        <button type="button" class="deliv-btn" data-ds="en_camino">🛵 En camino</button>
+        <button type="button" class="deliv-btn" data-ds="sin_repartidor">⛔ Sin repartidor</button>
+      </div>
+      <p class="small" id="delivHint" style="margin:8px 0 0"></p>
+      <p id="delivMsg" style="margin:6px 0 0;font-size:13.5px;min-height:18px"></p>
+      <button class="btn-ghost" id="delivRouteBtn" type="button" style="margin-top:8px">🗺️ Ver ruta de reparto</button>
+    </div>
     <div class="note hidden" id="kBusy"></div>
     <div class="note red hidden" id="kLate" role="alert"></div>
     <div class="ktools">
@@ -849,6 +880,16 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <p class="small" id="supMsg" style="margin:6px 0 0"></p>
     <h4 style="margin:16px 0 4px">Lista de insumos <span class="small" id="supCount"></span></h4>
     <div id="supList"><p class="small">Cargando insumos…</p></div>
+  </section>
+  <!-- ===== RUTA DE REPARTO ===== -->
+  <section id="t-ruta" class="hidden">
+    <p class="small">El recorrido sugerido para entregar los pedidos <b>a domicilio de hoy</b> que todavía no se entregan, saliendo del local. Ábrelo en el celular del repartidor con el botón de Google Maps y a repartir en orden.</p>
+    <p class="small"><b>Cómo se ordena:</b> primero se respeta la <b>hora prometida</b> — los pedidos se agrupan en franjas de 45 minutos para no atrasar a nadie — y <b>dentro de cada franja</b> se acorta el camino: parada más cercana primero, con un ajuste fino del orden (2-opt). Las distancias se calculan <b>por calle con OSRM</b>; si OSRM no responde, se estiman en línea recta ×1.35. Si un pedido no trae coordenadas (solo la dirección escrita), se intenta ubicarlo por su dirección; si no se puede, queda al final como <b>“sin ubicación precisa”</b> con su dirección escrita y su propio enlace de cómo llegar.</p>
+    <button class="adv" id="rutaCalc" type="button">↻ Actualizar ruta con los pedidos actuales</button>
+    <div id="rutaSummary" style="margin-top:12px"></div>
+    <div id="rutaList" style="margin-top:6px"><p class="small">Calculando la ruta…</p></div>
+    <a id="rutaMaps" class="adv green hidden" href="#" target="_blank" rel="noopener" style="margin-top:14px">🗺️ Abrir ruta en Google Maps</a>
+    <p class="small" id="rutaMsg" style="margin:8px 0 0"></p>
   </section>
   <footer>Los Taquealex · Punto de venta exclusivo del equipo · Calle Francisco Marquez, Alfredo del Mazo · (56) 6269-5324</footer>
   </div>
@@ -1746,9 +1787,9 @@ function loadPromo(){
    opción y un botón "← Regresar" que vuelve a la última vista
    operativa (lastMainView). Así nadie se confunde pensando que sigue
    en Venta o Corte. Análisis conserva su candado con PIN. */
-var VIEWS=["venta","cocina","corte","catalogo","analisis","config","ticket","insumos","compras"];
+var VIEWS=["venta","cocina","corte","catalogo","analisis","config","ticket","insumos","compras","ruta"];
 var MAIN_VIEWS=["venta","cocina","corte","catalogo"];
-var SUB_TITLES={analisis:"📊 Análisis del mes",config:"⚙️ Configuración",compras:"🛒 Compras y gastos",ticket:"🎫 Leer ticket / nota",insumos:"🌽 Insumos y costos"};
+var SUB_TITLES={analisis:"📊 Análisis del mes",config:"⚙️ Configuración",compras:"🛒 Compras y gastos",ticket:"🎫 Leer ticket / nota",insumos:"🌽 Insumos y costos",ruta:"🗺️ Ruta de reparto"};
 var lastMainView="venta";
 function openViewReal(name){
   var isMain=MAIN_VIEWS.indexOf(name)>=0;
@@ -1768,6 +1809,7 @@ function openViewReal(name){
   if(name==="insumos")loadSupplies();
   if(name==="compras")loadExpenses();
   if(name==="config"){loadPromo();syncSecurityUI();syncConfigUI()}
+  if(name==="ruta")calcRoute();
 }
 function openView(name){
   /* Candado del dueño: abrir 📊 Análisis pide el PIN (si ya existe). */
@@ -1796,6 +1838,7 @@ $("dwCompras").addEventListener("click",function(){closeDrawer();openViewReal("c
 $("dwSupplies").addEventListener("click",function(){closeDrawer();openViewReal("insumos")});
 $("dwAnalisis").addEventListener("click",function(){closeDrawer();openView("analisis")});
 $("dwConfig").addEventListener("click",function(){closeDrawer();openView("config")});
+$("dwRuta").addEventListener("click",function(){closeDrawer();openViewReal("ruta")});
 $("dwInsumos").addEventListener("click",function(){closeDrawer();openInsumos()});
 $("dwLock").addEventListener("click",function(){closeDrawer();showLock()});
 $("dwLogout").addEventListener("click",function(){closeDrawer();$("logoutBtn").click()});
@@ -2096,6 +2139,7 @@ function renderKitchen(){
   var menuNew=state.orders.filter(function(o){return o.channel==="menu"&&o.status==="nuevo"}).length;
   var pill=$("kPill");pill.textContent=act.length;pill.classList.toggle("hidden",!act.length);
   var mp=$("mPill");mp.textContent=menuNew+" del menú";mp.classList.toggle("hidden",!menuNew);
+  syncRutaPill();
   document.title=(menuNew?"("+menuNew+" nuevo"+(menuNew>1?"s":"")+") ":"")+"Punto de Venta Tablet — Los Taquealex";
   /* Avisos de tiempo: contador de retrasados arriba de Cocina y un solo
      tono por pedido en el momento en que se retrasa (si el sonido está
@@ -3918,6 +3962,339 @@ $("tkSave").addEventListener("click",function(){
 });
 renderTicketRows();
 
+/* ===== ESTADO DEL REPARTO (settings, fila key='delivery_status') =====
+   El dueño es también el repartidor: desde la tarjeta arriba de Cocina
+   pone el estado en un toque — Disponible · En camino · Sin repartidor
+   (ej. los sábados de posgrado) — y se guarda en Supabase (tabla
+   settings, value {"status": "..."}) para que el MENÚ DIGITAL de los
+   clientes lo refleje en su refresco de máximo 30 segundos. No necesita
+   SQL nuevo: es otra fila de la misma tabla que ya usa prep_times.
+   TOLERANCIA: si la escritura falla (sin conexión), el estado queda
+   guardado en esta tablet y se reintenta solo cada minuto; el aviso en
+   pantalla lo dice con discreción. El estado NO bloquea nada en el
+   POS: cocina sigue recibiendo pedidos de todos los canales. */
+var DELIV_KEY="lt_pos_delivery_status";
+var DELIV_LABEL={disponible:"✅ Disponible",en_camino:"🛵 En camino",sin_repartidor:"⛔ Sin repartidor"};
+var DELIV_MENU_TXT={
+  disponible:"En el menú digital, el cliente pide a domicilio como siempre, con su tiempo estimado.",
+  en_camino:"En el menú digital, el cliente ve que el repartidor está EN CAMINO repartiendo: puede seguir pidiendo a domicilio, sabiendo que la entrega puede tardar un poco más.",
+  sin_repartidor:"En el menú digital, el cliente ve que HOY NO HAY REPARTIDOR: el envío a domicilio se pausa y solo puede pedir para recoger en el local."
+};
+var deliveryStatus=(function(){try{var v=localStorage.getItem(DELIV_KEY);return DELIV_LABEL[v]?v:"disponible"}catch(e){return "disponible"}})();
+var deliveryRemoteOk=true;
+function syncDeliveryUI(msg){
+  document.querySelectorAll(".deliv-btn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-ds")===deliveryStatus)});
+  var cur=$("delivCur");if(cur)cur.innerHTML="Estado actual: <b>"+DELIV_LABEL[deliveryStatus]+"</b>";
+  var hint=$("delivHint");if(hint)hint.textContent=DELIV_MENU_TXT[deliveryStatus];
+  var m=$("delivMsg");if(m&&msg!==undefined)m.innerHTML=msg;
+  syncRutaPill();
+}
+function loadDeliveryStatus(){
+  if(!session.token)return;
+  sb("settings?key=eq.delivery_status&select=value").then(function(r){
+    var v=r&&r[0]?r[0].value:null;
+    if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){v=null}}
+    if(v&&DELIV_LABEL[v.status]){
+      deliveryStatus=v.status;
+      try{localStorage.setItem(DELIV_KEY,deliveryStatus)}catch(e){}
+    }
+    deliveryRemoteOk=true;syncDeliveryUI();
+  }).catch(function(){syncDeliveryUI()});
+}
+function setDeliveryStatus(st){
+  if(!DELIV_LABEL[st])return;
+  deliveryStatus=st;
+  try{localStorage.setItem(DELIV_KEY,st)}catch(e){}
+  syncDeliveryUI("<span class='small'>Guardando el estado…</span>");
+  var body=JSON.stringify({key:"delivery_status",value:{status:st}});
+  sb("settings",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},body:body})
+    .catch(function(){return sb("settings?key=eq.delivery_status",{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({value:{status:st}})})})
+    .then(function(){
+      deliveryRemoteOk=true;
+      syncDeliveryUI("<span class='ok'>✓ Guardado: el menú digital ya lo refleja (lo toma en su refresco de máximo 30 segundos).</span>");
+    })
+    .catch(function(){
+      deliveryRemoteOk=false;
+      syncDeliveryUI("<span class='err'>⚠️ Sin conexión con la base: el estado quedó guardado en esta tablet y se sincroniza solo al volver la conexión; el menú digital lo verá entonces.</span>");
+    });
+}
+/* Reintento silencioso de sincronización (corre en el ciclo de 60 s). */
+function retryDeliverySync(){
+  if(deliveryRemoteOk||!session.token)return;
+  var body=JSON.stringify({key:"delivery_status",value:{status:deliveryStatus}});
+  sb("settings",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},body:body})
+    .then(function(){
+      deliveryRemoteOk=true;
+      syncDeliveryUI("<span class='ok'>✓ Estado sincronizado: el menú digital ya refleja el estado del reparto.</span>");
+    })
+    .catch(function(){});
+}
+document.querySelectorAll(".deliv-btn").forEach(function(b){
+  b.addEventListener("click",function(){setDeliveryStatus(b.getAttribute("data-ds"))});
+});
+$("delivRouteBtn").addEventListener("click",function(){openViewReal("ruta")});
+syncDeliveryUI();
+
+/* ===== RUTA DE REPARTO (🗺️ en el menú lateral) =====
+   Toma los pedidos de HOY a domicilio (delivery_type con “domicilio”)
+   que aún no se entregan (nuevo/confirmado/preparando/listo) y arma el
+   mejor orden de entrega saliendo del local (19.29639, -98.90277):
+   1) Ubicación de cada pedido: coordenadas si el texto de
+      address_refs trae un enlace de Maps o un “lat, lng”; si solo hay
+      dirección escrita, se geocodifica UNA pasada con Nominatim
+      (con caché en la tablet y tolerancia a fallos); si no se ubica,
+      la parada va al final como “sin ubicación precisa”.
+   2) Distancias por calle con la tabla de OSRM; si OSRM no responde,
+      línea recta (haversine) ×1.35.
+   3) Orden: se respeta la HORA PROMETIDA agrupando en franjas de
+      45 minutos (nadie queda después de un pedido mucho más tardío por
+      ahorrar unos metros) y dentro de cada franja se optimiza la
+      distancia con vecino más cercano + mejora 2-opt.
+   4) Botón grande con el enlace de direcciones multi-parada de Google
+      Maps (origen el local) para abrirlo en el celular y repartir. */
+var LOCAL_PT={lat:19.29639,lng:-98.90277};
+function isDeliveryOrder(o){
+  var dt=String((o&&o.delivery_type)||"").toLowerCase();
+  return dt.indexOf("domicilio")>=0&&o.status!=="entregado"&&o.status!=="cancelado";
+}
+function pendingDeliveries(){return state.orders.filter(isDeliveryOrder)}
+function syncRutaPill(){
+  var n=pendingDeliveries().length;
+  var p=$("dwRutaPill");if(p){p.textContent=n;p.classList.toggle("hidden",!n)}
+  var c=$("delivCount");if(c)c.textContent=n?("· "+n+" pedido"+(n===1?"":"s")+" a domicilio por entregar"):"· sin pedidos a domicilio pendientes";
+}
+function parseCoordsTxt(txt){
+  if(!txt)return null;
+  var s=String(txt);
+  var m=s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/[?&](?:query|destination|ll|q)=(-?\d+\.\d+)%2C(-?\d+\.\d+)/i)||s.match(/[?&](?:query|destination|ll|q)=(-?\d+\.\d+),(-?\d+\.\d+)/i)||s.match(/(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{2,3}\.\d{4,})/);
+  if(!m)return null;
+  var la=parseFloat(m[1]),lo=parseFloat(m[2]);
+  if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180)return null;
+  return{lat:la,lng:lo};
+}
+function havKm(a,b){
+  var R=6371,dLa=(b.lat-a.lat)*Math.PI/180,dLo=(b.lng-a.lng)*Math.PI/180;
+  var h=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function fetchT(url,ms){
+  if(window.AbortController){
+    var c=new AbortController();
+    var t=setTimeout(function(){try{c.abort()}catch(e){}},ms||10000);
+    return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e});
+  }
+  return fetch(url);
+}
+function addrCleanOf(o){
+  var first=String((o&&o.address_refs)||"").split("|")[0].trim();
+  return first.replace(/https?:\/\/\S+/g,"").replace(/\s{2,}/g," ").trim();
+}
+function coloniaOf(o){
+  var m=String((o&&o.address_refs)||"").match(/Colonia:\s*([^·|]+)/i);
+  return m?m[1].trim():"";
+}
+var GEO_KEY="lt_pos_geocache";
+function geoCacheAll(){try{return JSON.parse(localStorage.getItem(GEO_KEY)||"{}")||{}}catch(e){return{}}}
+function geocodeAddr(addr){
+  var key=normName(addr);
+  if(!key)return Promise.resolve(null);
+  var cache=geoCacheAll();
+  if(key in cache)return Promise.resolve(cache[key]);
+  var q=addr;
+  if(!/ixtapaluca/i.test(q))q+=", Ixtapaluca, Estado de México";
+  return fetchT("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=mx&q="+encodeURIComponent(q),9000)
+    .then(function(r){return r.json()})
+    .then(function(j){
+      var out=null;
+      if(j&&j[0]&&j[0].lat&&j[0].lon){
+        var p={lat:parseFloat(j[0].lat),lng:parseFloat(j[0].lon)};
+        if(!isNaN(p.lat)&&!isNaN(p.lng)&&havKm(LOCAL_PT,p)<=40)out=p;
+      }
+      cache[key]=out;
+      try{localStorage.setItem(GEO_KEY,JSON.stringify(cache))}catch(e){}
+      return out;
+    })
+    .catch(function(){return null}); /* fallo de red: no se cachea; se reintenta al recalcular */
+}
+function osrmMatrix(pts){
+  var s=pts.map(function(p){return p.lng+","+p.lat}).join(";");
+  return fetchT("https://router.project-osrm.org/table/v1/driving/"+s+"?annotations=distance",12000)
+    .then(function(r){return r.json()})
+    .then(function(j){
+      if(j&&j.code==="Ok"&&j.distances)return j.distances;
+      throw new Error("osrm");
+    });
+}
+function promisedOf(o){
+  if(o.scheduled_for){var t=new Date(o.scheduled_for).getTime();if(!isNaN(t))return t}
+  var c=new Date(o.created_at).getTime(),eta=+o.eta_minutes||0;
+  return eta>0?c+eta*60000:c;
+}
+function promisedLabel(o){
+  if(o.scheduled_for)return "🕐 Prometido "+fmtTime(o.scheduled_for);
+  return "⏱️ Lo antes posible · entró "+fmtTime(o.created_at);
+}
+function nnOrder(entry,idxs,dist){
+  var rem=idxs.slice(),ord=[],cur=entry;
+  while(rem.length){
+    var best=-1,bd=Infinity;
+    rem.forEach(function(ix){var d=dist(cur,ix);if(d<bd){bd=d;best=ix}});
+    ord.push(best);rem.splice(rem.indexOf(best),1);cur=best;
+  }
+  return ord;
+}
+function twoOpt(entry,ord,dist){
+  function len(o){var L=0,prev=entry;o.forEach(function(ix){L+=dist(prev,ix);prev=ix});return L}
+  var improved=true,guard=0;
+  while(improved&&guard++<60){
+    improved=false;
+    for(var i=0;i<ord.length-1;i++){
+      for(var j=i+1;j<ord.length;j++){
+        var cand=ord.slice(0,i).concat(ord.slice(i,j+1).reverse(),ord.slice(j+1));
+        if(len(cand)<len(ord)-1e-9){ord=cand;improved=true}
+      }
+    }
+  }
+  return ord;
+}
+var routeBusy=false;
+function calcRoute(){
+  if(routeBusy)return;
+  routeBusy=true;
+  var btn=$("rutaCalc");if(btn){btn.disabled=true;btn.textContent="Calculando la ruta…"}
+  var listEl=$("rutaList"),sumEl=$("rutaSummary"),mapsA=$("rutaMaps"),msgEl=$("rutaMsg");
+  if(listEl)listEl.innerHTML="<p class='small'>Buscando los pedidos a domicilio de hoy y calculando el mejor orden…</p>";
+  if(sumEl)sumEl.innerHTML="";
+  if(mapsA)mapsA.classList.add("hidden");
+  if(msgEl)msgEl.textContent="";
+  var done=function(){routeBusy=false;if(btn){btn.disabled=false;btn.textContent="↻ Actualizar ruta con los pedidos actuales"}};
+  sb("orders?created_at=gte."+encodeURIComponent(todayISO())+"&order=created_at.asc&select=*")
+    .then(function(r){
+      if(r)state.orders=r;
+      syncRutaPill();
+      var pend=pendingDeliveries();
+      if(!pend.length){
+        if(listEl)listEl.innerHTML="<p class='small'>Hoy no hay pedidos a domicilio pendientes de entregar. Cuando entre uno del menú digital, aquí podrás armar la ruta. 🎉</p>";
+        done();return;
+      }
+      buildRoute(pend).then(done).catch(done);
+    })
+    .catch(function(){
+      if(listEl)listEl.innerHTML="<p class='small'>Sin conexión con la base por ahora: no se pudieron leer los pedidos. Toca «Actualizar ruta» para reintentar.</p>";
+      done();
+    });
+}
+$("rutaCalc").addEventListener("click",calcRoute);
+function buildRoute(pend){
+  var stops=pend.map(function(o){
+    var refs=String(o.address_refs||"");
+    var knownKm=null,kmM=refs.match(/Distancia aprox:?\s*([\d.]+)\s*km/i);
+    if(kmM)knownKm=parseFloat(kmM[1]);
+    return{o:o,coords:parseCoordsTxt(refs),colonia:coloniaOf(o),addr:addrCleanOf(o),knownKm:knownKm,promised:promisedOf(o),legKm:null};
+  });
+  /* Geocodificación de respaldo: una sola pasada, en serie y con
+     tolerancia a fallos, solo para las paradas sin coordenadas. */
+  var chain=Promise.resolve();
+  stops.forEach(function(s){
+    if(s.coords||!s.addr)return;
+    chain=chain.then(function(){return geocodeAddr(s.addr).then(function(p){if(p)s.coords=p})})
+      .then(function(){return new Promise(function(res){setTimeout(res,300)})});
+  });
+  return chain.then(function(){
+    var located=stops.filter(function(s){return s.coords});
+    var unlocated=stops.filter(function(s){return !s.coords});
+    unlocated.sort(function(a,b){return a.promised-b.promised});
+    var pts=[LOCAL_PT].concat(located.map(function(s){return s.coords}));
+    function finish(matrix,road){
+      var dist=function(i,j){
+        if(matrix&&matrix[i]&&matrix[i][j]!=null)return matrix[i][j]/1000;
+        return havKm(pts[i],pts[j])*1.35;
+      };
+      located.forEach(function(s,ix){s._pi=ix+1});
+      var sorted=located.slice().sort(function(a,b){return a.promised-b.promised});
+      var bands=[],curBand=null,bandStart=0;
+      sorted.forEach(function(s){
+        if(!curBand||s.promised-bandStart>45*60000){curBand=[];bands.push(curBand);bandStart=s.promised}
+        curBand.push(s);
+      });
+      var ordered=[],entry=0,totalKm=0;
+      bands.forEach(function(band){
+        var ord=twoOpt(entry,nnOrder(entry,band.map(function(s){return s._pi}),dist),dist);
+        var prev=entry;
+        ord.forEach(function(pi){
+          var s=located[pi-1];
+          s.legKm=dist(prev,pi);totalKm+=s.legKm;ordered.push(s);prev=pi;
+        });
+        entry=prev;
+      });
+      renderRoute(ordered,unlocated,totalKm,road);
+    }
+    if(located.length)return osrmMatrix(pts).then(function(m){finish(m,true)}).catch(function(){finish(null,false)});
+    finish(null,false);
+    return null;
+  });
+}
+function routeStopHTML(s,num,noloc){
+  var o=s.o;
+  var items=o.items||[];
+  var nItems=items.reduce(function(a,i){return a+(+i.qty||1)},0);
+  var names=items.map(function(i){return(+i.qty||1)+" × "+i.name}).join(", ");
+  if(names.length>110)names=names.slice(0,110)+"…";
+  var place=s.colonia?("Col. "+s.colonia):(s.addr||"Sin dirección escrita");
+  var dirLink="https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+(s.coords?(s.coords.lat+","+s.coords.lng):encodeURIComponent(s.addr||place));
+  var legHTML;
+  if(noloc){legHTML="Sin ubicación<br>precisa"}
+  else{legHTML=(num===1?"Desde el local":"Tramo")+"<br>"+(s.legKm!=null?s.legKm.toFixed(1)+" km":"—")}
+  return "<div class='route-stop"+(noloc?" noloc":"")+"'>"+
+    "<div class='route-num'>"+(noloc?"?":num)+"</div>"+
+    "<div class='route-body'>"+
+      "<b style='font-size:17px'>#"+esc(o.folio||o.id)+"</b> "+
+      "<span class='badge ch ch-"+esc(o.channel)+"'>"+esc(CH_LABEL[o.channel]||o.channel)+"</span> "+
+      "<span class='badge'>"+esc(ST_LABEL[o.status]||o.status)+"</span> "+
+      "<span class='badge'>"+esc(promisedLabel(o))+"</span>"+
+      (isUnpaid(o)?" <span class='badge unpaid'>⏳ Cobrar al entregar</span>":"")+
+      "<div style='margin-top:3px'><b>"+esc(o.customer_name||"")+"</b> · "+esc(place)+" · Total <b>"+money(o.total_cents||0)+"</b></div>"+
+      (s.addr?"<div class='small'>📍 "+esc(s.addr)+"</div>":"")+
+      (names?"<div class='small'>🧾 "+nItems+" producto"+(nItems===1?"":"s")+": "+esc(names)+"</div>":"")+
+      (o.notes?"<div class='small'>📝 "+esc(o.notes)+"</div>":"")+
+      "<div style='margin-top:5px'><a href='"+dirLink+"' target='_blank' rel='noopener'>🧭 Cómo llegar a esta parada</a></div>"+
+    "</div>"+
+    "<div class='route-leg'>"+legHTML+"</div>"+
+  "</div>";
+}
+function renderRoute(ordered,unlocated,totalKm,road){
+  var sumEl=$("rutaSummary"),listEl=$("rutaList"),mapsA=$("rutaMaps"),msgEl=$("rutaMsg");
+  var total=ordered.length+unlocated.length;
+  if(sumEl){
+    sumEl.innerHTML="<div class='note' style='margin:0'>🚗 <b>Recorrido sugerido: "+total+" parada"+(total===1?"":"s")+"</b>"+
+      (ordered.length?(" · Distancia total estimada: <b>"+totalKm.toFixed(1)+" km</b> ("+(road?"por calle, calculada con OSRM":"estimada en línea recta ×1.35; OSRM no respondió")+") · Salida: el local. El total no incluye el regreso."):"")+
+      (unlocated.length?(" · <b>"+unlocated.length+" sin ubicación precisa</b>, al final de la lista."):"")+
+      "</div>";
+  }
+  var html="",n=0;
+  ordered.forEach(function(s){n++;html+=routeStopHTML(s,n,false)});
+  unlocated.forEach(function(s){n++;html+=routeStopHTML(s,n,true)});
+  if(listEl)listEl.innerHTML=html;
+  /* Enlace multi-parada de Google Maps: origen el local, paradas en el
+     orden calculado (coordenadas si las hay; si no, la dirección
+     escrita). La última parada es el destino; las demás, waypoints. */
+  var parts=ordered.map(function(s){return s.coords.lat+","+s.coords.lng})
+    .concat(unlocated.filter(function(s){return s.addr}).map(function(s){return encodeURIComponent(s.addr)}));
+  if(mapsA){
+    if(parts.length){
+      var dest=parts[parts.length-1],wps=parts.slice(0,-1);
+      mapsA.href="https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+dest+(wps.length?("&waypoints="+wps.join("|")):"")+"&travelmode=driving";
+      mapsA.classList.remove("hidden");
+    }else{mapsA.classList.add("hidden")}
+  }
+  if(msgEl){
+    var notes=[];
+    if(unlocated.length)notes.push("Los pedidos sin ubicación precisa van al final, en orden de hora prometida: entrégalos guiándote por su dirección escrita o por su enlace «Cómo llegar».");
+    if(ordered.length&&!road)notes.push("OSRM no respondió en esta ocasión: el orden se calculó con distancias estimadas y puede variar un poco del camino real por calle.");
+    msgEl.textContent=notes.join(" ");
+  }
+}
+
 /* ===== ARRANQUE ===== */
 function enterApp(){
   $("loginView").classList.add("hidden");
@@ -3930,11 +4307,11 @@ function enterApp(){
   if($("anMonth")&&!$("anMonth").value)$("anMonth").value=monthKeyOf(new Date());
   syncSecurityUI();applySettings();
   lastActivity=Date.now();locked=false;$("lockScreen").classList.add("hidden");
-  loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();loadSupplies();loadPrepTimes();
+  loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();loadSupplies();loadPrepTimes();loadDeliveryStatus();
   clearInterval(window._ltPoll);
   window._ltPoll=setInterval(function(){loadOrders();checkClose();refreshLowStock()},10000);
   clearInterval(window._ltExpPoll);
-  window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability();loadSupplies()},60000);
+  window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability();loadSupplies();retryDeliverySync()},60000);
 }
 if(loadSavedSession()){
   if(session.exp&&session.exp>Date.now()+60000){enterApp()}
