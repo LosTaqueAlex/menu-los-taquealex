@@ -2265,7 +2265,7 @@ function beep(){
     });
   }catch(e){}
 }
-function alert2(title,txt){$("okTitle").textContent=title;$("okTxt").innerHTML=txt;$("okDlg").showModal()}
+function alert2(title,txt){$("okTitle").textContent=title;$("okTxt").innerHTML=txt;if(!$("okDlg").open)$("okDlg").showModal()}
 
 /* ===== NOTIFICACIONES DE VOZ (síntesis de voz del navegador) =====
    Voz femenina cálida en español (se elige sola la mejor disponible,
@@ -3798,6 +3798,9 @@ function pinDotsSync(){
 }
 function pinPrompt(title,sub){
   return new Promise(function(res){
+    /* Si quedara una captura anterior esperando (doble toque), se cierra
+       como cancelada para que ninguna promesa quede colgada. */
+    if(pinPending){var old=pinPending;pinPending=null;old(null)}
     pinPending=res;pinBuf="";
     $("pinTitle").textContent=title;
     $("pinSub").textContent=sub||"";
@@ -3822,6 +3825,16 @@ $("pinKeypad").addEventListener("click",function(ev){
 $("pinOk").addEventListener("click",function(){if(pinBuf.length>=4)pinFinish(pinBuf)});
 $("pinCancel").addEventListener("click",function(){pinFinish(null)});
 $("pinDlg").addEventListener("close",function(){
+  /* CORRECCIÓN (reporte del dueño: "al ingresar el PIN no me deja
+     confirmarlo"): el navegador entrega el evento "close" TARDE, en otra
+     tarea, no al momento de cerrar. Al crear o cambiar el PIN, el flujo
+     cierra el diálogo y lo REABRE de inmediato para el paso "Confirma tu
+     PIN"; ese close viejo llegaba después y resolvía la promesa NUEVA con
+     null, así que la confirmación moría en silencio: el teclado quedaba
+     muerto en la pantalla de confirmación y el PIN nunca se guardaba.
+     Si el diálogo ya está abierto otra vez, este close pertenece al paso
+     anterior y se ignora; la sesión actual sigue esperando su PIN. */
+  if($("pinDlg").open)return;
   if(pinPending){var r=pinPending;pinPending=null;r(null)}
 });
 /* Puerta de las acciones protegidas: cb(true) = adelante, cb(false) = no. */
