@@ -169,6 +169,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 #newAlert b{font-size:19px}
 #newAlert .go{background:#fff;color:var(--red);border:0;border-radius:10px;font-weight:800;padding:10px 18px;min-height:50px;font-size:16px}
 #newAlert .x{background:transparent;color:#fff;border:1.5px solid #fff;border-radius:10px;font-weight:800;padding:10px 14px;min-height:50px;margin-left:auto}
+#lowAlert{position:fixed;top:0;left:0;right:0;z-index:199;background:#8C5A00;color:#FFF7E0;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 34px rgba(0,0,0,.35);font-size:16px}
+#lowAlert b{font-size:19px}
+#lowAlert .go{background:#fff;color:#8C5A00;border:0;border-radius:10px;font-weight:800;padding:10px 18px;min-height:50px;font-size:16px}
+#lowAlert .x{background:transparent;color:#fff;border:1.5px solid #fff;border-radius:10px;font-weight:800;padding:10px 14px;min-height:50px;margin-left:auto}
 
 /* ===== Bienvenida tras iniciar sesión (pantalla completa, ~2 s) ===== */
 #welcome{position:fixed;inset:0;z-index:300;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;opacity:1;transition:opacity .45s ease;cursor:pointer}
@@ -370,6 +374,11 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <span>🔔 <b id="naTitle">¡Pedido nuevo!</b> <span id="naTxt"></span></span>
   <button class="go" id="naGo" type="button">Ver en Cocina</button>
   <button class="x" id="naClose" type="button">Cerrar aviso</button>
+</div>
+<div id="lowAlert" class="hidden" role="alert">
+  <span>⚠️ <b>¡Inventario bajo!</b> <span id="lowTxt"></span></span>
+  <button class="go" id="lowGo" type="button">Ver insumos</button>
+  <button class="x" id="lowClose" type="button">Cerrar aviso</button>
 </div>
 <header class="top">
   <button class="btn-ghost" id="menuBtn" type="button" aria-label="Abrir menú">☰ Menú</button>
@@ -680,7 +689,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <button class="acc-h" type="button">🌽 Insumos e inventario <span class="acc-ar">▾</span></button>
       <div class="acc-b">
         <div class="cfg-row">
-          <span class="lab">Alertas de inventario bajo<small>Cuando las porciones estimadas de un insumo bajan al umbral de su referencia, el sistema avisa <b>antes</b> de que se agote: el insumo se marca en ámbar en 🌽 Insumos y costos, aparece un aviso en esa vista y un contador en la opción del menú lateral, y la voz anuncia «Queda poco [insumo]» una sola vez por cruce (nunca montos). Al reponer por encima del umbral, el aviso se limpia solo. Quedan <b>apagadas por ahora</b>, mientras se cargan y estandarizan todos los insumos; enciéndelas aquí cuando estén listos.</small></span>
+          <span class="lab">Alertas de inventario bajo<small>Cuando las porciones estimadas de un insumo bajan al umbral de su referencia, el sistema avisa <b>antes</b> de que se agote y <b>lanza el aviso en el momento del cruce</b>, esté el equipo en la vista que esté: la <b>voz</b> anuncia «Queda poco [insumo]» (nunca montos), llega una <b>notificación del sistema</b> del aparato (si el permiso está concedido) y aparece un <b>letrero en pantalla</b>; además el insumo se marca en ámbar en 🌽 Insumos y costos, con aviso en esa vista y contador en el menú lateral. La comprobación corre sola al entrar a la app, con cada cambio de existencia y en los refrescos periódicos — no hace falta abrir la vista de Insumos. Es <b>una sola vez por cruce</b>: al reponer por encima del umbral, el aviso se limpia solo. Quedan <b>apagadas por ahora</b>, mientras se cargan y estandarizan todos los insumos; enciéndelas aquí cuando estén listos.</small></span>
           <button type="button" class="chip" id="cfgLowStock">Apagadas</button>
         </div>
         <div class="cfg-row">
@@ -807,7 +816,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <!-- ===== INSUMOS Y COSTOS (el Excel vivo del dueño) ===== -->
   <section id="t-insumos" class="hidden">
     <h3 style="margin-top:4px">🌽 Insumos y costos</h3>
-    <p class="small">La tabla de <b>todos los insumos</b> del negocio, tipo Loyverse/Excel, con <b>gramaje preciso</b> para estandarizar: cada insumo trae su <b>unidad de compra</b>, <b>último costo</b>, <b>gramaje por porción</b>, <b>existencia en gramos</b> y las <b>porciones estimadas</b> que rinde (existencia ÷ gramaje). Cada compra registrada (a mano o con 🎫 Leer ticket) <b>actualiza el costo y SUMA existencia</b> convirtiendo la cantidad a gramos cuando la unidad es kg o g, y si el insumo no existía, <b>se agrega solo</b>. La existencia también se corrige a mano con <b>± Existencia</b> (pide el PIN del dueño). El botón de abajo descarga el <b>Excel de insumos</b> (CSV que abre Excel) con todo, gramaje incluido. 🔒 Borrar un insumo pide el <b>PIN del dueño</b>. Si las <b>alertas de inventario bajo</b> están encendidas (⚙️ Configuración → 🌽 Insumos e inventario), aquí se marcan en ámbar los insumos que bajen del umbral de su referencia en porciones — la referencia y el mínimo de cada uno se ajustan en su botón <b>✏️ Editar</b>.</p>
+    <p class="small">La tabla de <b>todos los insumos</b> del negocio, tipo Loyverse/Excel, con <b>gramaje preciso</b> para estandarizar: cada insumo trae su <b>unidad de compra</b>, <b>último costo</b>, <b>gramaje por porción</b>, <b>existencia en gramos</b> y las <b>porciones estimadas</b> que rinde (existencia ÷ gramaje). Cada compra registrada (a mano o con 🎫 Leer ticket) <b>actualiza el costo y SUMA existencia</b> convirtiendo la cantidad a gramos cuando la unidad es kg o g, y si el insumo no existía, <b>se agrega solo</b>. La existencia también se corrige a mano con <b>± Existencia</b> (pide el PIN del dueño). El botón de abajo descarga el <b>Excel de insumos</b> (CSV que abre Excel) con todo, gramaje incluido. 🔒 Borrar un insumo pide el <b>PIN del dueño</b>. Si las <b>alertas de inventario bajo</b> están encendidas (⚙️ Configuración → 🌽 Insumos e inventario), aquí se marcan en ámbar los insumos que bajen del umbral de su referencia en porciones, y al cruzar ese umbral el sistema <b>lanza el aviso al momento</b> — voz «Queda poco [insumo]», notificación del sistema y letrero en pantalla — aunque el equipo esté en otra vista; la referencia y el mínimo de cada uno se ajustan en su botón <b>✏️ Editar</b>.</p>
     <div class="note red hidden" id="suppliesSqlNote2">⚠️ <b>Falta activar el registro de insumos en la base:</b> corre el <b>SQL paso 6</b> en Supabase (tabla <b>supplies</b>). Mientras tanto la lista se guarda <b>solo en esta tablet</b> y todo lo demás — editar, agregar y descargar el Excel — sigue funcionando.</div>
     <div class="note hidden" id="supLowBanner" role="alert"></div>
     <div class="exp-row">
@@ -3238,17 +3247,23 @@ function lowStockInfo(s){
   if(porc>lim)return null;
   return{portions:porc,ref:+s.ref_portions,limit:lim,pct:Math.round(porc/(+s.ref_portions)*100)};
 }
-/* Comprobación central: corre al cargar la vista de Insumos (vía
-   renderSupplies) y cada vez que cambia la existencia (compra o
-   ajuste, que siempre terminan en renderSupplies). Actualiza el aviso
-   de la vista y el contador del menú lateral, y anuncia por voz
-   «Queda poco [insumo]» UNA sola vez por cruce: al reponer por encima
-   del umbral, la marca de anunciado se limpia y el aviso desaparece. */
+/* Comprobación central: NO depende de que alguien abra la vista de
+   Insumos. Corre al entrar a la app y con cada cambio de existencia
+   (vía loadSupplies/renderSupplies), y además en los ciclos periódicos
+   del POS (cada 10 s con la revisión de pedidos y cada 60 s recargando
+   insumos). Actualiza el aviso de la vista de Insumos y el contador
+   del menú lateral, y al CRUZAR el umbral LANZA el aviso activo
+   (announceLowStock: voz + notificación del sistema + letrero global)
+   UNA sola vez por cruce: al reponer por encima del umbral, la marca
+   de anunciado se limpia y el aviso puede volver a saltar. Todo esto
+   solo sucede con el interruptor de alertas encendido; apagado, no se
+   lanza ningún aviso de inventario. */
 function refreshLowStock(){
   var banner=$("supLowBanner"),pill=$("dwSupLowPill");
   if(!settings.lowStockAlert){
     if(banner)banner.classList.add("hidden");
     if(pill)pill.classList.add("hidden");
+    var laOff=$("lowAlert");if(laOff)laOff.classList.add("hidden");
     state.lowAnnounced={};
     return[];
   }
@@ -3257,12 +3272,13 @@ function refreshLowStock(){
     var info=lowStockInfo(s);
     if(info)lows.push({s:s,info:info});
   });
-  var seen={};
+  var seen={},fresh=[];
   lows.forEach(function(x){
     var k=x.s.name_norm||normName(x.s.name);seen[k]=1;
-    if(!state.lowAnnounced[k]){state.lowAnnounced[k]=1;say("Queda poco "+x.s.name+".")}
+    if(!state.lowAnnounced[k]){state.lowAnnounced[k]=1;fresh.push(x)}
   });
   Object.keys(state.lowAnnounced).forEach(function(k){if(!seen[k])delete state.lowAnnounced[k]});
+  if(fresh.length)announceLowStock(fresh);
   if(pill){pill.textContent=lows.length;pill.classList.toggle("hidden",!lows.length)}
   if(banner){
     if(lows.length){
@@ -3272,6 +3288,34 @@ function refreshLowStock(){
   }
   return lows;
 }
+/* ===== DISPARO ACTIVO DEL AVISO AL CRUZAR EL UMBRAL =====
+   Se lanza en el momento del cruce, esté el equipo en la vista que
+   esté (Venta, Cocina, Corte…):
+   1) VOZ: «Queda poco [insumo]» (jamás montos, como siempre).
+   2) NOTIFICACIÓN del sistema del aparato, si el permiso está
+      concedido y las notificaciones están encendidas en Configuración.
+   3) LETRERO global en pantalla (#lowAlert), que se oculta solo a los
+      30 s o con sus botones; «Ver insumos» abre 🌽 Insumos y costos. */
+function announceLowStock(fresh){
+  fresh.forEach(function(x){say("Queda poco "+x.s.name+".")});
+  if(state.notif&&"Notification"in window&&Notification.permission==="granted"){
+    fresh.forEach(function(x){
+      try{new Notification("⚠️ Queda poco "+x.s.name+" — Los Taquealex",{body:"Quedan "+x.info.portions+" de "+x.info.ref+" porciones ("+x.info.pct+"%). Conviene reponer antes de que se agote.",tag:"lt-low-"+(x.s.name_norm||normName(x.s.name))})}catch(e){}
+    });
+  }
+  var la=$("lowAlert");
+  if(la&&settings.visualAlert){
+    $("lowTxt").innerHTML=fresh.map(function(x){return "<b>"+esc(x.s.name)+"</b> — quedan <b>"+x.info.portions+"</b> de "+x.info.ref+" porciones"}).join(" · ")+".";
+    la.classList.remove("hidden");
+    clearTimeout(state.lowAlertTimer);
+    state.lowAlertTimer=setTimeout(function(){la.classList.add("hidden")},30000);
+  }
+}
+$("lowClose").addEventListener("click",function(){$("lowAlert").classList.add("hidden")});
+$("lowGo").addEventListener("click",function(){
+  $("lowAlert").classList.add("hidden");
+  openViewReal("insumos");
+});
 function renderSupplies(){
   var el=$("supList");if(!el)return;
   var q=normName(($("supSearch")||{}).value||"");
@@ -3859,9 +3903,9 @@ function enterApp(){
   lastActivity=Date.now();locked=false;$("lockScreen").classList.add("hidden");
   loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();loadSupplies();loadPrepTimes();
   clearInterval(window._ltPoll);
-  window._ltPoll=setInterval(function(){loadOrders();checkClose()},10000);
+  window._ltPoll=setInterval(function(){loadOrders();checkClose();refreshLowStock()},10000);
   clearInterval(window._ltExpPoll);
-  window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability()},60000);
+  window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability();loadSupplies()},60000);
 }
 if(loadSavedSession()){
   if(session.exp&&session.exp>Date.now()+60000){enterApp()}
