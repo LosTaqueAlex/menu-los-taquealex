@@ -137,7 +137,8 @@ var pc=function(x){return Math.round(x*100)};
 
 /* Supabase REST — acceso limitado para clientes (rol anon):
    (1) INSERT en orders, (2) SELECT en settings, (3) RPC claim_promo, (4) RPC get_queue_count,
-   (5) SELECT en availability (solo la fila de ingredientes, para apagar opciones agotadas).
+   (5) SELECT en availability (solo la fila de ingredientes, para apagar opciones agotadas),
+   (6) SELECT de la columna prep_times en settings (tiempos base por categoría que ajusta el equipo).
    Esta página NUNCA lee la tabla orders. */
 function sb(path,opts){opts=opts||{};opts.headers=Object.assign({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},opts.headers||{});return fetch(SUPABASE_URL+"/rest/v1/"+path,opts).then(function(r){if(!r.ok)throw new Error("Supabase "+r.status);return r.status===204?null:r.json().catch(function(){return null})})}
 var state={cart:[],active:0,promoUsed:null,off:[],geo:{lat:null,lng:null,km:null,colonia:null,far:false},geoPending:null};
@@ -177,6 +178,23 @@ function isQuesilloProduct(name){return normTxt(name).indexOf("quesillo extra")>
 function refreshCardAvailability(){document.querySelectorAll(".card .add").forEach(function(btn){var pn=btn.getAttribute("data-product")||"";if(isQuesilloProduct(pn)&&isOptOff(pn)){btn.disabled=true;btn.textContent="Agotado por hoy"}else if(btn.disabled){btn.disabled=false;btn.textContent="+ Agregar"}})}
 function refreshOpenDialogAvailability(){if(typeof cur==="undefined"||!cur)return;document.querySelectorAll("#pOpts .chip").forEach(function(ch){var v=ch.getAttribute("data-v");if(v==null)return;var off=isOptOff(v);var selected=ch.classList.contains("on");if(off&&!selected){ch.classList.add("off");ch.disabled=true;if(!ch.querySelector("small")){var sm=document.createElement("small");sm.textContent="Agotado";ch.appendChild(sm)}}else if(!off&&ch.classList.contains("off")){ch.classList.remove("off");ch.disabled=false;var sm2=ch.querySelector("small");if(sm2)sm2.remove()}})}
 function loadAvail(){return sb("availability?key=eq.ingredientes&select=off_options").then(function(r){var row=(Array.isArray(r)&&r.length)?r[0]:(r&&!Array.isArray(r)?r:null);var arr=[];if(row){if(Array.isArray(row.off_options))arr=row.off_options;else if(typeof row.off_options==="string"){try{var p=JSON.parse(row.off_options);arr=Array.isArray(p)?p:row.off_options.split(",")}catch(e){arr=row.off_options.split(",")}}else if(Array.isArray(row.value))arr=row.value;else if(typeof row.value==="string"){try{var p2=JSON.parse(row.value);if(Array.isArray(p2))arr=p2}catch(e2){}}}state.off=arr.map(function(x){return normTxt(x).trim()}).filter(function(x){return !!x});refreshCardAvailability();refreshOpenDialogAvailability();return state.off}).catch(function(){return state.off})}
+
+/* ===== Tiempos de preparación por categoría (settings.prep_times) =====
+   El equipo ajusta los minutos base por categoría en el POS, con el criterio
+   de sus colaboradores de cocina, y aquí solo se LEEN para el tiempo estimado
+   que ve el cliente: base del platillo más tardado + minutos por pedidos en
+   fila (get_queue_count), como ya funcionaba. Si la columna no existe, viene
+   vacía o la lectura falla, se usan los valores por defecto de siempre
+   (chilaquiles 10, paquetes 15, familiares 20, tortas 8, tacos 6, bebidas 3,
+   otros 10) sin mostrar ningún error al cliente. */
+var PREP_DEF={chilaquiles:10,paquetes:15,familiares:20,tortas:8,tacos:6,bebidas:3,desayunos:10,otros:10,apps:10};
+var PREP={};for(var pk in PREP_DEF)PREP[pk]=PREP_DEF[pk];
+function prepKey(it){var nm=normTxt(it.n);if(nm.indexOf("familiar")>=0)return "familiares";if(it.cat==="chilaquiles")return "chilaquiles";if(it.cat==="paquetes")return "paquetes";if(it.cat==="bebidas")return "bebidas";if(it.cat==="tacos-tortas"){if(nm.indexOf("torta")===0)return "tortas";if(nm.indexOf("taco")===0)return "tacos";return "otros"}return "desayunos"}
+function applyPrep(){ALL.forEach(function(it){it.eta=PREP[prepKey(it)]||PREP.otros});state.cart.forEach(function(ci){for(var i=0;i<ALL.length;i++){if(ALL[i].n===ci.name){ci.eta=ALL[i].eta;break}}});refreshEta()}
+function prepVal(v){var n=parseInt(v,10);return(!isNaN(n)&&n>=1&&n<=180)?n:null}
+function applyPrepJson(pt){if(!pt||typeof pt!=="object")return false;var changed=false;["chilaquiles","paquetes","familiares","tortas","tacos","bebidas","apps"].forEach(function(k){var n=prepVal(pt[k]);if(n!=null){PREP[k]=n;changed=true}});var d=prepVal(pt.desayunos);if(d==null)d=prepVal(pt.otros);if(d==null)d=prepVal(pt["desayunos/otros"]);if(d!=null){PREP.desayunos=d;changed=true}var o=prepVal(pt.otros);if(o==null)o=prepVal(pt["desayunos/otros"]);if(o==null)o=prepVal(pt.desayunos);if(o!=null){PREP.otros=o;changed=true}if(changed)applyPrep();return changed}
+function loadPrep(){var first=sb("settings?select=prep_times&prep_times=not.is.null").then(function(r){var rows=Array.isArray(r)?r:(r?[r]:[]);for(var i=0;i<rows.length;i++){var pt=rows[i]&&rows[i].prep_times;if(typeof pt==="string"){try{pt=JSON.parse(pt)}catch(e){pt=null}}if(pt&&applyPrepJson(pt))return true}return false}).catch(function(){return false});
+return first.then(function(ok){if(ok)return true;return sb("settings?key=eq.prep_times&select=value").then(function(r2){var v=r2&&r2[0]?r2[0].value:null;if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){v=null}}return !!(v&&applyPrepJson(v))}).catch(function(){return false})})}
 
 var catsEl=document.getElementById("cats"),secsEl=document.getElementById("menuSecs");
 CAT.forEach(function(c,i){var b=document.createElement("button");b.textContent=c.name;if(!i)b.className="on";b.onclick=function(){document.querySelectorAll("#cats button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("sec-"+c.id).scrollIntoView({behavior:"smooth"})};catsEl.appendChild(b);
@@ -233,7 +251,7 @@ sb("rpc/claim_promo",{method:"POST",body:JSON.stringify({})}).then(function(r){f
 if(state.geoPending){msg.textContent="Calculando tu envío…";state.geoPending.then(begin,begin)}else{begin()}
 });
 
-loadPromo();loadQueue();loadAvail();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);setInterval(loadAvail,120000);
+applyPrep();loadPromo();loadQueue();loadAvail();loadPrep();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);setInterval(function(){loadAvail();loadPrep()},120000);
 </script>
 </body>
 </html>
