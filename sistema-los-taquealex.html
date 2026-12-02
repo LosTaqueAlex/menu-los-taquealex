@@ -40,6 +40,9 @@ input,select,textarea{width:100%;padding:10px;border:1.5px solid var(--line);bor
 footer{padding:20px 14px;text-align:center;color:var(--mut);font-size:13px}
 .searchbar{margin:10px 0 4px}.searchbar input{border-radius:99px;padding:12px 16px;font-size:16px;border:2px solid var(--gold)}
 .noticebar{font-weight:600;text-align:center}
+.pendingbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:600}
+.sendbtn{background:var(--green);color:#fff;border:0;border-radius:10px;font-weight:800;padding:10px 14px;white-space:nowrap}
+.sendbtn:disabled{opacity:.6;cursor:wait}
 .repeat{width:100%;margin:8px 0 2px;background:var(--soft);border:2px dashed var(--gold);color:var(--gold2);border-radius:12px;font-weight:800;padding:12px;font-size:15px}
 .card{padding:10px;gap:4px;cursor:pointer}
 .card .cimg{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block}
@@ -132,6 +135,8 @@ body.hascart{padding-bottom:84px}
 <div class="wrap">
 <div class="searchbar"><input id="searchBox" type="search" placeholder="🔎 Buscar en el menú… ej. pastor, chilaquiles" autocomplete="off" aria-label="Buscar en el menú"></div>
 <div class="note noticebar" id="noticeBar" role="status">⏱️ Tiempo estimado de hoy: calculando…</div>
+<div class="note noticebar hidden" id="offlineBar" role="status">📴 Estás sin conexión: puedes ver el menú; tu pedido se enviará al volver el internet</div>
+<div class="note pendingbar hidden" id="pendingBar" role="status"><span id="pendingTxt">📴 Tienes un pedido guardado sin enviar.</span><button type="button" id="pendingSend" class="sendbtn">Enviar mi pedido</button></div>
 <button type="button" id="repeatBtn" class="repeat hidden">🔁 Repetir mi último pedido</button>
 <div class="cats" id="cats"></div>
 <div id="menuSecs"></div>
@@ -188,7 +193,7 @@ body.hascart{padding-bottom:84px}
 <p class="small" id="cEta"></p><p id="cMsg"></p>
 <div class="dlgfoot"><button id="cSend" value="ok">Pedir por WhatsApp</button><button value="cancel" class="cancelx">Seguir viendo</button></div></form></dialog>
 
-<dialog id="okDlg"><form method="dialog"><h3 style="margin:0">✅ ¡Pedido enviado!</h3><p id="okTxt"></p><button class="adv" value="ok">Entendido</button></form></dialog>
+<dialog id="okDlg"><form method="dialog"><h3 style="margin:0" id="okTitle">✅ ¡Pedido enviado!</h3><p id="okTxt"></p><button type="button" id="okSendBtn" class="adv hidden" style="background:var(--green);color:#fff;margin:0 0 8px">Enviar mi pedido</button><button class="adv" value="ok">Entendido</button></form></dialog>
 
 <script>
 var SUPABASE_URL = "https://aczzvjhhrataxrgioone.supabase.co";
@@ -251,7 +256,7 @@ var pc=function(x){return Math.round(x*100)};
    (7) SELECT en settings key='delivery_status' (estado del repartidor que pone el equipo en el POS).
    Esta página NUNCA lee la tabla orders. */
 function sb(path,opts){opts=opts||{};opts.headers=Object.assign({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},opts.headers||{});return fetch(SUPABASE_URL+"/rest/v1/"+path,opts).then(function(r){if(!r.ok)throw new Error("Supabase "+r.status);return r.status===204?null:r.json().catch(function(){return null})})}
-var state={cart:[],active:0,promoUsed:null,off:[],availFresh:false,deliveryStatus:"disponible",geo:{lat:null,lng:null,km:null,colonia:null,far:false},geoPending:null};
+var state={cart:[],active:0,promoUsed:null,off:[],availFresh:false,deliveryStatus:"disponible",posStale:false,geo:{lat:null,lng:null,km:null,colonia:null,far:false},geoPending:null};
 
 /* ===== Datos guardados en el celular del cliente (perfil y último pedido) =====
    Viven SOLO en su teléfono (localStorage): nombre, teléfono, dirección,
@@ -263,6 +268,31 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function loadProfile(){state.profile=lsGet("lt_profile");state.lastOrder=lsGet("lt_last");var rb=document.getElementById("repeatBtn");if(rb)rb.classList.toggle("hidden",!(state.lastOrder&&state.lastOrder.items&&state.lastOrder.items.length))}
 function saveProfileFromForm(){var p={name:document.getElementById("fName").value.trim(),phone:document.getElementById("fPhone").value.trim(),deliv:document.getElementById("fDeliv").value,addr:document.getElementById("fAddr").value.trim(),pay:document.getElementById("fPay").value,colonia:state.geo.colonia||(state.profile?state.profile.colonia:null),lat:state.geo.lat,lng:state.geo.lng};state.profile=p;lsSet("lt_profile",p)}
 function saveLastOrder(items){if(!items||!items.length)return;state.lastOrder={items:items.map(function(i){return{name:i.name,qty:i.qty,unit_price_cents:i.unit_price_cents,specs:i.specs||""}})};lsSet("lt_last",state.lastOrder);var rb=document.getElementById("repeatBtn");if(rb)rb.classList.remove("hidden")}
+/* ===== Pedido sin conexión: se guarda en el teléfono y se envía al volver =====
+   Si el cliente confirma sin internet, el pedido completo (tal como iría a
+   Supabase, con su comanda de WhatsApp ya armada) se guarda en localStorage
+   (lt_pending, lista por si hubiera más de uno). NO se pierde: al volver la
+   conexión (evento online) o al reabrir el menú se ofrece «Enviar mi
+   pedido»; al enviarse sigue el flujo normal (Supabase + WhatsApp) y el
+   pendiente se borra. El envío lo dispara siempre un toque del cliente,
+   porque WhatsApp solo se puede abrir con un gesto del usuario. */
+function pendingList(){var p=lsGet("lt_pending");return Array.isArray(p)?p:[]}
+function savePending(p){var l=pendingList();l.push(p);lsSet("lt_pending",l);updatePendingUI()}
+function updatePendingUI(){var l=pendingList();var bar=document.getElementById("pendingBar");if(!bar)return;bar.classList.toggle("hidden",!l.length);var t=document.getElementById("pendingTxt");if(t&&l.length)t.textContent=l.length===1?"📴 Tienes un pedido guardado sin enviar.":"📴 Tienes "+l.length+" pedidos guardados sin enviar."}
+function offlineSavedUI(){state.cart=[];renderCart();var cd=document.getElementById("cDlg");if(cd.open)cd.close();document.getElementById("okTitle").textContent="📴 Pedido guardado";var osb=document.getElementById("okSendBtn");if(osb)osb.classList.remove("hidden");document.getElementById("okTxt").innerHTML="📴 <b>Sin conexión:</b> tu pedido quedó guardado en tu teléfono. En cuanto vuelva tu internet, toca <b>«Enviar mi pedido»</b> y sale a cocina como siempre.";updatePendingUI();document.getElementById("okDlg").showModal()}
+function sendPending(){var l=pendingList();if(!l.length)return;var t=document.getElementById("pendingTxt");
+if(!navigator.onLine){if(t)t.textContent="📴 Sigues sin conexión: tu pedido sigue guardado y se podrá enviar en cuanto vuelva el internet.";return}
+var btn=document.getElementById("pendingSend");if(btn){btn.disabled=true;btn.textContent="Enviando…"}
+var chain=Promise.resolve(),sentUrls=[];
+l.forEach(function(p){chain=chain.then(function(){return sb("orders",{method:"POST",body:JSON.stringify(p.order)}).then(function(){p._done=true;sentUrls.push(p.waUrl)}).catch(function(){})})});
+chain.then(function(){var left=l.filter(function(p){return !p._done});if(left.length)lsSet("lt_pending",left);else{try{localStorage.removeItem("lt_pending")}catch(e){}}
+if(btn){btn.disabled=false;btn.textContent="Enviar mi pedido"}
+updatePendingUI();var osb=document.getElementById("okSendBtn");if(osb)osb.classList.toggle("hidden",!!left.length);
+if(sentUrls.length){window.open(sentUrls[0],"_blank");document.getElementById("okTitle").textContent="✅ ¡Pedido enviado!";var extra=sentUrls.slice(1).map(function(u){return "<br><span class='small'>Otro pedido guardado también se registró: <a href='"+u+"' target='_blank' rel='noopener'>envía su comanda por WhatsApp</a></span>"}).join("");document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado en el sistema</b> y va directo a cocina. ✅<br>Solo falta que envíes el <b>WhatsApp que se abrió</b> con tu comanda: es el aviso para nuestros colaboradores."+extra+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+sentUrls[0]+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";var dlg=document.getElementById("okDlg");if(!dlg.open)dlg.showModal();loadPromo();loadQueue()}
+else if(t){t.textContent="⚠️ No se pudo enviar todavía. Tu pedido sigue guardado; inténtalo de nuevo en un momento."}})}
+/* Aviso discreto de sin conexión (línea bajo el aviso principal) y oferta
+   inmediata del envío pendiente cuando la conexión regresa. */
+function updateOnlineUI(){var ob=document.getElementById("offlineBar");if(ob)ob.classList.toggle("hidden",!!navigator.onLine);if(navigator.onLine)updatePendingUI();renderNotice()}
 function prefillFromProfile(){var p=state.profile;if(!p)return;if(p.name)document.getElementById("fName").value=p.name;if(p.phone)document.getElementById("fPhone").value=p.phone;if(p.addr)document.getElementById("fAddr").value=p.addr;if(p.pay)document.getElementById("fPay").value=p.pay;if(p.deliv&&!(p.deliv==="domicilio"&&state.deliveryStatus==="sin_repartidor"))document.getElementById("fDeliv").value=p.deliv;if(p.lat!=null&&p.lng!=null&&state.geo.lat==null){state.geo.lat=p.lat;state.geo.lng=p.lng;if(p.colonia)state.geo.colonia=p.colonia}}
 /* Resumen de una línea cuando ya hay datos guardados: el formulario
    completo solo aparece con «Cambiar mis datos» o si falta algo esencial
@@ -345,6 +375,7 @@ function refreshEta(){var e=etaFor(state.cart.length?state.cart:ALL.slice(0,1));
    promoción > tiempo estimado. */
 function renderNotice(){var bar=document.getElementById("noticeBar");if(!bar)return;var e=state._eta||etaFor(ALL.slice(0,1));bar.style.borderColor="";bar.style.fontWeight="";
 if(state.deliveryStatus==="sin_repartidor"){bar.textContent=DELIVERY_SIN_TXT;bar.style.borderColor="var(--red)";bar.style.fontWeight="700";return}
+if(state.posStale&&navigator.onLine){bar.textContent=POS_DOWN_TXT;bar.style.borderColor="var(--red)";bar.style.fontWeight="700";return}
 if(e.busy){bar.innerHTML="🛵 <b>Hay saturación de pedidos ahorita</b> · puede tardar un poco más · ⏱️ ≈ "+e.mins+" min";return}
 if(state.deliveryStatus==="en_camino"){bar.textContent=DELIVERY_CAM_TXT+" · ⏱️ ≈ "+e.mins+" min";return}
 var u=state.promoUsed;if(u===null||u<20){bar.textContent=(u!==null&&u>=15?"⏰ ¡Promoción a punto de agotarse! ":"🎉 ")+"10% de descuento pidiendo por este menú · ⏱️ ≈ "+e.mins+" min";return}
@@ -357,6 +388,19 @@ else if(st==="en_camino"){if(opt){opt.disabled=false;opt.textContent="A domicili
 else{if(opt){opt.disabled=false;opt.textContent="A domicilio"}if(notice){notice.classList.add("hidden");notice.textContent="";notice.style.borderColor=""}}
 if(typeof renderSatUI==="function")renderSatUI();if(typeof syncSegUI==="function")syncSegUI();refreshEta();var dlg=document.getElementById("cDlg");if(dlg&&dlg.open)refreshCheckoutEta();if(typeof updTotals==="function"){try{updTotals()}catch(e){}}}
 function loadDeliveryStatus(){return sb("settings?key=eq.delivery_status&select=value").then(function(r){var v=(Array.isArray(r)&&r.length)?r[0].value:null;state.deliveryStatus=parseDeliveryStatus(v);applyDeliveryStatus();return state.deliveryStatus}).catch(function(){applyDeliveryStatus();return state.deliveryStatus})}
+/* ===== Latido del POS (settings key='pos_heartbeat') =====
+   El punto de venta de la tablet escribe {"ts": epoch ms} cada 2 min.
+   Si el latido tiene MÁS de 6 minutos (o la fila no existe) Y este menú
+   SÍ tiene internet, el local probablemente se quedó sin luz o sin red:
+   se avisa en la línea única de avisos con prioridad alta (solo por
+   debajo de "sin repartidor"; el aviso de "estás sin conexión" de este
+   propio menú manda sobre este). El aviso NO bloquea nada: el pedido
+   sigue entrando a Supabase y por WhatsApp como siempre; solo puede
+   tardar la confirmación del equipo. Si la lectura falla (sin red en el
+   menú), se conserva el último estado conocido y no se muestra error. */
+var POS_STALE_MS=6*60*1000;
+var POS_DOWN_TXT="⚠️ Estamos teniendo problemas de comunicación en el local: puedes pedir y tu pedido SÍ entra, pero la confirmación puede tardar. Si es urgente, llámanos al (56) 6269-5324";
+function loadHeartbeat(){return sb("settings?key=eq.pos_heartbeat&select=value").then(function(r){var row=(Array.isArray(r)&&r.length)?r[0]:null;if(!row){state.posStale=true;renderNotice();return state.posStale}var v=row.value;if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){v=null}}var ts=null;if(typeof v==="number")ts=v;else if(v&&typeof v==="object")ts=(typeof v.ts==="number")?v.ts:(v.ts!=null?+v.ts:null);state.posStale=(ts==null||isNaN(ts))?true:((Date.now()-ts)>POS_STALE_MS);renderNotice();return state.posStale}).catch(function(){return state.posStale})}
 function loadQueue(){return sb("rpc/get_queue_count",{method:"POST",body:JSON.stringify({})}).then(function(r){var n=null;if(typeof r==="number")n=r;else if(Array.isArray(r)&&r.length){var f=r[0];n=(typeof f==="number")?f:(f.get_queue_count!=null?f.get_queue_count:(f.count!=null?f.count:null))}else if(r&&typeof r==="object"&&r.get_queue_count!=null)n=r.get_queue_count;if(n!=null&&!isNaN(+n))state.active=+n;refreshEta();return state.active}).catch(function(){refreshEta();return state.active})}
 
 function loadPromo(){sb("settings?key=eq.promo_used&select=value").then(function(r){var v=r&&r[0]?parseInt(r[0].value,10):0;state.promoUsed=isNaN(v)?0:v;renderPromo()}).catch(function(){state.promoUsed=null;renderPromo()})}
@@ -593,7 +637,10 @@ var finish=function(promoClaimed){saveProfileFromForm();saveLastOrder(state.cart
 var g=state.geo,refs=addr||"";var refsTxt=document.getElementById("fRefs").value.trim();if(refsTxt)refs=(refs?refs+" | ":"")+"Referencias: "+refsTxt;if(deliv==="domicilio"){var anx=[];if(g.colonia)anx.push("Colonia: "+g.colonia);if(g.km!=null)anx.push("Distancia aprox: "+g.km.toFixed(1)+" km");if(g.far)anx.push("FUERA DE ZONA (>15 km): cotizar envío");if(g.lat==null)anx.push("Distancia por confirmar");if(anx.length)refs=(refs?refs+" | ":"")+anx.join(" · ")}
 var order={channel:"menu",status:"nuevo",customer_name:name,delivery_type:deliv,address_refs:refs||null,items:state.cart.map(function(i){return{name:i.name,qty:i.qty,unit_price_cents:i.unit_price_cents,specs:i.specs}}),subtotal_cents:t.sub,discount_cents:t.disc,promo_applied:!!t.disc,shipping_cents:t.ship,total_cents:t.total,payment_method:document.getElementById("fPay").value,payment_detail:document.getElementById("fChange").value.trim()||null,scheduled_for:sched,eta_minutes:e.mins,notes:(function(){var np=[];if(e.busy)np.push("Aviso automático: cocina con varios pedidos, posible demora.");if(e.extra)np.push("Repartidor en camino: +"+e.extra+" min estimados en la entrega a domicilio.");if(e.sat)np.push("Aviso automático: saturación de envíos a domicilio, posible demora extra.");var ns=np.join(" ");if(e.review)ns=("SOLICITUD DE REVISIÓN: "+ns).trim();var cn=document.getElementById("fNote").value.trim();if(cn)ns=(ns?ns+" ":"")+"Nota del cliente: "+cn;var ph=document.getElementById("fPhone").value.trim();if(ph)ns=(ns?ns+" ":"")+"Tel: "+ph;return ns})()};
 var waUrl="https://wa.me/52"+WA+"?text="+encodeURIComponent(waText(order,e,g));
-sb("orders",{method:"POST",body:JSON.stringify(order)}).then(function(){window.open(waUrl,"_blank");state.cart=[];renderCart();document.getElementById("cDlg").close();document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado en el sistema</b> y va directo a cocina. ✅<br>Solo falta que envíes el <b>WhatsApp que se abrió</b> con tu comanda: es el aviso para nuestros colaboradores.<br>Tiempo estimado: <b>≈ "+e.mins+" min</b>"+(e.busy?"<br>⚠️ Tenemos varios pedidos antes que el tuyo, puede tardar un poco más de lo esperado.":"")+(e.extra?"<br>🛵 "+DELIVERY_CAM_TXT+".":"")+(e.review?"<br>⚠️ Tu pedido va como <b>solicitud de revisión</b>: el equipo revisará tu ubicación y te confirmará por WhatsApp si puede entregarlo, <b>sin garantía de horario</b>.":"")+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";showThanks(function(){document.getElementById("okDlg").showModal()});loadPromo();loadQueue()}).catch(function(){window.open(waUrl,"_blank");document.getElementById("cDlg").close();document.getElementById("okTxt").innerHTML="No pudimos registrar tu pedido en el sistema, pero <b>tu pedido no se perdió</b>: se abrió WhatsApp con tu comanda lista — solo falta que la envíes y lo preparamos igual. 💬<br><span class='small'>¿No se abrió? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarla por WhatsApp</a></span>";document.getElementById("okDlg").showModal()})};
+var pendPayload={order:order,waUrl:waUrl,mins:e.mins,busy:!!e.busy,extra:e.extra||0,review:!!e.review,savedAt:Date.now()};
+if(!navigator.onLine){savePending(pendPayload);offlineSavedUI();return}
+document.getElementById("okTitle").textContent="✅ ¡Pedido enviado!";var _osb=document.getElementById("okSendBtn");if(_osb)_osb.classList.add("hidden");
+sb("orders",{method:"POST",body:JSON.stringify(order)}).then(function(){window.open(waUrl,"_blank");state.cart=[];renderCart();document.getElementById("cDlg").close();document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado en el sistema</b> y va directo a cocina. ✅<br>Solo falta que envíes el <b>WhatsApp que se abrió</b> con tu comanda: es el aviso para nuestros colaboradores.<br>Tiempo estimado: <b>≈ "+e.mins+" min</b>"+(e.busy?"<br>⚠️ Tenemos varios pedidos antes que el tuyo, puede tardar un poco más de lo esperado.":"")+(e.extra?"<br>🛵 "+DELIVERY_CAM_TXT+".":"")+(e.review?"<br>⚠️ Tu pedido va como <b>solicitud de revisión</b>: el equipo revisará tu ubicación y te confirmará por WhatsApp si puede entregarlo, <b>sin garantía de horario</b>.":"")+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";showThanks(function(){document.getElementById("okDlg").showModal()});loadPromo();loadQueue()}).catch(function(){if(!navigator.onLine){savePending(pendPayload);offlineSavedUI();return}window.open(waUrl,"_blank");document.getElementById("cDlg").close();document.getElementById("okTxt").innerHTML="No pudimos registrar tu pedido en el sistema, pero <b>tu pedido no se perdió</b>: se abrió WhatsApp con tu comanda lista — solo falta que la envíes y lo preparamos igual. 💬<br><span class='small'>¿No se abrió? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarla por WhatsApp</a></span>";document.getElementById("okDlg").showModal()})};
 sb("rpc/claim_promo",{method:"POST",body:JSON.stringify({})}).then(function(r){finish(r===true||(r&&r[0]===true))}).catch(function(){finish(state.promoUsed!==null&&state.promoUsed<20)})});
 };
 var dispatch=function(){msg.textContent="Enviando a cocina…";if(state.geoPending){msg.textContent="Calculando tu envío…";state.geoPending.then(begin,begin)}else{begin()}};
@@ -606,16 +653,27 @@ var dispatch=function(){msg.textContent="Enviando a cocina…";if(state.geoPendi
 Promise.all([loadAvail(),loadDeliveryStatus(),loadSlots()]).then(function(){if(state.deliveryStatus==="sin_repartidor"&&deliv==="domicilio"){applyDeliveryStatus();refreshCheckoutEta();msg.textContent=DELIVERY_SIN_TXT+" Tu pedido quedó en «Para recoger»: revísalo y vuelve a enviarlo.";return}if(state.availFresh){var offNow=cartOffOptions();if(offNow.length){msg.textContent="⚠️ Se acaba de agotar: "+offNow.map(function(k){return k.charAt(0).toUpperCase()+k.slice(1)}).join(", ")+". Quítalo o cámbialo de tu pedido para continuar.";return}}if(schedInfo&&state.slotsFresh&&slotClosed(schedInfo.hhmm,schedInfo.tipo)){var revOk=!!state.review&&schedInfo.tipo==="domicilio"&&state.deliveryStatus!=="sin_repartidor";if(!revOk){renderSlots();msg.textContent="⚠️ Ese horario se acaba de llenar. Elige otro horario para continuar.";return}}dispatch()},function(){dispatch()});
 });
 
-loadProfile();prefillFromProfile();segWire();wireSearch();initWelcome();applyPrep();loadPromo();loadQueue();loadAvail();loadDeliveryStatus();loadPrep();loadSlots();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);
+loadProfile();prefillFromProfile();segWire();wireSearch();initWelcome();applyPrep();loadPromo();loadQueue();loadAvail();loadDeliveryStatus();loadPrep();loadSlots();loadHeartbeat();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);
 /* Disponibilidad CASI INMEDIATA: refresco cada 30 s (antes 2 min), al volver
    la página a primer plano y al recuperar el foco, para que el cliente no se
    tope con una opción que el equipo acaba de apagar en el POS. El estado
    del repartidor (delivery_status) se refresca en el MISMO ciclo de 30 s y
    con los mismos disparadores. Los tiempos compartidos (prep_times)
    siguen en su ciclo de 2 minutos. */
-setInterval(function(){loadAvail();loadDeliveryStatus();loadSlots()},30000);setInterval(function(){loadPrep()},120000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden){loadAvail();loadDeliveryStatus();loadSlots()}});
-window.addEventListener("focus",function(){loadAvail();loadDeliveryStatus();loadSlots()});
+setInterval(function(){loadAvail();loadDeliveryStatus();loadSlots();loadHeartbeat()},30000);setInterval(function(){loadPrep()},120000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){loadAvail();loadDeliveryStatus();loadSlots();loadHeartbeat()}});
+window.addEventListener("focus",function(){loadAvail();loadDeliveryStatus();loadSlots();loadHeartbeat()});
+/* ===== Modo sin internet: avisos, pedido pendiente y service worker ===== */
+document.getElementById("pendingSend").addEventListener("click",sendPending);
+document.getElementById("okSendBtn").addEventListener("click",sendPending);
+window.addEventListener("offline",updateOnlineUI);
+window.addEventListener("online",function(){updateOnlineUI();updatePendingUI();loadHeartbeat()});
+updateOnlineUI();updatePendingUI();
+/* Service worker (archivo sw-menu.js, en la misma carpeta que esta página
+   en el repo): guarda la página y sus recursos para poder reabrir y
+   navegar el menú sin conexión si ya se visitó antes. Si el archivo no
+   está o el navegador no lo permite, el menú funciona igual que siempre. */
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw-menu.js").catch(function(){})}catch(e){}}
 </script>
 </body>
 </html>
