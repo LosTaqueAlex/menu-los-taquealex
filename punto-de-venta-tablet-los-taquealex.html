@@ -479,6 +479,11 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 #offlineBar.syncing .btn-ghost{border-color:var(--green);color:#1E4620;background:#fff}
 #syncToast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:280;background:var(--green);color:#fff;font-weight:800;font-size:16.5px;padding:13px 22px;border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 .badge.local{background:#FFC107;color:#4A2E00;border:1.5px solid #C98F04;font-weight:800}
+/* ===== Modo de pruebas: franja permanente ===== */
+#testBar{flex:none;z-index:46;background:#6D28D9;color:#fff;border-bottom:3px solid #F59E0B;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15.5px;line-height:1.35}
+#testBar b{font-size:16.5px;letter-spacing:.01em}
+#testBar .btn-ghost{border-color:#fff;color:#fff;background:#4C1D95;margin-left:auto;min-height:42px;font-weight:800}
+#testBar .btn-ghost:active{background:#F59E0B;color:#1C1710}
 /* ===== Propina compacta (una sola fila discreta) ===== */
 .tip-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-top:8px;background:#fff}
 .tip-row .tip-lab{font-size:13.5px;font-weight:700;white-space:nowrap;margin:0}
@@ -576,6 +581,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <button class="btn-ghost" id="logoutBtn" type="button">Cerrar sesión</button>
   </div>
 </header>
+<div id="testBar" class="hidden" role="alert"><span>🧪 <b>MODO PRUEBAS</b> · Nada de esto se guarda</span><button class="btn-ghost" id="testExitBtn" type="button">Terminar pruebas</button></div>
 <div id="offlineBar" class="hidden" role="status"><span id="offBarTxt"></span><button class="btn-ghost" id="offSyncBtn" type="button" style="margin-left:auto;min-height:40px">↻ Sincronizar ahora</button></div>
 <div id="syncToast" class="hidden" role="status"></div>
 
@@ -608,6 +614,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <button type="button" id="dwAnalisis">📊 Análisis</button>
       <button type="button" id="dwCatalogo">📋 Catálogo</button>
       <button type="button" id="dwConfig">⚙️ Configuración</button>
+      <button type="button" id="dwTestMode">🧪 Modo de pruebas</button>
       </div>
       <button type="button" class="dw-group-h" data-dwg="gHelp">ℹ️ Ayuda y sesión <span class="dw-ar">▸</span></button>
       <div class="dw-group" id="dwg-gHelp">
@@ -806,6 +813,10 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       </div>
       <p class="small" id="cajaMsg" style="margin:6px 0 0"></p>
       <p class="small" id="cajaCierreInfo" style="margin:6px 0 0"></p>
+      <div id="cajaReopenRow" class="hidden" style="margin-top:10px">
+        <button class="adv" id="cajaReopen" type="button">🔓 Reabrir caja</button>
+        <p class="small" style="margin:6px 0 0">¿Llegó un cliente tardío? La reapertura y el segundo cierre son <b>solo con PIN del dueño</b>, a cualquier hora; el segundo cierre reemplaza al anterior del día.</p>
+      </div>
     </div>
     <div class="kpi" id="kpis"></div>
     <h3>Ventas por canal</h3>
@@ -1006,7 +1017,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <div class="acc-b">
         <p class="small" id="pinStatus"></p>
         <button class="btn-ghost" id="pinSetupBtn" type="button">🔑 Crear PIN del dueño</button>
-        <p class="small">El PIN protege: editar el Catálogo, abrir Análisis, cambiar el número de Ivan, borrar gastos, cancelar pedidos, abrir o cerrar la caja fuera de horario (ventanas sin PIN: abrir 7:45–8:15 AM y cerrar 2:45–3:15 PM) y restablecer ajustes. Cada desbloqueo dura 10 minutos. Tras 5 intentos fallidos seguidos, el PIN se bloquea 1 minuto (y 5 minutos si vuelve a fallar 5 veces).</p>
+        <p class="small">El PIN protege: editar el Catálogo, abrir Análisis, cambiar el número de Ivan, borrar gastos, cancelar pedidos, abrir o cerrar la caja fuera de horario (ventanas sin PIN: abrir 7:45–8:15 AM y cerrar 2:45–3:15 PM), reabrir la caja y el segundo cierre del día (siempre con PIN) y restablecer ajustes. Cada desbloqueo dura 10 minutos. Tras 5 intentos fallidos seguidos, el PIN se bloquea 1 minuto (y 5 minutos si vuelve a fallar 5 veces).</p>
         <div class="cfg-row">
           <span class="lab">Bloqueo automático por inactividad<small>Apagado por defecto: la pantalla de bloqueo nunca aparece sola.</small></span>
           <button type="button" class="chip" id="cfgLockOn">Apagado</button>
@@ -1064,6 +1075,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <button class="btn-ghost" id="infoShowAll" type="button">Ver todos los temas</button>
     </div>
     <div id="infoList">
+<div class="acc info-topic" data-k="modo pruebas practica practicar ensayo simulacro no se guarda borrar terminar pruebas datos reales separar contaminar cierre prueba"><button class="acc-h" type="button">🧪 Modo de pruebas <span class="acc-ar">▾</span></button><div class="acc-b"><p>El <b>Modo de pruebas</b> es una ejecución separada y desechable para <b>practicar</b> sin contaminar los datos reales: está en <b>☰ → 📊 Administración → 🧪 Modo de pruebas</b>. Sirve para ensayar el sistema, capacitar a alguien o probar un cierre de caja sin miedo.</p><p><b>Qué NO se guarda:</b> nada de lo que hagas adentro llega a la base de datos — ni ventas, ni estados de Cocina, ni cobros, ni gastos, ni compras, ni la caja (abrir, cerrar o reabrir), ni cierres, ni insumos, recetas, disponibilidad o historial de precios. Todo vive solo en un almacén de práctica de esta tablet (claves <b>lt_test_</b>) que <b>arranca vacío</b> cada vez; el único dato compartido es el catálogo de productos, que es el mismo.</p><p>Mientras está activo se ve la franja permanente <b>«🧪 MODO PRUEBAS · Nada de esto se guarda»</b> en todas las pantallas. Los <b>pedidos reales del menú digital NO aparecen</b> adentro: siguen llegando a la base con normalidad y los verás al salir; el sondeo y la sincronización reales quedan en pausa y la bandeja de salida real no se toca. El <b>cierre de caja de prueba no cierra la sesión</b>: simula el flujo completo, incluido el reporte de insumos, y termina con el aviso «Cierre de prueba terminado» quedándote dentro de las pruebas.</p><p><b>Cómo se sale:</b> la ÚNICA salida es el botón <b>«Terminar pruebas»</b> de la franja (o el de Cerrar sesión, que en pruebas lleva al mismo lugar). Al confirmar, <b>todo lo de práctica se borra por completo</b> y vuelves al sistema real, con tus datos reales intactos. Cerrar sesión normal no está disponible dentro de pruebas.</p><p><b>Si la app se cierra o la tablet se reinicia</b> con el modo activo, al abrir <b>sigues en modo pruebas</b>, con tu práctica intacta: nadie cae al sistema real por accidente. Y cada entrada nueva empieza de cero, sin arrastrar restos de una práctica anterior.</p></div></div>
 <div class="acc info-topic" data-k="sin internet offline local sincronizar luz conexion pendientes folio local trabajar sin internet senal de vida heartbeat tablet comunicada"><button class="acc-h" type="button">📴 Trabajar sin internet <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si se va la <b>luz o el internet</b>, sigue trabajando <b>normal</b>: Venta, Cocina, cobros, gastos, insumos y consumo funcionan con los datos <b>guardados en esta tablet</b>.</p><p>Arriba verás la barra ámbar <b>«📴 Sin internet — trabajando local»</b> con el conteo de <b>pendientes por sincronizar</b>. Los pedidos que crees sin conexión nacen con folio local <b>L-1, L-2…</b> y la insignia <b>«📴 Local · por sincronizar»</b>.</p><p>Todo cambio queda en la <b>bandeja de salida</b> de la tablet. Al volver el internet, el sistema <b>sincroniza todo solo, en orden y sin duplicar</b>, los folios locales se cambian por los folios normales, las insignias se quitan y aparece el aviso <b>«✅ Ya se sincronizó todo»</b>. Los pedidos del menú digital que hayan entrado mientras tanto <b>aparecen solos</b> al reconectar.</p><p>Para que la app <b>abra sin conexión</b> debe haber entrado <b>al menos una vez con internet</b> en esta tablet (la sesión y la app quedan guardadas). Si la tablet se apaga, al prenderla abre la app como siempre: entrará en modo local.</p><p>Mientras hay internet, la tablet deja una <b>señal de vida</b> automática cada 2 minutos: así el menú de clientes puede detectar si la tablet está comunicada y avisar a los clientes si se cae la comunicación.</p></div></div>
 <div class="acc info-topic" data-k="actualizar sistema version nueva boton recargar sin cerrar sesion ultima version publicada refrescar"><button class="acc-h" type="button">↻ Actualizar el sistema <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cuando se publica una mejora, <b>NO hay que cerrar sesión</b> para tomarla: toca el botón <b>«↻ Actualizar»</b> de la barra de arriba y el sistema carga la última versión publicada, volviendo a entrar <b>con la misma sesión</b>.</p><p>Tu <b>sesión y tu PIN se quedan</b> tal cual: actualizar solo refresca la pantalla del sistema; no borra pedidos, gastos, cortes ni ningún dato del negocio.</p><p>Si hay <b>pedidos registrados sin internet</b> pendientes de sincronizar, <b>se conservan</b> en esta tablet y se sincronizan solos cuando vuelva la conexión: actualizar no los pierde.</p><p>Cuando hay una versión nueva esperando, el botón lo avisa con un <b>punto dorado y el texto «Nueva versión»</b>: tócalo cuando puedas, entre pedidos.</p></div></div>
 <div class="acc info-topic" data-k="vender venta mostrador mesa canal comanda agregar productos registrar cocina tipo pedido comer aqui recoger"><button class="acc-h" type="button">🧾 Cómo vender (Mostrador) <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta</b> el canal es <b>Mostrador</b> (todo lo que se vende en el local, también lo que llega por teléfono o WhatsApp y se registra aquí) o <b>Apps</b>. Mesa y mostrador son el mismo canal.</p><p>Toca <b>+ Agregar</b> en cada producto, elige sus opciones y agrégalo a la comanda.</p><p>Con todo listo, toca <b>«Revisar comanda →»</b> en la barra de la comanda: la comanda se <b>expande en modo revisión</b> (todavía NO se registra). Ahí checas los productos y el nombre, y eliges el <b>tipo de pedido</b>: <b>🍽️ Comer aquí</b>, <b>🏠 Para recoger</b> o <b>🛵 A domicilio</b>.</p><p>Al final toca <b>«Registrar y enviar a cocina»</b> dentro de la revisión: la comanda aparece en Cocina al momento, con su insignia de canal y de tipo de pedido.</p></div></div>
@@ -1080,7 +1092,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="extras sueltos venta rapida fuera de catalogo cigarro chicle monto teclado"><button class="acc-h" type="button">🧮 Extras sueltos / venta rápida <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para cobrar algo <b>fuera del menú</b> (un cigarro, un chicle): botón <b>«Extras sueltos — venta rápida»</b> en Venta.</p><p>Escribe el monto con el teclado en pantalla: <b>suma al total del día y al corte</b>, no pasa por cocina y no entra al catálogo.</p><p>A un pedido por cobrar también se le agrega un extra desde su <b>«Marcar cobrado»</b>.</p></div></div>
 <div class="acc info-topic" data-k="cocina estados nuevo confirmado preparando listo entregado tiempos por vencer retrasado barra proceso"><button class="acc-h" type="button">👨‍🍳 Cocina: estados y tiempos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cada comanda avanza: <b>Nuevo → Confirmado → Preparando → Listo → Entregado</b>, con su barra de proceso. Al pasar de <b>Confirmado</b> a <b>Preparando</b>, el cocinero puede <b>sumar tiempo extra</b> (+5/+10/+15) si hay mucha gente.</p><p>Trae cuenta regresiva: en <b>ámbar «por vencer»</b> cuando le quedan pocos minutos y en <b>rojo «¡RETRASADO!»</b> si se pasa del estimado; arriba se cuentan los retrasados.</p><p>Las del <b>menú digital (QR)</b> caen solas con sus especificaciones. La vista se actualiza cada 10 segundos y los pedidos nuevos suenan y se anuncian por voz.</p></div></div>
 <div class="acc info-topic" data-k="corte caja cierre 3 pm confirmacion gastos dia csv efectivo esperado descargar"><button class="acc-h" type="button">🧮 Corte de caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>La caja cierra a las <b>3:00 PM</b> y el aviso sale desde las 2:30 PM. El cierre pide <b>confirmación</b> por si llegan clientes de última hora.</p><p><b>Efectivo esperado</b> = caja inicial + ventas en efectivo cobradas − 33% de apps en efectivo cobradas − gastos del día. Lo no cobrado no suma.</p><p>Los gastos se registran en <b>☰ → Compras y gastos</b>. El botón <b>«Descargar corte (CSV)»</b> guarda el resumen del día.</p></div></div>
-<div class="acc info-topic" data-k="abrir caja cerrar caja horario 8 am 3 pm ventana 15 minutos pin fuera horario anticipada tardia habilitar fondo apertura cierre"><button class="acc-h" type="button">🔓 Abrir y cerrar la caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Corte → Caja del día</b> se ve siempre el estado: <b>🔒 Caja sin abrir</b>, <b>🟢 Caja abierta desde las HH:MM · Fondo $X</b> o <b>✅ Caja cerrada a las HH:MM</b>. Vender funciona igual aunque la caja no esté abierta; la tarjeta solo avisa en ámbar.</p><p><b>Abrir caja:</b> se habilita a las <b>8:00 AM</b>. Capturas el <b>fondo</b> (con cuánto dinero se abre) y tocas <b>«🔓 Abrir caja»</b>: queda registrada la <b>hora de apertura</b> del día. Ya abierta, el botón desaparece.</p><p><b>Cerrar caja:</b> se habilita a las <b>3:00 PM</b> con el botón <b>«Cerrar caja de hoy»</b>: es el cierre de siempre (efectivo contado, diferencia en vivo, resumen, CSV y al final el reporte de insumos). Queda registrada la <b>hora de cierre</b> y solo hay <b>un cierre por día</b>. Si la caja no se abrió, el botón de cerrar te lleva primero a abrirla.</p><p><b>¿Cuándo pide el PIN del dueño?</b> Hay una <b>tolerancia sin PIN de 30 minutos</b> alrededor de cada hora, <b>15 antes y 15 después</b>: abrir entre <b>7:45 y 8:15 AM</b> y cerrar entre <b>2:45 y 3:15 PM</b> no pide nada. <b>Fuera de esa ventana sí pide el PIN</b>: abrir antes de las 7:45 o después de las 8:15, y cerrar antes de las 2:45 PM o después de las 3:15. Antes de la ventana, el botón muestra el candado con su explicación («Sin PIN desde las 7:45 AM · Abrir antes con PIN de dueño»): no es un error, es el camino con PIN. La apertura o el cierre fuera de horario quedan marcados <b>«con PIN»</b> en el estado y en el corte.</p><p>El aviso de <b>«se acerca el cierre»</b> sigue saliendo desde las <b>2:30 PM</b>, y las horas se leen del reloj de esta tablet.</p></div></div>
+<div class="acc info-topic" data-k="abrir caja cerrar caja horario 8 am 3 pm ventana 15 minutos pin fuera horario anticipada tardia habilitar fondo apertura cierre reabrir reapertura segundo cierre reemplaza sesion automatica cliente tardio"><button class="acc-h" type="button">🔓 Abrir y cerrar la caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Corte → Caja del día</b> se ve siempre el estado: <b>🔒 Caja sin abrir</b>, <b>🟢 Caja abierta desde las HH:MM · Fondo $X</b> o <b>✅ Caja cerrada a las HH:MM</b>. Vender funciona igual aunque la caja no esté abierta; la tarjeta solo avisa en ámbar.</p><p><b>Abrir caja:</b> se habilita a las <b>8:00 AM</b>. Capturas el <b>fondo</b> (con cuánto dinero se abre) y tocas <b>«🔓 Abrir caja»</b>: queda registrada la <b>hora de apertura</b> del día. Ya abierta, el botón desaparece.</p><p><b>Cerrar caja:</b> se habilita a las <b>3:00 PM</b> con el botón <b>«Cerrar caja de hoy»</b>: es el cierre de siempre (efectivo contado, diferencia en vivo, resumen, CSV y al final el reporte de insumos). Queda registrada la <b>hora de cierre</b>. Si la caja no se abrió, el botón de cerrar te lleva primero a abrirla.</p><p><b>Al cerrar la caja, la sesión se cierra sola:</b> en cuanto el cierre queda guardado y el reporte de insumos se envía, se marca sin faltantes o se salta, el sistema se despide («¡Excelente trabajo, TaqueAlex's!») y vuelve a la pantalla de inicio de sesión del equipo. Si el guardado del cierre <b>falla</b>, la sesión <b>no</b> se cierra: el equipo se queda dentro para reintentarlo.</p><p><b>¿Llega un cliente tardío después del cierre?</b> En la tarjeta de la caja aparece el botón <b>«🔓 Reabrir caja»</b>: pide <b>siempre el PIN del dueño</b>, a cualquier hora, sin importar las ventanas normales. La caja vuelve a abrirse <b>con el mismo fondo del día</b> (no se recaptura), la reapertura queda registrada con su hora y la marca <b>«con PIN»</b> junto a la apertura del día, y se puede vender con normalidad: las ventas del día no se reinician, son los pedidos del día.</p><p><b>El segundo cierre también es solo con PIN del dueño</b>, a cualquier hora, y al guardarse <b>reemplaza al cierre anterior de ese mismo día</b> con el corte completo y actualizado (ya no marca error por fecha duplicada). Tras guardarlo y pasar el reporte de insumos, la sesión se cierra sola otra vez.</p><p><b>¿Cuándo pide el PIN del dueño?</b> Hay una <b>tolerancia sin PIN de 30 minutos</b> alrededor de cada hora, <b>15 antes y 15 después</b>: abrir entre <b>7:45 y 8:15 AM</b> y cerrar entre <b>2:45 y 3:15 PM</b> no pide nada. <b>Fuera de esa ventana sí pide el PIN</b>: abrir antes de las 7:45 o después de las 8:15, y cerrar antes de las 2:45 PM o después de las 3:15. Antes de la ventana, el botón muestra el candado con su explicación («Sin PIN desde las 7:45 AM · Abrir antes con PIN de dueño»): no es un error, es el camino con PIN. La apertura o el cierre fuera de horario quedan marcados <b>«con PIN»</b> en el estado y en el corte. La reapertura y el segundo cierre son la excepción: <b>siempre</b> piden el PIN, a cualquier hora.</p><p>El aviso de <b>«se acerca el cierre»</b> sigue saliendo desde las <b>2:30 PM</b>, y las horas se leen del reloj de esta tablet.</p></div></div>
 <div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada por fecha en esta tablet, con su hora de apertura.</p><p><b>Efectivo esperado</b> = caja inicial + efectivo cobrado del día (solo pedidos <b>cobrados</b> en efectivo, con el 33% de apps en efectivo apartado) − gastos del día. Tarjeta y transferencia no entran al efectivo; las propinas van apartadas y lo por cobrar queda fuera.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p></div></div>
@@ -1544,6 +1556,28 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   </div>
 </dialog>
 
+<!-- Modo de pruebas: entrar (confirmación) -->
+<dialog id="testEnterDlg">
+  <h3 style="margin:0">🧪 Modo de pruebas</h3>
+  <p style="margin:10px 0 0;font-size:16px;line-height:1.5">Todo lo que hagas aquí es de práctica: <b>NO se guarda en la base de datos</b> y se borra al salir. Los datos reales no se ven ni se tocan.</p>
+  <p class="small" style="margin:8px 0 0">Adentro puedes vender, mover comandas en Cocina, registrar gastos y hasta cerrar la caja, todo de mentira. Los pedidos reales del menú digital no aparecen aquí: siguen llegando normal y los verás al salir. Para volver al sistema real hay que tocar <b>«Terminar pruebas»</b> en la franja de arriba.</p>
+  <div class="dlg-actions">
+    <button id="testEnterNo" type="button">Cancelar</button>
+    <button id="testEnterYes" type="button" style="background:#6D28D9;color:#fff;border:0">Entrar a pruebas</button>
+  </div>
+</dialog>
+
+<!-- Modo de pruebas: salir (confirmación y borrado total) -->
+<dialog id="testExitDlg">
+  <h3 style="margin:0">🧪 Terminar pruebas</h3>
+  <p style="margin:10px 0 0;font-size:16px;line-height:1.5">Se borrará todo lo hecho en pruebas y volverás al sistema real.</p>
+  <p class="small" style="margin:8px 0 0">Ventas, gastos, caja y cierres de práctica se eliminan por completo de esta tablet. Tus datos reales quedan exactamente como estaban.</p>
+  <div class="dlg-actions">
+    <button id="testExitNo" type="button">Seguir practicando</button>
+    <button id="testExitYes" type="button" style="background:#6D28D9;color:#fff;border:0">Terminar pruebas</button>
+  </div>
+</dialog>
+
 <!-- PIN del dueño (candado de acciones sensibles en esta tablet) -->
 <dialog id="pinDlg">
   <h3 style="margin:0" id="pinTitle">🔒 PIN del dueño</h3>
@@ -1586,6 +1620,177 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
    esta página no pide ni muestra ningún dato del sistema. */
 var SUPABASE_URL = "https://aczzvjhhrataxrgioone.supabase.co";
 var SUPABASE_KEY = "sb_publishable_5yos5rIodzAF7XJne3Wc4g_HtUTBiHj";
+
+/* ===== MODO DE PRUEBAS (🧪) =====
+   Ejecución separada y desechable para practicar sin contaminar los
+   datos reales (detonante: un cierre de caja de prueba guardado en la
+   base bloqueó el cierre real de un día). Diseño del dueño:
+   1) Separación TOTAL: con el modo activo, TODA lectura/escritura
+      operativa (pedidos, gastos, cierres, caja, insumos, recetas,
+      consumo, disponibilidad, ajustes compartidos e historial de
+      precios) se desvía a un almacén local de esta tablet con
+      namespace propio (claves lt_test_*) y NINGUNA escritura llega a
+      Supabase: la capa sb/sbRaw se sustituye por sbTest (abajo), el
+      sondeo real y el heartbeat quedan en pausa y la bandeja de
+      salida real (lt_pos_outbox_v1) no se toca — sus llaves se
+      desvían también al namespace de pruebas.
+   2) Salida OBLIGADA: la bandera vive en localStorage
+      (lt_test_mode), así que el modo sobrevive a recargas y reinicios
+      de la tablet: al abrir, la app amanece en modo pruebas. La ÚNICA
+      salida es «Terminar pruebas» (franja permanente), que pide
+      confirmación, borra por completo el almacén lt_test_* y recarga
+      al sistema real. Cerrar sesión dentro de pruebas está sustituido
+      por ese mismo botón.
+   3) Arranque limpio: cada entrada borra primero todo lt_test_* y
+      crea el almacén vacío (solo el catálogo de productos es el
+      mismo); una práctica anterior a medias nunca arrastra restos.
+   El cierre de caja de prueba NO cierra la sesión real: simula el
+   flujo completo (incluido el reporte de insumos, sin abrir WhatsApp)
+   y termina con «Cierre de prueba terminado» dentro del modo. */
+var TEST_FLAG_KEY="lt_test_mode";
+var TEST_DB_KEY="lt_test_db_v1";
+var TEST_MODE=false;
+try{TEST_MODE=localStorage.getItem(TEST_FLAG_KEY)==="1"}catch(e){}
+function testDbEmpty(){return{orders:[],expenses:[],closures:{},supplies:[],purchases:[],recipes:{},staff:[],deducted:[],availabilityOff:[],settings:{},seqFolio:0}}
+function testDbLoad(){
+  try{
+    var j=JSON.parse(localStorage.getItem(TEST_DB_KEY)||"null");
+    if(j&&typeof j==="object"){
+      var d=testDbEmpty();
+      Object.keys(d).forEach(function(k){if(j[k]!==undefined)d[k]=j[k]});
+      return d;
+    }
+  }catch(e){}
+  return testDbEmpty();
+}
+var TEST_DB=TEST_MODE?testDbLoad():null;
+function testDbSave(){if(!TEST_MODE||!TEST_DB)return;try{localStorage.setItem(TEST_DB_KEY,JSON.stringify(TEST_DB))}catch(e){}}
+function testClearAllStorage(){
+  try{
+    var ks=[];
+    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("lt_test_")===0)ks.push(k)}
+    ks.forEach(function(k){localStorage.removeItem(k)});
+  }catch(e){}
+}
+function testClone(x){try{return JSON.parse(JSON.stringify(x==null?null:x))}catch(e){return x}}
+/* Falsa capa Supabase del modo pruebas: misma firma que sb() pero
+   opera SOLO sobre TEST_DB (localStorage lt_test_db_v1). Jamás hace
+   fetch: ninguna escritura sale del dispositivo y ninguna lectura
+   trae datos reales (los pedidos del menú digital no se ven). */
+function sbTest(path,opts){
+  opts=opts||{};
+  var method=String(opts.method||"GET").toUpperCase();
+  var body=null;
+  try{body=opts.body?JSON.parse(opts.body):null}catch(e){body=null}
+  var qi=String(path).indexOf("?");
+  var table=qi>=0?String(path).slice(0,qi):String(path);
+  var qs=qi>=0?String(path).slice(qi+1):"";
+  function qParam(name){
+    var m=qs.match(new RegExp("(?:^|&)"+name+"=eq\\.([^&]+)"));
+    return m?decodeURIComponent(m[1]):null;
+  }
+  var db=TEST_DB||(TEST_DB=testDbLoad());
+  var done=function(v){testDbSave();return Promise.resolve(v)};
+  try{
+    if(table==="orders"){
+      if(method==="GET")return done(testClone(db.orders.slice().sort(function(a,b){return String(a.created_at||"")<String(b.created_at||"")?-1:1})));
+      if(method==="POST"){
+        var o=testClone(body)||{};
+        if(!o.id)o.id="test-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+        db.seqFolio=(+db.seqFolio||0)+1;
+        if(o.folio==null)o.folio="PRUEBA-"+db.seqFolio;
+        if(!o.created_at)o.created_at=new Date().toISOString();
+        db.orders.push(o);return done([testClone(o)]);
+      }
+      if(method==="PATCH"){
+        var id1=qParam("id"),n1=0;
+        if(id1)db.orders.forEach(function(x){if(String(x.id)===id1){Object.keys(body||{}).forEach(function(k){x[k]=body[k]});n1++}});
+        return done(n1?null:null);
+      }
+      if(method==="DELETE"){var id2=qParam("id");db.orders=db.orders.filter(function(x){return String(x.id)!==id2});return done(null)}
+    }
+    if(table==="expenses"){
+      if(method==="GET")return done(testClone(db.expenses.slice().sort(function(a,b){return String(a.created_at||"")<String(b.created_at||"")?-1:1})));
+      if(method==="POST"){
+        var e1=testClone(body)||{};
+        if(!e1.id)e1.id="test-exp-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+        if(!e1.created_at)e1.created_at=new Date().toISOString();
+        db.expenses.push(e1);return done([testClone(e1)]);
+      }
+      if(method==="DELETE"){var id3=qParam("id");db.expenses=db.expenses.filter(function(x){return String(x.id)!==id3});return done(null)}
+      if(method==="PATCH"){var id4=qParam("id");if(id4)db.expenses.forEach(function(x){if(String(x.id)===id4)Object.keys(body||{}).forEach(function(k){x[k]=body[k]})});return done(null)}
+    }
+    if(table==="day_closures"){
+      if(method==="GET"){
+        var eqD=qParam("closure_date");
+        if(eqD)return done(db.closures[eqD]?[{closure_date:eqD,data:testClone(db.closures[eqD])}]:[]);
+        var gteM=qs.match(/closure_date=gte\.([^&]+)/),ltM=qs.match(/closure_date=lt\.([^&]+)/);
+        var out=[];
+        Object.keys(db.closures).sort().forEach(function(d){
+          if(gteM&&d<decodeURIComponent(gteM[1]))return;
+          if(ltM&&d>=decodeURIComponent(ltM[1]))return;
+          out.push({closure_date:d,data:testClone(db.closures[d])});
+        });
+        return done(out);
+      }
+      if(method==="POST"){
+        var cd=body&&body.closure_date;
+        if(cd&&db.closures[cd]){var er=new Error("Supabase 409");return Promise.reject(er)}
+        if(cd)db.closures[cd]=testClone(body.data||{});
+        return done(null);
+      }
+      if(method==="PATCH"){
+        var eqD2=qParam("closure_date");
+        if(eqD2&&db.closures[eqD2]){db.closures[eqD2]=testClone((body||{}).data||{});return done([{closure_date:eqD2,data:testClone(db.closures[eqD2])}])}
+        return done([]);
+      }
+    }
+    if(table==="supplies"){
+      if(method==="GET")return done(testClone(db.supplies.slice().sort(function(a,b){return String(a.name||"").localeCompare(String(b.name||""))})));
+      if(method==="POST"){
+        var s1=testClone(body)||{};
+        if(!s1.id)s1.id="test-sup-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+        if(!s1.created_at)s1.created_at=new Date().toISOString();
+        db.supplies.push(s1);return done([testClone(s1)]);
+      }
+      if(method==="PATCH"){var id5=qParam("id"),r5=null;if(id5)db.supplies.forEach(function(x){if(String(x.id)===id5){Object.keys(body||{}).forEach(function(k){x[k]=body[k]});r5=x}});return done(r5?[testClone(r5)]:[])}
+      if(method==="DELETE"){var id6=qParam("id");db.supplies=db.supplies.filter(function(x){return String(x.id)!==id6});return done(null)}
+    }
+    if(table==="supply_purchases"){
+      if(method==="GET")return done(testClone(db.purchases.slice()));
+      if(method==="POST"){db.purchases.push(testClone(body)||{});return done(null)}
+    }
+    if(table==="recipes"){
+      if(method==="GET")return done(Object.keys(db.recipes).map(function(k){return{product_key:k,product_name:db.recipes[k].product_name,items:testClone(db.recipes[k].items||[])}}));
+      if(method==="POST"){if(body&&body.product_key)db.recipes[body.product_key]={product_name:body.product_name,items:testClone(body.items||[])};return done(null)}
+      if(method==="PATCH"){var pk=qParam("product_key");if(pk)db.recipes[pk]={product_name:(body||{}).product_name,items:testClone((body||{}).items||[])};return done(null)}
+    }
+    if(table==="staff_consumption"){
+      if(method==="GET")return done(testClone(db.staff.slice().sort(function(a,b){return String(a.created_at||"")<String(b.created_at||"")?-1:1})));
+      if(method==="POST"){var st1=testClone(body)||{};if(!st1.created_at)st1.created_at=new Date().toISOString();db.staff.push(st1);return done([testClone(st1)])}
+    }
+    if(table==="stock_deductions"){
+      if(method==="POST"){
+        var oid=body&&body.order_id;
+        if(oid&&db.deducted.indexOf(oid)>=0){var er2=new Error("Supabase 409");return Promise.reject(er2)}
+        if(oid)db.deducted.push(oid);
+        return done(null);
+      }
+    }
+    if(table==="availability"){
+      if(method==="GET")return done([{off_options:testClone(db.availabilityOff||[])}]);
+      if(method==="POST"||method==="PATCH"){if(body&&body.off_options)db.availabilityOff=testClone(body.off_options);return done(null)}
+    }
+    if(table==="settings"){
+      if(method==="GET"){var sk=qParam("key");if(sk&&db.settings[sk]!==undefined)return done([{value:testClone(db.settings[sk])}]);return done([])}
+      if(method==="POST"){if(body&&body.key)db.settings[body.key]=testClone(body.value);return done(null)}
+      if(method==="PATCH"){var sk2=qParam("key");if(sk2)db.settings[sk2]=testClone((body||{}).value);return done(null)}
+    }
+  }catch(e){return Promise.reject(e)}
+  /* Cualquier otra tabla: en pruebas no existe — lectura vacía y
+     escritura simulada sin salir del dispositivo. */
+  return done(method==="GET"?[]:null);
+}
 
 /* ===== CATÁLOGO OFICIAL (40 productos, precios reales del menú/Loyverse) ===== */
 var CARNES=["Bistec","Suadero","Campechano","Pastor","Pechuga","Longaniza","Chuleta"];
@@ -1668,7 +1873,7 @@ function tipoBadge(o){
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado",cancelado:"Cancelado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],appCart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cajaApertura:null,_cierreConPin:false,cierreLocal:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},pendingDeduct:{},spHist:[],spHistLocal:false,spHistDay:null,spHistOpenKey:null,spRenderSeq:0};
+var state={vcart:[],appCart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cajaApertura:null,_cierreConPin:false,cierreLocal:null,cierreAnterior:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},pendingDeduct:{},spHist:[],spHistLocal:false,spHistDay:null,spHistOpenKey:null,spRenderSeq:0};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== AJUSTES DEL SISTEMA (⚙️ Configuración) =====
@@ -2028,9 +2233,17 @@ $("welcome").addEventListener("click",hideWelcome);
    se quita con un toque. Respeta los interruptores de Apariencia
    (bienvenida y animaciones reducidas). NUNCA bloquea el cierre real:
    en el logout la sesión se cierra primero y la despedida solo cubre
-   la pantalla de entrada unos segundos; en el corte aparece solo
-   DESPUÉS de que el reporte de insumos se envía, se marca sin
-   faltantes o se cierra. */
+   la pantalla de entrada unos segundos.
+   CIERRE DE SESIÓN AUTOMÁTICO AL CERRAR CAJA (v6i): cuando el cierre
+   de caja queda GUARDADO y el reporte de insumos posterior se envía,
+   se marca sin faltantes o se salta (el diálogo de insumos se cierra
+   en cualquier caso), la sesión se cierra sola invocando el MISMO
+   botón «Cerrar sesión» del logout manual: mismo camino, misma
+   despedida y sin perder datos locales (la bandeja de salida, los
+   ajustes y el PIN viven en esta tablet, no en la sesión). Si el
+   guardado del cierre FALLA, corteFarewellPending nunca se enciende:
+   no hay despedida ni cierre de sesión y el equipo se queda dentro
+   para reintentar. */
 var farewellTimer=null,corteFarewellPending=false;
 function farewellSub(){
   try{var wd=new Date().toLocaleDateString("en-US",{timeZone:"America/Mexico_City",weekday:"short"});return wd==="Sat"?"Nos vemos el lunes · ¡Bonito fin de semana!":"Nos vemos mañana"}
@@ -2051,11 +2264,25 @@ function showFarewell(){
 }
 $("farewell").addEventListener("click",hideFarewell);
 $("insDlg").addEventListener("close",function(){
+  if(TEST_MODE){
+    /* MODO PRUEBAS: el cierre de caja de práctica NO cierra la sesión
+       real. Al terminar el reporte de insumos de un cierre de prueba
+       se avisa «Cierre de prueba terminado» y se sigue en pruebas. */
+    if(!corteFarewellPending)return;
+    corteFarewellPending=false;
+    alert2("🧪 Cierre de prueba terminado","El cierre de caja de práctica quedó completo (con su reporte de insumos) y <b>no se guardó en ningún lado</b>: la sesión real sigue intacta y tú sigues en <b>Modo de pruebas</b>.<br><br>Para volver al sistema real, toca <b>«Terminar pruebas»</b> en la franja de arriba.");
+    return;
+  }
   if(!corteFarewellPending)return;
   corteFarewellPending=false;
-  setTimeout(showFarewell,60);
+  /* El cierre de caja ya quedó guardado y el paso de insumos terminó
+     o se saltó: la sesión se cierra SOLA por el mismo camino del
+     botón «Cerrar sesión» (con su despedida) y el POS vuelve a la
+     pantalla de inicio de sesión del equipo. */
+  setTimeout(function(){$("logoutBtn").click()},60);
 });
 $("logoutBtn").addEventListener("click",function(){
+  if(TEST_MODE){openTestExit();return} /* en pruebas no hay cierre de sesión: la única salida es Terminar pruebas */
   var t=session.token;
   if(t){fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+t}}).catch(function(){})}
   forceLogout("");
@@ -2175,7 +2402,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-02-v6h";
+var POS_VERSION="2026-12-02-v6j";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -2314,6 +2541,12 @@ var sbRaw=sb;
 sb=function(path,opts){
   return sbRaw(path,opts).then(function(r){if(OFFLINE)noteOnline();return r},function(err){if(isNetErr(err))noteOffline();throw err});
 };
+/* MODO PRUEBAS: la capa de datos entera se sustituye por la falsa
+   (sbTest). Desde aquí, sb y sbRaw JAMÁS tocan la red: ni pedidos,
+   ni gastos, ni cierres, ni insumos, ni ajustes compartidos. El
+   heartbeat, la bandeja de salida real y el sondeo real quedan en
+   pausa más abajo (guardas en heartbeatNow/syncOutbox). */
+if(TEST_MODE){sb=sbTest;sbRaw=sbTest}
 /* ===== LATIDO DE COMUNICACIÓN (heartbeat) =====
    Mientras el POS está abierto y con internet, cada 2 minutos se
    actualiza la fila settings key='pos_heartbeat' con value {"ts": ms}
@@ -2323,6 +2556,7 @@ sb=function(path,opts){
    (noteOnline lo llama, con guarda de ~110 s para no repetirlo en cada
    sondeo). No se muestra nada nuevo en pantalla. */
 function heartbeatNow(){
+  if(TEST_MODE)return Promise.resolve(false); /* en pruebas: sin señal de vida real */
   if(!session.token||OFFLINE)return Promise.resolve(false);
   var now=Date.now();
   if(now-hbLast<110000)return Promise.resolve(false);
@@ -2334,6 +2568,7 @@ function heartbeatNow(){
     .catch(function(err){if(isNetErr(err)){hbLast=0;noteOffline()}return false});
 }
 function startHeartbeat(){
+  if(TEST_MODE)return; /* en pruebas no hay señal de vida real */
   if(hbTimer)return;
   heartbeatNow();
   hbTimer=setInterval(function(){if(!OFFLINE&&session.token)heartbeatNow()},120000);
@@ -2538,6 +2773,17 @@ function runOutboxEntry(e){
       return sbRaw("day_closures",{method:"POST",body:JSON.stringify({closure_date:e.closure_date,data:e.data})})
         .then(function(){})
         .catch(function(err){if(/Supabase 409/.test(String(err&&err.message||"")))return;throw err});
+    case "closure_replace":
+      /* Segundo cierre del día hecho sin internet: actualiza el
+         registro de la fecha; si aún no existiera en la base (p. ej.
+         el primer cierre nunca subió), lo inserta. Un 409 al insertar
+         se ignora como en "closure". */
+      return sbRaw("day_closures?closure_date=eq."+e.closure_date,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify({data:e.data})})
+        .then(function(r){
+          if(r&&r.length)return;
+          return sbRaw("day_closures",{method:"POST",body:JSON.stringify({closure_date:e.closure_date,data:e.data})})
+            .catch(function(err){if(/Supabase 409/.test(String(err&&err.message||"")))return;throw err});
+        });
     case "insumos_report":
       return replayInsumosReport(e);
     case "supply_upsert":
@@ -2562,8 +2808,9 @@ function runOutboxEntry(e){
       return Promise.resolve();
   }
 }
-var DROPPABLE_404={supply_upsert:1,recipe:1,staff:1,availability:1,prep_times:1,insumos_report:1,closure:1};
+var DROPPABLE_404={supply_upsert:1,recipe:1,staff:1,availability:1,prep_times:1,insumos_report:1,closure:1,closure_replace:1};
 function syncOutbox(){
+  if(TEST_MODE)return Promise.resolve(false); /* en pruebas: la bandeja real queda intacta y en pausa */
   if(offSyncing)return Promise.resolve(false);
   if(OFFLINE||!session.token)return Promise.resolve(false);
   if(!outboxLoad().length){syncOfflineUI();return Promise.resolve(true)}
@@ -2664,7 +2911,7 @@ function loadPropinas(){
 }
 function savePropinasCents(c){
   state.propinasCents=Math.max(0,Math.round(c||0));
-  try{localStorage.setItem("lt_pos_propinas_"+dateKeyLocal(),String(state.propinasCents))}catch(e){}
+  try{localStorage.setItem(posLocalPrefix()+"propinas_"+dateKeyLocal(),String(state.propinasCents))}catch(e){}
 }
 /* Limpieza: la libreta local de extras de la versión anterior ya no se
    usa (los extras ahora son ventas reales en la base); se borran sus
@@ -2685,20 +2932,37 @@ try{Object.keys(localStorage).filter(function(k){return k.indexOf("lt_pos_extras
    (contado − esperado) queda en el registro local del cierre, en el
    CSV y en el resumen guardado del día (day_closures.data).
    La voz NUNCA anuncia montos: nada de esto se lee en voz alta. */
+/* Llaves de caja/cierre: en modo pruebas viven en lt_test_* para no
+   tocar el estado real de la caja de hoy guardado en esta tablet. */
+function posLocalPrefix(){return TEST_MODE?"lt_test_":"lt_pos_"}
 function loadCajaInicial(){
-  try{var v=localStorage.getItem("lt_pos_caja_inicial_"+dateKeyLocal());state.cajaInicialSet=(v!=null&&v!=="");state.cajaInicialCents=state.cajaInicialSet?(parseInt(v,10)||0):0}catch(e){state.cajaInicialCents=0;state.cajaInicialSet=false}
-  try{var ap=localStorage.getItem("lt_pos_caja_apertura_"+dateKeyLocal());state.cajaApertura=ap?JSON.parse(ap):null}catch(e){state.cajaApertura=null}
-  try{var cj=localStorage.getItem("lt_pos_cierre_"+dateKeyLocal());state.cierreLocal=cj?JSON.parse(cj):null}catch(e){state.cierreLocal=null}
+  try{var v=localStorage.getItem(posLocalPrefix()+"caja_inicial_"+dateKeyLocal());state.cajaInicialSet=(v!=null&&v!=="");state.cajaInicialCents=state.cajaInicialSet?(parseInt(v,10)||0):0}catch(e){state.cajaInicialCents=0;state.cajaInicialSet=false}
+  try{var ap=localStorage.getItem(posLocalPrefix()+"caja_apertura_"+dateKeyLocal());state.cajaApertura=ap?JSON.parse(ap):null}catch(e){state.cajaApertura=null}
+  try{var cj=localStorage.getItem(posLocalPrefix()+"cierre_"+dateKeyLocal());state.cierreLocal=cj?JSON.parse(cj):null}catch(e){state.cierreLocal=null}
+  try{var ca=localStorage.getItem(posLocalPrefix()+"cierre_anterior_"+dateKeyLocal());state.cierreAnterior=ca?JSON.parse(ca):null}catch(e){state.cierreAnterior=null}
   syncCajaCard();
 }
 function saveCajaInicialCents(c){
   state.cajaInicialCents=Math.max(0,Math.round(c||0));state.cajaInicialSet=true;
-  try{localStorage.setItem("lt_pos_caja_inicial_"+dateKeyLocal(),String(state.cajaInicialCents))}catch(e){}
+  try{localStorage.setItem(posLocalPrefix()+"caja_inicial_"+dateKeyLocal(),String(state.cajaInicialCents))}catch(e){}
 }
 function saveCierreLocal(rec){
   state.cierreLocal=rec;
-  try{localStorage.setItem("lt_pos_cierre_"+dateKeyLocal(),JSON.stringify(rec))}catch(e){}
+  try{localStorage.setItem(posLocalPrefix()+"cierre_"+dateKeyLocal(),JSON.stringify(rec))}catch(e){}
 }
+/* El cierre ANTERIOR del día: cuando la caja se reabre tras un cierre
+   ya guardado, ese cierre se conserva aquí (en esta tablet, por fecha)
+   para saber que el próximo cierre es el SEGUNDO: pide siempre el PIN
+   del dueño y reemplaza el registro de la fecha en day_closures en
+   lugar de chocar con la fecha única. */
+function saveCierreAnterior(rec){
+  state.cierreAnterior=rec||null;
+  try{
+    if(rec)localStorage.setItem(posLocalPrefix()+"cierre_anterior_"+dateKeyLocal(),JSON.stringify(rec));
+    else localStorage.removeItem(posLocalPrefix()+"cierre_anterior_"+dateKeyLocal());
+  }catch(e){}
+}
+function cajaFueReabierta(){return !!state.cierreAnterior}
 /* ===== ABRIR Y CERRAR CAJA POR HORARIO (jornada del equipo) =====
    «Abrir caja» se habilita a la hora de apertura (8:00 AM) y «Cerrar
    caja» a la de cierre (3:00 PM), leídas de Configuración como el
@@ -2709,7 +2973,16 @@ function saveCierreLocal(rec){
    (requireOwner, con su límite de intentos). Esta regla SUSTITUYE la
    anterior de "la caja inicial y el cierre siempre piden PIN".
    Nada de esto bloquea vender: sin abrir la caja, la Venta sigue
-   igual y la tarjeta de Corte avisa en ámbar. */
+   igual y la tarjeta de Corte avisa en ámbar.
+   REAPERTURA Y SEGUNDO CIERRE (v6i): si el día ya tiene cierre
+   guardado, la tarjeta ofrece «Reabrir caja» — SIEMPRE con el PIN del
+   dueño, a cualquier hora, sin importar las ventanas — y la caja
+   vuelve a abrirse con el mismo fondo del día, con la reapertura
+   registrada (hora y marca «con PIN») junto a la apertura. El segundo
+   cierre también pide siempre el PIN y, al guardar, REEMPLAZA el
+   registro de la fecha en day_closures. Y al guardarse cualquier
+   cierre y terminar o saltar el reporte de insumos, la sesión se
+   cierra sola (ver DESPEDIDA, junto al logout). */
 var CAJA_WINDOW_MIN=15;
 function cajaSchedule(kind,now){
   now=now||new Date();
@@ -2724,7 +2997,7 @@ function cajaIsClosed(){return !!state.cierreLocal}
 function fmtHora(ts){var d=new Date(ts);var h=d.getHours(),m=("0"+d.getMinutes()).slice(-2);var ap=h>=12?"PM":"AM";var h12=h%12;if(h12===0)h12=12;return h12+":"+m+" "+ap}
 function saveCajaApertura(rec){
   state.cajaApertura=rec;
-  try{localStorage.setItem("lt_pos_caja_apertura_"+dateKeyLocal(),JSON.stringify(rec))}catch(e){}
+  try{localStorage.setItem(posLocalPrefix()+"caja_apertura_"+dateKeyLocal(),JSON.stringify(rec))}catch(e){}
 }
 function diffLabel(d){
   if(d===0)return "Diferencia: $0 · Cuadra ✅";
@@ -2745,10 +3018,12 @@ function syncCajaCard(){
   if(est){
     if(closed){
       var cl0=state.cierreLocal;
-      est.innerHTML="✅ Caja cerrada a las "+(cl0.hora_cierre||fmtHora(cl0.ts||Date.now()))+(cl0.con_pin?" · <span style='font-size:13px;font-weight:600'>cierre fuera de horario, con PIN del dueño</span>":"");
+      est.innerHTML="✅ Caja cerrada a las "+(cl0.hora_cierre||fmtHora(cl0.ts||Date.now()))+(cl0.segundo?" · <span style='font-size:13px;font-weight:600'>segundo cierre del día, con PIN del dueño</span>":(cl0.con_pin?" · <span style='font-size:13px;font-weight:600'>cierre fuera de horario, con PIN del dueño</span>":""));
     }else if(open){
       var ap=state.cajaApertura;
-      est.innerHTML="🟢 Caja abierta"+(ap&&ap.ts?(" desde las "+fmtHora(ap.ts)):"")+" · Fondo "+money(state.cajaInicialCents)+((ap&&ap.con_pin)?" · <span style='font-size:13px;font-weight:600'>apertura "+(ap.fase==="antes"?"anticipada":"tardía")+" con PIN del dueño</span>":"");
+      var reTxt="";
+      if(ap&&ap.reaperturas&&ap.reaperturas.length){var lr=ap.reaperturas[ap.reaperturas.length-1];reTxt=" · <span style='font-size:13px;font-weight:600'>reabierta a las "+fmtHora(lr.ts)+" con PIN del dueño</span>"}
+      est.innerHTML="🟢 Caja abierta"+(ap&&ap.ts?(" desde las "+fmtHora(ap.ts)):"")+" · Fondo "+money(state.cajaInicialCents)+((ap&&ap.con_pin)?" · <span style='font-size:13px;font-weight:600'>apertura "+(ap.fase==="antes"?"anticipada":"tardía")+" con PIN del dueño</span>":"")+reTxt;
     }else{
       est.innerHTML="🔒 Caja sin abrir";
     }
@@ -2757,6 +3032,9 @@ function syncCajaCard(){
      cerrada); debajo va la explicación del horario, sin que parezca
      un error: antes de la hora se ve el candado y el camino con PIN. */
   var row=$("cajaOpenRow");if(row)row.classList.toggle("hidden",open||closed);
+  /* «Reabrir caja» solo aparece cuando el día ya tiene un cierre
+     guardado: es el camino del cliente tardío (siempre con PIN). */
+  var rr=$("cajaReopenRow");if(rr)rr.classList.toggle("hidden",!closed);
   var hint=$("cajaOpenHint");
   if(hint&&!open&&!closed){
     var sc=cajaSchedule("open");
@@ -2774,9 +3052,11 @@ function syncCajaCard(){
   syncCloseBtn();
 }
 /* El botón «Cerrar caja» refleja el estado: deshabilitado si hoy ya
-   se cerró (un solo cierre por fecha) y con su explicación de
-   horario/PIN debajo; si la caja no se abrió, avisa que primero hay
-   que abrirla (el clic lleva a hacerlo, ver su handler). */
+   se cerró (para operar otra vez está «Reabrir caja» en la tarjeta,
+   solo con PIN del dueño) y con su explicación de horario/PIN debajo;
+   si la caja no se abrió, avisa que primero hay que abrirla (el clic
+   lleva a hacerlo, ver su handler); si la caja fue reabierta, avisa
+   que el segundo cierre pide siempre el PIN. */
 function syncCloseBtn(){
   var b=$("closeBtn");if(!b)return;
   var hint=$("closeHint");
@@ -2789,6 +3069,10 @@ function syncCloseBtn(){
   if(!hint)return;
   if(!cajaIsOpen()){
     hint.innerHTML="Para cerrar, primero hay que <b>abrir la caja</b>: toca «Cerrar caja de hoy» y te lleva a la tarjeta de arriba para hacerlo.";
+    return;
+  }
+  if(cajaFueReabierta()){
+    hint.innerHTML="🔒 Caja reabierta: cerrar de nuevo pide <b>siempre el PIN del dueño</b>, a cualquier hora, y el cierre nuevo <b>reemplaza</b> al anterior del día.";
     return;
   }
   var sc=cajaSchedule("close");
@@ -4075,7 +4359,7 @@ function loadOrders(){
       if(state.orders.length&&!("paid" in state.orders[0])&&!state.paidMissing){state.paidMissing=true}
       syncPaidNote();
       state.active=state.orders.filter(function(o){return["nuevo","confirmado","preparando"].indexOf(o.status)>=0}).length;
-      setConn(true);
+      if(TEST_MODE)setConn(false,"Modo pruebas · sin base de datos");else setConn(true);
       /* Detectar pedidos nuevos de CUALQUIER canal (sobre todo el menú digital)
          para avisar con sonido, letrero en pantalla y notificación del sistema.
          No se avisa de las ventas que el propio colaborador acaba de registrar
@@ -5053,6 +5337,33 @@ $("cajaSave").addEventListener("click",function(){
   }
   doOpen();
 });
+/* REABRIR CAJA (mismo día, SOLO con PIN del dueño): para el cliente
+   tardío que llega después del cierre. Pide SIEMPRE el PIN, a
+   cualquier hora y sin importar las ventanas normales (puerta
+   estricta, con el límite de intentos de siempre). Al reabrir, la
+   caja vuelve a estar abierta con el MISMO fondo del día (no se
+   recaptura), la reapertura queda registrada con su hora y la marca
+   «con PIN» junto a la apertura del día, y se vende con normalidad:
+   las ventas del día son los pedidos del día y no se reinician. El
+   cierre guardado pasa a «cierre anterior»: el segundo cierre lo
+   reemplazará en la base (ver closeBoxConfirmed). */
+$("cajaReopen").addEventListener("click",function(){
+  if(!cajaIsClosed())return;
+  requireOwnerStrict(function(ok){
+    if(!ok){$("cajaMsg").innerHTML="<span class='err'>Reapertura cancelada: no se escribió el PIN del dueño. La caja sigue cerrada.</span>";return}
+    doReopenCaja();
+  });
+});
+function doReopenCaja(){
+  saveCierreAnterior(state.cierreLocal);
+  saveCierreLocal(null);
+  var ap=state.cajaApertura||{ts:Date.now(),fondo_cents:state.cajaInicialCents,con_pin:false,fase:"ventana"};
+  ap.reaperturas=ap.reaperturas||[];
+  ap.reaperturas.push({ts:Date.now(),con_pin:true});
+  saveCajaApertura(ap);
+  $("cajaMsg").innerHTML="<span class='ok'>🔓 Caja reabierta a las "+fmtHora(Date.now())+" con PIN del dueño, con el mismo fondo del día ("+money(state.cajaInicialCents)+"). Ya puedes vender con normalidad. Al cerrar de nuevo pedirá el PIN y el cierre nuevo reemplazará al anterior del día.</span>";
+  syncCajaCard();renderCorte();
+}
 
 /* ===== EXTRAS SUELTOS — VENTA RÁPIDA (fuera de catálogo, SÍ suma) =====
    Registra una venta real y simple en la base: pedido de mostrador con
@@ -5171,26 +5482,36 @@ $("closeBtn").addEventListener("click",function(){
     return;
   }
   var sc=cajaSchedule("close");
-  var openDlg=function(){
-    state._cierreConPin=sc.needsPin;
+  var openDlg=function(conPin){
+    state._cierreConPin=!!conPin;
     var pending=state.orders.filter(function(o){return o.status!=="entregado"&&o.status!=="cancelado"}).length;
     var uc=(state._corte||{}).unpaidCount||0,ut=(state._corte||{}).unpaidTotal||0;
     var propC=(state._corte||{}).propinas_cents||0;
     var c=state._corte||{};
-    $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Caja inicial: <b>"+(c.caja_inicial_set?money(c.caja_inicial_cents||0):"⚠️ sin capturar (cuenta como $0)")+"</b><br>Efectivo cobrado del día: <b>"+money(c.efectivo_cobrado||0)+"</b><br>Efectivo esperado en caja (inicial + cobrado − 33% apps − gastos): <b>"+money(c.expected||0)+"</b><br>Propinas (apartadas, no son venta): <b>"+money(propC)+"</b><br>Total en caja con propinas (referencia): <b>"+money((c.expected||0)+propC)+"</b><br><br>Cuenta el efectivo de la caja y escríbelo abajo para ver si cuadra:";
+    $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(cajaFueReabierta()?"<br>🔒 <b>Segundo cierre del día:</b> al guardar, reemplaza al cierre anterior con el corte completo y actualizado.":"")+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Caja inicial: <b>"+(c.caja_inicial_set?money(c.caja_inicial_cents||0):"⚠️ sin capturar (cuenta como $0)")+"</b><br>Efectivo cobrado del día: <b>"+money(c.efectivo_cobrado||0)+"</b><br>Efectivo esperado en caja (inicial + cobrado − 33% apps − gastos): <b>"+money(c.expected||0)+"</b><br>Propinas (apartadas, no son venta): <b>"+money(propC)+"</b><br>Total en caja con propinas (referencia): <b>"+money((c.expected||0)+propC)+"</b><br><br>Cuenta el efectivo de la caja y escríbelo abajo para ver si cuadra:";
     var cinp=$("cfCounted");if(cinp)cinp.value="";
     var cdf=$("cfDiff");if(cdf)cdf.innerHTML="";
     $("cfDlg").showModal();
   };
+  /* SEGUNDO CIERRE de una caja reabierta: pide SIEMPRE el PIN del
+     dueño, a cualquier hora, sin importar la ventana normal ni el
+     desbloqueo reciente de 10 minutos (puerta estricta). */
+  if(cajaFueReabierta()){
+    requireOwnerStrict(function(ok){
+      if(ok)openDlg(true);
+      else $("closeMsg").innerHTML="<span class='err'>Segundo cierre cancelado: no se escribió el PIN del dueño. La caja sigue abierta.</span>";
+    });
+    return;
+  }
   if(sc.needsPin){
-    if(ownerAuthorized()){openDlg();return}
+    if(ownerAuthorized()){openDlg(true);return}
     requireOwner(function(ok){
-      if(ok)openDlg();
+      if(ok)openDlg(true);
       else $("closeMsg").innerHTML="<span class='err'>Cierre fuera de horario cancelado: no se escribió el PIN del dueño. La caja sigue abierta.</span>";
     });
     return;
   }
-  openDlg();
+  openDlg(false);
 });
 /* Diferencia en vivo al escribir el efectivo contado: contado − esperado. */
 $("cfCounted").addEventListener("input",function(){
@@ -5210,6 +5531,12 @@ $("cfYes").addEventListener("click",function(ev){
 function closeBoxConfirmed(){
   var key=new Date().toISOString().slice(0,10);
   var c=state._corte||{};
+  /* SEGUNDO CIERRE (caja reabierta tras un cierre guardado): pide
+     siempre PIN (ya confirmado en el botón) y al guardar REEMPLAZA el
+     registro de la fecha en day_closures (PATCH), en lugar de fallar
+     por la fecha única. El primer cierre del día sigue como siempre
+     (POST, un registro por fecha). */
+  var esRecierre=cajaFueReabierta();
   /* Cuadre: si se capturó el efectivo contado, la diferencia contra el
      esperado queda en el registro local del cierre y en el resumen
      guardado del día (day_closures.data, que es JSON libre). */
@@ -5225,17 +5552,22 @@ function closeBoxConfirmed(){
   var horaCierre=fmtHora(Date.now());
   c.hora_cierre=horaCierre;c.cierre_con_pin=!!state._cierreConPin;
   if(state.cajaApertura){c.apertura_hora=state.cajaApertura.ts?fmtHora(state.cajaApertura.ts):null;c.apertura_con_pin=!!state.cajaApertura.con_pin}
+  if(state.cajaApertura&&state.cajaApertura.reaperturas&&state.cajaApertura.reaperturas.length)c.reaperturas=state.cajaApertura.reaperturas.map(function(r){return{hora:fmtHora(r.ts),con_pin:true}});
+  if(esRecierre)c.segundo_cierre=true;
   if(contado!=null){
     c.contado_cents=contado;c.diferencia_cents=dif;
   }
   var cierreRec={caja_inicial_cents:c.caja_inicial_cents||0,esperado_cents:c.expected||0,contado_cents:contado,diferencia_cents:dif,ts:Date.now(),hora_cierre:horaCierre,con_pin:!!state._cierreConPin};
+  if(esRecierre)cierreRec.segundo=true;
   var closureDone=function(isLocal){
     saveCierreLocal(cierreRec);
-    $("closeMsg").innerHTML="<span class='ok'>✅ Caja cerrada"+(isLocal?" <b>sin internet</b>: quedó guardada en esta tablet y se sincroniza sola al volver la conexión":"")+". Efectivo esperado en caja: "+money(c.expected||0)+" · Propinas apartadas: "+money(c.propinas_cents||0)+(contado!=null?" · Contado: "+money(contado)+" · "+diffLabel(dif):" · Sin conteo de efectivo capturado")+"</span>";
+    if(esRecierre)saveCierreAnterior(null); /* el cierre anterior ya quedó reemplazado por este */
+    $("closeMsg").innerHTML="<span class='ok'>✅ Caja cerrada"+(isLocal?" <b>sin internet</b>: quedó guardada en esta tablet y se sincroniza sola al volver la conexión":"")+". Efectivo esperado en caja: "+money(c.expected||0)+" · Propinas apartadas: "+money(c.propinas_cents||0)+(contado!=null?" · Contado: "+money(contado)+" · "+diffLabel(dif):" · Sin conteo de efectivo capturado")+(esRecierre?"<br>🔒 Fue el <b>segundo cierre del día</b>: reemplazó al cierre anterior con el corte actualizado.":"")+"</span>";
     syncCajaCard();
-    corteFarewellPending=true; /* la despedida sale al terminar el reporte de insumos, no antes */
+    corteFarewellPending=true; /* al terminar el reporte de insumos, la sesión se cierra sola (ver el cierre del diálogo de insumos). En MODO PRUEBAS ese cierre de diálogo NO cierra la sesión: avisa «Cierre de prueba terminado» y se sigue practicando. */
     openInsumos(); /* al confirmarse el cierre se abre solo el reporte de insumos faltantes */
-    if(isLocal)return;
+    if(TEST_MODE){$("closeMsg").innerHTML="<span class='ok'>🧪 <b>Cierre de prueba guardado solo en la práctica</b> (no llegó a la base). Al terminar el reporte de insumos verás el aviso de cierre de prueba terminado.</span>";return}
+    if(isLocal||esRecierre)return;
     /* Primer cierre de caja de un mes nuevo: terminó el mes anterior.
        Se prepara solo su análisis y se ofrece junto a los insumos y en
        la pestaña Análisis, listo para enviar a Ivan. */
@@ -5246,10 +5578,25 @@ function closeBoxConfirmed(){
   };
   var queueClosure=function(){
     var snap;try{snap=JSON.parse(JSON.stringify(c))}catch(e){snap=c}
-    outboxAdd({type:"closure",closure_date:key,data:snap});
+    outboxAdd({type:esRecierre?"closure_replace":"closure",closure_date:key,data:snap});
     closureDone(true);
   };
   if(OFFLINE){queueClosure();return}
+  if(esRecierre){
+    /* SEGUNDO CIERRE: actualiza el registro de la fecha (PATCH) en
+       lugar de insertar otro, para no chocar con la fecha única de
+       day_closures. Si no hubiera registro que actualizar, inserta. */
+    sb("day_closures?closure_date=eq."+key,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify({data:c})})
+      .then(function(rows){
+        if(rows&&rows.length){closureDone(false);return}
+        return sb("day_closures",{method:"POST",body:JSON.stringify({closure_date:key,data:c})}).then(function(){closureDone(false)});
+      })
+      .catch(function(err){
+        if(isNetErr(err)){noteOffline();queueClosure();return}
+        $("closeMsg").innerHTML="<span class='err'>⚠️ No se pudo guardar el segundo cierre. Revisa la conexión e inténtalo de nuevo: la caja sigue abierta y la sesión NO se cerró.</span>";
+      });
+    return;
+  }
   sb("day_closures",{method:"POST",body:JSON.stringify({closure_date:key,data:c})})
     .then(function(){closureDone(false)})
     .catch(function(err){
@@ -5382,9 +5729,23 @@ $("insSend").addEventListener("click",function(){
   if($("insInput").value.trim())addInsumo();
   if(!state.insumos.length){alert2("Lista vacía","Agrega al menos un insumo, o usa el botón «Sin faltantes» si no falta nada.");return}
   var btn=this;
+  if(TEST_MODE){doInsSend(btn);return} /* en pruebas no se pide el número ni se abre WhatsApp: nada sale del dispositivo */
   ensureOwnerWa(function(){doInsSend(btn)});
 });
 function doInsSend(btn){
+  if(TEST_MODE){
+    /* Reporte de insumos de PRUEBA: se anexa solo al cierre de
+       práctica (almacén lt_test_*) y NO se abre WhatsApp. */
+    btn.disabled=true;btn.textContent="Guardando…";
+    var listT=state.insumos.slice();
+    saveInsumos(listT).then(function(){
+      $("insDlg").close();
+      state.insumos=[];renderInsumos();
+      $("closeMsg").innerHTML="<span class='ok'>🧪 Reporte de insumos de prueba registrado solo en la práctica (no se envió a nadie).</span>";
+      btn.disabled=false;btn.textContent="📲 Enviar por WhatsApp a Ivan";
+    });
+    return;
+  }
   btn.disabled=true;btn.textContent="Guardando…";
   var list=state.insumos.slice();
   /* La ventana se abre con el toque mismo (si se abre tras esperar el
@@ -5739,6 +6100,25 @@ function requireOwner(cb){
     });
   });
 }
+/* Puerta ESTRICTA del dueño: pide el PIN SIEMPRE, aunque el desbloqueo
+   de 10 minutos siga vigente, con el mismo diálogo y el mismo límite
+   de intentos de siempre. Se usa en la REAPERTURA de caja y en el
+   SEGUNDO cierre del día: son acciones solo del dueño, a cualquier
+   hora y sin importar las ventanas normales de horario. */
+function requireOwnerStrict(cb){
+  if(!hasOwnerPin()){
+    alert2("🔓 Todavía no hay PIN del dueño","Esta acción quedará protegida cuando crees el PIN del dueño en <b>Configuración → Seguridad</b> (menú ☰). Sin PIN no hay candado: por esta vez puedes continuar.");
+    cb(true);return;
+  }
+  pinPrompt("🔒 PIN del dueño","Escribe el PIN del dueño para continuar. Esta acción lo pide siempre.").then(function(pin){
+    if(pin==null){cb(false);return}
+    verifyOwnerPin(pin).then(function(r){
+      if(r==="ok"){cb(true)}
+      else if(r==="locked"){alert2("🔒 PIN bloqueado por intentos",pinLockMsg()+" Espera a que pase el bloqueo para volver a intentarlo.");cb(false)}
+      else{alert2("PIN incorrecto","Ese no es el PIN del dueño. La acción no se hizo.");cb(false)}
+    });
+  });
+}
 function syncSecurityUI(){
   var has=hasOwnerPin();
   var st=$("pinStatus");
@@ -6065,9 +6445,9 @@ function findSupply(name){
 function syncSuppliesNote(){
   [$("suppliesSqlNote"),$("suppliesSqlNote2")].forEach(function(n){if(n)n.classList.toggle("hidden",!state.suppliesMissing)});
 }
-function saveSuppliesLocal(){try{localStorage.setItem("lt_pos_supplies_local",JSON.stringify(state.supplies))}catch(e){}}
+function saveSuppliesLocal(){try{localStorage.setItem(posLocalPrefix()+"supplies_local",JSON.stringify(state.supplies))}catch(e){}}
 function loadSuppliesLocal(){
-  try{var raw=localStorage.getItem("lt_pos_supplies_local");state.supplies=raw?JSON.parse(raw)||[]:[]}catch(e){state.supplies=[]}
+  try{var raw=localStorage.getItem(posLocalPrefix()+"supplies_local");state.supplies=raw?JSON.parse(raw)||[]:[]}catch(e){state.supplies=[]}
 }
 function loadSupplies(){
   if(!session.token)return Promise.resolve();
@@ -8026,6 +8406,82 @@ function renderSalidas(results){
   }
 }
 
+/* ===== MODO PRUEBAS: controles, entrada, salida y persistencia =====
+   La bandera (lt_test_mode) se lee al cargar el script: si la tablet
+   se apaga o la app se cierra a mitad de una práctica, al abrir sigue
+   en modo pruebas con su almacén intacto. Entrar y salir RECARGAN la
+   página: así ningún estado real queda mezclado en memoria y todos
+   los temporizadores nacen ya en el modo correcto. */
+function syncTestUI(){
+  var bar=$("testBar");if(bar)bar.classList.toggle("hidden",!TEST_MODE);
+  var dw=$("dwTestMode");if(dw)dw.classList.toggle("hidden",TEST_MODE);
+  if(TEST_MODE){
+    /* Cerrar sesión queda sustituido por Terminar pruebas. */
+    var lb=$("logoutBtn");if(lb)lb.textContent="🧪 Terminar pruebas";
+    var dl=$("dwLogout");if(dl)dl.textContent="🧪 Terminar pruebas";
+    var cd=$("connTxt");if(cd)cd.textContent="Modo pruebas · sin base de datos";
+    var lo=$("lockLogoutBtn");if(lo)lo.textContent="Terminar pruebas y volver al sistema real";
+  }
+}
+function openTestEnter(){
+  if(TEST_MODE)return;
+  closeDrawer();
+  if(!$("testEnterDlg").open)$("testEnterDlg").showModal();
+}
+function openTestExit(){
+  if(!TEST_MODE)return;
+  closeDrawer();
+  if(!$("testExitDlg").open)$("testExitDlg").showModal();
+}
+function doTestEnter(){
+  /* Arranque limpio SIEMPRE: se borra cualquier resto lt_test_* de
+     una práctica anterior (terminada o a medias) y se crea el
+     almacén vacío antes de encender la bandera y recargar. */
+  testClearAllStorage();
+  TEST_DB=testDbEmpty();
+  try{localStorage.setItem(TEST_DB_KEY,JSON.stringify(TEST_DB));localStorage.setItem(TEST_FLAG_KEY,"1")}catch(e){}
+  location.reload();
+}
+function doTestExit(){
+  /* Salida obligada y con borrado: se elimina TODO el almacén de
+     pruebas (todas las claves lt_test_*, incluida la bandera) y se
+     recarga al sistema real; lo real nunca se tocó, así que vuelve
+     exactamente como estaba y el sondeo/sincronización se reanudan
+     solos con la recarga. */
+  testClearAllStorage();
+  location.reload();
+}
+(function bindTestMode(){
+  var dw=$("dwTestMode");if(dw)dw.addEventListener("click",openTestEnter);
+  var eb=$("testExitBtn");if(eb)eb.addEventListener("click",openTestExit);
+  var en=$("testEnterNo");if(en)en.addEventListener("click",function(){$("testEnterDlg").close()});
+  var ey=$("testEnterYes");if(ey)ey.addEventListener("click",function(){$("testEnterDlg").close();doTestEnter()});
+  var xn=$("testExitNo");if(xn)xn.addEventListener("click",function(){$("testExitDlg").close()});
+  var xy=$("testExitYes");if(xy)xy.addEventListener("click",function(){$("testExitDlg").close();doTestExit()});
+  syncTestUI();
+})();
+/* Desvío de las llaves locales OPERATIVAS al namespace de pruebas:
+   bandeja de salida, caché del día, folios locales, marcas de ETA,
+   historial de precios pendiente, recetas, deducidos, consumo del
+   equipo, referencias de inventario, pesos por pieza, disponibilidad
+   de productos y estado del repartidor. Con esto, ni siquiera los
+   respaldos locales de esta tablet se mezclan con lo real; al salir,
+   todo eso vive bajo lt_test_* y se borra con testClearAllStorage.
+   (Los ajustes de Configuración, el PIN y la sesión NO se desvían:
+   son del aparato/equipo, no datos operativos del negocio.) */
+if(TEST_MODE){
+  OUTBOX_KEY="lt_test_outbox_v1";CACHE_KEY="lt_test_cache_v1";SEQ_KEY="lt_test_local_seq_v1";
+  ETA_MARKS_KEY="lt_test_eta_marks_v1";
+  SPH_LOCAL_KEY="lt_test_supply_purchases";
+  RECIPES_LOCAL_KEY="lt_test_recipes";
+  DEDUCT_LOCAL_KEY="lt_test_deducted_ids";
+  STAFF_LOCAL_PREFIX="lt_test_staff_";
+  LOWREF_KEY="lt_test_sup_refs";
+  PIECE_W_KEY="lt_test_piece_weights";
+  OFF_PRODUCTS_KEY="lt_test_off_products";
+  DELIV_KEY="lt_test_delivery_status";
+}
+
 /* ===== ARRANQUE ===== */
 function enterApp(){
   $("loginView").classList.add("hidden");
@@ -8038,6 +8494,8 @@ function enterApp(){
   if($("ownerWaInput")&&!$("ownerWaInput").value)$("ownerWaInput").value=ownerWa();
   if($("anMonth")&&!$("anMonth").value)$("anMonth").value=monthKeyOf(new Date());
   syncSecurityUI();applySettings();
+  syncTestUI(); /* franja de pruebas visible desde la entrada si la bandera quedó encendida */
+  if(TEST_MODE)setConn(false,"Modo pruebas · sin base de datos");
   lastActivity=Date.now();locked=false;$("lockScreen").classList.add("hidden");
   requestWakeLock(); /* pantalla encendida desde que se entra al sistema */
   loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();loadSupplies();loadPrepTimes();loadDeliveryStatus();loadRecipes();loadStaffCons();loadSupplyPurchases();
