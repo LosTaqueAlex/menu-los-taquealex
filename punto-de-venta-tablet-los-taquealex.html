@@ -107,6 +107,17 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .rec-line .rl-cost.none{color:var(--red)}
 @media(max-width:560px){.rec-line .rl-cost{font-size:11.5px}}
 .sup-preview{font-size:16.5px;font-weight:800;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:10px}
+/* ===== Precios y ganancias por día (historial de compras) ===== */
+.sph-move{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--card)}
+.sph-move-h{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:0;min-height:44px;cursor:pointer}
+.sph-move-h b{font-size:16.5px}
+.sph-var{font-weight:900;white-space:nowrap}
+.sph-var.up{color:var(--red)}
+.sph-var.down{color:var(--green)}
+.sph-var.flat{color:var(--mut)}
+.sph-buys{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
+.sph-buy{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sph-buy:last-child{border-bottom:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px;display:flex;flex-direction:column;gap:5px}
@@ -783,11 +794,15 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <section id="t-corte" class="hidden">
     <h3 style="margin-top:4px">💰 Caja del día</h3>
     <div class="caja-box" id="cajaBox">
-      <p class="small caja-warn hidden" id="cajaWarn" style="margin:0 0 8px">⚠️ Falta capturar la caja inicial de hoy: escribe con cuánto dinero se abrió la caja para que el corte cuadre.</p>
-      <label for="cajaInicial">Caja inicial (con cuánto se abrió la caja)</label>
-      <div class="exp-row">
-        <input id="cajaInicial" type="number" min="0" step="0.5" inputmode="decimal" placeholder="$ Caja inicial de hoy" style="font-size:19px;font-weight:800;max-width:280px" readonly data-guard>
-        <button class="add" id="cajaSave" type="button">Guardar caja inicial 🔒</button>
+      <p id="cajaEstado" style="font-size:17px;font-weight:800;margin:0 0 8px">🔒 Caja sin abrir</p>
+      <p class="small caja-warn hidden" id="cajaWarn" style="margin:0 0 8px">⚠️ Falta abrir la caja de hoy: captura el fondo y toca «Abrir caja» para que el corte cuadre. Vender sigue funcionando igual aunque la caja no esté abierta.</p>
+      <div id="cajaOpenRow">
+        <label for="cajaInicial">Fondo de apertura (con cuánto dinero se abre la caja)</label>
+        <div class="exp-row">
+          <input id="cajaInicial" type="number" min="0" step="0.5" inputmode="decimal" placeholder="$ Fondo de hoy" style="font-size:19px;font-weight:800;max-width:280px" readonly data-guard>
+          <button class="add" id="cajaSave" type="button">🔓 Abrir caja</button>
+        </div>
+        <p class="small" id="cajaOpenHint" style="margin:6px 0 0"></p>
       </div>
       <p class="small" id="cajaMsg" style="margin:6px 0 0"></p>
       <p class="small" id="cajaCierreInfo" style="margin:6px 0 0"></p>
@@ -814,6 +829,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <h3 id="corteCloseH">Cierre de caja — 3:00 PM</h3>
     <p class="small">Solo suma los pedidos ya cobrados. Al cerrar capturas el efectivo contado y el sistema marca la diferencia contra el esperado.</p>
     <button class="adv" id="closeBtn" type="button">Cerrar caja de hoy</button>
+    <p class="small" id="closeHint" style="margin:6px 0 0"></p>
     <p id="closeMsg"></p>
     <button class="add" id="insOpenBtn" type="button" style="background:var(--ink);color:var(--goldsoft)">🧾 Reportar insumos faltantes</button>
     
@@ -990,7 +1006,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <div class="acc-b">
         <p class="small" id="pinStatus"></p>
         <button class="btn-ghost" id="pinSetupBtn" type="button">🔑 Crear PIN del dueño</button>
-        <p class="small">El PIN protege: editar el Catálogo, abrir Análisis, cambiar el número de Ivan, borrar gastos, cancelar pedidos, cerrar la caja y restablecer ajustes. Cada desbloqueo dura 10 minutos. Tras 5 intentos fallidos seguidos, el PIN se bloquea 1 minuto (y 5 minutos si vuelve a fallar 5 veces).</p>
+        <p class="small">El PIN protege: editar el Catálogo, abrir Análisis, cambiar el número de Ivan, borrar gastos, cancelar pedidos, abrir o cerrar la caja fuera de horario (ventanas sin PIN: abrir 7:45–8:15 AM y cerrar 2:45–3:15 PM) y restablecer ajustes. Cada desbloqueo dura 10 minutos. Tras 5 intentos fallidos seguidos, el PIN se bloquea 1 minuto (y 5 minutos si vuelve a fallar 5 veces).</p>
         <div class="cfg-row">
           <span class="lab">Bloqueo automático por inactividad<small>Apagado por defecto: la pantalla de bloqueo nunca aparece sola.</small></span>
           <button type="button" class="chip" id="cfgLockOn">Apagado</button>
@@ -1064,7 +1080,8 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="extras sueltos venta rapida fuera de catalogo cigarro chicle monto teclado"><button class="acc-h" type="button">🧮 Extras sueltos / venta rápida <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para cobrar algo <b>fuera del menú</b> (un cigarro, un chicle): botón <b>«Extras sueltos — venta rápida»</b> en Venta.</p><p>Escribe el monto con el teclado en pantalla: <b>suma al total del día y al corte</b>, no pasa por cocina y no entra al catálogo.</p><p>A un pedido por cobrar también se le agrega un extra desde su <b>«Marcar cobrado»</b>.</p></div></div>
 <div class="acc info-topic" data-k="cocina estados nuevo confirmado preparando listo entregado tiempos por vencer retrasado barra proceso"><button class="acc-h" type="button">👨‍🍳 Cocina: estados y tiempos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cada comanda avanza: <b>Nuevo → Confirmado → Preparando → Listo → Entregado</b>, con su barra de proceso. Al pasar de <b>Confirmado</b> a <b>Preparando</b>, el cocinero puede <b>sumar tiempo extra</b> (+5/+10/+15) si hay mucha gente.</p><p>Trae cuenta regresiva: en <b>ámbar «por vencer»</b> cuando le quedan pocos minutos y en <b>rojo «¡RETRASADO!»</b> si se pasa del estimado; arriba se cuentan los retrasados.</p><p>Las del <b>menú digital (QR)</b> caen solas con sus especificaciones. La vista se actualiza cada 10 segundos y los pedidos nuevos suenan y se anuncian por voz.</p></div></div>
 <div class="acc info-topic" data-k="corte caja cierre 3 pm confirmacion gastos dia csv efectivo esperado descargar"><button class="acc-h" type="button">🧮 Corte de caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>La caja cierra a las <b>3:00 PM</b> y el aviso sale desde las 2:30 PM. El cierre pide <b>confirmación</b> por si llegan clientes de última hora.</p><p><b>Efectivo esperado</b> = caja inicial + ventas en efectivo cobradas − 33% de apps en efectivo cobradas − gastos del día. Lo no cobrado no suma.</p><p>Los gastos se registran en <b>☰ → Compras y gastos</b>. El botón <b>«Descargar corte (CSV)»</b> guarda el resumen del día.</p></div></div>
-<div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Guardarla pide el <b>PIN del dueño</b> y queda registrada por fecha en esta tablet.</p><p><b>Efectivo esperado</b> = caja inicial + efectivo cobrado del día (solo pedidos <b>cobrados</b> en efectivo, con el 33% de apps en efectivo apartado) − gastos del día. Tarjeta y transferencia no entran al efectivo; las propinas van apartadas y lo por cobrar queda fuera.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
+<div class="acc info-topic" data-k="abrir caja cerrar caja horario 8 am 3 pm ventana 15 minutos pin fuera horario anticipada tardia habilitar fondo apertura cierre"><button class="acc-h" type="button">🔓 Abrir y cerrar la caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Corte → Caja del día</b> se ve siempre el estado: <b>🔒 Caja sin abrir</b>, <b>🟢 Caja abierta desde las HH:MM · Fondo $X</b> o <b>✅ Caja cerrada a las HH:MM</b>. Vender funciona igual aunque la caja no esté abierta; la tarjeta solo avisa en ámbar.</p><p><b>Abrir caja:</b> se habilita a las <b>8:00 AM</b>. Capturas el <b>fondo</b> (con cuánto dinero se abre) y tocas <b>«🔓 Abrir caja»</b>: queda registrada la <b>hora de apertura</b> del día. Ya abierta, el botón desaparece.</p><p><b>Cerrar caja:</b> se habilita a las <b>3:00 PM</b> con el botón <b>«Cerrar caja de hoy»</b>: es el cierre de siempre (efectivo contado, diferencia en vivo, resumen, CSV y al final el reporte de insumos). Queda registrada la <b>hora de cierre</b> y solo hay <b>un cierre por día</b>. Si la caja no se abrió, el botón de cerrar te lleva primero a abrirla.</p><p><b>¿Cuándo pide el PIN del dueño?</b> Hay una <b>tolerancia sin PIN de 30 minutos</b> alrededor de cada hora, <b>15 antes y 15 después</b>: abrir entre <b>7:45 y 8:15 AM</b> y cerrar entre <b>2:45 y 3:15 PM</b> no pide nada. <b>Fuera de esa ventana sí pide el PIN</b>: abrir antes de las 7:45 o después de las 8:15, y cerrar antes de las 2:45 PM o después de las 3:15. Antes de la ventana, el botón muestra el candado con su explicación («Sin PIN desde las 7:45 AM · Abrir antes con PIN de dueño»): no es un error, es el camino con PIN. La apertura o el cierre fuera de horario quedan marcados <b>«con PIN»</b> en el estado y en el corte.</p><p>El aviso de <b>«se acerca el cierre»</b> sigue saliendo desde las <b>2:30 PM</b>, y las horas se leen del reloj de esta tablet.</p></div></div>
+<div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada por fecha en esta tablet, con su hora de apertura.</p><p><b>Efectivo esperado</b> = caja inicial + efectivo cobrado del día (solo pedidos <b>cobrados</b> en efectivo, con el 33% de apps en efectivo apartado) − gastos del día. Tarjeta y transferencia no entran al efectivo; las propinas van apartadas y lo por cobrar queda fuera.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p></div></div>
 <div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p></div></div>
@@ -1076,6 +1093,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="editar comanda modificar pedido agregar quitar productos cambiar especificaciones pin cobrado total diferencia promo recalcular"><button class="acc-h" type="button">✏️ Editar una comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si el cliente cambia de opinión, en la tarjeta del pedido en <b>Cocina</b> (o en <b>Por cobrar</b> de Corte) toca <b>«✏️ Editar»</b>: puedes cambiar <b>cantidades con − / +</b>, <b>quitar renglones</b> y <b>agregar productos</b> con el botón «➕ Agregar producto», que abre el mismo catálogo y diálogo de opciones de Venta (tacos de varias proteínas y paquetes con selección exacta incluidos).</p><p>Para <b>cambiar las especificaciones</b> de un renglón (otra salsa, sin cebolla, otra proteína…): <b>quítalo y vuelve a agregarlo</b> con las opciones correctas. No se editan las especificaciones renglón por renglón.</p><p>Al guardar se <b>recalculan subtotal y total</b> solos. Si el pedido traía la <b>promo del menú digital</b>, el descuento se recalcula como el <b>10% del nuevo subtotal</b>; el costo de envío a domicilio no cambia. En pedidos de <b>apps</b> solo cambian los productos: el total se queda como lo marcó la app. El pedido actualizado se refleja en Cocina, en Corte y en «Por cobrar», y el almacén se descuenta al <b>entregar</b>, con los productos finales.</p><p>Si el pedido <b>ya está cobrado</b>, editar pide el <b>PIN del dueño</b> antes de abrir el editor y avisa que el total cambiará: habrá que <b>ajustar la diferencia con el cliente</b>. Los pedidos <b>entregados o cancelados ya no se pueden editar</b> (no traen el botón). Sin internet también funciona: la edición se sincroniza al volver la conexión.</p></div></div>
 <div class="acc info-topic" data-k="ticket camara nota insumos costos excel gramaje existencia leer foto ocr"><button class="acc-h" type="button">🎫 Leer ticket con la cámara e Insumos y costos <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Leer ticket</b>: foto del ticket o la nota. El sistema propone los renglones y ustedes los <b>revisan y corrigen</b> antes de guardar; nada se guarda solo desde la foto.</p><p>Al confirmar se registra <b>un gasto del día</b> por el total y cada renglón <b>actualiza costo y existencia</b> de su insumo, o lo crea si no existía.</p><p>En <b>☰ → 🌽 Almacén → Insumos y costos</b> se registra cada insumo en simple: <b>cómo lo compras</b> (kg, litro, pieza, paquete o caja), <b>cuánto trae</b> y <b>cuánto costó en total</b>. La pantalla calcula sola el <b>costo por kg y por gramo</b>.</p><p>Si un insumo se usa <b>por piezas</b> (ej. la tortilla), anota su <b>peso por pieza en gramos</b>: con eso las recetas por piezas sí descuentan almacén. Ahí mismo está la tabla completa y el botón del <b>Excel (CSV)</b>.</p></div></div>
 <div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90 tortilla piezas"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto, renglón por renglón: insumo, cantidad y unidad (<b>g, ml o piezas</b>). <b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g.</b> Editar pide el PIN.</p><p>Cada renglón muestra su <b>costo en vivo</b> y el producto su <b>costo estimado por porción</b>; si un insumo no tiene costo, el renglón se marca <b>«sin costo registrado»</b>.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta la receta, <b>una sola vez</b> por pedido. Lo capturado <b>por piezas</b> se convierte con el peso por pieza del insumo; si falta ese peso, el renglón queda <b>pendiente</b> y no descuenta. Los pedidos de <b>apps también descuentan</b> su receta al entregarse, porque ya traen sus productos marcados desde el catálogo sin precios.</p></div></div>
+<div class="acc info-topic" data-k="historial precios ganancias dia margen costo insumo compra subio bajo paso 11"><button class="acc-h" type="button">📈 Historial de precios y ganancias por día <span class="acc-ar">▾</span></button><div class="acc-b"><p>Está en <b>☰ → 🌽 Insumos y costos → 📈 Precios y ganancias por día</b>. Cada vez que se confirma una compra — con <b>🎫 Leer ticket</b> o registrando la compra a mano en Insumos — el sistema guarda en el historial la <b>fecha, la cantidad comprada y el costo</b> de cada insumo. Editar el costo de un insumo a mano en su botón ✏️ <b>no</b> es una compra y no genera registro.</p><p>El <b>margen del día</b> se calcula costeando cada producto vendido con su <b>receta</b> y con el <b>precio de cada insumo vigente ese día</b> (el de su última compra en o antes de ese día): si el queso subió el jueves, las ventas del lunes se costean al precio del lunes y las del jueves al nuevo. <b>Ganancia bruta = venta del día − costo de insumos de lo vendido</b>, y el margen es esa ganancia como porcentaje de la venta. Si un insumo no tenía compra registrada en o antes de ese día, se usa su primer costo conocido o el actual y la pantalla lo marca como <b>estimado</b>.</p><p>Los productos <b>sin receta</b> no se pueden costear: quedan fuera del costo y la pantalla lo dice («N productos sin receta no están costeados»), para que la ganancia no parezca mayor de lo real. Para costearlos, captura su receta en <b>📏 Recetas y gramajes por producto</b>.</p><p>La lista de <b>movimiento de precios</b> compara el costo actual de cada insumo contra su compra anterior: <b>rojo ▲ si subió, verde ▼ si bajó</b>. Tocando un insumo se ven sus compras recientes con fecha, cantidad, total y costo unitario.</p><p>Si el historial se está guardando <b>solo en esta tablet</b>, la vista muestra el aviso de que falta correr el <b>SQL paso 11</b> en Supabase; nada se pierde: los registros se quedan en la tablet y se suben cuando la tabla exista.</p></div></div>
 <div class="acc info-topic" data-k="consumo equipo colaboradores comida bebida no es venta almacen receta"><button class="acc-h" type="button">🍽️ Consumo del equipo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un colaborador <b>toma o se prepara</b> algo, regístralo en <b>☰ → Consumo del equipo</b>: producto del menú o insumo directo, con nota de quién.</p><p><b>No es venta</b>: no suma a ningún total del corte; solo <b>descuenta del almacén</b> al momento (el producto descuenta su receta).</p><p>En Corte aparece solo el <b>conteo del día</b>, como información.</p></div></div>
 <div class="acc info-topic" data-k="analisis mes resumen ivan whatsapp enviar pin resultados"><button class="acc-h" type="button">📊 Análisis del mes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Análisis</b> (pide el PIN): resumen del mes con pedidos cobrados, gastos, el apartado del 33% de apps y las propinas apartadas.</p><p>Al <b>primer cierre del mes nuevo</b>, el resumen del mes anterior queda listo aquí para enviarse.</p><p>El envío necesita un toque: eliges el destino en el momento (WhatsApp de Ivan, otro número, correo o copiar).</p></div></div>
 <div class="acc info-topic" data-k="configuracion pin dueno candado bloqueo seguridad ajustes letra voz tiempos"><button class="acc-h" type="button">⚙️ Configuración, PIN del dueño y candado <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Configuración</b> se ajusta todo: negocio y jornada, apariencia, voz y avisos, tiempos de cocina, inventario y seguridad. Se guarda en esta tablet y aplica en vivo.</p><p>El <b>PIN del dueño</b> (4 a 6 dígitos) protege Catálogo, Análisis, el número de Ivan y borrar gastos; solo se guarda su huella, nunca el número.</p><p>El <b>bloqueo automático</b> viene <b>apagado por defecto</b>; si se enciende, se eligen los minutos (3 es el sugerido). El botón «Bloquear pantalla» del menú funciona siempre.</p></div></div>
@@ -1177,6 +1195,23 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <p class="small" id="supMsg" style="margin:6px 0 0"></p>
     <h4 style="margin:16px 0 4px">Lista de insumos <span class="small" id="supCount"></span></h4>
     <div id="supList"><p class="small">Cargando insumos…</p></div>
+
+    <h4 style="margin:26px 0 4px">📈 Precios y ganancias por día</h4>
+    <p class="small" style="margin:0 0 6px">Cada compra registrada deja su precio guardado con fecha. Aquí ves cuánto se ganó en un día costeando lo vendido con los precios de <b>ese</b> día, cómo se movió el precio de cada insumo y cuánto cuesta producir cada producto hoy.</p>
+    <div class="note hidden" id="spHistLocalNote" style="margin-bottom:10px">Historial guardado en esta tablet; falta correr el <b>SQL paso 11</b> para guardarlo en la nube.</div>
+    <div class="chips" style="margin:6px 0 10px">
+      <button type="button" class="chip on" id="spDayToday">Hoy</button>
+      <button type="button" class="chip" id="spDayYest">Ayer</button>
+      <input type="date" id="spDate" style="font-size:16px;padding:7px 10px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink)">
+    </div>
+    <p style="margin:0 0 8px"><b id="spDayLabel">Hoy</b></p>
+    <div id="spDayKpis"><p class="small">Cargando las cifras del día…</p></div>
+    <div id="spDayNotes"></div>
+    <h5 style="margin:18px 0 6px;font-size:16px">Movimiento de precios por insumo</h5>
+    <p class="small" style="margin:0 0 8px">Toca un insumo para ver sus compras recientes.</p>
+    <div id="spMoves"><p class="small">Sin compras registradas todavía en el historial.</p></div>
+    <h5 style="margin:18px 0 6px;font-size:16px">Costo por producto hoy</h5>
+    <div id="spProdCosts"><p class="small">Cargando costos por producto…</p></div>
 
     <h4 style="margin:26px 0 4px">📏 Recetas y gramajes por producto</h4>
     <p class="small">Qué lleva cada producto, renglón por renglón. Al marcar un pedido ENTREGADO se descuenta solo del almacén, una vez por pedido.<br><b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g</b></p>
@@ -1633,7 +1668,7 @@ function tipoBadge(o){
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado",cancelado:"Cancelado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],appCart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cierreLocal:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},pendingDeduct:{}};
+var state={vcart:[],appCart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cajaApertura:null,_cierreConPin:false,cierreLocal:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},pendingDeduct:{},spHist:[],spHistLocal:false,spHistDay:null,spHistOpenKey:null,spRenderSeq:0};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== AJUSTES DEL SISTEMA (⚙️ Configuración) =====
@@ -2140,7 +2175,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-02-v6f";
+var POS_VERSION="2026-12-02-v6h";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -2638,8 +2673,10 @@ try{Object.keys(localStorage).filter(function(k){return k.indexOf("lt_pos_extras
 
 /* ===== CAJA INICIAL Y CUADRE DEL CORTE (solo tablet, por fecha) =====
    La caja inicial (fondo con el que se abrió la caja) se captura en
-   Corte → Caja del día, protegida con el PIN del dueño, y se guarda en
-   esta tablet por fecha (localStorage). Entra al efectivo esperado:
+   Corte → Caja del día con el botón «Abrir caja» y se guarda en esta
+   tablet por fecha (localStorage), junto con la hora de apertura.
+   Abrir y cerrar se gobiernan por el horario de la jornada (ver
+   ABRIR Y CERRAR CAJA POR HORARIO, abajo). Entra al efectivo esperado:
    esperado = caja inicial + efectivo cobrado del día (solo pedidos
    COBRADOS en efectivo, con el 33% de apps en efectivo apartado)
    − gastos del día. Tarjeta y transferencia NO son efectivo de caja;
@@ -2650,6 +2687,7 @@ try{Object.keys(localStorage).filter(function(k){return k.indexOf("lt_pos_extras
    La voz NUNCA anuncia montos: nada de esto se lee en voz alta. */
 function loadCajaInicial(){
   try{var v=localStorage.getItem("lt_pos_caja_inicial_"+dateKeyLocal());state.cajaInicialSet=(v!=null&&v!=="");state.cajaInicialCents=state.cajaInicialSet?(parseInt(v,10)||0):0}catch(e){state.cajaInicialCents=0;state.cajaInicialSet=false}
+  try{var ap=localStorage.getItem("lt_pos_caja_apertura_"+dateKeyLocal());state.cajaApertura=ap?JSON.parse(ap):null}catch(e){state.cajaApertura=null}
   try{var cj=localStorage.getItem("lt_pos_cierre_"+dateKeyLocal());state.cierreLocal=cj?JSON.parse(cj):null}catch(e){state.cierreLocal=null}
   syncCajaCard();
 }
@@ -2661,6 +2699,33 @@ function saveCierreLocal(rec){
   state.cierreLocal=rec;
   try{localStorage.setItem("lt_pos_cierre_"+dateKeyLocal(),JSON.stringify(rec))}catch(e){}
 }
+/* ===== ABRIR Y CERRAR CAJA POR HORARIO (jornada del equipo) =====
+   «Abrir caja» se habilita a la hora de apertura (8:00 AM) y «Cerrar
+   caja» a la de cierre (3:00 PM), leídas de Configuración como el
+   resto del sistema y del reloj local del dispositivo. La tolerancia
+   sin PIN es de 30 minutos en total: 15 antes y 15 después de cada
+   hora (abrir 7:45–8:15 AM, cerrar 2:45–3:15 PM). Fuera de esa
+   ventana, la acción pide la confirmación con el PIN del dueño
+   (requireOwner, con su límite de intentos). Esta regla SUSTITUYE la
+   anterior de "la caja inicial y el cierre siempre piden PIN".
+   Nada de esto bloquea vender: sin abrir la caja, la Venta sigue
+   igual y la tarjeta de Corte avisa en ámbar. */
+var CAJA_WINDOW_MIN=15;
+function cajaSchedule(kind,now){
+  now=now||new Date();
+  var mins=now.getHours()*60+now.getMinutes();
+  var base=minsOf(kind==="open"?settings.openTime:settings.closeTime);
+  if(mins<base-CAJA_WINDOW_MIN)return{phase:"antes",needsPin:true,base:base};
+  if(mins<=base+CAJA_WINDOW_MIN)return{phase:"ventana",needsPin:false,base:base};
+  return{phase:"despues",needsPin:true,base:base};
+}
+function cajaIsOpen(){return !!state.cajaInicialSet}
+function cajaIsClosed(){return !!state.cierreLocal}
+function fmtHora(ts){var d=new Date(ts);var h=d.getHours(),m=("0"+d.getMinutes()).slice(-2);var ap=h>=12?"PM":"AM";var h12=h%12;if(h12===0)h12=12;return h12+":"+m+" "+ap}
+function saveCajaApertura(rec){
+  state.cajaApertura=rec;
+  try{localStorage.setItem("lt_pos_caja_apertura_"+dateKeyLocal(),JSON.stringify(rec))}catch(e){}
+}
 function diffLabel(d){
   if(d===0)return "Diferencia: $0 · Cuadra ✅";
   if(d>0)return "Diferencia: +"+money(d)+" · Sobra dinero en caja";
@@ -2669,10 +2734,36 @@ function diffLabel(d){
 function diffClass(d){return d===0?"diff-ok":(d>0?"diff-warn":"diff-bad")}
 function syncCajaCard(){
   var box=$("cajaBox");if(!box)return;
-  box.classList.toggle("missing",!state.cajaInicialSet);
-  var w=$("cajaWarn");if(w)w.classList.toggle("hidden",state.cajaInicialSet);
+  var open=cajaIsOpen(),closed=cajaIsClosed();
+  box.classList.toggle("missing",!open&&!closed);
+  var w=$("cajaWarn");if(w)w.classList.toggle("hidden",open||closed);
   var inp=$("cajaInicial");
   if(inp&&document.activeElement!==inp)inp.value=state.cajaInicialSet?(state.cajaInicialCents/100):"";
+  /* Estado del día, siempre visible: sin abrir / abierta con hora y
+     fondo / cerrada con hora (y la marca de PIN fuera de horario). */
+  var est=$("cajaEstado");
+  if(est){
+    if(closed){
+      var cl0=state.cierreLocal;
+      est.innerHTML="✅ Caja cerrada a las "+(cl0.hora_cierre||fmtHora(cl0.ts||Date.now()))+(cl0.con_pin?" · <span style='font-size:13px;font-weight:600'>cierre fuera de horario, con PIN del dueño</span>":"");
+    }else if(open){
+      var ap=state.cajaApertura;
+      est.innerHTML="🟢 Caja abierta"+(ap&&ap.ts?(" desde las "+fmtHora(ap.ts)):"")+" · Fondo "+money(state.cajaInicialCents)+((ap&&ap.con_pin)?" · <span style='font-size:13px;font-weight:600'>apertura "+(ap.fase==="antes"?"anticipada":"tardía")+" con PIN del dueño</span>":"");
+    }else{
+      est.innerHTML="🔒 Caja sin abrir";
+    }
+  }
+  /* El botón Abrir desaparece cuando la caja ya está abierta (o
+     cerrada); debajo va la explicación del horario, sin que parezca
+     un error: antes de la hora se ve el candado y el camino con PIN. */
+  var row=$("cajaOpenRow");if(row)row.classList.toggle("hidden",open||closed);
+  var hint=$("cajaOpenHint");
+  if(hint&&!open&&!closed){
+    var sc=cajaSchedule("open");
+    if(sc.phase==="antes")hint.innerHTML="🔒 Sin PIN desde las <b>"+fmt12(timeOf(sc.base-CAJA_WINDOW_MIN))+"</b> · Abrir antes con PIN de dueño";
+    else if(sc.phase==="ventana")hint.innerHTML="🟢 Ya puedes abrir la caja, sin PIN hasta las "+fmt12(timeOf(sc.base+CAJA_WINDOW_MIN))+".";
+    else hint.innerHTML="La ventana sin PIN de apertura terminó ("+fmt12(timeOf(sc.base-CAJA_WINDOW_MIN))+"–"+fmt12(timeOf(sc.base+CAJA_WINDOW_MIN))+"): abrir ahora pide el PIN de dueño.";
+  }
   var ci=$("cajaCierreInfo");
   if(ci){
     var cl=state.cierreLocal;
@@ -2680,6 +2771,30 @@ function syncCajaCard(){
     else if(cl.contado_cents==null)ci.innerHTML="Cierre de hoy ya registrado, sin conteo de efectivo capturado.";
     else ci.innerHTML="Cierre de hoy ya registrado — Efectivo contado: <b>"+money(cl.contado_cents)+"</b> · <span class='"+diffClass(cl.diferencia_cents||0)+"'>"+diffLabel(cl.diferencia_cents||0)+"</span>";
   }
+  syncCloseBtn();
+}
+/* El botón «Cerrar caja» refleja el estado: deshabilitado si hoy ya
+   se cerró (un solo cierre por fecha) y con su explicación de
+   horario/PIN debajo; si la caja no se abrió, avisa que primero hay
+   que abrirla (el clic lleva a hacerlo, ver su handler). */
+function syncCloseBtn(){
+  var b=$("closeBtn");if(!b)return;
+  var hint=$("closeHint");
+  if(cajaIsClosed()){
+    b.disabled=true;b.textContent="✅ Caja ya cerrada hoy";
+    if(hint)hint.textContent="";
+    return;
+  }
+  b.disabled=false;b.textContent="Cerrar caja de hoy";
+  if(!hint)return;
+  if(!cajaIsOpen()){
+    hint.innerHTML="Para cerrar, primero hay que <b>abrir la caja</b>: toca «Cerrar caja de hoy» y te lleva a la tarjeta de arriba para hacerlo.";
+    return;
+  }
+  var sc=cajaSchedule("close");
+  if(sc.phase==="antes")hint.innerHTML="🔒 Sin PIN desde las <b>"+fmt12(timeOf(sc.base-CAJA_WINDOW_MIN))+"</b> · Cerrar antes con PIN de dueño";
+  else if(sc.phase==="ventana")hint.innerHTML="🟢 Ya puedes cerrar la caja, sin PIN hasta las "+fmt12(timeOf(sc.base+CAJA_WINDOW_MIN))+".";
+  else hint.innerHTML="La ventana sin PIN de cierre terminó ("+fmt12(timeOf(sc.base-CAJA_WINDOW_MIN))+"–"+fmt12(timeOf(sc.base+CAJA_WINDOW_MIN))+"): cerrar ahora pide el PIN de dueño.";
 }
 
 /* ===== Aviso sonoro (tono de aviso; se controla en Configuración) ===== */
@@ -2964,7 +3079,7 @@ function openViewReal(name){
   if(name==="cocina")loadOrders();
   if(name==="corte"){loadOrders();loadExpenses();}
   if(name==="analisis")loadAnalysis();
-  if(name==="insumos"){loadSupplies();loadRecipes()}
+  if(name==="insumos"){loadSupplies();loadRecipes();loadSupplyPurchases().then(function(){renderSpMetrics()});renderSpMetrics()}
   if(name==="consumo"){loadStaffCons();loadSupplies();loadRecipes();fillConsSelects()}
   if(name==="compras")loadExpenses();
   if(name==="config"){loadPromo();syncSecurityUI();syncConfigUI()}
@@ -4882,6 +4997,7 @@ function renderCorte(){
   if(cp){cp.textContent=unpaidOrders.length;cp.classList.toggle("hidden",!unpaidOrders.length)}
   state._corte={total:total,orders:sold.length,appsCash:appsCash,apart:apart,expenses:exp,cash:cash,caja_inicial_cents:cajaIni,caja_inicial_set:!!state.cajaInicialSet,efectivo_cobrado:cash,expected:expected,efectivo_ventas:expected,propinas_cents:propinas,propinas_en_efectivo:propinas,total_caja_con_propinas:totalCajaConPropinas,discount:disc,byChannel:by,promoUsed:state.promoUsed,
     contado_cents:(state.cierreLocal&&state.cierreLocal.contado_cents!=null?state.cierreLocal.contado_cents:null),diferencia_cents:(state.cierreLocal&&state.cierreLocal.diferencia_cents!=null?state.cierreLocal.diferencia_cents:null),
+    hora_cierre:(state.cierreLocal?(state.cierreLocal.hora_cierre||null):null),cierre_con_pin:!!(state.cierreLocal&&state.cierreLocal.con_pin),apertura_hora:(state.cajaApertura&&state.cajaApertura.ts?fmtHora(state.cajaApertura.ts):null),apertura_con_pin:!!(state.cajaApertura&&state.cajaApertura.con_pin),
     unpaidCount:unpaidOrders.length,unpaidTotal:unpaidTotal,
     pendientes:unpaidOrders.map(function(o){return{folio:o.folio||o.id,channel:o.channel,customer:o.customer_name||"",total_cents:o.total_cents||0}}),
     ordersDetail:sold.map(function(o){return{folio:o.folio||o.id,channel:o.channel,total_cents:o.total_cents||0,paid:isPaid(o)}})};
@@ -4909,18 +5025,33 @@ $("cgSave").addEventListener("click",function(){
 /* Propinas: ya NO se capturan a mano en Corte. Se capturan por
    comanda al cobrar (calculadora de cobro) y renderCorte las suma
    solas en state.propinasCents, que es lo que guarda el cierre. */
-/* Caja inicial: guardarla pide el PIN del dueño (ajuste sensible, como
-   el número de Ivan o borrar gastos). Se guarda por fecha en la tablet. */
+/* ABRIR CAJA: captura el fondo (la caja inicial de siempre) y registra
+   la apertura del día — fecha (la llave por fecha de siempre), hora y
+   si fue fuera de horario con PIN. Horario: se habilita a la hora de
+   apertura; la ventana sin PIN es 7:45–8:15 AM (±15 min); antes o
+   después, pide PIN (regla nueva que sustituye el "siempre PIN"
+   anterior). Si la caja ya está abierta, el botón ni se ve
+   (syncCajaCard lo oculta). */
 $("cajaSave").addEventListener("click",function(){
+  if(cajaIsOpen()||cajaIsClosed())return;
   var v=parseFloat($("cajaInicial").value);
-  if(isNaN(v)||v<0){$("cajaMsg").innerHTML="<span class='err'>Escribe un monto válido de caja inicial (0 o más).</span>";return}
-  var doSave=function(){
+  if(isNaN(v)||v<0){$("cajaMsg").innerHTML="<span class='err'>Escribe el fondo con el que se abre la caja (0 o más).</span>";return}
+  var sc=cajaSchedule("open");
+  var doOpen=function(){
     saveCajaInicialCents(pc(v));
-    $("cajaMsg").innerHTML="<span class='ok'>✓ Caja inicial guardada: "+money(state.cajaInicialCents)+" — ya entra al efectivo esperado del corte.</span>";
+    saveCajaApertura({ts:Date.now(),fondo_cents:state.cajaInicialCents,con_pin:sc.needsPin,fase:sc.phase});
+    $("cajaMsg").innerHTML="<span class='ok'>✓ Caja abierta a las "+fmtHora(Date.now())+" con fondo de "+money(state.cajaInicialCents)+(sc.needsPin?" (fuera de horario, con PIN del dueño)":"")+" — ya entra al efectivo esperado del corte.</span>";
     syncCajaCard();renderCorte();
   };
-  if(ownerAuthorized()){doSave();return}
-  requireOwner(function(ok){if(ok)doSave()});
+  if(sc.needsPin){
+    if(ownerAuthorized()){doOpen();return}
+    requireOwner(function(ok){
+      if(ok)doOpen();
+      else $("cajaMsg").innerHTML="<span class='err'>Apertura fuera de horario cancelada: no se escribió el PIN del dueño. La caja sigue sin abrir.</span>";
+    });
+    return;
+  }
+  doOpen();
 });
 
 /* ===== EXTRAS SUELTOS — VENTA RÁPIDA (fuera de catálogo, SÍ suma) =====
@@ -4996,6 +5127,8 @@ $("csvBtn").addEventListener("click",function(){
   rows.push(["Gastos del día","-"+(c.expenses/100).toFixed(2)]);
   state.expenses.forEach(function(e){rows.push(["Gasto: "+e.concept,(e.amount_cents/100).toFixed(2)])});
   rows.push(["Caja inicial (apertura)",((c.caja_inicial_cents||0)/100).toFixed(2)]);
+  if(c.apertura_hora)rows.push(["Hora de apertura",c.apertura_hora+(c.apertura_con_pin?" (fuera de horario, con PIN)":"")]);
+  if(c.hora_cierre)rows.push(["Hora de cierre",c.hora_cierre+(c.cierre_con_pin?" (fuera de horario, con PIN)":"")]);
   rows.push(["Efectivo cobrado del día",((c.efectivo_cobrado||0)/100).toFixed(2)]);
   rows.push(["Efectivo esperado en caja (inicial + cobrado - 33% apps - gastos)",(c.expected/100).toFixed(2)]);
   if(c.contado_cents!=null)rows.push(["Efectivo contado al cierre",(c.contado_cents/100).toFixed(2)]);
@@ -5018,16 +5151,46 @@ function checkClose(){
   var n=new Date(),mins=n.getHours()*60+n.getMinutes();
   var close=minsOf(settings.closeTime),warn=close-(+settings.warnMin||30);
   $("closeWarn").classList.toggle("hidden",!(mins>=warn&&mins<close));
+  /* Los estados de Abrir/Cerrar caja dependen del reloj: se refrescan
+     con este mismo pulso de 10 s para que las ventanas se activen
+     solas al llegar la hora. */
+  syncCajaCard();
 }
+/* CERRAR CAJA: el flujo de cierre de siempre (efectivo contado,
+   diferencia en vivo, resumen, CSV y reporte de insumos), gobernado
+   por el horario: se habilita a la hora de cierre; la ventana sin PIN
+   es 2:45–3:15 PM (±15 min); antes o después, pide el PIN del dueño
+   (sustituye el "siempre PIN" anterior, que vivía en el botón Sí).
+   Cerrar requiere la caja abierta: si no se abrió, este botón lleva
+   primero a abrirla y lo explica en una línea. */
 $("closeBtn").addEventListener("click",function(){
-  var pending=state.orders.filter(function(o){return o.status!=="entregado"&&o.status!=="cancelado"}).length;
-  var uc=(state._corte||{}).unpaidCount||0,ut=(state._corte||{}).unpaidTotal||0;
-  var propC=(state._corte||{}).propinas_cents||0;
-  var c=state._corte||{};
-  $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Caja inicial: <b>"+(c.caja_inicial_set?money(c.caja_inicial_cents||0):"⚠️ sin capturar (cuenta como $0)")+"</b><br>Efectivo cobrado del día: <b>"+money(c.efectivo_cobrado||0)+"</b><br>Efectivo esperado en caja (inicial + cobrado − 33% apps − gastos): <b>"+money(c.expected||0)+"</b><br>Propinas (apartadas, no son venta): <b>"+money(propC)+"</b><br>Total en caja con propinas (referencia): <b>"+money((c.expected||0)+propC)+"</b><br><br>Cuenta el efectivo de la caja y escríbelo abajo para ver si cuadra:";
-  var cinp=$("cfCounted");if(cinp)cinp.value="";
-  var cdf=$("cfDiff");if(cdf)cdf.innerHTML="";
-  $("cfDlg").showModal();
+  if(cajaIsClosed())return;
+  if(!cajaIsOpen()){
+    $("closeMsg").innerHTML="<span class='err'>La caja de hoy todavía no se abrió: primero captura el fondo con «🔓 Abrir caja» en la tarjeta 💰 Caja del día, aquí arriba, y luego cierras.</span>";
+    var bx=$("cajaBox");if(bx)bx.scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  var sc=cajaSchedule("close");
+  var openDlg=function(){
+    state._cierreConPin=sc.needsPin;
+    var pending=state.orders.filter(function(o){return o.status!=="entregado"&&o.status!=="cancelado"}).length;
+    var uc=(state._corte||{}).unpaidCount||0,ut=(state._corte||{}).unpaidTotal||0;
+    var propC=(state._corte||{}).propinas_cents||0;
+    var c=state._corte||{};
+    $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Caja inicial: <b>"+(c.caja_inicial_set?money(c.caja_inicial_cents||0):"⚠️ sin capturar (cuenta como $0)")+"</b><br>Efectivo cobrado del día: <b>"+money(c.efectivo_cobrado||0)+"</b><br>Efectivo esperado en caja (inicial + cobrado − 33% apps − gastos): <b>"+money(c.expected||0)+"</b><br>Propinas (apartadas, no son venta): <b>"+money(propC)+"</b><br>Total en caja con propinas (referencia): <b>"+money((c.expected||0)+propC)+"</b><br><br>Cuenta el efectivo de la caja y escríbelo abajo para ver si cuadra:";
+    var cinp=$("cfCounted");if(cinp)cinp.value="";
+    var cdf=$("cfDiff");if(cdf)cdf.innerHTML="";
+    $("cfDlg").showModal();
+  };
+  if(sc.needsPin){
+    if(ownerAuthorized()){openDlg();return}
+    requireOwner(function(ok){
+      if(ok)openDlg();
+      else $("closeMsg").innerHTML="<span class='err'>Cierre fuera de horario cancelado: no se escribió el PIN del dueño. La caja sigue abierta.</span>";
+    });
+    return;
+  }
+  openDlg();
 });
 /* Diferencia en vivo al escribir el efectivo contado: contado − esperado. */
 $("cfCounted").addEventListener("input",function(){
@@ -5039,10 +5202,10 @@ $("cfCounted").addEventListener("input",function(){
 });
 $("cfYes").addEventListener("click",function(ev){
   ev.preventDefault();
-  /* Candado del dueño: confirmar el cierre de caja pide el PIN. */
-  var run=function(){$("cfDlg").close();closeBoxConfirmed()};
-  if(ownerAuthorized()){run();return}
-  requireOwner(function(ok){if(ok)run()});
+  /* El PIN (cuando toca) ya se pidió al tocar «Cerrar caja de hoy»,
+     antes de abrir este diálogo: dentro de la ventana sin PIN
+     (2:45–3:15 PM) no se pide; fuera, ya quedó confirmado con el PIN. */
+  $("cfDlg").close();closeBoxConfirmed();
 });
 function closeBoxConfirmed(){
   var key=new Date().toISOString().slice(0,10);
@@ -5053,11 +5216,21 @@ function closeBoxConfirmed(){
   var cv=parseFloat(($("cfCounted")||{}).value);
   var contado=(!isNaN(cv)&&cv>=0)?pc(cv):null;
   var dif=(contado==null)?null:(contado-(c.expected||0));
+  /* Al concretarse el cierre (guardado o encolado sin internet) queda
+     su registro local del día: hora de cierre y si fue fuera de
+     horario con PIN (además del conteo, si se capturó). Si el guardado
+     falla, no se marca nada y queda el aviso de siempre para
+     reintentar. La apertura y el cierre también viajan en el resumen
+     guardado del día. */
+  var horaCierre=fmtHora(Date.now());
+  c.hora_cierre=horaCierre;c.cierre_con_pin=!!state._cierreConPin;
+  if(state.cajaApertura){c.apertura_hora=state.cajaApertura.ts?fmtHora(state.cajaApertura.ts):null;c.apertura_con_pin=!!state.cajaApertura.con_pin}
   if(contado!=null){
-    saveCierreLocal({caja_inicial_cents:c.caja_inicial_cents||0,esperado_cents:c.expected||0,contado_cents:contado,diferencia_cents:dif,ts:Date.now()});
     c.contado_cents=contado;c.diferencia_cents=dif;
   }
+  var cierreRec={caja_inicial_cents:c.caja_inicial_cents||0,esperado_cents:c.expected||0,contado_cents:contado,diferencia_cents:dif,ts:Date.now(),hora_cierre:horaCierre,con_pin:!!state._cierreConPin};
   var closureDone=function(isLocal){
+    saveCierreLocal(cierreRec);
     $("closeMsg").innerHTML="<span class='ok'>✅ Caja cerrada"+(isLocal?" <b>sin internet</b>: quedó guardada en esta tablet y se sincroniza sola al volver la conexión":"")+". Efectivo esperado en caja: "+money(c.expected||0)+" · Propinas apartadas: "+money(c.propinas_cents||0)+(contado!=null?" · Contado: "+money(contado)+" · "+diffLabel(dif):" · Sin conteo de efectivo capturado")+"</span>";
     syncCajaCard();
     corteFarewellPending=true; /* la despedida sale al terminar el reporte de insumos, no antes */
@@ -6329,6 +6502,8 @@ $("supAdd").addEventListener("click",function(){
   var btn=this;btn.disabled=true;
   upsertSupply({name:name,unit:unit,costCents:perUnitCents,qty:qty,source:"manual",purchaseUnit:unit,portionGrams:isNaN(portion)?null:portion,stockDeltaGrams:delta,isPurchase:true})
     .then(function(res){
+      /* Historial de precios (paso 11): la compra a mano también deja registro. */
+      recordSupplyPurchase({name:name,qty:qty,unit:unit,totalCents:pc(n.total)});
       if(!isNaN(piece)&&piece>0)setPieceWeight(name,piece);
       $("supNewName").value="";$("supNewQty").value="";$("supNewCost").value="";$("supNewPortion").value="";$("supNewPiece").value="";supPreview();
       $("supMsg").innerHTML="<span class='ok'>✓ "+(res.isNew?"Insumo agregado":"Compra registrada e insumo actualizado")+": "+esc(name)+" — "+money(perUnitCents)+" por "+esc(unit)+(delta!=null?(", y se sumaron "+delta.toLocaleString("es-MX")+" g a la existencia"):"")+". Ya está en la tabla y en el Excel de insumos.</span>";
@@ -6360,6 +6535,281 @@ $("supExcel").addEventListener("click",function(){
   a.download="insumos-los-taquealex-"+new Date().toISOString().slice(0,10)+".csv";
   a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 });
+
+/* ===== HISTORIAL DE PRECIOS DE INSUMOS + MÉTRICAS POR DÍA (SQL paso 11) =====
+   Cada COMPRA confirmada deja un registro en la tabla supply_purchases
+   (fecha, insumo, cantidad comprada, unidad, cantidad en unidad base y
+   total pagado): lo anexan el lector de tickets al confirmar y la
+   compra a mano de Insumos. Editar el costo de un insumo a mano NO es
+   compra y no genera registro. Con ese historial, la vista
+   «📈 Precios y ganancias por día» costea lo vendido de cada día con
+   el precio vigente ESE día (última compra en o antes de ese día).
+   TOLERANCIA (el patrón de la casa): si la tabla aún no existe o la
+   inserción/lectura falla, los registros viven en esta tablet
+   (localStorage lt_pos_supply_purchases) como pendientes, se
+   reintentan subir en cada carga y la vista lee de la nube si
+   responde y si no, de lo local — sin duplicar: un registro
+   pendiente es justo el que la nube todavía no tiene. */
+var SPH_LOCAL_KEY="lt_pos_supply_purchases";
+function sphLocalLoad(){try{var a=JSON.parse(localStorage.getItem(SPH_LOCAL_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function sphLocalSave(a){try{localStorage.setItem(SPH_LOCAL_KEY,JSON.stringify(a))}catch(e){}}
+function sphLocalRemove(cid){sphLocalSave(sphLocalLoad().filter(function(r){return r._cid!==cid}))}
+function sphPlain(r){
+  return{purchase_date:r.purchase_date,supply_key:r.supply_key,supply_name:r.supply_name,purchase_qty:+r.purchase_qty||0,purchase_unit:r.purchase_unit||"pieza",qty_base:+r.qty_base||0,total_cents:Math.round(+r.total_cents||0)};
+}
+function syncSpHistNote(){var n=$("spHistLocalNote");if(n)n.classList.toggle("hidden",!state.spHistLocal)}
+/* Cantidad comprada expresada en la unidad base del insumo:
+   kg → gramos, litro → ml; g, ml, pieza, paquete, caja… ya son base. */
+function purchaseBaseQty(qty,unit){
+  var u=normName(unit||""),q=+qty||0;
+  if(u==="kg"||u.indexOf("kilo")===0)return Math.round(q*1000);
+  if(u==="l"||u==="litro"||u.indexOf("litro")===0)return Math.round(q*1000);
+  return Math.round(q);
+}
+/* Anexa UN registro al historial por una compra confirmada.
+   o = {name, qty, unit, totalCents, date?}. Nunca rechaza: si la nube
+   falla, el registro queda pendiente en esta tablet. */
+function recordSupplyPurchase(o){
+  try{
+    if(!o||!o.name||!(+o.qty>0)||o.totalCents==null||!(+o.totalCents>=0))return Promise.resolve(false);
+    var rec={purchase_date:o.date||dateKeyLocal(),supply_key:normName(o.name),supply_name:o.name,purchase_qty:+o.qty,purchase_unit:o.unit||"pieza",qty_base:purchaseBaseQty(o.qty,o.unit),total_cents:Math.round(+o.totalCents)};
+    if(!(rec.qty_base>0))return Promise.resolve(false);
+    var cid="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    var pend=sphLocalLoad();pend.push(Object.assign({_cid:cid},rec));sphLocalSave(pend);
+    state.spHist=state.spHist.concat([rec]);
+    var done=function(ok){
+      if(ok&&!sphLocalLoad().length)state.spHistLocal=false;
+      if(!ok)state.spHistLocal=true;
+      syncSpHistNote();renderSpMoves();renderSpProdCosts();
+      return true;
+    };
+    if(!session.token||OFFLINE)return Promise.resolve(done(false));
+    return sb("supply_purchases",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(rec)})
+      .then(function(){sphLocalRemove(cid);return done(true)})
+      .catch(function(){return done(false)});
+  }catch(e){return Promise.resolve(false)}
+}
+/* Lee el historial: nube si responde (y sube los pendientes de esta
+   tablet), o lo local si la tabla no existe / no hay conexión. */
+function loadSupplyPurchases(){
+  var pend=sphLocalLoad();
+  var applyLocal=function(){
+    state.spHist=pend.map(sphPlain);
+    state.spHistLocal=true;syncSpHistNote();
+  };
+  if(!session.token){applyLocal();return Promise.resolve()}
+  return sb("supply_purchases?order=purchase_date.asc&select=*").then(function(rows){
+    var server=(rows||[]).map(sphPlain);
+    var chain=Promise.resolve();
+    pend.slice().forEach(function(p){
+      chain=chain.then(function(){
+        return sb("supply_purchases",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(sphPlain(p))})
+          .then(function(){sphLocalRemove(p._cid);server.push(sphPlain(p))})
+          .catch(function(){});
+      });
+    });
+    return chain.then(function(){
+      var left=sphLocalLoad();
+      state.spHist=server.concat(left.map(sphPlain));
+      state.spHistLocal=left.length>0;
+      syncSpHistNote();
+    });
+  }).catch(function(){applyLocal()});
+}
+/* Compras de un insumo (por su clave = nombre normalizado), en orden. */
+function sphFor(key){
+  return state.spHist.filter(function(r){return r.supply_key===key}).slice()
+    .sort(function(a,b){return a.purchase_date<b.purchase_date?-1:(a.purchase_date>b.purchase_date?1:0)});
+}
+/* Insumo «virtual» con el costo vigente en una fecha: el de su última
+   compra en o antes de ese día. Sin compra en o antes → su primer
+   costo conocido (o el costo actual) marcado _est (estimado). null si
+   no hay ningún costo conocido. */
+function supplyCostAt(s,dateStr){
+  if(!s)return null;
+  var key=s.name_norm||normName(s.name);
+  var hist=sphFor(key),rec=null,est=false,i;
+  for(i=0;i<hist.length;i++){if(hist[i].purchase_date<=dateStr)rec=hist[i]}
+  if(!rec&&hist.length){rec=hist[0];est=true}
+  if(rec&&+rec.purchase_qty>0&&+rec.qty_base>0){
+    return{name:s.name,name_norm:key,last_cost_cents:Math.round(rec.total_cents/rec.purchase_qty),purchase_unit:rec.purchase_unit,unit:rec.purchase_unit,_est:est};
+  }
+  if(+s.last_cost_cents>0)return{name:s.name,name_norm:key,last_cost_cents:+s.last_cost_cents,purchase_unit:s.purchase_unit,unit:s.unit,_est:true};
+  return null;
+}
+/* Igual que rowCostCents, pero con el costo vigente en la fecha. */
+function rowCostCentsAt(r,dateStr){
+  var s0=supplyByNorm(r.supply_norm)||findSupply(r.supply_name||"");
+  if(!s0)return null;
+  var s=supplyCostAt(s0,dateStr);
+  if(!s)return null;
+  var qu=rowQtyUnit(r),cents=null;
+  if(qu.unit==="piezas"){
+    var pw=pieceWeightOf(s0),cpg=costPerGram(s);
+    if(pw&&cpg!=null)cents=Math.round(cpg*pw*qu.qty);
+    else{
+      var u=normName(s.purchase_unit||s.unit||"");
+      if(u==="pieza"||u.indexOf("pieza")===0)cents=Math.round(s.last_cost_cents*qu.qty);
+    }
+  }else{
+    var c2=costPerGram(s);
+    if(c2!=null)cents=Math.round(c2*qu.qty);
+  }
+  return cents==null?null:{cents:cents,est:!!s._est};
+}
+/* Igual que recipeCost, pero costeado con los precios de la fecha. */
+function recipeCostAt(rec,dateStr){
+  if(!rec||!rec.items||!rec.items.length)return null;
+  var total=0,partial=false,est=false;
+  rec.items.forEach(function(r){
+    var c=rowCostCentsAt(r,dateStr);
+    if(c==null)partial=true;else{total+=c.cents;if(c.est)est=true}
+  });
+  return{cents:total,partial:partial,estimated:est};
+}
+function fmtDayShort(ds){
+  if(!ds)return "—";
+  var p=String(ds).split("-");
+  if(p.length<3)return String(ds);
+  return (+p[2])+" "+(MONTHS_ES[(+p[1])-1]||"")+" "+p[0];
+}
+function dateKeyOfDate(d){function p(n){return (n<10?"0":"")+n}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+/* Pedidos de un día (rango local). Sin conexión y siendo hoy, se usan
+   los pedidos ya cargados en esta tablet. */
+function fetchDayOrders(dateStr){
+  var p=dateStr.split("-");
+  var start=new Date(+p[0],+p[1]-1,+p[2]).toISOString();
+  var end=new Date(+p[0],+p[1]-1,+p[2]+1).toISOString();
+  var q="orders?created_at=gte."+encodeURIComponent(start)+"&created_at=lt."+encodeURIComponent(end)+"&order=created_at.asc&select=id,folio,channel,status,items,total_cents,paid,payment_method,payment_detail,created_at&limit=2000";
+  return sb(q).then(function(r){return r||[]}).catch(function(err){
+    if(dateStr===dateKeyLocal())return state.orders;
+    throw err;
+  });
+}
+/* Cifras de un día: venta de pedidos entregados y cobrados, costo de
+   lo vendido con los precios de ESE día y ganancia bruta. Los
+   productos sin receta quedan fuera del costo y se reportan. */
+function computeDayMetrics(dateStr,orders){
+  var sold=(orders||[]).filter(function(o){return o.status==="entregado"&&isPaid(o)});
+  var venta=0,costo=0,estimated=false,partial=false,noRec={};
+  sold.forEach(function(o){
+    venta+=(o.total_cents||0);
+    (o.items||[]).forEach(function(it){
+      if(it.free)return; /* extras sueltos fuera de catálogo: no son producto costeable */
+      var rec=state.recipes[normName(it.name)];
+      if(!rec||!rec.items||!rec.items.length){noRec[it.name||"—"]=1;return}
+      var c=recipeCostAt(rec,dateStr);
+      if(!c){noRec[it.name||"—"]=1;return}
+      costo+=c.cents*(+it.qty||1);
+      if(c.estimated)estimated=true;
+      if(c.partial)partial=true;
+    });
+  });
+  var gan=venta-costo;
+  return{venta:venta,costo:costo,ganancia:gan,margen:venta>0?Math.round(gan/venta*1000)/10:null,count:sold.length,noReceta:Object.keys(noRec),estimated:estimated,partial:partial};
+}
+function renderSpMetrics(){
+  var kpi=$("spDayKpis");if(!kpi)return;
+  var dateStr=state.spHistDay||dateKeyLocal();
+  renderSpMoves();renderSpProdCosts();
+  var seq=++state.spRenderSeq;
+  kpi.innerHTML="<p class='small'>Calculando las cifras del día…</p>";
+  var notesEl=$("spDayNotes");if(notesEl)notesEl.innerHTML="";
+  fetchDayOrders(dateStr).then(function(orders){
+    if(seq!==state.spRenderSeq)return;
+    var m=computeDayMetrics(dateStr,orders);
+    kpi.innerHTML="<div class='kpi'>"+
+      "<div>Venta del día<b>"+money(m.venta)+"</b></div>"+
+      "<div>Costo de insumos de lo vendido<b>"+money(m.costo)+"</b></div>"+
+      "<div class='hero-k'>Ganancia bruta<b>"+money(m.ganancia)+"</b></div>"+
+      "<div>Margen<b>"+(m.margen==null?"—":m.margen.toFixed(1)+"%")+"</b></div>"+
+      "</div>"+
+      "<p class='small' style='margin:8px 0 0'>"+m.count+" pedido(s) entregados y cobrados · lo vendido se costeó con los precios vigentes el "+fmtDayShort(dateStr)+".</p>";
+    var notes=[];
+    if(m.noReceta.length)notes.push("⚠️ <b>"+m.noReceta.length+" producto(s) sin receta no están costeados</b> ("+esc(m.noReceta.join(", "))+"): su costo no entra en estas cifras. Captura su receta en 📏 Recetas y gramajes para costearlos.");
+    if(m.estimated)notes.push("ℹ️ Algunos costos son <b>estimados</b>: un insumo no tenía compra registrada en o antes de ese día y se usó su primer costo conocido o el actual.");
+    if(m.partial)notes.push("ℹ️ Algunas recetas tienen renglones <b>sin costo registrado</b>: ese renglón quedó fuera del costo.");
+    if(notesEl)notesEl.innerHTML=notes.length?"<div class='note' style='margin-top:10px'>"+notes.join("<br>")+"</div>":"";
+  }).catch(function(){
+    if(seq!==state.spRenderSeq)return;
+    kpi.innerHTML="<p class='small'>Sin conexión: no se pudieron cargar los pedidos de ese día. Reintenta al recuperar la conexión.</p>";
+  });
+}
+/* Movimiento de precios: costo actual contra la compra anterior, por
+   insumo con historial. Tocar un insumo despliega sus compras. */
+function renderSpMoves(){
+  var el=$("spMoves");if(!el)return;
+  el.innerHTML="";
+  var byKey={};
+  state.spHist.forEach(function(r){(byKey[r.supply_key]=byKey[r.supply_key]||[]).push(r)});
+  var keys=Object.keys(byKey).sort(function(a,b){return String(byKey[a][0].supply_name||a).localeCompare(String(byKey[b][0].supply_name||b),"es")});
+  if(!keys.length){el.innerHTML="<p class='small'>Sin compras registradas todavía en el historial. La próxima compra confirmada (con ticket o a mano) aparecerá aquí.</p>";return}
+  keys.forEach(function(k){
+    var list=sphFor(k);
+    var last=list[list.length-1],prev=list.length>1?list[list.length-2]:null;
+    var unitLast=+last.purchase_qty>0?last.total_cents/last.purchase_qty:null;
+    var varHtml;
+    if(prev){
+      var baseLast=+last.qty_base>0?last.total_cents/last.qty_base:null;
+      var basePrev=+prev.qty_base>0?prev.total_cents/prev.qty_base:null;
+      if(baseLast!=null&&basePrev!=null&&basePrev>0){
+        var rp=Math.round((baseLast-basePrev)/basePrev*1000)/10;
+        if(rp>0)varHtml="<span class='sph-var up'>▲ +"+rp.toFixed(1)+"%</span>";
+        else if(rp<0)varHtml="<span class='sph-var down'>▼ "+rp.toFixed(1)+"%</span>";
+        else varHtml="<span class='sph-var flat'>— sin cambio</span>";
+      }else varHtml="<span class='sph-var flat'>—</span>";
+    }else varHtml="<span class='sph-var flat'>primera compra</span>";
+    var box=document.createElement("div");box.className="sph-move";
+    var head=document.createElement("button");head.type="button";head.className="sph-move-h";
+    head.innerHTML="<span><b>"+esc(last.supply_name)+"</b><br><span class='small'>Actual: <b>"+(unitLast!=null?money(Math.round(unitLast)):"—")+" / "+esc(last.purchase_unit)+"</b>"+(prev&&+prev.purchase_qty>0?" · anterior: "+money(Math.round(prev.total_cents/prev.purchase_qty))+" / "+esc(prev.purchase_unit):"")+"<br>Última compra: "+fmtDayShort(last.purchase_date)+" · "+(+last.purchase_qty)+" "+esc(last.purchase_unit)+"</span></span>"+varHtml;
+    var buys=document.createElement("div");buys.className="sph-buys"+(state.spHistOpenKey===k?"":" hidden");
+    buys.innerHTML=list.slice(-8).reverse().map(function(r){
+      return "<div class='sph-buy'><span>"+fmtDayShort(r.purchase_date)+"</span><span>"+(+r.purchase_qty)+" "+esc(r.purchase_unit)+"</span><span>"+money(r.total_cents)+"</span><span><b>"+(+r.purchase_qty>0?money(Math.round(r.total_cents/r.purchase_qty)):"—")+"</b> / "+esc(r.purchase_unit)+"</span></div>";
+    }).join("");
+    head.addEventListener("click",function(){
+      state.spHistOpenKey=(state.spHistOpenKey===k)?null:k;
+      buys.classList.toggle("hidden",state.spHistOpenKey!==k);
+    });
+    box.appendChild(head);box.appendChild(buys);
+    el.appendChild(box);
+  });
+}
+/* Costo de producción de cada producto con receta, con precios de hoy. */
+function renderSpProdCosts(){
+  var el=$("spProdCosts");if(!el)return;
+  var today=dateKeyLocal(),rows=[];
+  ALL.forEach(function(it){
+    var rec=state.recipes[normName(it.n)];
+    if(!rec||!rec.items||!rec.items.length)return;
+    var c=recipeCostAt(rec,today);
+    if(!c)return;
+    var priceCents=null,desde=false;
+    if(it.p!=null)priceCents=pc(it.p);
+    else if(it.vars&&it.vars.length){priceCents=pc(Math.min.apply(null,it.vars.map(function(v){return +v[1]})));desde=true}
+    rows.push({n:it.n,cost:c,price:priceCents,desde:desde});
+  });
+  if(!rows.length){el.innerHTML="<p class='small'>Todavía no hay productos con receta. Captura recetas en 📏 Recetas y gramajes por producto para ver su costo y margen.</p>";return}
+  el.innerHTML="<table><tr><th>Producto</th><th class='num'>Costo hoy</th><th class='num'>Precio</th><th class='num'>Margen</th></tr>"+
+    rows.map(function(r){
+      var m=(r.price&&r.price>0)?Math.round((r.price-r.cost.cents)/r.price*1000)/10:null;
+      return "<tr><td>"+esc(r.n)+(r.cost.estimated?" <span class='small'>(costo estimado)</span>":"")+(r.cost.partial?" <span class='small'>(costo parcial)</span>":"")+"</td><td class='num'>"+money(r.cost.cents)+"</td><td class='num'>"+(r.price!=null?(r.desde?"desde ":"")+money(r.price):"—")+"</td><td class='num'>"+(m==null?"—":m.toFixed(1)+"%")+"</td></tr>";
+    }).join("")+"</table>"+
+    "<p class='small' style='margin:6px 0 0'>Costo calculado con la receta de cada producto y los precios vigentes hoy.</p>";
+}
+/* Selector de día de las métricas: Hoy / Ayer / elegir fecha. */
+function spSetDay(ds){
+  state.spHistDay=ds;
+  var today=dateKeyLocal(),yd=new Date();yd.setDate(yd.getDate()-1);var yest=dateKeyOfDate(yd);
+  var bt=$("spDayToday"),by=$("spDayYest"),di=$("spDate"),lb=$("spDayLabel");
+  if(bt)bt.classList.toggle("on",ds===today);
+  if(by)by.classList.toggle("on",ds===yest);
+  if(di)di.value=ds;
+  if(lb)lb.textContent=(ds===today?"Hoy":(ds===yest?"Ayer":"Día"))+" — "+fmtDayShort(ds);
+  renderSpMetrics();
+}
+$("spDayToday").addEventListener("click",function(){spSetDay(dateKeyLocal())});
+$("spDayYest").addEventListener("click",function(){var d=new Date();d.setDate(d.getDate()-1);spSetDay(dateKeyOfDate(d))});
+$("spDate").addEventListener("change",function(){if(this.value)spSetDay(this.value)});
 
 /* ===== CONSUMO DEL EQUIPO + RECETAS CON GRAMAJES (SQL paso 9) =====
    Dos piezas para que almacén, ventas y ganancias coincidan:
@@ -7156,7 +7606,11 @@ $("tkSave").addEventListener("click",function(){
           if(u==="kg")delta=Math.round((r.qty||1)*1000);
           else if(u==="g")delta=Math.round(r.qty||1);
           return upsertSupply({name:existing?existing.name:r.desc,unit:u,costCents:unitCost,qty:r.qty,source:"ticket",purchaseUnit:u,stockDeltaGrams:delta,isPurchase:true})
-            .then(function(res){(res.isNew?news:updated).push(r.desc)})
+            .then(function(res){
+              (res.isNew?news:updated).push(r.desc);
+              /* Historial de precios (paso 11): un registro por renglón. */
+              recordSupplyPurchase({name:(res&&res.supply&&res.supply.name)||(existing?existing.name:r.desc),qty:r.qty||1,unit:u,totalCents:pc(r.amount)});
+            })
             .catch(function(){updated.push(r.desc+" (no se pudo sincronizar)")});
         });
       });
@@ -7586,13 +8040,13 @@ function enterApp(){
   syncSecurityUI();applySettings();
   lastActivity=Date.now();locked=false;$("lockScreen").classList.add("hidden");
   requestWakeLock(); /* pantalla encendida desde que se entra al sistema */
-  loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();loadSupplies();loadPrepTimes();loadDeliveryStatus();loadRecipes();loadStaffCons();
+  loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();loadSupplies();loadPrepTimes();loadDeliveryStatus();loadRecipes();loadStaffCons();loadSupplyPurchases();
   startHeartbeat(); /* señal de vida cada 2 min mientras haya internet */
   syncOutbox(); /* si quedó algo en la bandeja de una sesión anterior, se sube ahora */
   clearInterval(window._ltPoll);
   window._ltPoll=setInterval(function(){loadOrders();checkClose();refreshLowStock()},10000);
   clearInterval(window._ltExpPoll);
-  window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability();loadSupplies();loadStaffCons();retryDeliverySync()},60000);
+  window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability();loadSupplies();loadStaffCons();retryDeliverySync();loadSupplyPurchases()},60000);
 }
 if(loadSavedSession()||loadPersistedSession()){
   if(typeof navigator!=="undefined"&&navigator.onLine===false){noteOffline();enterApp()}
