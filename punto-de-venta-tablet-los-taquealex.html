@@ -292,12 +292,18 @@ html.fs-x .kpi b{font-size:26px}
 .sup-trow .sup-name{grid-column:1/-1;font-size:16.5px}
 .sup-trow .sup-acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 @media(min-width:920px){
-  .sup-thead{display:grid;grid-template-columns:1.6fr .75fr .75fr .8fr .8fr .8fr 1fr;gap:6px 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:700;padding:8px 0;border-bottom:2px solid var(--line)}
-  .sup-trow{grid-template-columns:1.6fr .75fr .75fr .8fr .8fr .8fr 1fr auto;align-items:center}
+  .sup-thead{display:grid;grid-template-columns:1.5fr .7fr .7fr .75fr .75fr .75fr .7fr 1fr;gap:6px 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:700;padding:8px 0;border-bottom:2px solid var(--line)}
+  .sup-trow{grid-template-columns:1.5fr .7fr .7fr .75fr .75fr .75fr .7fr 1fr auto;align-items:center}
   .sup-trow .sup-lab{display:none}
   .sup-trow .sup-name{grid-column:auto;font-size:15.5px}
   .sup-trow .sup-acts{grid-column:auto}
 }
+
+.dw-pill{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:12.5px;font-weight:800;padding:1px 9px;margin-left:auto}
+.sup-trow.sup-low{background:#FFFBEB;border:1.5px solid #C98F04;border-radius:12px;padding-left:10px;padding-right:10px}
+.sup-trow.sup-out{background:#FDF1EC;border-color:var(--red)}
+.low-badge{display:inline-block;background:#C98F04;color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:2px}
+.low-badge.out{background:var(--red)}
 
 /* ===== Animaciones reducidas (ajuste del dueño; además del sistema) ===== */
 html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -391,7 +397,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <button type="button" id="dwConfig">⚙️ Configuración</button>
       <button type="button" id="dwCompras">🛒 Compras y gastos</button>
       <button type="button" id="dwTicket">🎫 Leer ticket / nota</button>
-      <button type="button" id="dwSupplies">🌽 Insumos y costos</button>
+      <button type="button" id="dwSupplies">🌽 Insumos y costos <span class="dw-pill hidden" id="dwSupLowPill">0</span></button>
       <button type="button" id="dwInsumos">🧾 Reportar insumos faltantes</button>
       <button type="button" id="dwLock">🔒 Bloquear pantalla</button>
       <button type="button" id="dwLogout">🚪 Cerrar sesión</button>
@@ -671,6 +677,31 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     </div>
 
     <div class="acc">
+      <button class="acc-h" type="button">🌽 Insumos e inventario <span class="acc-ar">▾</span></button>
+      <div class="acc-b">
+        <div class="cfg-row">
+          <span class="lab">Alertas de inventario bajo<small>Cuando las porciones estimadas de un insumo bajan al umbral de su referencia, el sistema avisa <b>antes</b> de que se agote: el insumo se marca en ámbar en 🌽 Insumos y costos, aparece un aviso en esa vista y un contador en la opción del menú lateral, y la voz anuncia «Queda poco [insumo]» una sola vez por cruce (nunca montos). Al reponer por encima del umbral, el aviso se limpia solo. Quedan <b>apagadas por ahora</b>, mientras se cargan y estandarizan todos los insumos; enciéndelas aquí cuando estén listos.</small></span>
+          <button type="button" class="chip" id="cfgLowStock">Apagadas</button>
+        </div>
+        <div class="cfg-row">
+          <span class="lab">Umbral de alerta<small>Porcentaje de la referencia de cada insumo. Ejemplo del dueño: bistec con referencia de 44 porciones y umbral de 30% → la alerta salta cuando quedan <b>13 porciones o menos</b> (o el mínimo absoluto del insumo, si es mayor).</small></span>
+          <select id="cfgLowPct" style="width:auto;min-width:120px">
+            <option value="10">10%</option>
+            <option value="15">15%</option>
+            <option value="20">20%</option>
+            <option value="25">25%</option>
+            <option value="30">30%</option>
+            <option value="35">35%</option>
+            <option value="40">40%</option>
+            <option value="50">50%</option>
+          </select>
+        </div>
+        <p class="small">La <b>referencia en porciones</b> de cada insumo se llena <b>sola</b> con las porciones que rinde su última compra registrada (cuando todavía no tiene referencia) y se puede corregir en 🌽 Insumos y costos → <b>✏️ Editar</b>, donde también se puede fijar un <b>mínimo absoluto</b> en porciones por insumo. La comprobación corre cada vez que cambia la existencia (compra registrada o ajuste manual) y al abrir la vista de Insumos. Mientras las alertas estén <b>apagadas</b>, no se muestra ninguna marca ni aviso de este tipo en ningún lado.</p>
+        <p class="small">Para guardar la referencia también en la base (y no solo en esta tablet), corre el <b>SQL paso 7 ampliado</b> en Supabase: <code>alter table public.supplies add column if not exists ref_portions integer, add column if not exists min_portions integer;</code> Sin ese paso, la referencia se guarda en esta tablet y todo funciona igual.</p>
+      </div>
+    </div>
+
+    <div class="acc">
       <button class="acc-h" type="button">🔒 Seguridad <span class="acc-ar">▾</span></button>
       <div class="acc-b">
         <p class="small" id="pinStatus"></p>
@@ -776,8 +807,9 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <!-- ===== INSUMOS Y COSTOS (el Excel vivo del dueño) ===== -->
   <section id="t-insumos" class="hidden">
     <h3 style="margin-top:4px">🌽 Insumos y costos</h3>
-    <p class="small">La tabla de <b>todos los insumos</b> del negocio, tipo Loyverse/Excel, con <b>gramaje preciso</b> para estandarizar: cada insumo trae su <b>unidad de compra</b>, <b>último costo</b>, <b>gramaje por porción</b>, <b>existencia en gramos</b> y las <b>porciones estimadas</b> que rinde (existencia ÷ gramaje). Cada compra registrada (a mano o con 🎫 Leer ticket) <b>actualiza el costo y SUMA existencia</b> convirtiendo la cantidad a gramos cuando la unidad es kg o g, y si el insumo no existía, <b>se agrega solo</b>. La existencia también se corrige a mano con <b>± Existencia</b> (pide el PIN del dueño). El botón de abajo descarga el <b>Excel de insumos</b> (CSV que abre Excel) con todo, gramaje incluido. 🔒 Borrar un insumo pide el <b>PIN del dueño</b>.</p>
+    <p class="small">La tabla de <b>todos los insumos</b> del negocio, tipo Loyverse/Excel, con <b>gramaje preciso</b> para estandarizar: cada insumo trae su <b>unidad de compra</b>, <b>último costo</b>, <b>gramaje por porción</b>, <b>existencia en gramos</b> y las <b>porciones estimadas</b> que rinde (existencia ÷ gramaje). Cada compra registrada (a mano o con 🎫 Leer ticket) <b>actualiza el costo y SUMA existencia</b> convirtiendo la cantidad a gramos cuando la unidad es kg o g, y si el insumo no existía, <b>se agrega solo</b>. La existencia también se corrige a mano con <b>± Existencia</b> (pide el PIN del dueño). El botón de abajo descarga el <b>Excel de insumos</b> (CSV que abre Excel) con todo, gramaje incluido. 🔒 Borrar un insumo pide el <b>PIN del dueño</b>. Si las <b>alertas de inventario bajo</b> están encendidas (⚙️ Configuración → 🌽 Insumos e inventario), aquí se marcan en ámbar los insumos que bajen del umbral de su referencia en porciones — la referencia y el mínimo de cada uno se ajustan en su botón <b>✏️ Editar</b>.</p>
     <div class="note red hidden" id="suppliesSqlNote2">⚠️ <b>Falta activar el registro de insumos en la base:</b> corre el <b>SQL paso 6</b> en Supabase (tabla <b>supplies</b>). Mientras tanto la lista se guarda <b>solo en esta tablet</b> y todo lo demás — editar, agregar y descargar el Excel — sigue funcionando.</div>
+    <div class="note hidden" id="supLowBanner" role="alert"></div>
     <div class="exp-row">
       <input id="supSearch" placeholder="🔎 Buscar insumo…" readonly data-guard>
       <button class="add" id="supExcel" type="button" style="background:var(--gold2)">⬇ Descargar Excel de insumos</button>
@@ -1061,7 +1093,7 @@ var CH_LABEL={menu:"Menú digital",mostrador:"Mostrador",whatsapp:"WhatsApp",mes
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,propinasCents:0,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false};
+var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,propinasCents:0,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{}};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== AJUSTES DEL SISTEMA (⚙️ Configuración) =====
@@ -1074,7 +1106,7 @@ var session={token:null,refresh:null,email:null,exp:0};
 var SETTINGS_DEFAULTS={bizName:"Los Taquealex",openTime:"07:00",closeTime:"15:00",warnMin:30,
   fontSize:"normal",welcome:true,reduceAnim:false,
   voice:true,voiceRate:0.9,sound:true,notif:true,visualAlert:true,
-  queueMin:3,soonMin:5,lockMin:15,
+  queueMin:3,soonMin:5,lockMin:15,lowStockAlert:false,lowStockPct:30,
   prepTimes:{chilaquiles:10,paquetes:15,familiares:20,tortas:8,tacos:6,bebidas:3,desayunos:10,apps:10}};
 var settings=(function(){
   var s={};
@@ -1099,6 +1131,9 @@ var settings=(function(){
     }catch(e){}
     return base;
   })();
+  s.lowStockAlert=!!s.lowStockAlert;
+  s.lowStockPct=parseInt(s.lowStockPct,10);
+  if(!(s.lowStockPct>=5&&s.lowStockPct<=90))s.lowStockPct=30;
   return s;
 })();
 function saveSettings(){try{localStorage.setItem("lt_pos_settings",JSON.stringify(settings))}catch(e){}}
@@ -1120,6 +1155,8 @@ function syncConfigUI(){
   v("cfgWarn",String(settings.warnMin));v("cfgFont",settings.fontSize);
   v("cfgRate",String(settings.voiceRate));v("cfgQueue",String(settings.queueMin));
   v("cfgSoon",String(settings.soonMin));v("cfgLock",String(settings.lockMin));
+  v("cfgLowPct",String(settings.lowStockPct||30));
+  syncCfgToggle("cfgLowStock",settings.lowStockAlert,"Encendidas","Apagadas");
   syncCfgToggle("cfgWelcome",settings.welcome,"Mostrar","Oculta");
   syncCfgToggle("cfgAnim",settings.reduceAnim,"Reducidas","Normales");
   syncCfgToggle("cfgVoice",voiceOn,"Encendida","Apagada");
@@ -1236,6 +1273,8 @@ $("askYes").addEventListener("click",function(){var cb=askCb;askCb=null;$("askDl
   on("cfgSound","click",function(){setSound(!state.sound)});
   on("cfgNotif","click",function(){setNotif(!state.notif)});
   on("cfgVisual","click",function(){settings.visualAlert=!settings.visualAlert;saveSettings();syncCfgToggle("cfgVisual",settings.visualAlert,"Encendido","Apagado")});
+  on("cfgLowStock","click",function(){settings.lowStockAlert=!settings.lowStockAlert;saveSettings();syncCfgToggle("cfgLowStock",settings.lowStockAlert,"Encendidas","Apagadas");renderSupplies()});
+  on("cfgLowPct","change",function(){var n=parseInt(this.value,10);settings.lowStockPct=(n>=5&&n<=90)?n:30;saveSettings();renderSupplies()});
   on("cfgReset","click",function(){
     askConfirm("Restablecer ajustes","Toda la configuración (negocio y jornada, apariencia, notificaciones y voz, pedidos y tiempos, bloqueo) volverá a sus <b>valores de fábrica</b>.<br><br>NO se borra el PIN del dueño, ni el número de Ivan, ni pedidos, gastos, propinas o cortes.","Restablecer",function(){
       settings=JSON.parse(JSON.stringify(SETTINGS_DEFAULTS));
@@ -3125,11 +3164,13 @@ function loadSupplies(){
   if(!session.token)return Promise.resolve();
   return sb("supplies?order=name.asc&select=*").then(function(r){
     state.supplies=r||[];
+    mergeLocalRefs();
     if(state.suppliesMissing){state.suppliesMissing=false;syncSuppliesNote()}
     saveSuppliesLocal();
     renderSupplies();
   }).catch(function(){
     if(!state.supplies.length)loadSuppliesLocal();
+    mergeLocalRefs();
     state.suppliesMissing=true;syncSuppliesNote();renderSupplies();
   });
 }
@@ -3147,22 +3188,108 @@ function supPortions(s){
   if(s&&s.portion_grams>0&&s.stock_grams!=null)return Math.floor(s.stock_grams/s.portion_grams);
   return null;
 }
+/* ===== ALERTA DE INVENTARIO BAJO (al 30% de la referencia) =====
+   Mecanismo completo pero APAGADO por defecto (settings.lowStockAlert):
+   el dueño lo encenderá en ⚙️ Configuración → 🌽 Insumos e inventario
+   cuando todos los insumos estén cargados y estandarizados. Mientras
+   esté apagado, refreshLowStock() no muestra marca, aviso, contador
+   ni voz en ningún lado. Cada insumo tiene una REFERENCIA en porciones
+   (ref_portions) y un MÍNIMO absoluto opcional (min_portions): hay
+   alerta cuando las porciones estimadas actuales son <= al umbral
+   (settings.lowStockPct % de la referencia, o el mínimo si es mayor).
+   La referencia se llena sola con las porciones de la última compra
+   registrada cuando el insumo no tiene una (ver refFieldsFor).
+   TOLERANCIA: si la base aún no tiene las columnas ref_portions /
+   min_portions (SQL paso 7 ampliado), la referencia vive en el
+   localStorage de esta tablet (lt_pos_sup_refs, por nombre normalizado)
+   y todo funciona igual. */
+var LOWREF_KEY="lt_pos_sup_refs";
+function loadLowRefs(){try{var j=JSON.parse(localStorage.getItem(LOWREF_KEY)||"{}");return j&&typeof j==="object"?j:{}}catch(e){return{}}}
+function saveLowRefFor(s){
+  if(!s)return;
+  var k=s.name_norm||normName(s.name);if(!k)return;
+  var m=loadLowRefs();
+  if(s.ref_portions!=null||s.min_portions!=null){
+    m[k]={ref:s.ref_portions!=null?s.ref_portions:null,min:s.min_portions!=null?s.min_portions:null};
+  }else{delete m[k]}
+  try{localStorage.setItem(LOWREF_KEY,JSON.stringify(m))}catch(e){}
+}
+function mergeLocalRefs(){
+  var m=loadLowRefs();
+  state.supplies.forEach(function(s){
+    var k=s.name_norm||normName(s.name),r=m[k];
+    if(!r)return;
+    if(s.ref_portions==null&&r.ref!=null)s.ref_portions=r.ref;
+    if(s.min_portions==null&&r.min!=null)s.min_portions=r.min;
+  });
+}
+function lowStockLimit(s){
+  var ref=(s&&s.ref_portions!=null)?+s.ref_portions:0;
+  if(!ref||ref<=0)return null;
+  var lim=Math.floor(ref*((+settings.lowStockPct||30)/100));
+  var mn=(s.min_portions!=null)?+s.min_portions:0;
+  if(mn>lim)lim=mn;
+  return lim;
+}
+function lowStockInfo(s){
+  if(!settings.lowStockAlert)return null;
+  var porc=supPortions(s);if(porc==null)return null;
+  var lim=lowStockLimit(s);if(lim==null)return null;
+  if(porc>lim)return null;
+  return{portions:porc,ref:+s.ref_portions,limit:lim,pct:Math.round(porc/(+s.ref_portions)*100)};
+}
+/* Comprobación central: corre al cargar la vista de Insumos (vía
+   renderSupplies) y cada vez que cambia la existencia (compra o
+   ajuste, que siempre terminan en renderSupplies). Actualiza el aviso
+   de la vista y el contador del menú lateral, y anuncia por voz
+   «Queda poco [insumo]» UNA sola vez por cruce: al reponer por encima
+   del umbral, la marca de anunciado se limpia y el aviso desaparece. */
+function refreshLowStock(){
+  var banner=$("supLowBanner"),pill=$("dwSupLowPill");
+  if(!settings.lowStockAlert){
+    if(banner)banner.classList.add("hidden");
+    if(pill)pill.classList.add("hidden");
+    state.lowAnnounced={};
+    return[];
+  }
+  var lows=[];
+  state.supplies.forEach(function(s){
+    var info=lowStockInfo(s);
+    if(info)lows.push({s:s,info:info});
+  });
+  var seen={};
+  lows.forEach(function(x){
+    var k=x.s.name_norm||normName(x.s.name);seen[k]=1;
+    if(!state.lowAnnounced[k]){state.lowAnnounced[k]=1;say("Queda poco "+x.s.name+".")}
+  });
+  Object.keys(state.lowAnnounced).forEach(function(k){if(!seen[k])delete state.lowAnnounced[k]});
+  if(pill){pill.textContent=lows.length;pill.classList.toggle("hidden",!lows.length)}
+  if(banner){
+    if(lows.length){
+      banner.innerHTML="⚠️ <b>Inventario bajo — al "+(+settings.lowStockPct||30)+"% o menos de la referencia:</b> "+lows.map(function(x){return "<b>"+esc(x.s.name)+"</b> — quedan <b>"+x.info.portions+"</b> de "+x.info.ref+" porciones ("+x.info.pct+"%)"}).join(" · ")+". Conviene reponer antes de que se agote; la referencia y el mínimo de cada insumo se ajustan en su botón ✏️ Editar.";
+      banner.classList.remove("hidden");
+    }else{banner.classList.add("hidden")}
+  }
+  return lows;
+}
 function renderSupplies(){
   var el=$("supList");if(!el)return;
   var q=normName(($("supSearch")||{}).value||"");
   var list=state.supplies.filter(function(s){return !q||normName(s.name).indexOf(q)>=0});
   var cnt=$("supCount");if(cnt)cnt.textContent="— "+state.supplies.length+" registrado"+(state.supplies.length===1?"":"s");
-  if(!list.length){el.innerHTML="<p class='small'>"+(state.supplies.length?"Ningún insumo coincide con la búsqueda.":"Todavía no hay insumos registrados. Agrega el primero a mano o registra una compra con 🎫 Leer ticket / nota.")+"</p>";return}
+  if(!list.length){el.innerHTML="<p class='small'>"+(state.supplies.length?"Ningún insumo coincide con la búsqueda.":"Todavía no hay insumos registrados. Agrega el primero a mano o registra una compra con 🎫 Leer ticket / nota.")+"</p>";refreshLowStock();return}
   el.innerHTML="";
   var head=document.createElement("div");head.className="sup-thead";
-  head.innerHTML="<span>Insumo</span><span>Unidad de compra</span><span>Último costo</span><span>Gramaje por porción</span><span>Existencia</span><span>Porciones estimadas</span><span>Última actualización</span><span></span>";
+  head.innerHTML="<span>Insumo</span><span>Unidad de compra</span><span>Último costo</span><span>Gramaje por porción</span><span>Existencia</span><span>Porciones estimadas</span><span>Referencia</span><span>Última actualización</span><span></span>";
   el.appendChild(head);
   list.forEach(function(s){
     var porc=supPortions(s);
+    var lowInfo=lowStockInfo(s);
     var row=document.createElement("div");row.className="sup-trow";
+    if(lowInfo){row.classList.add("sup-low");if(lowInfo.portions===0)row.classList.add("sup-out")}
     function cell(lab,val){return "<div><span class='sup-lab'>"+lab+"</span>"+val+"</div>"}
     var nameCell=document.createElement("div");nameCell.className="sup-name";
-    nameCell.innerHTML="<b>"+esc(s.name)+"</b><div class='meta' style='font-size:12.5px;color:var(--mut)'>Origen: "+esc(SUP_SRC[s.source]||s.source||"—")+" · Última compra: "+(s.last_qty!=null?esc(s.last_qty):"—")+"</div>";
+    nameCell.innerHTML="<b>"+esc(s.name)+"</b>"+(lowInfo?("<span class='low-badge"+(lowInfo.portions===0?" out":"")+"'>"+(lowInfo.portions===0?"⚠️ Agotado":"⚠️ Queda poco")+"</span>"):"")+"<div class='meta' style='font-size:12.5px;color:var(--mut)'>Origen: "+esc(SUP_SRC[s.source]||s.source||"—")+" · Última compra: "+(s.last_qty!=null?esc(s.last_qty):"—")+"</div>";
     row.appendChild(nameCell);
     var tmp=document.createElement("div");tmp.style.display="contents";
     tmp.innerHTML=
@@ -3170,7 +3297,8 @@ function renderSupplies(){
       cell("Último costo",money(s.last_cost_cents||0))+
       cell("Gramaje por porción",s.portion_grams>0?("<b>"+esc(s.portion_grams)+" g</b>"):"—")+
       cell("Existencia",s.stock_grams!=null?("<b>"+fmtGrams(s.stock_grams)+"</b>"):"—")+
-      cell("Porciones estimadas",porc!=null?("<b>"+porc+"</b>"):"—")+
+      cell("Porciones estimadas",porc!=null?("<b>"+porc+"</b>"+(lowInfo?("<div style='color:var(--red);font-weight:800'>"+lowInfo.pct+"% de la referencia</div>"):"")):"—")+
+      cell("Referencia",s.ref_portions!=null?("<b>"+esc(s.ref_portions)+"</b> porc."+(s.min_portions!=null?("<div class='meta' style='font-size:12.5px;color:var(--mut)'>mín. "+esc(s.min_portions)+"</div>"):"")):"—")+
       cell("Última actualización",fmtSupDate(s.updated_at));
     row.appendChild(tmp);
     var acts=document.createElement("div");acts.className="sup-acts";
@@ -3196,6 +3324,7 @@ function renderSupplies(){
     acts.appendChild(eb);acts.appendChild(ab);acts.appendChild(db);
     row.appendChild(acts);el.appendChild(row);
   });
+  refreshLowStock();
 }
 /* Ajuste manual de existencia (+/− gramos) para correcciones de
    almacén. Pide el PIN del dueño, como las demás acciones sensibles. */
@@ -3235,15 +3364,20 @@ function openSupplyEdit(s,anchor){
     "<div><label>Último costo ($ por unidad de compra)</label><input data-guard readonly type='number' min='0' step='0.5' inputmode='decimal' value='"+((s.last_cost_cents||0)/100)+"'></div>"+
     "<div><label>Cantidad última compra</label><input data-guard readonly type='number' min='0' step='0.5' inputmode='decimal' value='"+(s.last_qty!=null?s.last_qty:"")+"'></div>"+
     "<div><label>Gramaje por porción (g)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.portion_grams!=null?s.portion_grams:"")+"' placeholder='Ej. 90'></div>"+
-    "<div><label>Existencia (g)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.stock_grams!=null?s.stock_grams:"")+"' placeholder='En gramos'></div>";
+    "<div><label>Existencia (g)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.stock_grams!=null?s.stock_grams:"")+"' placeholder='En gramos'></div>"+
+    "<div><label>Referencia en porciones (alerta de inventario)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.ref_portions!=null?s.ref_portions:"")+"' placeholder='Ej. 44 — vacío: se llena sola con la última compra'></div>"+
+    "<div><label>Mínimo absoluto en porciones (opcional)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.min_portions!=null?s.min_portions:"")+"' placeholder='Ej. 10'></div>";
   var save=document.createElement("button");save.type="button";save.className="add";save.style.cssText="margin-top:8px";save.textContent="Guardar cambios";
   save.addEventListener("click",function(){
     var ins=box.querySelectorAll("input");
     var name=ins[0].value.trim(),unit=ins[1].value.trim()||"pieza",cost=parseFloat(ins[2].value),qty=parseFloat(ins[3].value);
     var portion=parseFloat(ins[4].value),stock=parseFloat(ins[5].value);
+    var refV=ins[6].value.trim(),minV=ins[7].value.trim();
+    var refP=refV===""?null:parseInt(refV,10),minP=minV===""?null:parseInt(minV,10);
     if(!name){alert2("Falta el nombre","Escribe el nombre del insumo.");return}
     if(isNaN(cost)||cost<0){alert2("Costo inválido","Escribe el último costo por unidad (0 o más).");return}
-    upsertSupply({name:name,unit:unit,costCents:pc(cost),qty:isNaN(qty)?null:qty,source:"manual",purchaseUnit:unit,portionGrams:isNaN(portion)?null:portion,stockGrams:isNaN(stock)?undefined:stock})
+    if((refP!=null&&(isNaN(refP)||refP<0))||(minP!=null&&(isNaN(minP)||minP<0))){alert2("Referencia inválida","La referencia y el mínimo deben ser 0 o más, o dejarse vacíos.");return}
+    upsertSupply({name:name,unit:unit,costCents:pc(cost),qty:isNaN(qty)?null:qty,source:"manual",purchaseUnit:unit,portionGrams:isNaN(portion)?null:portion,stockGrams:isNaN(stock)?undefined:stock,refPortions:refP,minPortions:minP})
       .then(function(){$("supMsg").innerHTML="<span class='ok'>✓ Insumo actualizado: "+esc(name)+".</span>";renderSupplies()})
       .catch(function(){alert2("⚠️ Sin conexión","No se pudo guardar el insumo en la base. Reintenta.")});
   });
@@ -3266,6 +3400,25 @@ function gramFieldsFor(existing,data){
   return gf;
 }
 function applyGramLocal(obj,gf){Object.keys(gf).forEach(function(k){obj[k]=gf[k]});return obj}
+/* Campos de referencia/mínimo para la alerta de inventario bajo.
+   data.refPortions / data.minPortions explícitos (desde ✏️ Editar)
+   mandan — null limpia el valor. Sin dato explícito se conserva lo
+   que ya había; y si el insumo NO tiene referencia y entra una COMPRA
+   (data.isPurchase, con existencia resultante en gf), la referencia
+   se llena sola con las porciones que rinde esa compra. */
+function refFieldsFor(existing,data,gf){
+  var rf={};
+  if(data.refPortions!==undefined)rf.ref_portions=(data.refPortions==null||data.refPortions==="")?null:Math.max(0,Math.round(+data.refPortions||0));
+  else if(existing&&existing.ref_portions!=null)rf.ref_portions=existing.ref_portions;
+  else if(data.isPurchase&&gf){
+    var pg=gf.portion_grams!=null?gf.portion_grams:(existing?existing.portion_grams:null);
+    var sg=gf.stock_grams;
+    if(pg>0&&sg!=null&&sg>0)rf.ref_portions=Math.floor(sg/pg);
+  }
+  if(data.minPortions!==undefined)rf.min_portions=(data.minPortions==null||data.minPortions==="")?null:Math.max(0,Math.round(+data.minPortions||0));
+  else if(existing&&existing.min_portions!=null)rf.min_portions=existing.min_portions;
+  return rf;
+}
 /* Alta o actualización por nombre normalizado. Devuelve {supply, isNew}.
    TOLERANCIA paso 7: si la base aún no tiene las columnas de gramaje, el
    guardado se reintenta sin ellas y los valores quedan en esta tablet. */
@@ -3273,40 +3426,42 @@ function upsertSupply(data){
   var existing=findSupply(data.name);
   var now=new Date().toISOString();
   var gf=gramFieldsFor(existing,data);
+  var allF=Object.assign({},gf,refFieldsFor(existing,data,gf));
   if(state.suppliesMissing){
     if(existing){
       existing.name=data.name;existing.unit=data.unit||existing.unit||"pieza";
       existing.last_cost_cents=data.costCents;existing.last_qty=data.qty;
       existing.source=data.source==="ticket"?"ticket_local":data.source;existing.updated_at=now;
-      applyGramLocal(existing,gf);
+      applyGramLocal(existing,allF);saveLowRefFor(existing);
       saveSuppliesLocal();
       return Promise.resolve({supply:existing,isNew:false});
     }
-    var loc=applyGramLocal({id:null,name:data.name,name_norm:normName(data.name),unit:data.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source==="ticket"?"ticket_local":data.source,updated_at:now,created_at:now},gf);
+    var loc=applyGramLocal({id:null,name:data.name,name_norm:normName(data.name),unit:data.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source==="ticket"?"ticket_local":data.source,updated_at:now,created_at:now},allF);
+    saveLowRefFor(loc);
     state.supplies.push(loc);saveSuppliesLocal();
     return Promise.resolve({supply:loc,isNew:true});
   }
   if(existing&&existing.id){
     var basePatch={name:data.name,name_norm:normName(data.name),unit:data.unit||existing.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source,updated_at:now};
-    var patch=Object.assign({},basePatch,gf);
+    var patch=Object.assign({},basePatch,allF);
     var doPatch=function(body){
       return sb("supplies?id=eq."+existing.id,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)});
     };
     return doPatch(patch).catch(function(){return doPatch(basePatch)}).then(function(r){
       var u=(r&&r[0])||Object.assign({},existing,patch);
-      if(!(r&&r[0]))applyGramLocal(u,gf);
+      applyGramLocal(u,allF);saveLowRefFor(u);
       var ix=state.supplies.indexOf(existing);if(ix>=0)state.supplies[ix]=u;
       saveSuppliesLocal();
       return{supply:u,isNew:false};
     });
   }
-  var body=Object.assign({name:data.name,name_norm:normName(data.name),unit:data.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source},gf);
+  var body=Object.assign({name:data.name,name_norm:normName(data.name),unit:data.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source},allF);
   var baseBody={name:body.name,name_norm:body.name_norm,unit:body.unit,last_cost_cents:body.last_cost_cents,last_qty:body.last_qty,source:body.source};
   return sb("supplies",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)})
     .catch(function(){return sb("supplies",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(baseBody)})})
     .then(function(r){
       var u=r&&r[0];
-      if(u){applyGramLocal(u,gf);state.supplies.push(u)}
+      if(u){applyGramLocal(u,allF);saveLowRefFor(u);state.supplies.push(u)}
       saveSuppliesLocal();
       return{supply:u,isNew:true};
     })
@@ -3316,14 +3471,15 @@ function upsertSupply(data){
         var ex2=findSupply(data.name);
         if(ex2&&ex2.id){
           var gf2=gramFieldsFor(ex2,data);
-          var patch2=Object.assign({unit:data.unit||ex2.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source,updated_at:new Date().toISOString()},gf2);
+          var allF2=Object.assign({},gf2,refFieldsFor(ex2,data,gf2));
+          var patch2=Object.assign({unit:data.unit||ex2.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source,updated_at:new Date().toISOString()},allF2);
           return sb("supplies?id=eq."+ex2.id,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(patch2)})
             .catch(function(){
               var bp={unit:patch2.unit,last_cost_cents:patch2.last_cost_cents,last_qty:patch2.last_qty,source:patch2.source,updated_at:patch2.updated_at};
               return sb("supplies?id=eq."+ex2.id,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(bp)})
-                .then(function(r3){return (r3&&r3[0])?r3:[applyGramLocal(Object.assign({},ex2,patch2),gf2)]});
+                .then(function(r3){return (r3&&r3[0])?r3:[applyGramLocal(Object.assign({},ex2,patch2),allF2)]});
             })
-            .then(function(r2){var u2=(r2&&r2[0])||Object.assign({},ex2,patch2);var ix2=state.supplies.indexOf(ex2);if(ix2>=0)state.supplies[ix2]=u2;saveSuppliesLocal();return{supply:u2,isNew:false}});
+            .then(function(r2){var u2=(r2&&r2[0])||Object.assign({},ex2,patch2);applyGramLocal(u2,allF2);saveLowRefFor(u2);var ix2=state.supplies.indexOf(ex2);if(ix2>=0)state.supplies[ix2]=u2;saveSuppliesLocal();return{supply:u2,isNew:false}});
         }
         throw err;
       });
@@ -3344,7 +3500,7 @@ $("supAdd").addEventListener("click",function(){
     else if(uNorm==="g"||uNorm.indexOf("gramo")===0||uNorm==="gr")delta=Math.round(qty);
   }
   var btn=this;btn.disabled=true;
-  upsertSupply({name:name,unit:unit,costCents:pc(cost),qty:isNaN(qty)?null:qty,source:"manual",purchaseUnit:unit,portionGrams:isNaN(portion)?null:portion,stockDeltaGrams:delta})
+  upsertSupply({name:name,unit:unit,costCents:pc(cost),qty:isNaN(qty)?null:qty,source:"manual",purchaseUnit:unit,portionGrams:isNaN(portion)?null:portion,stockDeltaGrams:delta,isPurchase:true})
     .then(function(res){
       $("supNewName").value="";$("supNewUnit").value="";$("supNewCost").value="";$("supNewQty").value="";$("supNewPortion").value="";
       $("supMsg").innerHTML="<span class='ok'>✓ "+(res.isNew?"Insumo agregado":"Compra registrada e insumo actualizado")+": "+esc(name)+" — "+money(pc(cost))+" por "+esc(unit)+(delta!=null?(", y se sumaron "+delta.toLocaleString("es-MX")+" g a la existencia"):"")+". Ya está en la tabla y en el Excel de insumos.</span>";
@@ -3365,10 +3521,10 @@ function yieldCalc(){
 $("yieldKg").addEventListener("input",yieldCalc);
 $("yieldGrams").addEventListener("input",yieldCalc);
 $("supExcel").addEventListener("click",function(){
-  var rows=[["Insumo","Unidad de compra","Último costo","Cantidad última compra","Gramaje por porción (g)","Existencia (g)","Porciones estimadas","Última actualización","Origen"]];
+  var rows=[["Insumo","Unidad de compra","Último costo","Cantidad última compra","Gramaje por porción (g)","Existencia (g)","Porciones estimadas","Referencia (porciones)","Mínimo absoluto (porciones)","Última actualización","Origen"]];
   state.supplies.slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name),"es")}).forEach(function(s){
     var porc=supPortions(s);
-    rows.push([s.name,s.purchase_unit||s.unit||"pieza",((s.last_cost_cents||0)/100).toFixed(2),s.last_qty!=null?s.last_qty:"",s.portion_grams!=null?s.portion_grams:"",s.stock_grams!=null?Math.round(s.stock_grams):"",porc!=null?porc:"",fmtSupDate(s.updated_at),SUP_SRC[s.source]||s.source||""]);
+    rows.push([s.name,s.purchase_unit||s.unit||"pieza",((s.last_cost_cents||0)/100).toFixed(2),s.last_qty!=null?s.last_qty:"",s.portion_grams!=null?s.portion_grams:"",s.stock_grams!=null?Math.round(s.stock_grams):"",porc!=null?porc:"",s.ref_portions!=null?s.ref_portions:"",s.min_portions!=null?s.min_portions:"",fmtSupDate(s.updated_at),SUP_SRC[s.source]||s.source||""]);
   });
   var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
   var a=document.createElement("a");
@@ -3660,7 +3816,7 @@ $("tkSave").addEventListener("click",function(){
           var delta=null;
           if(u==="kg")delta=Math.round((r.qty||1)*1000);
           else if(u==="g")delta=Math.round(r.qty||1);
-          return upsertSupply({name:existing?existing.name:r.desc,unit:u,costCents:unitCost,qty:r.qty,source:"ticket",purchaseUnit:u,stockDeltaGrams:delta})
+          return upsertSupply({name:existing?existing.name:r.desc,unit:u,costCents:unitCost,qty:r.qty,source:"ticket",purchaseUnit:u,stockDeltaGrams:delta,isPurchase:true})
             .then(function(res){(res.isNew?news:updated).push(r.desc)})
             .catch(function(){updated.push(r.desc+" (no se pudo sincronizar)")});
         });
