@@ -231,26 +231,40 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
               <option value="uber">Uber Eats</option>
               <option value="rappi">Rappi</option>
             </select></div>
-          <div><label for="vAppPay">Si es app: ¿cómo pagó el cliente?</label>
+          <div id="ctrlAppPay"><label for="vAppPay">Si es app: ¿cómo pagó el cliente?</label>
             <select id="vAppPay">
               <option value="">— No es app —</option>
               <option value="efectivo">Efectivo (el corte aparta el 33%)</option>
               <option value="tarjeta">Tarjeta (la app ya descontó)</option>
             </select></div>
-          <div><label for="vPay">Forma de cobro</label>
+          <div id="ctrlPay"><label for="vPay">Forma de cobro</label>
             <select id="vPay">
               <option value="efectivo">Efectivo</option>
               <option value="transferencia">Transferencia</option>
               <option value="tarjeta">Tarjeta</option>
             </select></div>
-          <div><label for="vName">Nombre / mesa (opcional)</label>
+          <div id="ctrlName"><label for="vName">Nombre / mesa (opcional)</label>
             <input id="vName" placeholder="Ej. Mesa 3, Juan…"></div>
         </div>
         <div class="note hidden" id="vBusy"></div>
+        <div id="appForm" class="hidden" style="border:1.5px solid var(--gold);border-radius:var(--radius);padding:18px;margin-top:10px;max-width:560px">
+          <h3 id="appFormTitle" style="margin:0 0 4px;font-size:21px">Pedido de app</h3>
+          <p class="small" style="margin:0 0 6px">Sin productos: solo captura el total que cobró la app (sus precios ya van elevados). En el corte, el sistema aparta solo el 33% cuando el cobro fue en efectivo.</p>
+          <label for="appAmount">Cantidad cobrada por la app ($)</label>
+          <input id="appAmount" type="number" min="1" step="0.5" inputmode="decimal" placeholder="Ej. 185" style="font-size:22px;font-weight:800">
+          <label for="appCobro">¿Cómo se cobró?</label>
+          <select id="appCobro">
+            <option value="efectivo">Efectivo (el corte aparta el 33%)</option>
+            <option value="tarjeta">Tarjeta (la app ya descontó el 33%)</option>
+          </select>
+          <label for="appNote">Folio o nota del pedido (opcional)</label>
+          <input id="appNote" placeholder="Ej. Pedido #A1234, sin cebolla…">
+          <button class="adv green" id="appSend" type="button" style="margin-top:16px">Registrar pedido y enviar a cocina</button>
+        </div>
         <div class="cats" id="vCats"></div>
         <div class="grid" id="vGrid"></div>
       </div>
-      <aside class="comanda-panel">
+      <aside class="comanda-panel" id="comandaPanel">
         <h3>Comanda en curso</h3>
         <div id="vCart"><p class="small">Sin productos todavía. Toca “+ Agregar” en el catálogo.</p></div>
         <div class="ctotal" id="vTotal"></div>
@@ -781,6 +795,58 @@ $("vSend").addEventListener("click",function(){
     })
     .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar la venta. Anótala y reintenta en unos segundos; no la cobres dos veces.")})
     .then(function(){btn.disabled=false;btn.textContent="Cobrar y mandar a cocina"});
+});
+
+/* ===== PEDIDOS DE APPS (DiDi / Uber Eats / Rappi): solo monto, sin productos =====
+   Los precios en las apps ya van elevados para que, descontando el 33%,
+   el negocio gane lo de su menú. Por eso aquí NO se cargan productos:
+   se captura el total cobrado por la app y el Corte aparta el 33% solo
+   cuando el cobro fue en efectivo (vía payment_detail). */
+function isAppChannel(ch){return ch==="didi"||ch==="uber"||ch==="rappi"}
+function syncChannelUI(){
+  var ch=$("vChannel").value, app=isAppChannel(ch);
+  $("appForm").classList.toggle("hidden",!app);
+  $("vCats").classList.toggle("hidden",app);
+  $("vGrid").classList.toggle("hidden",app);
+  $("comandaPanel").classList.toggle("hidden",app);
+  $("ctrlAppPay").classList.toggle("hidden",app);
+  $("ctrlPay").classList.toggle("hidden",app);
+  $("ctrlName").classList.toggle("hidden",app);
+  if(app)$("appFormTitle").textContent="Pedido de "+(CH_LABEL[ch]||ch)+" — solo el monto";
+}
+$("vChannel").addEventListener("change",syncChannelUI);
+$("appSend").addEventListener("click",function(){
+  var ch=$("vChannel").value;
+  if(!isAppChannel(ch))return;
+  var amt=+($("appAmount").value);
+  if(!amt||amt<=0){alert2("Falta el monto","Escribe la cantidad total que cobró la app por este pedido (tal como aparece en la app).");return}
+  var cobro=$("appCobro").value; /* 'efectivo' o 'tarjeta' */
+  var note=$("appNote").value.trim();
+  var cents=pc(amt);
+  var label="Pedido "+(CH_LABEL[ch]||ch);
+  var e=etaFor([{eta:10}]);
+  var order={
+    channel:ch,status:"confirmado",
+    customer_name:label,
+    delivery_type:"local",
+    items:[{name:label,qty:1,unit_price_cents:cents,specs:""}],
+    subtotal_cents:cents,discount_cents:0,promo_applied:false,shipping_cents:0,total_cents:cents,
+    payment_method:cobro,
+    payment_detail:cobro,
+    notes:note||null,
+    eta_minutes:e.mins
+  };
+  var btn=this;btn.disabled=true;btn.textContent="Registrando…";
+  sb("orders",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(order)})
+    .then(function(r){
+      $("appAmount").value="";$("appNote").value="";
+      if(r&&r[0]&&r[0].id)state.ownIds[r[0].id]=1;
+      var folio=r&&r[0]?(r[0].folio||r[0].id):"—";
+      alert2("✅ Pedido de app registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(cents)+"</b> · Cobro: <b>"+esc(cobro)+"</b>."+(cobro==="efectivo"?"<br>El corte apartará el 33% de este pedido en automático.":"<br>Pagado con tarjeta: la app ya retuvo su 33%, no se descuenta nada más.")+"<br>La comanda ya está en Cocina.");
+      loadOrders();
+    })
+    .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar el pedido de la app. Anótalo y reintenta en unos segundos; no lo registres dos veces.")})
+    .then(function(){btn.disabled=false;btn.textContent="Registrar pedido y enviar a cocina"});
 });
 
 /* ===== COCINA ===== */
