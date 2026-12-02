@@ -84,6 +84,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .cats{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}
 .cats button{white-space:nowrap;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:9px 15px;font-weight:700;min-height:44px}
 .cats button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+/* ===== Grupos desplegables del menú lateral (acordeón) ===== */
+#drawer nav .dw-group-h{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--soft);border-radius:12px;padding:13px 14px;font-weight:900;font-size:16.5px;min-height:54px;margin-top:6px}
+#drawer nav .dw-group-h .dw-ar{margin-left:auto;font-size:14px;color:var(--gold2)}
+#drawer nav .dw-group{display:none;flex-direction:column;gap:8px;padding-left:12px}
+#drawer nav .dw-group.open{display:flex}
+/* ===== Recetas: costo por renglón ===== */
+.rec-line .rl-cost{font-size:13px;font-weight:800;color:var(--gold2);padding-bottom:12px;white-space:nowrap}
+.rec-line .rl-cost.none{color:var(--red)}
+@media(max-width:560px){.rec-line .rl-cost{font-size:11.5px}}
+.sup-preview{font-size:16.5px;font-weight:800;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px;display:flex;flex-direction:column;gap:5px}
 .card h3{margin:0;font-size:16.5px}
@@ -342,9 +352,9 @@ a.adv{display:block;text-align:center;text-decoration:none;line-height:1.3}
 
 /* ===== Consumo del equipo + Recetas con gramajes (SQL paso 9) ===== */
 .rec-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.rec-line{display:grid;grid-template-columns:1fr 140px auto;gap:8px;align-items:end;margin:6px 0}
+.rec-line{display:grid;grid-template-columns:1fr 110px 96px auto auto;gap:8px;align-items:end;margin:6px 0}
 .rec-line label{margin:0 0 3px}
-@media(max-width:560px){.rec-line{grid-template-columns:1fr 104px auto}}
+@media(max-width:560px){.rec-line{grid-template-columns:1fr 84px 76px auto auto}}
 
 /* ===== Animaciones reducidas (ajuste del dueño; además del sistema) ===== */
 html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -466,17 +476,30 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <div class="d-biz" id="drawerBiz">Los Taquealex</div>
     <div class="d-sub">El placer de un buen taco</div>
     <nav>
-      <button type="button" id="dwInfo">ℹ️ Información</button>
-      <button type="button" id="dwAnalisis">📊 Análisis</button>
-      <button type="button" id="dwConfig">⚙️ Configuración</button>
+      <button type="button" class="dw-group-h" data-dwg="gOps">🍳 Operación <span class="dw-ar">▾</span></button>
+      <div class="dw-group open" id="dwg-gOps">
       <button type="button" id="dwRuta">🗺️ Ruta de reparto <span class="dw-pill hidden" id="dwRutaPill">0</span></button>
+      <button type="button" id="dwConsumo">🍽️ Consumo del equipo</button>
+      </div>
+      <button type="button" class="dw-group-h" data-dwg="gAlm">🌽 Almacén <span class="dw-ar">▸</span></button>
+      <div class="dw-group" id="dwg-gAlm">
+      <button type="button" id="dwSupplies">🌽 Insumos y costos <span class="dw-pill hidden" id="dwSupLowPill">0</span></button>
       <button type="button" id="dwCompras">🛒 Compras y gastos</button>
       <button type="button" id="dwTicket">🎫 Leer ticket / nota</button>
-      <button type="button" id="dwSupplies">🌽 Insumos y costos <span class="dw-pill hidden" id="dwSupLowPill">0</span></button>
-      <button type="button" id="dwConsumo">🍽️ Consumo del equipo</button>
       <button type="button" id="dwInsumos">🧾 Reportar insumos faltantes</button>
+      </div>
+      <button type="button" class="dw-group-h" data-dwg="gAdm">📊 Administración <span class="dw-ar">▸</span></button>
+      <div class="dw-group" id="dwg-gAdm">
+      <button type="button" id="dwAnalisis">📊 Análisis</button>
+      <button type="button" id="dwCatalogo">📋 Catálogo</button>
+      <button type="button" id="dwConfig">⚙️ Configuración</button>
+      </div>
+      <button type="button" class="dw-group-h" data-dwg="gHelp">ℹ️ Ayuda y sesión <span class="dw-ar">▸</span></button>
+      <div class="dw-group" id="dwg-gHelp">
+      <button type="button" id="dwInfo">ℹ️ Información</button>
       <button type="button" id="dwLock">🔒 Bloquear pantalla</button>
       <button type="button" id="dwLogout">🚪 Cerrar sesión</button>
+      </div>
     </nav>
     
   </aside>
@@ -888,8 +911,8 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p></div></div>
 <div class="acc info-topic" data-k="horarios menu digital programar 8:30 domicilio recoger topes 30 minutos saturacion"><button class="acc-h" type="button">🕐 Horarios del menú digital <span class="acc-ar">▾</span></button><div class="acc-b"><p>El cliente programa cada <b>30 min</b>: primer horario <b>8:30 AM</b>; último a domicilio <b>2:30 PM</b> y último para recoger <b>3:00 PM</b>.</p><p>Máximo <b>3 pedidos por horario y por tipo</b>; al llenarse, el horario se marca «Horario lleno». Si el recorrido de un horario pasa de ~8 km con 2+ pedidos, se cierra solo.</p><p>Los pedidos <b>«lo antes posible»</b> cuentan en el siguiente horario: si se satura, el menú avisa de saturación y suma tiempo al estimado.</p></div></div>
 <div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>confirma</b> como cualquier comanda; si no, se <b>cancela</b>. Con «Sin repartidor» no hay revisión.</p></div></div>
-<div class="acc info-topic" data-k="ticket camara nota insumos costos excel gramaje existencia leer foto ocr"><button class="acc-h" type="button">🎫 Leer ticket con la cámara e Insumos y costos <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Leer ticket</b>: foto del ticket o la nota. El sistema propone los renglones y ustedes los <b>revisan y corrigen</b> antes de guardar; nada se guarda solo desde la foto.</p><p>Al confirmar se registra <b>un gasto del día</b> por el total y cada renglón <b>actualiza costo y existencia</b> de su insumo, o lo crea si no existía.</p><p>En <b>☰ → Insumos y costos</b> está la tabla completa (unidad, costo, gramaje, existencia y porciones) y el botón para descargar el <b>Excel (CSV)</b>.</p></div></div>
-<div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto con los gramos de cada insumo por porción (ej. bistec 90 g). Editar pide el PIN.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta solo esos gramos, <b>una sola vez</b> por pedido. Los pedidos de apps no descuentan.</p><p>Cada receta muestra su <b>costo estimado por porción</b> con los últimos costos: ahí se ve la ganancia por platillo.</p></div></div>
+<div class="acc info-topic" data-k="ticket camara nota insumos costos excel gramaje existencia leer foto ocr"><button class="acc-h" type="button">🎫 Leer ticket con la cámara e Insumos y costos <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Leer ticket</b>: foto del ticket o la nota. El sistema propone los renglones y ustedes los <b>revisan y corrigen</b> antes de guardar; nada se guarda solo desde la foto.</p><p>Al confirmar se registra <b>un gasto del día</b> por el total y cada renglón <b>actualiza costo y existencia</b> de su insumo, o lo crea si no existía.</p><p>En <b>☰ → 🌽 Almacén → Insumos y costos</b> se registra cada insumo en simple: <b>cómo lo compras</b> (kg, litro, pieza, paquete o caja), <b>cuánto trae</b> y <b>cuánto costó en total</b>. La pantalla calcula sola el <b>costo por kg y por gramo</b>.</p><p>Si un insumo se usa <b>por piezas</b> (ej. la tortilla), anota su <b>peso por pieza en gramos</b>: con eso las recetas por piezas sí descuentan almacén. Ahí mismo está la tabla completa y el botón del <b>Excel (CSV)</b>.</p></div></div>
+<div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90 tortilla piezas"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto, renglón por renglón: insumo, cantidad y unidad (<b>g, ml o piezas</b>). <b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g.</b> Editar pide el PIN.</p><p>Cada renglón muestra su <b>costo en vivo</b> y el producto su <b>costo estimado por porción</b>; si un insumo no tiene costo, el renglón se marca <b>«sin costo registrado»</b>.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta la receta, <b>una sola vez</b> por pedido. Lo capturado <b>por piezas</b> se convierte con el peso por pieza del insumo; si falta ese peso, el renglón queda <b>pendiente</b> y no descuenta. Los pedidos de apps no descuentan.</p></div></div>
 <div class="acc info-topic" data-k="consumo equipo colaboradores comida bebida no es venta almacen receta"><button class="acc-h" type="button">🍽️ Consumo del equipo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un colaborador <b>toma o se prepara</b> algo, regístralo en <b>☰ → Consumo del equipo</b>: producto del menú o insumo directo, con nota de quién.</p><p><b>No es venta</b>: no suma a ningún total del corte; solo <b>descuenta del almacén</b> al momento (el producto descuenta su receta).</p><p>En Corte aparece solo el <b>conteo del día</b>, como información.</p></div></div>
 <div class="acc info-topic" data-k="analisis mes resumen ivan whatsapp enviar pin resultados"><button class="acc-h" type="button">📊 Análisis del mes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Análisis</b> (pide el PIN): resumen del mes con pedidos cobrados, gastos, el apartado del 33% de apps y las propinas apartadas.</p><p>Al <b>primer cierre del mes nuevo</b>, el resumen del mes anterior queda listo aquí para enviarse.</p><p>El envío necesita un toque: eliges el destino en el momento (WhatsApp de Ivan, otro número, correo o copiar).</p></div></div>
 <div class="acc info-topic" data-k="configuracion pin dueno candado bloqueo seguridad ajustes letra voz tiempos"><button class="acc-h" type="button">⚙️ Configuración, PIN del dueño y candado <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Configuración</b> se ajusta todo: negocio y jornada, apariencia, voz y avisos, tiempos de cocina, inventario y seguridad. Se guarda en esta tablet y aplica en vivo.</p><p>El <b>PIN del dueño</b> (4 a 6 dígitos) protege Catálogo, Análisis, el número de Ivan y borrar gastos; solo se guarda su huella, nunca el número.</p><p>El <b>bloqueo automático</b> viene <b>apagado por defecto</b>; si se enciende, se eligen los minutos (3 es el sugerido). El botón «Bloquear pantalla» del menú funciona siempre.</p></div></div>
@@ -947,7 +970,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 
   <!-- ===== INSUMOS Y COSTOS (el Excel vivo del dueño) ===== -->
   <section id="t-insumos" class="hidden">
-    <p class="small">Insumos con unidad de compra, costo, gramaje por porción, existencia y porciones estimadas.</p>
+    <p class="small">Aquí se mete <b>cuánto cuesta cada insumo</b> y, abajo, <b>qué lleva cada producto</b> (📏 Recetas). Todo se enlaza solo: costo por porción, ganancia y descuento de almacén.</p>
     <div class="note red hidden" id="suppliesSqlNote2">⚠️ <b>Falta activar el registro de insumos en la base:</b> corre el <b>SQL paso 6</b> en Supabase (tabla <b>supplies</b>). Mientras tanto la lista se guarda <b>solo en esta tablet</b> y todo lo demás — editar, agregar y descargar el Excel — sigue funcionando.</div>
     <div class="note hidden" id="supLowBanner" role="alert"></div>
     <div class="exp-row">
@@ -964,13 +987,25 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <div class="yield-out" id="yieldOut">Ejemplo del dueño: bistec de 90 g, con 4 kg → <b>44 bolsas</b> y sobran <b>40 g</b>.</div>
     </div>
     <h4 style="margin:16px 0 4px">Agregar insumo / registrar compra a mano</h4>
+    <p class="small" style="margin:0 0 6px">Ej.: Bistec · lo compro por <b>kg</b> · trae <b>4</b> · costó <b>$720</b> en total → el sistema saca solo el costo por kg y por gramo.</p>
     <div class="cfg-grid">
       <div><label for="supNewName">Insumo</label><input id="supNewName" placeholder="Ej. Bistec" maxlength="60" readonly data-guard></div>
-      <div><label for="supNewUnit">Unidad de compra</label><input id="supNewUnit" placeholder="Ej. kg, g, litro, pieza, caja" maxlength="20" readonly data-guard></div>
-      <div><label for="supNewCost">Último costo ($ por unidad de compra)</label><input id="supNewCost" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 180" readonly data-guard></div>
-      <div><label for="supNewQty">Cantidad comprada</label><input id="supNewQty" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 4" readonly data-guard></div>
-      <div><label for="supNewPortion">Gramaje por porción (g)</label><input id="supNewPortion" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej. 90 (bolsas de bistec)" readonly data-guard></div>
+      <div><label for="supNewUnit">¿Cómo lo compras?</label>
+        <select id="supNewUnit">
+          <option value="kg">Por kilo (kg)</option>
+          <option value="litro">Por litro</option>
+          <option value="pieza">Por pieza</option>
+          <option value="paquete">Por paquete</option>
+          <option value="caja">Por caja</option>
+          <option value="g">Por gramo (g)</option>
+          <option value="ml">Por mililitro (ml)</option>
+        </select></div>
+      <div><label for="supNewQty">¿Cuánto trae? (cantidad)</label><input id="supNewQty" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 4 (si son 4 kg)" readonly data-guard></div>
+      <div><label for="supNewCost">¿Cuánto costó en total? ($)</label><input id="supNewCost" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 720" readonly data-guard></div>
+      <div><label for="supNewPortion">Gramos por porción (si aplica)</label><input id="supNewPortion" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej. 90 (bolsas de bistec)" readonly data-guard></div>
+      <div><label for="supNewPiece">Peso por pieza en gramos (solo si se usa por piezas)</label><input id="supNewPiece" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej. tortilla: 30" readonly data-guard></div>
     </div>
+    <div class="sup-preview" id="supPreview">Escribe cantidad y costo total: aquí verás el costo por unidad y por gramo.</div>
     
     <button class="add" id="supAdd" type="button" style="margin-top:8px">+ Agregar insumo / compra</button>
     <p class="small" id="supMsg" style="margin:6px 0 0"></p>
@@ -978,7 +1013,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <div id="supList"><p class="small">Cargando insumos…</p></div>
 
     <h4 style="margin:26px 0 4px">📏 Recetas y gramajes por producto</h4>
-    <p class="small">Gramos de cada insumo por producto. Al marcar un pedido ENTREGADO se descuentan solos del almacén, una vez por pedido.</p>
+    <p class="small">Qué lleva cada producto, renglón por renglón. Al marcar un pedido ENTREGADO se descuenta solo del almacén, una vez por pedido.<br><b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g</b></p>
     <div class="note red hidden" id="recSqlNote">⚠️ <b>Falta activar las recetas y el consumo del equipo:</b> corre el <b>SQL paso 9</b> en Supabase (tablas <b>recipes</b>, <b>staff_consumption</b> y <b>stock_deductions</b>). Mientras tanto, las recetas y el consumo se guardan <b>solo en esta tablet</b> y el descuento de almacén trabaja con ese respaldo local.</div>
     <p class="small" id="recMsg" style="margin:6px 0 0"></p>
     <div id="recList"><p class="small">Cargando recetas…</p></div>
@@ -2096,6 +2131,18 @@ function openDrawer(){
 function closeDrawer(){
   var w=$("drawerWrap");w.classList.remove("open");w.setAttribute("aria-hidden","true");
 }
+/* Acordeón del menú lateral: a la vista solo quedan los 4 grupos;
+   al abrir uno se cierran los demás (uno abierto a la vez). */
+document.querySelectorAll("#drawer .dw-group-h").forEach(function(h){
+  h.addEventListener("click",function(){
+    var g=$("dwg-"+h.getAttribute("data-dwg"));if(!g)return;
+    var willOpen=!g.classList.contains("open");
+    document.querySelectorAll("#drawer .dw-group").forEach(function(x){x.classList.remove("open")});
+    document.querySelectorAll("#drawer .dw-group-h .dw-ar").forEach(function(a){a.textContent="▸"});
+    if(willOpen){g.classList.add("open");var ar=h.querySelector(".dw-ar");if(ar)ar.textContent="▾"}
+  });
+});
+$("dwCatalogo").addEventListener("click",function(){closeDrawer();openViewReal("catalogo")});
 $("menuBtn").addEventListener("click",openDrawer);
 $("drawerClose").addEventListener("click",closeDrawer);
 $("drawerScrim").addEventListener("click",closeDrawer);
@@ -3807,7 +3854,7 @@ function renderSupplies(){
   if(!list.length){el.innerHTML="<p class='small'>"+(state.supplies.length?"Ningún insumo coincide con la búsqueda.":"Todavía no hay insumos registrados. Agrega el primero a mano o registra una compra con 🎫 Leer ticket / nota.")+"</p>";refreshLowStock();return}
   el.innerHTML="";
   var head=document.createElement("div");head.className="sup-thead";
-  head.innerHTML="<span>Insumo</span><span>Unidad de compra</span><span>Último costo</span><span>Gramaje por porción</span><span>Existencia</span><span>Porciones estimadas</span><span>Referencia</span><span>Última actualización</span><span></span>";
+  head.innerHTML="<span>Insumo</span><span>¿Cómo se compra?</span><span>Costo por unidad</span><span>Gramaje por porción</span><span>Existencia</span><span>Porciones estimadas</span><span>Referencia</span><span>Última actualización</span><span></span>";
   el.appendChild(head);
   list.forEach(function(s){
     var porc=supPortions(s);
@@ -3816,12 +3863,13 @@ function renderSupplies(){
     if(lowInfo){row.classList.add("sup-low");if(lowInfo.portions===0)row.classList.add("sup-out")}
     function cell(lab,val){return "<div><span class='sup-lab'>"+lab+"</span>"+val+"</div>"}
     var nameCell=document.createElement("div");nameCell.className="sup-name";
-    nameCell.innerHTML="<b>"+esc(s.name)+"</b>"+(lowInfo?("<span class='low-badge"+(lowInfo.portions===0?" out":"")+"'>"+(lowInfo.portions===0?"⚠️ Agotado":"⚠️ Queda poco")+"</span>"):"")+"<div class='meta' style='font-size:12.5px;color:var(--mut)'>Origen: "+esc(SUP_SRC[s.source]||s.source||"—")+" · Última compra: "+(s.last_qty!=null?esc(s.last_qty):"—")+"</div>";
+    var pwS=pieceWeightOf(s);
+    nameCell.innerHTML="<b>"+esc(s.name)+"</b>"+(lowInfo?("<span class='low-badge"+(lowInfo.portions===0?" out":"")+"'>"+(lowInfo.portions===0?"⚠️ Agotado":"⚠️ Queda poco")+"</span>"):"")+"<div class='meta' style='font-size:12.5px;color:var(--mut)'>Origen: "+esc(SUP_SRC[s.source]||s.source||"—")+" · Última compra: "+(s.last_qty!=null?esc(s.last_qty):"—")+(pwS?(" · Peso por pieza: <b>"+pwS+" g</b>"):"")+"</div>";
     row.appendChild(nameCell);
     var tmp=document.createElement("div");tmp.style.display="contents";
     tmp.innerHTML=
-      cell("Unidad de compra",esc(s.purchase_unit||s.unit||"pieza"))+
-      cell("Último costo",money(s.last_cost_cents||0))+
+      cell("¿Cómo se compra?",esc(s.purchase_unit||s.unit||"pieza"))+
+      cell("Costo por unidad",money(s.last_cost_cents||0))+
       cell("Gramaje por porción",s.portion_grams>0?("<b>"+esc(s.portion_grams)+" g</b>"):"—")+
       cell("Existencia",s.stock_grams!=null?("<b>"+fmtGrams(s.stock_grams)+"</b>"):"—")+
       cell("Porciones estimadas",porc!=null?("<b>"+porc+"</b>"+(lowInfo?("<div style='color:var(--red);font-weight:800'>"+lowInfo.pct+"% de la referencia</div>"):"")):"—")+
@@ -3893,7 +3941,8 @@ function openSupplyEdit(s,anchor){
     "<div><label>Gramaje por porción (g)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.portion_grams!=null?s.portion_grams:"")+"' placeholder='Ej. 90'></div>"+
     "<div><label>Existencia (g)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.stock_grams!=null?s.stock_grams:"")+"' placeholder='En gramos'></div>"+
     "<div><label>Referencia en porciones (alerta de inventario)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.ref_portions!=null?s.ref_portions:"")+"' placeholder='Ej. 44 — vacío: se llena sola con la última compra'></div>"+
-    "<div><label>Mínimo absoluto en porciones (opcional)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.min_portions!=null?s.min_portions:"")+"' placeholder='Ej. 10'></div>";
+    "<div><label>Mínimo absoluto en porciones (opcional)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(s.min_portions!=null?s.min_portions:"")+"' placeholder='Ej. 10'></div>"+
+    "<div><label>Peso por pieza en gramos (solo si se usa por piezas, ej. tortilla)</label><input data-guard readonly type='number' min='0' step='1' inputmode='numeric' value='"+(pieceWeightOf(s)||"")+"' placeholder='Ej. 30'></div>";
   var save=document.createElement("button");save.type="button";save.className="add";save.style.cssText="margin-top:8px";save.textContent="Guardar cambios";
   save.addEventListener("click",function(){
     var ins=box.querySelectorAll("input");
@@ -3901,6 +3950,8 @@ function openSupplyEdit(s,anchor){
     var portion=parseFloat(ins[4].value),stock=parseFloat(ins[5].value);
     var refV=ins[6].value.trim(),minV=ins[7].value.trim();
     var refP=refV===""?null:parseInt(refV,10),minP=minV===""?null:parseInt(minV,10);
+    var pieceV=ins[8]?parseFloat(ins[8].value):NaN;
+    setPieceWeight(name,isNaN(pieceV)?0:pieceV);
     if(!name){alert2("Falta el nombre","Escribe el nombre del insumo.");return}
     if(isNaN(cost)||cost<0){alert2("Costo inválido","Escribe el último costo por unidad (0 o más).");return}
     if((refP!=null&&(isNaN(refP)||refP<0))||(minP!=null&&(isNaN(minP)||minP<0))){alert2("Referencia inválida","La referencia y el mínimo deben ser 0 o más, o dejarse vacíos.");return}
@@ -4013,24 +4064,66 @@ function upsertSupply(data){
     });
 }
 $("supSearch").addEventListener("input",renderSupplies);
+/* ===== PESO POR PIEZA (ej. tortilla = 30 g) =====
+   La tabla supplies no tiene columna para esto y agregarla pediría
+   SQL nuevo: se guarda SOLO en esta tablet (localStorage, por nombre
+   de insumo). Sirve para convertir las recetas capturadas «por
+   piezas» a gramos al descontar del almacén y para su costo. */
+var PIECE_W_KEY="lt_pos_piece_weights";
+function pieceWeightsMap(){try{var m=JSON.parse(localStorage.getItem(PIECE_W_KEY)||"{}");return m&&typeof m==="object"?m:{}}catch(e){return{}}}
+function pieceWeightOf(s){if(!s)return null;var v=pieceWeightsMap()[normName(s.name)];return v>0?+v:null}
+function setPieceWeight(name,g){
+  var m=pieceWeightsMap(),k=normName(name);
+  if(g>0)m[k]=Math.round(g);else delete m[k];
+  try{localStorage.setItem(PIECE_W_KEY,JSON.stringify(m))}catch(e){}
+}
+/* Vista previa en vivo del formulario de insumos: del costo TOTAL y
+   la cantidad saca el costo por unidad de compra y por gramo/ml. */
+function supFormNumbers(){
+  var unit=$("supNewUnit").value||"kg";
+  var qty=parseFloat($("supNewQty").value);
+  var total=parseFloat($("supNewCost").value);
+  var perUnit=(!isNaN(total)&&total>=0)?((!isNaN(qty)&&qty>0)?total/qty:total):null;
+  return{unit:unit,qty:isNaN(qty)?null:qty,total:isNaN(total)?null:total,perUnit:perUnit};
+}
+function supPreview(){
+  var el=$("supPreview");if(!el)return;
+  var n=supFormNumbers();
+  if(n.perUnit==null){el.textContent="Escribe cantidad y costo total: aquí verás el costo por unidad y por gramo.";return}
+  var u=n.unit,txt="";
+  if(u==="kg")txt="Costo por kg: "+money(pc(n.perUnit))+" · Costo por gramo: $"+(n.perUnit/1000).toFixed(3);
+  else if(u==="litro")txt="Costo por litro: "+money(pc(n.perUnit))+" · Costo por ml: $"+(n.perUnit/1000).toFixed(3);
+  else if(u==="g")txt="Costo por gramo: "+money(pc(n.perUnit));
+  else if(u==="ml")txt="Costo por ml: "+money(pc(n.perUnit));
+  else{
+    txt="Costo por "+u+": "+money(pc(n.perUnit));
+    var pw=parseFloat($("supNewPiece").value);
+    if(pw>0)txt+=" · Costo por gramo: $"+(n.perUnit/pw).toFixed(3)+" (con peso por pieza de "+pw+" g)";
+  }
+  el.textContent=txt;
+}
+["supNewUnit","supNewQty","supNewCost","supNewPiece"].forEach(function(id){var f=$(id);if(f){f.addEventListener("input",supPreview);f.addEventListener("change",supPreview)}});
 $("supAdd").addEventListener("click",function(){
   var name=$("supNewName").value.trim();
-  var unit=$("supNewUnit").value.trim()||"pieza";
-  var cost=parseFloat($("supNewCost").value);
-  var qty=parseFloat($("supNewQty").value);
+  var n=supFormNumbers();
+  var unit=n.unit;
   var portion=parseFloat($("supNewPortion").value);
+  var piece=parseFloat($("supNewPiece").value);
   if(!name){$("supMsg").innerHTML="<span class='err'>Escribe el nombre del insumo.</span>";return}
-  if(isNaN(cost)||cost<0){$("supMsg").innerHTML="<span class='err'>Escribe el último costo por unidad de compra (0 o más).</span>";return}
-  var uNorm=normName(unit),delta=null;
-  if(!isNaN(qty)&&qty>0){
+  if(n.perUnit==null||n.perUnit<0){$("supMsg").innerHTML="<span class='err'>Escribe cuánto costó en total (0 o más).</span>";return}
+  var uNorm=normName(unit),delta=null,qty=n.qty;
+  if(qty!=null&&qty>0){
     if(uNorm==="kg"||uNorm.indexOf("kilo")===0)delta=Math.round(qty*1000);
-    else if(uNorm==="g"||uNorm.indexOf("gramo")===0||uNorm==="gr")delta=Math.round(qty);
+    else if(uNorm==="litro"||uNorm==="l")delta=Math.round(qty*1000);
+    else if(uNorm==="g"||uNorm.indexOf("gramo")===0||uNorm==="gr"||uNorm==="ml")delta=Math.round(qty);
   }
+  var perUnitCents=pc(n.perUnit);
   var btn=this;btn.disabled=true;
-  upsertSupply({name:name,unit:unit,costCents:pc(cost),qty:isNaN(qty)?null:qty,source:"manual",purchaseUnit:unit,portionGrams:isNaN(portion)?null:portion,stockDeltaGrams:delta,isPurchase:true})
+  upsertSupply({name:name,unit:unit,costCents:perUnitCents,qty:qty,source:"manual",purchaseUnit:unit,portionGrams:isNaN(portion)?null:portion,stockDeltaGrams:delta,isPurchase:true})
     .then(function(res){
-      $("supNewName").value="";$("supNewUnit").value="";$("supNewCost").value="";$("supNewQty").value="";$("supNewPortion").value="";
-      $("supMsg").innerHTML="<span class='ok'>✓ "+(res.isNew?"Insumo agregado":"Compra registrada e insumo actualizado")+": "+esc(name)+" — "+money(pc(cost))+" por "+esc(unit)+(delta!=null?(", y se sumaron "+delta.toLocaleString("es-MX")+" g a la existencia"):"")+". Ya está en la tabla y en el Excel de insumos.</span>";
+      if(!isNaN(piece)&&piece>0)setPieceWeight(name,piece);
+      $("supNewName").value="";$("supNewQty").value="";$("supNewCost").value="";$("supNewPortion").value="";$("supNewPiece").value="";supPreview();
+      $("supMsg").innerHTML="<span class='ok'>✓ "+(res.isNew?"Insumo agregado":"Compra registrada e insumo actualizado")+": "+esc(name)+" — "+money(perUnitCents)+" por "+esc(unit)+(delta!=null?(", y se sumaron "+delta.toLocaleString("es-MX")+" g a la existencia"):"")+". Ya está en la tabla y en el Excel de insumos.</span>";
       renderSupplies();
     })
     .catch(function(){$("supMsg").innerHTML="<span class='err'>Sin conexión con la base: no se guardó el insumo. Reintenta.</span>"})
@@ -4111,15 +4204,49 @@ function costPerGram(s){
   if(u==="ml")return s.last_cost_cents;
   return null;
 }
+/* Renglón de receta con cantidad + unidad (g / ml / piezas). Las
+   recetas viejas solo traen «grams»: se leen como gramos directos. */
+function rowQtyUnit(r){
+  if(r&&(r.qty!=null||r.unit))return{qty:+r.qty||0,unit:r.unit||"g"};
+  return{qty:+((r&&r.grams)||0),unit:"g"};
+}
+function rowUnitLabel(u){return u==="piezas"?"piezas":(u==="ml"?"ml":"g")}
+/* Gramos que un renglón descuenta del almacén: g y ml directos; en
+   piezas se convierte con el peso por pieza del insumo. Sin peso por
+   pieza → null (pendiente: no descuenta, no rompe nada). */
+function rowGrams(r){
+  var qu=rowQtyUnit(r);
+  if(qu.unit==="piezas"){
+    var s=supplyByNorm(r.supply_norm)||findSupply(r.supply_name||"");
+    var pw=s?pieceWeightOf(s):null;
+    return pw?Math.round(qu.qty*pw):null;
+  }
+  return Math.round(qu.qty);
+}
+/* Costo en centavos de UN renglón, en vivo, con los costos de los
+   insumos registrados. null = «sin costo registrado» para ese renglón. */
+function rowCostCents(r){
+  var s=supplyByNorm(r.supply_norm)||findSupply(r.supply_name||"");
+  if(!s||!(+s.last_cost_cents>0))return null;
+  var qu=rowQtyUnit(r);
+  if(qu.unit==="piezas"){
+    var pw=pieceWeightOf(s),cpg=costPerGram(s);
+    if(pw&&cpg!=null)return Math.round(cpg*pw*qu.qty);
+    var u=normName(s.purchase_unit||s.unit||"");
+    if(u==="pieza"||u.indexOf("pieza")===0)return Math.round(s.last_cost_cents*qu.qty);
+    return null;
+  }
+  var c2=costPerGram(s);
+  return c2==null?null:Math.round(c2*qu.qty);
+}
 function recipeCost(rec){
   if(!rec||!rec.items||!rec.items.length)return null;
   var total=0,partial=false;
   rec.items.forEach(function(r){
-    var s=supplyByNorm(r.supply_norm)||findSupply(r.supply_name||"");
-    var cpg=s?costPerGram(s):null;
-    if(cpg==null)partial=true;else total+=cpg*(+r.grams||0);
+    var c=rowCostCents(r);
+    if(c==null)partial=true;else total+=c;
   });
-  return{cents:Math.round(total),partial:partial};
+  return{cents:total,partial:partial};
 }
 /* ---------- RECETAS: carga y guardado ---------- */
 var RECIPES_LOCAL_KEY="lt_pos_recipes";
@@ -4173,9 +4300,10 @@ function renderRecipes(){
     var cost=has?recipeCost(rec):null;
     var row=document.createElement("div");row.className="rec-row";
     var left=document.createElement("div");left.style.flex="1 1 260px";
+    var pendNames=has?rec.items.filter(function(r){return rowGrams(r)==null}).map(function(r){return r.supply_name}):[];
     left.innerHTML="<b>"+esc(it.n)+"</b> <span class='small'>· "+esc(catNameOf(it.cat))+"</span><br><span class='small'>"+
       (has
-        ? esc(rec.items.map(function(r){return r.supply_name+" "+r.grams+" g"}).join(" · "))+"<br>💲 Costo estimado por porción: <b>"+money(cost?cost.cents:0)+"</b>"+(cost&&cost.partial?" <span class='err'>(costo parcial: falta el costo o la unidad clara de algún insumo)</span>":"")
+        ? esc(rec.items.map(function(r){var qu=rowQtyUnit(r);return r.supply_name+" "+qu.qty+" "+rowUnitLabel(qu.unit)}).join(" · "))+"<br>💲 Costo estimado por porción: <b>"+money(cost?cost.cents:0)+"</b>"+(cost&&cost.partial?" <span class='err'>(hay renglones sin costo registrado)</span>":"")+(pendNames.length?("<br><span class='err'>⏳ Pendiente: falta el peso por pieza de "+esc(pendNames.join(", "))+" — ese renglón aún no descuenta almacén.</span>"):"")
         : "Sin receta todavía — este producto no descuenta almacén al venderse.")+"</span>";
     row.appendChild(left);
     var b=document.createElement("button");b.type="button";b.className="btn-ghost";b.textContent=has?"📏 Editar receta":"📏 Agregar receta";
@@ -4195,10 +4323,14 @@ function renderRecipes(){
 }
 function recipeEditor(it,rec){
   var box=document.createElement("div");box.className="sup-edit";box.style.gridTemplateColumns="1fr";
+  var ex=document.createElement("p");ex.className="small";ex.style.margin="0 0 4px";
+  ex.innerHTML="<b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g</b>";
+  box.appendChild(ex);
   var lines=document.createElement("div");box.appendChild(lines);
+  function blankRow(){return{supply_name:"",supply_norm:"",qty:"",unit:"g"}}
   var rows=(rec&&rec.items&&rec.items.length)
-    ? rec.items.map(function(r){return{supply_name:r.supply_name||"",supply_norm:r.supply_norm||normName(r.supply_name||""),grams:r.grams||""}})
-    : [{supply_name:"",supply_norm:"",grams:""}];
+    ? rec.items.map(function(r){var qu=rowQtyUnit(r);return{supply_name:r.supply_name||"",supply_norm:r.supply_norm||normName(r.supply_name||""),qty:qu.qty||"",unit:qu.unit}})
+    : [blankRow()];
   function drawLines(){
     lines.innerHTML="";
     rows.forEach(function(r,ix){
@@ -4210,33 +4342,54 @@ function recipeEditor(it,rec){
       if(r.supply_name)sel.value=r.supply_name;
       sel.addEventListener("change",function(){r.supply_name=sel.value;r.supply_norm=normName(sel.value);updCost()});
       l1.appendChild(sel);
-      var l2=document.createElement("div");l2.innerHTML="<label>Gramos por porción</label>";
-      var gin=document.createElement("input");gin.type="number";gin.min="0";gin.step="1";gin.inputMode="numeric";gin.placeholder="Ej. 90";
-      gin.setAttribute("data-guard","");gin.readOnly=true;gin.value=r.grams||"";
-      gin.addEventListener("input",function(){r.grams=parseFloat(gin.value)||0;updCost()});
+      var l2=document.createElement("div");l2.innerHTML="<label>Cantidad</label>";
+      var gin=document.createElement("input");gin.type="number";gin.min="0";gin.step="any";gin.inputMode="decimal";gin.placeholder="Ej. 90";
+      gin.setAttribute("data-guard","");gin.readOnly=true;gin.value=r.qty||"";
+      gin.addEventListener("input",function(){r.qty=parseFloat(gin.value)||0;updCost()});
       l2.appendChild(gin);
+      var l3=document.createElement("div");l3.innerHTML="<label>Unidad</label>";
+      var usel=document.createElement("select");
+      [["g","g"],["ml","ml"],["piezas","piezas"]].forEach(function(u){var op=document.createElement("option");op.value=u[0];op.textContent=u[1];usel.appendChild(op)});
+      usel.value=r.unit||"g";
+      usel.addEventListener("change",function(){r.unit=usel.value;updCost()});
+      l3.appendChild(usel);
+      var cost=document.createElement("span");cost.className="rl-cost";cost.setAttribute("data-rlcost",ix);
       var del=document.createElement("button");del.type="button";del.className="exp-del";del.textContent="✕ Quitar";
-      del.addEventListener("click",function(){rows.splice(ix,1);if(!rows.length)rows.push({supply_name:"",supply_norm:"",grams:""});drawLines();updCost()});
-      line.appendChild(l1);line.appendChild(l2);line.appendChild(del);
+      del.addEventListener("click",function(){rows.splice(ix,1);if(!rows.length)rows.push(blankRow());drawLines();updCost()});
+      line.appendChild(l1);line.appendChild(l2);line.appendChild(l3);line.appendChild(cost);line.appendChild(del);
       lines.appendChild(line);
     });
   }
   var costLine=document.createElement("p");costLine.className="small";costLine.style.margin="8px 0 0";
   function updCost(){
-    var clean=rows.filter(function(r){return r.supply_name&&r.grams>0});
-    if(!clean.length){costLine.textContent="Escribe los gramajes: con el último costo de cada insumo, el costo por porción se calcula solo.";return}
-    var c=recipeCost({items:clean.map(function(r){return{supply_norm:normName(r.supply_name),supply_name:r.supply_name,grams:+r.grams||0}})});
-    costLine.innerHTML="💲 Costo estimado por porción: <b>"+money(c?c.cents:0)+"</b>"+(c&&c.partial?" <span class='err'>(costo parcial: falta el costo o la unidad clara de algún insumo)</span>":"");
+    rows.forEach(function(r,ix){
+      var sp=lines.querySelector("[data-rlcost='"+ix+"']");if(!sp)return;
+      if(!r.supply_name||!(+r.qty>0)){sp.textContent="";sp.className="rl-cost";return}
+      var c=rowCostCents({supply_norm:normName(r.supply_name),supply_name:r.supply_name,qty:+r.qty,unit:r.unit});
+      if(c==null){sp.textContent="sin costo registrado";sp.className="rl-cost none"}
+      else{sp.textContent="= "+money(c);sp.className="rl-cost"}
+    });
+    var clean=rows.filter(function(r){return r.supply_name&&+r.qty>0});
+    if(!clean.length){costLine.textContent="Agrega los insumos con su cantidad: el costo por porción se calcula solo, en vivo.";return}
+    var c=recipeCost({items:clean.map(function(r){return{supply_norm:normName(r.supply_name),supply_name:r.supply_name,qty:+r.qty||0,unit:r.unit}})});
+    var pend=clean.filter(function(r){return rowGrams({supply_norm:normName(r.supply_name),supply_name:r.supply_name,qty:+r.qty,unit:r.unit})==null});
+    costLine.innerHTML="💲 Costo estimado por porción: <b>"+money(c?c.cents:0)+"</b>"+(c&&c.partial?" <span class='err'>(hay renglones sin costo registrado)</span>":"")+(pend.length?("<br><span class='err'>⏳ Pendiente: "+esc(pend.map(function(r){return r.supply_name}).join(", "))+" va por piezas y falta su peso por pieza en Insumos — ese renglón no descontará almacén hasta registrarlo.</span>"):"");
   }
   var addB=document.createElement("button");addB.type="button";addB.className="btn-ghost";addB.textContent="➕ Agregar insumo";addB.style.marginTop="8px";
-  addB.addEventListener("click",function(){rows.push({supply_name:"",supply_norm:"",grams:""});drawLines()});
+  addB.addEventListener("click",function(){rows.push(blankRow());drawLines()});
   var saveB=document.createElement("button");saveB.type="button";saveB.className="add";saveB.textContent="Guardar receta";saveB.style.marginTop="8px";
   saveB.addEventListener("click",function(){
-    var items=rows.filter(function(r){return r.supply_name&&r.grams>0}).map(function(r){return{supply_norm:normName(r.supply_name),supply_name:r.supply_name,grams:Math.round(+r.grams)}});
+    var items=rows.filter(function(r){return r.supply_name&&+r.qty>0}).map(function(r){
+      var base={supply_norm:normName(r.supply_name),supply_name:r.supply_name,qty:+r.qty,unit:r.unit};
+      var g=rowGrams(base);
+      base.grams=g==null?0:g;
+      if(g==null)base.pending=true;
+      return base;
+    });
     saveB.disabled=true;saveB.textContent="Guardando…";
     saveRecipe(it.n,items).then(function(){
       recEditKey=null;renderRecipes();fillConsSelects();
-      $("recMsg").innerHTML="<span class='ok'>✓ Receta guardada: "+esc(it.n)+".</span>"+(items.length?" Desde ahora, cada venta entregada de este producto descuenta su gramaje del almacén.":" La receta quedó vacía: este producto no descuenta almacén.");
+      $("recMsg").innerHTML="<span class='ok'>✓ Receta guardada: "+esc(it.n)+".</span>"+(items.length?" Desde ahora, cada venta entregada de este producto descuenta su receta del almacén.":" La receta quedó vacía: este producto no descuenta almacén.");
     }).catch(function(){alert2("⚠️ Sin conexión","No se pudo guardar la receta. Reintenta.")})
     .then(function(){saveB.disabled=false;saveB.textContent="Guardar receta"});
   });
@@ -4409,7 +4562,7 @@ function updConsProdHint(){
   var name=($("consProduct")||{}).value||"";
   var rec=state.recipes[normName(name)];
   if(rec&&rec.items&&rec.items.length){
-    h.innerHTML="📏 Tiene receta: al registrar, el almacén descuenta <b>"+esc(rec.items.map(function(r){return r.supply_name+" "+r.grams+" g"}).join(" · "))+"</b> por cada uno.";
+    h.innerHTML="📏 Tiene receta: al registrar, el almacén descuenta <b>"+esc(rec.items.map(function(r){var qu=rowQtyUnit(r);return r.supply_name+" "+qu.qty+" "+rowUnitLabel(qu.unit)}).join(" · "))+"</b> por cada uno.";
   }else{
     h.innerHTML="Sin receta registrada: el consumo se anota, pero <b>no descuenta almacén</b>. La receta se captura en ☰ → 🌽 Insumos y costos → 📏 Recetas y gramajes por producto.";
   }
