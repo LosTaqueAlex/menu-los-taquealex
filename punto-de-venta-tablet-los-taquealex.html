@@ -139,6 +139,7 @@ td.num,th.num{text-align:right}
 .exp-row input{flex:1 1 140px}
 .exp-row .add{flex:0 0 auto;padding:11px 18px}
 .exp-del{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:36px;padding:2px 10px;font-weight:700}
+.ins-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 
 /* ===== Catálogo ===== */
 .cat-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -222,6 +223,7 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     <span class="small" id="userEmail"></span>
     <button class="btn-ghost" id="fsBtn" type="button">⛶ Pantalla completa</button>
     <button class="btn-ghost" id="soundBtn" type="button">🔔 Sonido: apagado</button>
+    <button class="btn-ghost" id="voiceBtn" type="button">🔊 Voz: encendida</button>
     <button class="btn-ghost" id="notifBtn" type="button">💬 Notificaciones: apagadas</button>
     <button class="btn-ghost" id="logoutBtn" type="button">Cerrar sesión</button>
   </div>
@@ -320,6 +322,8 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     <p class="small">El efectivo que debe haber en caja = ventas en efectivo − 33% apartado de las apps pagadas en efectivo − gastos del día. La tarjeta de las apps ya trae su descuento y <b>no</b> se vuelve a quitar. El cierre pide confirmación porque pueden llegar clientes de última hora.</p>
     <button class="adv" id="closeBtn" type="button">Cerrar caja de hoy</button>
     <p id="closeMsg"></p>
+    <button class="add" id="insOpenBtn" type="button" style="background:var(--ink);color:var(--goldsoft)">🧾 Reportar insumos faltantes</button>
+    <p class="small">Al cerrar la caja se abre solo el reporte de insumos. También puedes abrirlo aquí cuando quieras: la lista se envía por WhatsApp a Ivan y queda guardada en el corte de hoy.</p>
     <button class="add" id="csvBtn" type="button" style="background:var(--gold2)">⬇ Descargar corte (CSV)</button>
   </section>
 
@@ -359,6 +363,13 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     <h3>⏱️ Cómo se calcula el tiempo estimado</h3>
     <p class="small">Base según el platillo más tardado del pedido (chilaquiles mínimo 10 min, paquetes 15, familiares 20, tortas 8, tacos 6, bebidas 3, desayunos y otros 10; los pedidos de apps por monto llevan base 10) + la fila real de cocina: <b>+3 min por cada pedido activo</b> (nuevo, confirmado o preparando) de <b>todos</b> los canales, incluidas las comandas físicas de mostrador, WhatsApp y mesa y las de apps. Las comandas del menú digital ya traen su tiempo calculado con la misma fila y aquí se respeta tal cual. En Cocina, cada tarjeta muestra en vivo cuánto lleva y cuánto le queda: con <b>5 min o menos</b> se marca en ámbar “por vencer” y, si el tiempo se cumple sin estar Listo, en rojo <b>“¡RETRASADO!”</b> con aviso sonoro y contador de retrasados arriba. Con 4 o más pedidos activos, el aviso de posible demora sale solo en Cocina y en Venta.</p>
 
+    <h3>🔊 Avisos de voz</h3>
+    <p class="small">Con la voz activada (botón <b>🔊 Voz</b> del encabezado), la tablet anuncia con una voz cálida en español: los pedidos nuevos del menú digital (qué pidieron y si es a domicilio o para recoger, con su hora si va programado), los pedidos nuevos de las apps, cuando un pedido está por vencer o ya va retrasado, y cuando un pedido queda listo. La voz <b>nunca</b> anuncia cobros, totales ni cantidades de dinero.</p>
+    <button class="btn-ghost" id="voiceTestBtn" type="button">🔊 Probar voz</button>
+
+    <h3>🧾 Insumos faltantes al cierre</h3>
+    <p class="small">Al confirmar el cierre de caja se abre la pantalla de insumos faltantes o por terminarse: el equipo los dicta por voz o los escribe, y la lista se envía por WhatsApp al número personal de Ivan, quedando guardada en el corte del día. También se puede abrir cuando sea desde el botón <b>🧾 Reportar insumos faltantes</b> de la vista Corte.</p>
+
     <h3>🎉 Promoción de lanzamiento del menú digital</h3>
     <p class="small" id="infoPromo">Consultando…</p>
     <p class="small">El 10% a los primeros 20 clientes se aplica solo en el menú digital; aquí se refleja en el Corte como descuento dado y en las comandas con la marca “Promo 10%”.</p>
@@ -393,6 +404,24 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     <button id="cfYes" value="ok" style="background:var(--green);color:#fff;border:0">Sí, cerrar caja</button>
   </div>
 </form></dialog>
+
+<!-- Insumos faltantes o por terminarse (al cierre) -->
+<dialog id="insDlg">
+  <h3 style="margin:0">🧾 Insumos faltantes o por terminarse</h3>
+  <p class="small">Dicta por voz o escribe lo que falta o está por terminarse. Al enviar, la lista llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p>
+  <label for="insInput">Insumo</label>
+  <div class="exp-row">
+    <input id="insInput" placeholder="Ej. quesillo, bolillo, aguacate…">
+    <button class="add" id="insAdd" type="button">+ Agregar</button>
+  </div>
+  <button class="btn-ghost" id="insMic" type="button" style="margin-top:10px">🎤 Dictar por voz</button>
+  <div id="insList" style="margin-top:10px"></div>
+  <div class="dlg-actions">
+    <button id="insNone" type="button">Sin faltantes</button>
+    <button id="insSend" type="button" style="background:var(--green);color:#fff;border:0">📲 Enviar por WhatsApp a Ivan</button>
+  </div>
+  <button class="btn-ghost" id="insClose" type="button" style="margin-top:10px">Cerrar por ahora</button>
+</dialog>
 
 <!-- Avisos -->
 <dialog id="okDlg"><form method="dialog">
@@ -472,7 +501,7 @@ var CH_LABEL={menu:"Menú digital",mostrador:"Mostrador",whatsapp:"WhatsApp",mes
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null};
+var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[]};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== SESIÓN DEL EQUIPO (Supabase Auth por REST) ===== */
@@ -526,6 +555,7 @@ function forceLogout(msg){
 }
 $("loginForm").addEventListener("submit",function(ev){
   ev.preventDefault();
+  wakeVoice(); /* el toque en Entrar "despierta" la síntesis de voz (los navegadores exigen una interacción previa) */
   var btn=$("liBtn");btn.disabled=true;btn.textContent="Entrando…";
   $("liMsg").textContent="Verificando con el servidor del negocio…";
   authFetch("token?grant_type=password",{email:$("liEmail").value.trim(),password:$("liPass").value})
@@ -591,6 +621,125 @@ function beep(){
   }catch(e){}
 }
 function alert2(title,txt){$("okTitle").textContent=title;$("okTxt").innerHTML=txt;$("okDlg").showModal()}
+
+/* ===== NOTIFICACIONES DE VOZ (síntesis de voz del navegador) =====
+   Voz femenina cálida en español (se elige sola la mejor disponible).
+   REGLA DEL DUEÑO: la voz NUNCA anuncia dinero — nada de cobros, totales,
+   subtotales ni datos del corte. Solo anuncia pedidos nuevos (qué pidieron,
+   si es a domicilio o para recoger y su hora programada), pedidos de apps,
+   recordatorios de tiempo (por vencer / retrasado) y pedidos listos.
+   Los anuncios se encolan y se dicen en orden, sin encimarse. */
+var voiceOn=true;
+try{voiceOn=localStorage.getItem("lt_pos_voice")!=="0"}catch(e){}
+var voiceQueue=[],voiceSpeaking=false,voiceObj=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window))return null;
+  var vs=speechSynthesis.getVoices()||[];
+  var es=vs.filter(function(v){return /^es([-_]|$)/i.test(v.lang||"")});
+  if(!es.length)return null;
+  var pref=["paulina","sabina","helena","laura","mónica","monica","google español","lucía","lucia","elena","carmen"];
+  for(var i=0;i<pref.length;i++){
+    for(var j=0;j<es.length;j++){
+      if((es[j].name||"").toLowerCase().indexOf(pref[i])>=0)return es[j];
+    }
+  }
+  var mx=es.filter(function(v){return /es[-_]MX/i.test(v.lang||"")});
+  return mx[0]||es[0];
+}
+if("speechSynthesis" in window){
+  voiceObj=pickVoice();
+  try{speechSynthesis.onvoiceschanged=function(){voiceObj=pickVoice()}}catch(e){}
+}
+function wakeVoice(){
+  if(!("speechSynthesis" in window))return;
+  try{
+    var u=new SpeechSynthesisUtterance(" ");
+    u.volume=0;u.rate=1;
+    speechSynthesis.speak(u);
+    if(speechSynthesis.resume)speechSynthesis.resume();
+  }catch(e){}
+}
+function say(text){
+  if(!voiceOn||!("speechSynthesis" in window)||!text)return;
+  voiceQueue.push(text);
+  speakNext();
+}
+function speakNext(){
+  if(voiceSpeaking)return;
+  if(!voiceOn){voiceQueue=[];return}
+  if(!voiceQueue.length)return;
+  var text=voiceQueue.shift();
+  try{
+    var u=new SpeechSynthesisUtterance(text);
+    var v=voiceObj||pickVoice();
+    if(v)u.voice=v;
+    u.lang=(v&&v.lang)||"es-MX";
+    u.rate=0.97;u.pitch=1.05;
+    voiceSpeaking=true;
+    u.onend=function(){voiceSpeaking=false;speakNext()};
+    u.onerror=function(){voiceSpeaking=false;speakNext()};
+    speechSynthesis.speak(u);
+  }catch(e){voiceSpeaking=false}
+}
+function syncVoiceBtn(){
+  var b=$("voiceBtn");
+  if(b)b.textContent=voiceOn?"🔊 Voz: encendida":"🔊 Voz: apagada";
+}
+$("voiceBtn").addEventListener("click",function(){
+  voiceOn=!voiceOn;
+  try{localStorage.setItem("lt_pos_voice",voiceOn?"1":"0")}catch(e){}
+  syncVoiceBtn();
+  if(!voiceOn){
+    voiceQueue=[];voiceSpeaking=false;
+    try{speechSynthesis.cancel()}catch(e){}
+  }else{
+    wakeVoice();
+    say("Voz activada. Avisaré cuando lleguen pedidos.");
+  }
+});
+$("voiceTestBtn").addEventListener("click",function(){
+  if(!voiceOn){
+    voiceOn=true;
+    try{localStorage.setItem("lt_pos_voice","1")}catch(e){}
+    syncVoiceBtn();
+  }
+  wakeVoice();
+  say("Hola, soy la voz de Los Taquealex. Avisaré cuando lleguen pedidos del menú digital, cuando un pedido esté por vencer y cuando esté listo.");
+});
+syncVoiceBtn();
+
+/* Frases de voz para pedidos (sin precios ni totales, siempre) */
+function itemsSpeech(o){
+  return (o.items||[]).map(function(i){return (+i.qty||1)+" "+i.name}).join(", ");
+}
+function salsaSpeech(o){
+  var s=[];
+  (o.items||[]).forEach(function(i){
+    if(!i.specs)return;
+    String(i.specs).split("·").forEach(function(p){
+      p=p.trim();
+      if(/^Salsa:/i.test(p)&&s.indexOf(p)<0)s.push(p);
+    });
+  });
+  return s.join(", ");
+}
+function announceNewOrder(o){
+  if(o.channel==="menu"){
+    var t="Nuevo pedido del menú digital.";
+    var items=itemsSpeech(o);
+    if(items)t+=" Pidieron: "+items+".";
+    var dt=(o.delivery_type||"").toLowerCase();
+    if(dt.indexOf("domicilio")>=0)t+=" Es a domicilio.";
+    else if(dt.indexOf("recoger")>=0||dt.indexOf("recogida")>=0)t+=" Es para recoger.";
+    else if(dt.indexOf("local")>=0||dt.indexOf("mesa")>=0)t+=" Es para comer en el local.";
+    if(o.scheduled_for)t+=" Programado para las "+fmtTime(o.scheduled_for)+".";
+    var sa=salsaSpeech(o);
+    if(sa)t+=" "+sa+".";
+    say(t);
+  }else if(isAppChannel(o.channel)){
+    say("Nuevo pedido de "+(CH_LABEL[o.channel]||o.channel)+".");
+  }
+}
 
 /* ===== AVISO DE PEDIDO NUEVO: letrero en pantalla + notificación del sistema ===== */
 function showNewAlert(list){
@@ -883,7 +1032,7 @@ function loadOrders(){
   if(!session.token)return;
   sb("orders?created_at=gte."+encodeURIComponent(todayISO())+"&order=created_at.asc&select=*")
     .then(function(r){
-      var prevIds={};state.orders.forEach(function(o){prevIds[o.id]=1});
+      var prevIds={},prevStatus={};state.orders.forEach(function(o){prevIds[o.id]=1;prevStatus[o.id]=o.status});
       var hadPrev=Object.keys(prevIds).length>0;
       state.orders=r||[];
       state.active=state.orders.filter(function(o){return["nuevo","confirmado","preparando"].indexOf(o.status)>=0}).length;
@@ -899,7 +1048,18 @@ function loadOrders(){
         });
       }
       if(arrivals.length){beep();showNewAlert(arrivals)}
+      /* Avisos de voz: pedidos nuevos (menú digital completo, apps corto)
+         y pedidos que pasan a Listo. Nunca se anuncia dinero. */
+      if(hadPrev){
+        arrivals.forEach(announceNewOrder);
+        state.orders.forEach(function(o){
+          if(prevStatus[o.id]&&prevStatus[o.id]!=="listo"&&o.status==="listo"){
+            say("Pedido listo: "+(CH_LABEL[o.channel]||o.channel)+(o.customer_name?", de "+o.customer_name:"")+", folio número "+(o.folio||o.id)+".");
+          }
+        });
+      }
       renderKitchen();renderCorte();refreshBusyNotes();renderVCart();
+      state.voiceReady=true;
       $("kUpdated").textContent="Actualizado "+new Date().toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit",second:"2-digit"});
     })
     .catch(function(){
@@ -943,6 +1103,21 @@ function renderKitchen(){
   if(hasNewLate&&state.sound){
     act.forEach(function(o){if(orderTiming(o).late)state.lateBeeped[o.id]=1});
     beep();
+  }
+  /* Recordatorios de voz de tiempo: una sola vez por pedido y por estado
+     (por vencer / retrasado), y nunca en la primera carga del día. */
+  if(state.voiceReady){
+    act.forEach(function(o){
+      var t=orderTiming(o),k="v"+o.id;
+      if(t.soon&&!state.voiceFlags[k+"-soon"]){
+        state.voiceFlags[k+"-soon"]=1;
+        say("El pedido número "+(o.folio||o.id)+", de "+(CH_LABEL[o.channel]||o.channel)+", está por vencer.");
+      }
+      if(t.late&&!state.voiceFlags[k+"-late"]){
+        state.voiceFlags[k+"-late"]=1;
+        say("Atención: pedido retrasado, el número "+(o.folio||o.id)+" de "+(CH_LABEL[o.channel]||o.channel)+".");
+      }
+    });
   }
   if(!act.length){g.innerHTML="<p class='small'>No hay comandas pendientes. Cuando un cliente pida por el menú digital del QR, su comanda aparece aquí sola. 🎉</p>";return}
   g.innerHTML="";
@@ -1071,8 +1246,118 @@ $("cfYes").addEventListener("click",function(ev){
   ev.preventDefault();$("cfDlg").close();
   var key=new Date().toISOString().slice(0,10);
   sb("day_closures",{method:"POST",body:JSON.stringify({closure_date:key,data:state._corte||{}})})
-    .then(function(){$("closeMsg").innerHTML="<span class='ok'>✅ Caja cerrada. Efectivo esperado: "+money((state._corte||{}).expected||0)+"</span>"})
+    .then(function(){
+      $("closeMsg").innerHTML="<span class='ok'>✅ Caja cerrada. Efectivo esperado: "+money((state._corte||{}).expected||0)+"</span>";
+      openInsumos(); /* al confirmarse el cierre se abre solo el reporte de insumos faltantes */
+    })
     .catch(function(){$("closeMsg").innerHTML="<span class='err'>⚠️ No se pudo guardar el cierre (¿ya se cerró hoy?). Revisa la conexión.</span>"});
+});
+
+/* ===== INSUMOS FALTANTES O POR TERMINARSE (reporte al cierre) =====
+   La lista se envía por WhatsApp al número personal de Ivan y queda
+   guardada en el registro del cierre del día (day_closures.data). */
+var OWNER_WA="522204759794";
+var insRecognition=null;
+function renderInsumos(){
+  var el=$("insList");
+  if(!state.insumos.length){el.innerHTML="<p class='small'>Sin insumos en la lista todavía. Escribe o dicta el primero.</p>";return}
+  el.innerHTML="";
+  state.insumos.forEach(function(txt,ix){
+    var row=document.createElement("div");row.className="ins-row";
+    var s=document.createElement("span");s.textContent="• "+txt;
+    var b=document.createElement("button");b.type="button";b.className="exp-del";b.textContent="✕ Quitar";
+    b.setAttribute("aria-label","Quitar "+txt);
+    b.addEventListener("click",function(){state.insumos.splice(ix,1);renderInsumos()});
+    row.appendChild(s);row.appendChild(b);el.appendChild(row);
+  });
+}
+function addInsumo(){
+  var v=$("insInput").value.trim();
+  if(!v)return;
+  v.split(",").forEach(function(p){p=p.trim();if(p)state.insumos.push(p)});
+  $("insInput").value="";renderInsumos();
+  try{$("insInput").focus()}catch(e){}
+}
+function openInsumos(){
+  renderInsumos();
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  $("insMic").classList.toggle("hidden",!SR); /* sin soporte de voz: queda solo el texto */
+  if(!$("insDlg").open)$("insDlg").showModal();
+  setTimeout(function(){try{$("insInput").focus()}catch(e){}},60);
+}
+function saveInsumos(list){
+  var key=new Date().toISOString().slice(0,10);
+  return sb("day_closures?closure_date=eq."+key+"&select=data")
+    .then(function(r){
+      if(!r||!r.length)return false;
+      var data=r[0].data||{};
+      data.insumos_faltantes=list;
+      data.insumos_hora=new Date().toISOString();
+      return sb("day_closures?closure_date=eq."+key,{method:"PATCH",body:JSON.stringify({data:data})}).then(function(){return true});
+    })
+    .catch(function(){return false});
+}
+$("insAdd").addEventListener("click",addInsumo);
+$("insInput").addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"){ev.preventDefault();addInsumo()}
+});
+$("insClose").addEventListener("click",function(){$("insDlg").close()});
+$("insOpenBtn").addEventListener("click",openInsumos);
+$("insMic").addEventListener("click",function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return;
+  var btn=this;
+  if(insRecognition){try{insRecognition.stop()}catch(e){} return}
+  try{
+    insRecognition=new SR();
+    insRecognition.lang="es-MX";
+    insRecognition.interimResults=false;
+    insRecognition.maxAlternatives=1;
+    btn.textContent="🎙️ Escuchando… toca para parar";
+    insRecognition.onresult=function(ev){
+      var txt="";
+      for(var i=0;i<ev.results.length;i++)txt+=ev.results[i][0].transcript;
+      txt=txt.trim();
+      if(txt){
+        txt.split(",").forEach(function(p){p=p.trim();if(p)state.insumos.push(p)});
+        renderInsumos();
+      }
+    };
+    insRecognition.onend=function(){insRecognition=null;btn.textContent="🎤 Dictar por voz"};
+    insRecognition.onerror=function(){insRecognition=null;btn.textContent="🎤 Dictar por voz"};
+    insRecognition.start();
+  }catch(e){insRecognition=null;btn.textContent="🎤 Dictar por voz"}
+});
+$("insSend").addEventListener("click",function(){
+  if($("insInput").value.trim())addInsumo();
+  if(!state.insumos.length){alert2("Lista vacía","Agrega al menos un insumo, o usa el botón «Sin faltantes» si no falta nada.");return}
+  var btn=this;btn.disabled=true;btn.textContent="Guardando…";
+  var list=state.insumos.slice();
+  /* La ventana se abre con el toque mismo (si se abre tras esperar el
+     guardado, el navegador la bloquea como emergente) y se redirige a
+     WhatsApp en cuanto la lista queda guardada en el cierre. */
+  var waWin=null;
+  try{waWin=window.open("about:blank","_blank")}catch(e){}
+  saveInsumos(list).then(function(saved){
+    var fecha=new Date().toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    var msg="🧾 *Insumos faltantes — Los Taquealex*\nCierre del "+fecha+"\n"+list.map(function(i){return "• "+i}).join("\n");
+    var url="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg);
+    if(waWin){try{waWin.location.href=url}catch(e){window.open(url,"_blank")}}
+    else{window.open(url,"_blank")}
+    $("insDlg").close();
+    state.insumos=[];renderInsumos();
+    $("closeMsg").innerHTML="<span class='ok'>🧾 Reporte de insumos abierto en WhatsApp para enviarlo a Ivan"+(saved?", y la lista quedó guardada en el corte de hoy.":". Hoy no había un cierre guardado para anexarla, pero el mensaje sí se preparó.")+"</span>";
+    btn.disabled=false;btn.textContent="📲 Enviar por WhatsApp a Ivan";
+  });
+});
+$("insNone").addEventListener("click",function(){
+  var btn=this;btn.disabled=true;btn.textContent="Guardando…";
+  saveInsumos([]).then(function(){
+    $("insDlg").close();
+    state.insumos=[];renderInsumos();
+    $("closeMsg").innerHTML="<span class='ok'>✅ Sin insumos faltantes hoy. Quedó anotado en el corte del día.</span>";
+    btn.disabled=false;btn.textContent="Sin faltantes";
+  });
 });
 
 /* ===== CATÁLOGO DEL EQUIPO ===== */
