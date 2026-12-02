@@ -22,7 +22,7 @@
   --red:#C13A1A; --green:#2E7D32; --line:#EADFC8; --soft:#F7ECD4;
   --warn:#FFF1C9; --radius:16px;
   --ch-menu:#7A4FA3; --ch-mostrador:#8C6228; --ch-whatsapp:#2E7D32;
-  --ch-mesa:#3A6EA5; --ch-didi:#C13A1A; --ch-uber:#1C1710; --ch-rappi:#D96C1E;
+  --ch-didi:#C13A1A; --ch-uber:#1C1710; --ch-rappi:#D96C1E;
 }
 *{box-sizing:border-box}
 html{height:100dvh;overscroll-behavior:none;-webkit-text-size-adjust:100%}
@@ -50,8 +50,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 
 /* ===== App frame (fijo tipo app: el cuerpo no se desplaza) ===== */
 #appView{display:flex;flex-direction:column;flex:1;min-height:0}
-.top{flex:none;z-index:40;background:var(--bg);border-bottom:2px solid var(--gold);padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.top img{height:54px;width:auto;max-width:150px;object-fit:contain;border-radius:10px;background:#fff;padding:2px;border:2px solid var(--gold)}
+.top{flex:none;z-index:40;background:var(--bg);border-bottom:2px solid var(--gold);padding:7px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top img{height:44px;width:auto;max-width:150px;object-fit:contain;border-radius:10px;background:#fff;padding:2px;border:2px solid var(--gold)}
 .top .who b{font-family:Fraunces,serif;font-size:20px;display:block;line-height:1.1}
 .top .who small{color:var(--mut);font-size:12.5px}
 .top .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -60,29 +60,29 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .conn.live i{background:var(--green)}
 .conn.down i{background:var(--red)}
 .btn-ghost{border:1.5px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
-.wrap{max-width:1240px;width:100%;margin:0 auto;padding:14px;flex:1;min-height:0;display:flex;flex-direction:column}
+.wrap{max-width:1240px;width:100%;margin:0 auto;padding:10px 12px;flex:1;min-height:0;display:flex;flex-direction:column}
 .view-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:8px}
 .note{background:var(--warn);border:1px solid var(--gold);border-radius:12px;padding:11px 13px;margin:10px 0;font-size:14px}
 .note.red{border-color:var(--red)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;flex:none}
-.sub-head{display:flex;align-items:center;gap:14px;margin:14px 0;flex:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;flex:none}
+.sub-head{display:flex;align-items:center;gap:14px;margin:8px 0;flex:none}
 .sub-head h2{margin:0;font-family:Fraunces,serif;font-weight:900;font-size:26px;line-height:1.15}
-.tab{border:1.5px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800;font-size:16px;min-height:50px;position:relative}
+.tab{border:1.5px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:800;font-size:16px;min-height:46px;position:relative}
 .tab.on{background:var(--ink);color:var(--goldsoft);border-color:var(--ink)}
 .tab .pill{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:12px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .tab .pill.gold{background:var(--gold)}
 
-/* ===== Venta ===== */
-.venta-layout{display:grid;grid-template-columns:1fr;gap:16px}
-@media (min-width:960px){
-  #t-venta{height:100%;overflow:hidden}
-  .venta-layout{grid-template-columns:minmax(0,1fr) 380px;height:100%}
-  .venta-layout>div:first-child{overflow-y:auto;min-height:0;overscroll-behavior:contain;padding-right:4px}
-  .comanda-panel{align-self:stretch;overflow-y:auto;min-height:0}
-}
-.venta-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 12px}
-.cats{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}
-.cats button{white-space:nowrap;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:9px 15px;font-weight:700;min-height:44px}
+/* ===== Venta: el catálogo manda. Controles en UNA fila compacta
+   (canal segmentado), categorías como chips horizontales y la comanda
+   como barra inferior que se expande al tocarla. ===== */
+#t-venta{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+.venta-top{flex:none;display:flex;gap:8px;align-items:center}
+.chan-seg{display:flex;gap:6px;flex:1 1 auto;min-width:0}
+.chan-seg button{flex:1 1 0;min-width:0;border:1.5px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 6px;font-weight:800;font-size:15.5px;min-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chan-seg button.on{background:var(--ink);color:var(--goldsoft);border-color:var(--ink)}
+.venta-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 10px}
+.cats{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior:contain;padding:8px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.cats button{white-space:nowrap;flex:0 0 auto;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:9px 15px;font-weight:700;min-height:44px}
 .cats button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 /* ===== Grupos desplegables del menú lateral (acordeón) ===== */
 #drawer nav .dw-group-h{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--soft);border-radius:12px;padding:13px 14px;font-weight:900;font-size:16.5px;min-height:54px;margin-top:6px}
@@ -95,13 +95,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 @media(max-width:560px){.rec-line .rl-cost{font-size:11.5px}}
 .sup-preview{font-size:16.5px;font-weight:800;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px;display:flex;flex-direction:column;gap:5px}
 .card h3{margin:0;font-size:16.5px}
 .price{color:var(--gold2);font-weight:800;font-size:17px}
 .desc{color:var(--mut);font-size:13px;flex:1}
 .add{background:var(--red);color:#fff;border:0;border-radius:12px;font-weight:800;padding:11px;min-height:48px}
-.comanda-panel{background:var(--card);border:1.5px solid var(--gold);border-radius:var(--radius);padding:16px}
-.comanda-panel h3{margin:0 0 8px;font-size:19px}
+.comanda-panel{flex:none;background:var(--card);border:1.5px solid var(--gold);border-radius:var(--radius);margin-top:8px;overflow:hidden}
+.comanda-bar{display:flex;gap:10px;align-items:center;padding:7px 10px}
+.comanda-toggle{flex:1 1 auto;min-width:0;text-align:left;border:0;background:transparent;color:var(--ink);font-weight:800;font-size:16.5px;padding:8px 6px;display:flex;gap:8px;align-items:center}
+.comanda-toggle .cm-count{color:var(--mut);font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comanda-toggle .cm-ar{margin-left:auto;color:var(--gold2);font-size:15px;flex:0 0 auto}
+.comanda-panel.open .comanda-toggle .cm-ar{transform:rotate(180deg)}
+.comanda-total-mini{font-weight:900;font-size:18px;white-space:nowrap}
+.comanda-bar .adv{width:auto;flex:0 0 auto;padding:12px 18px}
+.comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
+.comanda-panel.open .comanda-body{display:block}
+.comanda-sec-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.comanda-sec-row>div{flex:1 1 190px}
+.comanda-sec-row .btn-ghost{flex:0 0 auto}
+@media(max-width:560px){.comanda-bar .adv{padding:12px 12px;font-size:15px}.comanda-total-mini{font-size:16.5px}}
 .citem{border-bottom:1px solid var(--line);padding:8px 0;font-size:14.5px}
 .citem .rm{float:right;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:36px;padding:2px 10px;font-weight:700}
 .ctotal{font-size:20px;font-weight:800;margin:12px 0}
@@ -109,7 +122,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .adv.green{background:var(--green);color:#fff}
 
 /* ===== Cocina ===== */
-.ktools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.ktools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 .order{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:12px;padding:14px}
 .order.st-nuevo{border-top-color:var(--red)}
@@ -125,7 +138,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .badge{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;margin:2px}
 .badge.ch{color:#fff;border:0}
 .badge.ch-menu{background:var(--ch-menu)} .badge.ch-mostrador{background:var(--ch-mostrador)}
-.badge.ch-whatsapp{background:var(--ch-whatsapp)} .badge.ch-mesa{background:var(--ch-mesa)}
+.badge.ch-whatsapp{background:var(--ch-whatsapp)}
 .badge.ch-didi{background:var(--ch-didi)} .badge.ch-uber{background:var(--ch-uber);border:1px solid var(--line)}
 .badge.ch-rappi{background:var(--ch-rappi)}
 .elapsed{font-weight:800}
@@ -270,7 +283,9 @@ html.fs-g .citem{font-size:16px}
 html.fs-g .order ul{font-size:16.5px}
 html.fs-g table{font-size:16px}
 html.fs-g .note{font-size:15.5px}
-html.fs-g .comanda-panel h3{font-size:21px}
+html.fs-g .comanda-toggle{font-size:18px}
+html.fs-g .comanda-total-mini{font-size:20px}
+html.fs-g .chan-seg button{font-size:17px}
 html.fs-g .kpi div{font-size:14.5px}
 html.fs-x body{font-size:18.5px}
 html.fs-x .small{font-size:16px}
@@ -284,7 +299,9 @@ html.fs-x .citem{font-size:17.5px}
 html.fs-x .order ul{font-size:18px}
 html.fs-x table{font-size:17.5px}
 html.fs-x .note{font-size:17px}
-html.fs-x .comanda-panel h3{font-size:23px}
+html.fs-x .comanda-toggle{font-size:20px}
+html.fs-x .comanda-total-mini{font-size:22px}
+html.fs-x .chan-seg button{font-size:18.5px}
 html.fs-x .kpi div{font-size:16px}
 html.fs-x .kpi b{font-size:26px}
 
@@ -329,7 +346,7 @@ html.fs-x .kpi b{font-size:26px}
 .low-badge.out{background:var(--red)}
 
 /* ===== Estado del repartidor (tarjeta en Cocina) + Ruta de reparto ===== */
-.deliv-card{border:1.5px solid var(--gold);border-radius:var(--radius);padding:14px 16px;margin:0 0 12px;background:#FFFBEB}
+.deliv-card{border:1.5px solid var(--gold);border-radius:var(--radius);padding:11px 14px;margin:0 0 10px;background:#FFFBEB}
 .deliv-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .deliv-title{font-family:Fraunces,serif;font-weight:900;font-size:19px}
 .deliv-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -338,6 +355,13 @@ html.fs-x .kpi b{font-size:26px}
 .deliv-btn.on[data-ds="disponible"]{background:var(--green);color:#fff;border-color:var(--green)}
 .deliv-btn.on[data-ds="en_camino"]{background:var(--gold);color:#fff;border-color:var(--gold)}
 .deliv-btn.on[data-ds="sin_repartidor"]{background:var(--red);color:#fff;border-color:var(--red)}
+.app-picks{display:grid;gap:8px;margin:4px 0 10px}
+.app-picks.c2{grid-template-columns:repeat(2,1fr)}
+.app-picks.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.app-picks.c3{grid-template-columns:1fr}}
+.app-pick{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 8px;font-weight:800;font-size:16.5px;min-height:54px}
+.app-pick.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.app-pick small{display:block;font-weight:600;font-size:12.5px;opacity:.85}
 .route-stop{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
 .route-num{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--goldsoft);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
 .route-stop.noloc .route-num{background:#fff;color:var(--red);border:1.5px solid var(--red)}
@@ -535,48 +559,63 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <div class="view-scroll" id="viewScroll">
   <!-- ===== VENTA ===== -->
   <section id="t-venta">
-    <div class="venta-layout">
-      <div>
-        <div class="venta-controls">
-          <div><label for="vChannel">Canal de la venta</label>
-            <select id="vChannel">
-              <option value="mostrador">Mostrador</option>
-              <option value="whatsapp">WhatsApp (registro manual)</option>
-              <option value="mesa">Mesa</option>
-              <option value="didi">DiDi</option>
-              <option value="uber">Uber Eats</option>
-              <option value="rappi">Rappi</option>
-            </select></div>
-          <div id="ctrlPay"><label for="vPayWhen">¿Cuándo paga el cliente?</label>
-            <select id="vPayWhen">
-              <option value="final">⏳ Paga al final (pendiente)</option>
-              <option value="ya">💵 Ya pagó</option>
-            </select>
-            <label for="vPay">Forma de pago</label>
-            <select id="vPay">
-              <option value="efectivo">Efectivo</option>
-              <option value="transferencia">Transferencia</option>
-              <option value="tarjeta">Tarjeta</option>
-            </select>
-            </div>
-          <div id="ctrlName"><label for="vName">Nombre / mesa (opcional)</label>
-            <input id="vName" placeholder="Ej. Mesa 3, Juan…"></div>
-        </div>
-        <div style="margin:10px 0 2px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <button class="btn-ghost" id="extrasOpenBtn" type="button">🧮 Extras sueltos — venta rápida</button>
-          
-        </div>
+    <div class="venta-top">
+      <div class="chan-seg" id="chanSeg" role="group" aria-label="Canal de la venta">
+        <button type="button" data-ch="mostrador" class="on">Mostrador</button>
+        <button type="button" data-ch="whatsapp">WhatsApp</button>
+        <button type="button" data-ch="apps">Apps</button>
+      </div>
+      <select id="vChannel" class="hidden" aria-hidden="true" tabindex="-1">
+        <option value="mostrador">Mostrador</option>
+        <option value="whatsapp">WhatsApp (registro manual)</option>
+        <option value="apps">Apps</option>
+      </select>
+    </div>
+    <div class="venta-scroll">
         <div class="note hidden" id="vBusy"></div>
-        <div id="appForm" class="hidden" style="border:1.5px solid var(--gold);border-radius:var(--radius);padding:18px;margin-top:10px;max-width:560px">
-          <h3 id="appFormTitle" style="margin:0 0 4px;font-size:21px">Pedido de app</h3>
-          <p class="small" style="margin:0 0 6px">Solo la cantidad cobrada por la app.</p>
-          <label for="appAmount">Cantidad cobrada por la app ($)</label>
-          <input id="appAmount" type="number" min="1" step="0.5" inputmode="decimal" placeholder="Ej. 185" style="font-size:22px;font-weight:800" readonly data-guard>
-          <label for="appCobro">¿Cómo paga el cliente?</label>
-          <select id="appCobro">
-            <option value="efectivo">Efectivo — paga al entregar (queda ⏳ por cobrar; al marcarlo cobrado, el corte aparta el 33%)</option>
-            <option value="tarjeta">Tarjeta — la app ya lo liquidó y descontó su 33% (queda cobrado)</option>
-          </select>
+        <div id="appForm" class="hidden" style="border:1.5px solid var(--gold);border-radius:var(--radius);padding:18px;margin-top:10px">
+          <h3 id="appFormTitle" style="margin:0 0 4px;font-size:21px">Pedido de Apps</h3>
+          <p class="small" style="margin:0 0 6px">Primero el cobro y qué app llegó; después toca los productos que se deben preparar — sin precios. Al final captura el total tal cual lo marca la app.</p>
+          <label>1 · ¿Cómo paga el cliente?</label>
+          <div class="app-picks c2" id="appCobroBtns">
+            <button type="button" class="app-pick" data-cobro="efectivo">💵 Efectivo<small>Se cobra al entregar (o ya pagó)</small></button>
+            <button type="button" class="app-pick" data-cobro="tarjeta">💳 Tarjeta<small>La app ya lo liquidó y descontó su 33%</small></button>
+          </div>
+          <label>2 · ¿Qué app llegó?</label>
+          <div class="app-picks c3" id="appWhichBtns">
+            <button type="button" class="app-pick" data-app="didi">DiDi</button>
+            <button type="button" class="app-pick" data-app="uber">Uber Eats</button>
+            <button type="button" class="app-pick" data-app="rappi">Rappi</button>
+          </div>
+          <h4 style="margin:14px 0 4px">3 · Productos que se deben preparar</h4>
+          <label for="appSearch">Buscar producto</label>
+          <input id="appSearch" placeholder="Ej. chilaquiles, torta, club…" readonly data-guard>
+          <div class="cats" id="appCats"></div>
+          <div class="grid" id="appGrid"></div>
+          <h4 style="margin:14px 0 4px">Productos de esta comanda</h4>
+          <div id="appItems"><p class="small">Sin productos todavía.</p></div>
+          <label for="appTotal">Total que marca la app ($)</label>
+          <input id="appTotal" type="number" min="1" step="0.5" inputmode="decimal" placeholder="Ej. 230" style="font-size:22px;font-weight:800" readonly data-guard>
+          <div id="appCashBox" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px">
+            <div class="cfg-row" style="border:0;padding:0">
+              <span class="lab">¿Ya pagó en efectivo?<small>Si ya pagó, captura con cuánto: el cambio se calcula solo, en vivo.</small></span>
+              <button type="button" class="chip" id="appPaidToggle">No, paga al entregar</button>
+            </div>
+            <div id="appCashCalc" class="hidden">
+              <label>Recibido ($)</label>
+              <div class="extra-display" id="appRecvDisplay">$0</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0" id="appQuick"></div>
+              <div class="keypad" id="appKeypad"></div>
+              <div id="appChange" style="font-size:24px;font-weight:900;margin-top:6px"></div>
+            </div>
+          </div>
+          <div id="appCardNote" class="note hidden" style="margin-top:10px">💳 La app ya liquidó este pedido con tarjeta: queda <b>cobrado</b> y no se descuenta otro 33%.</div>
+          <div style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px">
+            <label style="margin-top:0">Propina (opcional)</label>
+            <div class="extra-display" id="appTipDisplay">$0</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0" id="appTipQuick"></div>
+            <div class="keypad" id="appTipKeypad"></div>
+          </div>
           <label for="appNote">Folio o nota del pedido (opcional)</label>
           <input id="appNote" placeholder="Ej. Pedido #A1234, sin cebolla…" readonly data-guard>
           <p class="small" id="appEta" style="margin-top:10px"></p>
@@ -584,16 +623,37 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
         </div>
         <div class="cats" id="vCats"></div>
         <div class="grid" id="vGrid"></div>
+    </div>
+    <aside class="comanda-panel" id="comandaPanel">
+      <div class="comanda-bar">
+        <button class="comanda-toggle" id="comandaToggle" type="button" aria-expanded="false">🧾 Comanda <span class="cm-count" id="comandaCount">Sin productos</span><span class="cm-ar">▾</span></button>
+        <span class="comanda-total-mini" id="comandaTotalMini"></span>
+        <button class="adv green" id="vSend" type="button">Registrar y enviar a cocina</button>
       </div>
-      <aside class="comanda-panel" id="comandaPanel">
-        <h3>Comanda en curso</h3>
-        <div id="vCart"><p class="small">Sin productos todavía. Toca “+ Agregar” en el catálogo.</p></div>
+      <div class="comanda-body">
+        <div class="comanda-sec-row">
+          <div id="ctrlName"><label for="vName">Nombre (opcional)</label>
+            <input id="vName" placeholder="Ej. Juan, familia Pérez…"></div>
+          <button class="btn-ghost" id="extrasOpenBtn" type="button">🧮 Extras sueltos — venta rápida</button>
+        </div>
+        <div id="ctrlPay">
+          <label for="vPayWhen">¿Cuándo paga el cliente?</label>
+          <select id="vPayWhen">
+            <option value="final">⏳ Paga al final (pendiente)</option>
+            <option value="ya">💵 Ya pagó</option>
+          </select>
+          <label for="vPay">Forma de pago</label>
+          <select id="vPay">
+            <option value="efectivo">Efectivo</option>
+            <option value="transferencia">Transferencia</option>
+            <option value="tarjeta">Tarjeta</option>
+          </select>
+        </div>
+        <div id="vCart" style="margin-top:8px"><p class="small">Sin productos todavía. Toca “+ Agregar” en el catálogo.</p></div>
         <div class="ctotal" id="vTotal"></div>
         <p class="small" id="vEta"></p>
-        <button class="adv green" id="vSend" type="button">Registrar y enviar a cocina</button>
-        
-      </aside>
-    </div>
+      </div>
+    </aside>
   </section>
 
   <!-- ===== COCINA ===== -->
@@ -638,6 +698,8 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <div id="byChannel"></div>
     <h3>⏳ Por cobrar</h3>
     <div id="unpaidList"></div>
+    <h3>🚫 Pedidos cancelados hoy</h3>
+    <div id="cancelledList"><p class="small">Sin pedidos cancelados hoy.</p></div>
     <h3>🍽️ Consumo del equipo</h3>
     <div id="staffConsInfo"><p class="small">Consumo del equipo hoy: 0 registros (no es venta).</p></div>
     <h3>Gastos del día</h3>
@@ -646,11 +708,8 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <div id="expList" style="margin-top:8px"></div>
     <h3>Propinas del día</h3>
     <div class="prop-box">
-      <p class="small" style="margin:0 0 8px">No suman a las ventas: van <b class="apart">apartadas</b>.</p>
-      <div class="exp-row">
-        <input id="propAmount" type="number" min="0" step="0.5" inputmode="decimal" placeholder="$ Total de propinas de hoy" style="font-size:19px;font-weight:800;max-width:280px" readonly data-guard>
-        <button class="add" id="propSave" type="button">Guardar propinas</button>
-      </div>
+      <p class="small" style="margin:0 0 8px">Se suman <b>solitas</b> desde la propina capturada al cobrar cada comanda. No suman a las ventas: van <b class="apart">apartadas</b>, y este total es el que se guarda en el cierre.</p>
+      <p style="font-size:19px;margin:4px 0">Total de propinas de hoy: <b id="propAutoTxt">$0</b></p>
       <p class="small" id="propMsg" style="margin:6px 0 0"></p>
     </div>
     <h3 id="corteCloseH">Cierre de caja — 3:00 PM</h3>
@@ -850,7 +909,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <div class="acc-b">
         <p class="small" id="pinStatus"></p>
         <button class="btn-ghost" id="pinSetupBtn" type="button">🔑 Crear PIN del dueño</button>
-        <p class="small">El PIN protege: editar el Catálogo, abrir Análisis, cambiar el número de Ivan y borrar gastos. Cada desbloqueo dura 10 minutos.</p>
+        <p class="small">El PIN protege: editar el Catálogo, abrir Análisis, cambiar el número de Ivan, borrar gastos, cancelar pedidos, cerrar la caja y restablecer ajustes. Cada desbloqueo dura 10 minutos. Tras 5 intentos fallidos seguidos, el PIN se bloquea 1 minuto (y 5 minutos si vuelve a fallar 5 veces).</p>
         <div class="cfg-row">
           <span class="lab">Bloqueo automático por inactividad<small>Apagado por defecto: la pantalla de bloqueo nunca aparece sola.</small></span>
           <button type="button" class="chip" id="cfgLockOn">Apagado</button>
@@ -909,10 +968,10 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     </div>
     <div id="infoList">
 <div class="acc info-topic" data-k="sin internet offline local sincronizar luz conexion pendientes folio local trabajar sin internet senal de vida heartbeat tablet comunicada"><button class="acc-h" type="button">📴 Trabajar sin internet <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si se va la <b>luz o el internet</b>, sigue trabajando <b>normal</b>: Venta, Cocina, cobros, gastos, insumos y consumo funcionan con los datos <b>guardados en esta tablet</b>.</p><p>Arriba verás la barra ámbar <b>«📴 Sin internet — trabajando local»</b> con el conteo de <b>pendientes por sincronizar</b>. Los pedidos que crees sin conexión nacen con folio local <b>L-1, L-2…</b> y la insignia <b>«📴 Local · por sincronizar»</b>.</p><p>Todo cambio queda en la <b>bandeja de salida</b> de la tablet. Al volver el internet, el sistema <b>sincroniza todo solo, en orden y sin duplicar</b>, los folios locales se cambian por los folios normales, las insignias se quitan y aparece el aviso <b>«✅ Ya se sincronizó todo»</b>. Los pedidos del menú digital que hayan entrado mientras tanto <b>aparecen solos</b> al reconectar.</p><p>Para que la app <b>abra sin conexión</b> debe haber entrado <b>al menos una vez con internet</b> en esta tablet (la sesión y la app quedan guardadas). Si la tablet se apaga, al prenderla abre la app como siempre: entrará en modo local.</p><p>Mientras hay internet, la tablet deja una <b>señal de vida</b> automática cada 2 minutos: así el menú de clientes puede detectar si la tablet está comunicada y avisar a los clientes si se cae la comunicación.</p></div></div>
-<div class="acc info-topic" data-k="vender venta mostrador whatsapp mesa canal comanda agregar productos registrar cocina"><button class="acc-h" type="button">🧾 Cómo vender (mostrador, WhatsApp y mesa) <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta</b> elige el canal: Mostrador, WhatsApp o Mesa, y el nombre o mesa si hace falta.</p><p>Toca <b>+ Agregar</b> en cada producto, elige sus opciones y agrégalo a la comanda.</p><p>Con todo listo, toca <b>«Registrar y enviar a cocina»</b>: la comanda aparece en Cocina al momento.</p></div></div>
-<div class="acc info-topic" data-k="apps didi uber rappi 33 comision descuento plataforma cobrada cantidad"><button class="acc-h" type="button">📱 Pedidos de apps y la regla del 33% <span class="acc-ar">▾</span></button><div class="acc-b"><p>DiDi, Uber Eats y Rappi se registran <b>sin productos</b>: solo la cantidad cobrada por la app y el folio o nota.</p><p>Si el cliente paga en <b>efectivo</b>, al marcarlo cobrado el corte aparta el <b>33%</b> de comisión.</p><p>Si paga con <b>tarjeta</b>, la app ya descontó su 33%: no se vuelve a quitar.</p></div></div>
+<div class="acc info-topic" data-k="vender venta mostrador whatsapp mesa canal comanda agregar productos registrar cocina"><button class="acc-h" type="button">🧾 Cómo vender (mostrador y WhatsApp) <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta</b> elige el canal: <b>Mostrador</b> (venta en el local) o <b>WhatsApp</b>, y el nombre si hace falta. Mesa y mostrador son el mismo canal: todo lo que se vende en el local es Mostrador.</p><p>Toca <b>+ Agregar</b> en cada producto, elige sus opciones y agrégalo a la comanda.</p><p>Con todo listo, toca <b>«Registrar y enviar a cocina»</b>: la comanda aparece en Cocina al momento.</p></div></div>
+<div class="acc info-topic" data-k="apps didi uber rappi 33 comision descuento plataforma productos catalogo sin precios total"><button class="acc-h" type="button">📱 Pedidos de apps con productos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al elegir <b>Apps</b> en Venta, primero se elige el <b>cobro</b> (efectivo o tarjeta) y después <b>qué app llegó</b> (DiDi, Uber Eats o Rappi): el pedido guarda la app específica, por eso en Cocina, Corte y Análisis se ve como «Apps · DiDi», «Apps · Uber Eats» o «Apps · Rappi». Luego aparece un <b>catálogo sencillo SIN precios</b>: busca o filtra por categoría y toca los productos que se deben preparar, con sus opciones esenciales (salsa, proteína, Con/Sin).</p><p>El <b>total se captura tal cual lo marca la app</b>, sin cálculo automático. La comanda entra a Cocina como cualquier pedido y al marcarse <b>ENTREGADO</b> descuenta la <b>receta del almacén</b> (ingredientes y empaques), igual que los demás canales.</p><p>El pago se elige al inicio: en <b>efectivo</b>, si ya pagó, se captura con cuánto y el cambio (calculadora); con <b>tarjeta</b> la app ya liquidó y el pedido nace cobrado.</p><p>La regla del corte no cambia: apps en <b>efectivo −33%</b> de comisión; con tarjeta no se descuenta nada más.</p></div></div>
 <div class="acc info-topic" data-k="pago final cobrar por cobrar pendiente efectivo transferencia tarjeta entregar"><button class="acc-h" type="button">💵 Pago al final y «Marcar cobrado» <span class="acc-ar">▾</span></button><div class="acc-b"><p>En el local el cliente paga <b>al final</b>: la comanda va a cocina con la insignia <b>⏳ Por cobrar</b>. Igual a domicilio (al entregar) y en apps con efectivo.</p><p>Cuando pague, márcala con <b>«💵 Marcar cobrado»</b> en Cocina o en <b>Por cobrar</b> de Corte, y elige cómo pagó.</p><p>El corte solo suma pedidos <b>ya cobrados</b>; los pendientes se listan aparte y no se pierden.</p></div></div>
-<div class="acc info-topic" data-k="propinas apartadas no son venta corte csv"><button class="acc-h" type="button">💰 Propinas apartadas <span class="acc-ar">▾</span></button><div class="acc-b"><p>Las propinas <b>no son venta</b>: no suman a ventas, ni a canales, ni a métodos de pago.</p><p>Escribe el total del día en <b>Corte → Propinas</b> y guárdalo; queda como renglón aparte en el cierre y en el CSV.</p><p>La voz nunca anuncia propinas ni dinero.</p></div></div>
+<div class="acc info-topic" data-k="propinas comanda apartadas no son venta corte csv cobrar"><button class="acc-h" type="button">💰 Propinas en cada comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>La propina se captura <b>en cada comanda, al cobrarla</b>: en el panel de «Marcar cobrado» (y en el registro de apps) hay un campo opcional de propina con botones rápidos <b>$10 / $20 / $50</b> y teclado. Default: $0.</p><p>El <b>Corte suma solo</b> las propinas de las comandas cobradas del día en el renglón «Propinas (apartadas, no son venta)» y ese total es el que se guarda en el cierre y en el CSV. Ya no se captura un total a mano.</p><p>Las propinas <b>no son venta</b>: no suman a ventas, ni a canales, ni a métodos de pago. La voz nunca anuncia propinas ni dinero.</p></div></div>
 <div class="acc info-topic" data-k="extras sueltos venta rapida fuera de catalogo cigarro chicle monto teclado"><button class="acc-h" type="button">🧮 Extras sueltos / venta rápida <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para cobrar algo <b>fuera del menú</b> (un cigarro, un chicle): botón <b>«Extras sueltos — venta rápida»</b> en Venta.</p><p>Escribe el monto con el teclado en pantalla: <b>suma al total del día y al corte</b>, no pasa por cocina y no entra al catálogo.</p><p>A un pedido por cobrar también se le agrega un extra desde su <b>«Marcar cobrado»</b>.</p></div></div>
 <div class="acc info-topic" data-k="cocina estados nuevo confirmado preparando listo entregado tiempos por vencer retrasado barra proceso"><button class="acc-h" type="button">👨‍🍳 Cocina: estados y tiempos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cada comanda avanza: <b>Nuevo → Confirmado → Preparando → Listo → Entregado</b>, con su barra de proceso.</p><p>Trae cuenta regresiva: en <b>ámbar «por vencer»</b> cuando le quedan pocos minutos y en <b>rojo «¡RETRASADO!»</b> si se pasa del estimado; arriba se cuentan los retrasados.</p><p>Las del <b>menú digital (QR)</b> caen solas con sus especificaciones. La vista se actualiza cada 10 segundos y los pedidos nuevos suenan y se anuncian por voz.</p></div></div>
 <div class="acc info-topic" data-k="corte caja cierre 3 pm confirmacion gastos dia csv efectivo esperado descargar"><button class="acc-h" type="button">🧮 Corte de caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>La caja cierra a las <b>3:00 PM</b> y el aviso sale desde las 2:30 PM. El cierre pide <b>confirmación</b> por si llegan clientes de última hora.</p><p><b>Efectivo esperado</b> = caja inicial + ventas en efectivo cobradas − 33% de apps en efectivo cobradas − gastos del día. Lo no cobrado no suma.</p><p>Los gastos se registran en <b>☰ → Compras y gastos</b>. El botón <b>«Descargar corte (CSV)»</b> guarda el resumen del día.</p></div></div>
@@ -921,14 +980,17 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p></div></div>
 <div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p></div></div>
 <div class="acc info-topic" data-k="horarios menu digital programar 8:30 domicilio recoger topes 30 minutos saturacion"><button class="acc-h" type="button">🕐 Horarios del menú digital <span class="acc-ar">▾</span></button><div class="acc-b"><p>El cliente programa cada <b>30 min</b>: primer horario <b>8:30 AM</b>; último a domicilio <b>2:30 PM</b> y último para recoger <b>3:00 PM</b>.</p><p>Máximo <b>3 pedidos por horario y por tipo</b>; al llenarse, el horario se marca «Horario lleno». Si el recorrido de un horario pasa de ~8 km con 2+ pedidos, se cierra solo.</p><p>Los pedidos <b>«lo antes posible»</b> cuentan en el siguiente horario: si se satura, el menú avisa de saturación y suma tiempo al estimado.</p></div></div>
-<div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>confirma</b> como cualquier comanda; si no, se <b>cancela</b>. Con «Sin repartidor» no hay revisión.</p></div></div>
+<div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>confirma</b> como cualquier comanda; si no, se cancela con el botón <b>«🚫 Cancelar pedido»</b> de su tarjeta en Cocina: pide el <b>PIN del dueño</b> y un motivo breve. El pedido cancelado no suma en el corte, no queda en «Por cobrar», no descuenta almacén y queda visible en el historial del día en Corte, con su motivo. Con «Sin repartidor» no hay revisión.</p></div></div>
 <div class="acc info-topic" data-k="ticket camara nota insumos costos excel gramaje existencia leer foto ocr"><button class="acc-h" type="button">🎫 Leer ticket con la cámara e Insumos y costos <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Leer ticket</b>: foto del ticket o la nota. El sistema propone los renglones y ustedes los <b>revisan y corrigen</b> antes de guardar; nada se guarda solo desde la foto.</p><p>Al confirmar se registra <b>un gasto del día</b> por el total y cada renglón <b>actualiza costo y existencia</b> de su insumo, o lo crea si no existía.</p><p>En <b>☰ → 🌽 Almacén → Insumos y costos</b> se registra cada insumo en simple: <b>cómo lo compras</b> (kg, litro, pieza, paquete o caja), <b>cuánto trae</b> y <b>cuánto costó en total</b>. La pantalla calcula sola el <b>costo por kg y por gramo</b>.</p><p>Si un insumo se usa <b>por piezas</b> (ej. la tortilla), anota su <b>peso por pieza en gramos</b>: con eso las recetas por piezas sí descuentan almacén. Ahí mismo está la tabla completa y el botón del <b>Excel (CSV)</b>.</p></div></div>
-<div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90 tortilla piezas"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto, renglón por renglón: insumo, cantidad y unidad (<b>g, ml o piezas</b>). <b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g.</b> Editar pide el PIN.</p><p>Cada renglón muestra su <b>costo en vivo</b> y el producto su <b>costo estimado por porción</b>; si un insumo no tiene costo, el renglón se marca <b>«sin costo registrado»</b>.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta la receta, <b>una sola vez</b> por pedido. Lo capturado <b>por piezas</b> se convierte con el peso por pieza del insumo; si falta ese peso, el renglón queda <b>pendiente</b> y no descuenta. Los pedidos de apps no descuentan.</p></div></div>
+<div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90 tortilla piezas"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto, renglón por renglón: insumo, cantidad y unidad (<b>g, ml o piezas</b>). <b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g.</b> Editar pide el PIN.</p><p>Cada renglón muestra su <b>costo en vivo</b> y el producto su <b>costo estimado por porción</b>; si un insumo no tiene costo, el renglón se marca <b>«sin costo registrado»</b>.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta la receta, <b>una sola vez</b> por pedido. Lo capturado <b>por piezas</b> se convierte con el peso por pieza del insumo; si falta ese peso, el renglón queda <b>pendiente</b> y no descuenta. Los pedidos de <b>apps también descuentan</b> su receta al entregarse, porque ya traen sus productos marcados desde el catálogo sin precios.</p></div></div>
 <div class="acc info-topic" data-k="consumo equipo colaboradores comida bebida no es venta almacen receta"><button class="acc-h" type="button">🍽️ Consumo del equipo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un colaborador <b>toma o se prepara</b> algo, regístralo en <b>☰ → Consumo del equipo</b>: producto del menú o insumo directo, con nota de quién.</p><p><b>No es venta</b>: no suma a ningún total del corte; solo <b>descuenta del almacén</b> al momento (el producto descuenta su receta).</p><p>En Corte aparece solo el <b>conteo del día</b>, como información.</p></div></div>
 <div class="acc info-topic" data-k="analisis mes resumen ivan whatsapp enviar pin resultados"><button class="acc-h" type="button">📊 Análisis del mes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Análisis</b> (pide el PIN): resumen del mes con pedidos cobrados, gastos, el apartado del 33% de apps y las propinas apartadas.</p><p>Al <b>primer cierre del mes nuevo</b>, el resumen del mes anterior queda listo aquí para enviarse.</p><p>El envío necesita un toque: eliges el destino en el momento (WhatsApp de Ivan, otro número, correo o copiar).</p></div></div>
 <div class="acc info-topic" data-k="configuracion pin dueno candado bloqueo seguridad ajustes letra voz tiempos"><button class="acc-h" type="button">⚙️ Configuración, PIN del dueño y candado <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Configuración</b> se ajusta todo: negocio y jornada, apariencia, voz y avisos, tiempos de cocina, inventario y seguridad. Se guarda en esta tablet y aplica en vivo.</p><p>El <b>PIN del dueño</b> (4 a 6 dígitos) protege Catálogo, Análisis, el número de Ivan y borrar gastos; solo se guarda su huella, nunca el número.</p><p>El <b>bloqueo automático</b> viene <b>apagado por defecto</b>; si se enciende, se eligen los minutos (3 es el sugerido). El botón «Bloquear pantalla» del menú funciona siempre.</p></div></div>
 <div class="acc info-topic" data-k="segundo plano notificaciones pantalla encendida cerrar app avisos wake lock volver"><button class="acc-h" type="button">📡 Segundo plano y notificaciones <span class="acc-ar">▾</span></button><div class="acc-b"><p>Deja la app <b>abierta e instalada</b>: con «Mantener pantalla encendida» la tablet no se duerme y ningún pedido pasa desapercibido.</p><p>Si sales a otra app o la tablet se bloquea, <b>al volver</b> el sistema se pone al corriente al instante y anuncia los pedidos que llegaron, <b>una sola vez</b>.</p><p>Si cierran la app <b>por completo</b>, los avisos vuelven al abrirla: por eso conviene dejarla abierta.</p></div></div>
 <div class="acc info-topic" data-k="cerrar sesion despedida bienvenida excelente trabajo animaciones sabado lunes"><button class="acc-h" type="button">👋 Cerrar sesión y animaciones <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al <b>cerrar sesión</b> (encabezado, menú ☰ o pantalla de bloqueo) aparece la despedida: <b>«¡Excelente trabajo, TaqueAlex's!»</b>.</p><p>El <b>sábado</b> dice «Nos vemos el lunes · ¡Bonito fin de semana!»; los demás días, «Nos vemos mañana». Al terminar o tocarla, aparece el inicio de sesión.</p><p>La bienvenida y la despedida se apagan en <b>Configuración → Apariencia</b>.</p></div></div>
+<div class="acc info-topic" data-k="cancelar pedido pin motivo cocina historial corte almacen entregado"><button class="acc-h" type="button">🚫 Cancelar un pedido <span class="acc-ar">▾</span></button><div class="acc-b"><p>En la tarjeta del pedido en <b>Cocina</b> toca <b>«🚫 Cancelar pedido»</b>: pide el <b>PIN del dueño</b> y un <b>motivo breve</b> (opcional, ej. «el cliente canceló»).</p><p>El pedido pasa a <b>cancelado</b>: desaparece de Cocina activa y de la Ruta de reparto, <b>no suma</b> en el Corte ni en «Por cobrar» y <b>no descuenta almacén</b>. Queda visible en <b>Corte → Pedidos cancelados hoy</b>, con su motivo.</p><p>Un pedido <b>ya entregado no se puede cancelar</b>. Funciona también sin internet: el cambio se sincroniza solo al volver la conexión.</p></div></div>
+<div class="acc info-topic" data-k="calculadora cobro cambio efectivo billetes exacto teclado recibido transferencia llego"><button class="acc-h" type="button">🧮 Calculadora de cobro y cambio <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al <b>«Marcar cobrado»</b> cualquier pedido (mostrador, WhatsApp, menú digital o apps) el apartado de pago es una calculadora:</p><p><b>Efectivo:</b> el total va en grande; botones rápidos <b>$50 / $100 / $200 / $500</b> y <b>Exacto</b>, más un teclado grande para teclear la cantidad <b>exacta</b> recibida (no siempre pagan con billetes cerrados). El <b>cambio se calcula en vivo</b>, en números grandes, y quedan guardados con el pedido el monto recibido y el cambio.</p><p><b>Transferencia:</b> solo el interruptor <b>«¿Ya llegó la transferencia?»</b> (sí/no), guardado con el pedido.</p><p>La voz nunca anuncia montos de pago.</p></div></div>
+<div class="acc info-topic" data-k="pin intentos limite bloqueado demasiados espera seguridad dueno"><button class="acc-h" type="button">🔒 Límite de intentos del PIN <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si el PIN del dueño se escribe mal <b>5 veces seguidas</b>, el teclado del PIN se bloquea por <b>1 minuto</b> y el diálogo avisa: «Demasiados intentos. Espera…».</p><p>Si después del bloqueo vuelve a fallar <b>5 veces</b>, el bloqueo es de <b>5 minutos</b>. El conteo se guarda en esta tablet y no se borra recargando la página.</p><p>Al escribir el PIN correcto, el conteo se reinicia y el desbloqueo dura 10 minutos, como siempre.</p></div></div>
     </div>
   </section>
   <!-- ===== COMPRAS Y GASTOS (apartado unificado) ===== -->
@@ -1091,7 +1153,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <textarea id="pNotes" rows="2" placeholder="Ej. bien dorados, poca salsa…" readonly data-guard></textarea>
   <label for="pQty">Cantidad</label>
   <input type="number" id="pQty" value="1" min="1" max="30" readonly data-guard>
-  <p>Precio: <b id="pPrice"></b></p>
+  <p id="pPriceRow">Precio: <b id="pPrice"></b></p>
   <div class="dlg-actions">
     <button value="cancel" formnovalidate>Cancelar</button>
     <button id="pAdd" value="ok" style="background:var(--red);color:#fff;border:0">Agregar a la comanda</button>
@@ -1122,9 +1184,43 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <label for="payExtraAmount">Monto del extra ($)</label>
   <input id="payExtraAmount" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0" readonly data-guard>
   <p class="small" id="payExtraNote" style="margin:4px 0 0"></p>
+  <div id="payCash" class="hidden" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px">
+    <div class="small">Total a cobrar</div>
+    <div class="extra-display" id="payDue">$0</div>
+    <label>Recibido ($) — la cantidad exacta que entrega el cliente</label>
+    <div class="extra-display" id="payRecvDisplay">$0</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0" id="payQuick"></div>
+    <div class="keypad" id="payKeypad"></div>
+    <div id="payChange" style="font-size:24px;font-weight:900;margin-top:6px"></div>
+  </div>
+  <div id="payTrans" class="hidden" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px">
+    <div class="cfg-row" style="border:0;padding:0">
+      <span class="lab">¿Ya llegó la transferencia?</span>
+      <button type="button" class="chip" id="payTransOk">No</button>
+    </div>
+  </div>
+  <div style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px">
+    <label style="margin-top:0">Propina (opcional)</label>
+    <div class="extra-display" id="payTipDisplay">$0</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0" id="payTipQuick"></div>
+    <div class="keypad" id="payTipKeypad"></div>
+  </div>
   <div class="dlg-actions">
     <button id="payCancel" type="button">Cancelar</button>
     <button id="payYes" type="button" style="background:var(--green);color:#fff;border:0">Confirmar cobro</button>
+  </div>
+</dialog>
+
+<!-- Cancelar pedido (PIN del dueño + motivo opcional) -->
+<dialog id="cancelDlg">
+  <h3 style="margin:0">🚫 Cancelar pedido</h3>
+  <p id="cancelTxt"></p>
+  <label for="cancelReason">Motivo (opcional, breve)</label>
+  <input id="cancelReason" placeholder="Ej. el cliente canceló, error de captura…" maxlength="80" readonly data-guard>
+  <p class="small" style="margin:6px 0 0">El pedido sale de Cocina y de la ruta, no suma en el corte ni en «Por cobrar», no descuenta almacén y queda en el historial del día (Corte) con su motivo.</p>
+  <div class="dlg-actions">
+    <button id="cancelNo" type="button">No cancelar</button>
+    <button id="cancelYes" type="button" style="background:var(--red);color:#fff;border:0">Sí, cancelar pedido</button>
   </div>
 </dialog>
 
@@ -1332,11 +1428,18 @@ var $=function(id){return document.getElementById(id)};
 function todayISO(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).toISOString()}
 function fmtTime(iso){try{return new Date(iso).toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
 function elapsedMin(iso){var m=Math.floor((Date.now()-new Date(iso).getTime())/60000);return m<0?0:m}
-var CH_LABEL={menu:"Menú digital",mostrador:"Mostrador",whatsapp:"WhatsApp",mesa:"Mesa",didi:"DiDi",uber:"Uber Eats",rappi:"Rappi"};
-var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado"};
+var CH_LABEL={menu:"Menú digital",mostrador:"Mostrador",whatsapp:"WhatsApp",mesa:"Mostrador",didi:"Apps · DiDi",uber:"Apps · Uber Eats",rappi:"Apps · Rappi"};
+/* Canales unificados (dic-2026): mesa y mostrador son UN solo canal
+   ("mostrador", venta en el local) y en el selector las apps son UNA
+   opción "Apps", aunque cada pedido conserva su app específica
+   (didi/uber/rappi) como channel guardado. chKey normaliza SOLO para
+   presentar y agrupar: los pedidos viejos guardados con channel
+   "mesa" se ven y suman como Mostrador, sin tocar los datos. */
+function chKey(ch){return ch==="mesa"?"mostrador":ch}
+var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado",cancelado:"Cancelado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cierreLocal:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},pendingDeduct:{}};
+var state={vcart:[],appCart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cierreLocal:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},pendingDeduct:{}};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== AJUSTES DEL SISTEMA (⚙️ Configuración) =====
@@ -1562,6 +1665,8 @@ $("askYes").addEventListener("click",function(){var cb=askCb;askCb=null;$("askDl
   on("cfgLowStock","click",function(){settings.lowStockAlert=!settings.lowStockAlert;saveSettings();syncCfgToggle("cfgLowStock",settings.lowStockAlert,"Encendidas","Apagadas");renderSupplies()});
   on("cfgLowPct","change",function(){var n=parseInt(this.value,10);settings.lowStockPct=(n>=5&&n<=90)?n:30;saveSettings();renderSupplies()});
   on("cfgReset","click",function(){
+    /* Candado del dueño: restablecer ajustes pide el PIN del dueño. */
+    var doResetAsk=function(){
     askConfirm("Restablecer ajustes","Toda la configuración (negocio y jornada, apariencia, notificaciones y voz, pedidos y tiempos, bloqueo) volverá a sus <b>valores de fábrica</b>.<br><br>NO se borra el PIN del dueño, ni el número de Ivan, ni pedidos, gastos, propinas o cortes.","Restablecer",function(){
       settings=JSON.parse(JSON.stringify(SETTINGS_DEFAULTS));
       voiceOn=settings.voice;state.sound=settings.sound;state.notif=settings.notif;
@@ -1569,6 +1674,9 @@ $("askYes").addEventListener("click",function(){var cb=askCb;askCb=null;$("askDl
       if(settings.keepScreenOn)requestWakeLock();else releaseWakeLock();
       alert2("✅ Ajustes restablecidos","La configuración volvió a sus valores de fábrica.");
     });
+    };
+    if(ownerAuthorized()){doResetAsk();return}
+    requireOwner(function(ok){if(ok)doResetAsk()});
   });
   document.querySelectorAll(".acc-h").forEach(function(h){
     h.addEventListener("click",function(){h.parentElement.classList.toggle("open")});
@@ -2189,9 +2297,9 @@ function insertOrder(order){
    libre” más abajo), así que SÍ suman al total del día y al corte. */
 function dateKeyLocal(){var d=new Date();function p(n){return (n<10?"0":"")+n}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
 function loadPropinas(){
-  try{var v=localStorage.getItem("lt_pos_propinas_"+dateKeyLocal());state.propinasCents=v?parseInt(v,10)||0:0}catch(e){state.propinasCents=0}
-  var inp=$("propAmount");
-  if(inp&&state.propinasCents>0)inp.value=(state.propinasCents/100);
+  /* Las propinas ya no se capturan a mano: renderCorte las suma solas
+     desde las comandas cobradas del día (propina por comanda). */
+  state.propinasCents=0;
 }
 function savePropinasCents(c){
   state.propinasCents=Math.max(0,Math.round(c||0));
@@ -2635,9 +2743,13 @@ function chipGroup(label,vals,single,sel){
   w.getSel=function(){return Array.prototype.map.call(c.querySelectorAll(".chip.on"),function(x){return x.textContent})};
   return w;
 }
-function openProduct(it){
-  cur={it:it,groups:[]};
-  $("pName").textContent=it.n;$("pDesc").textContent=it.d;
+function openProduct(it,appMode){
+  cur={it:it,groups:[],appMode:!!appMode};
+  $("pName").textContent=it.n;
+  /* En el flujo de apps NO se muestra ningún precio: ni en la
+     descripción, ni en las opciones, ni en el renglón de precio. */
+  $("pDesc").textContent=cur.appMode?String(it.d||"").replace(/\s*\+\$\d+(\.\d+)?/g,""):it.d;
+  var pr=$("pPriceRow");if(pr)pr.classList.toggle("hidden",cur.appMode);
   $("pNotes").value="";$("pQty").value=1;
   var box=$("pOpts");box.innerHTML="";cur.groups=[];
   function push(k,el){cur.groups.push({k:k,el:el});box.appendChild(el)}
@@ -2646,8 +2758,8 @@ function openProduct(it){
   if(it.salsa)push("salsa",chipGroup("Salsa",["Rojos","Verdes","Divorciados"],true,["Rojos"]));
   if(it.consin)push("sin",chipGroup("Quitar (SIN…)",it.consin,false,[]));
   if(it.free)push("free",chipGroup("Extras SIN costo (agregar)",it.free,false,[]));
-  if(it.extra)push("extra",chipGroup("Proteína extra (+$)",it.extra.map(function(e){return e[0]+" +$"+e[1]}),false,[]));
-  if(it.quesillo)push("quesillo",chipGroup("Quesillo extra +$8",["Sí, agregar quesillo"],false,[]));
+  if(it.extra)push("extra",chipGroup(cur.appMode?"Proteína extra":"Proteína extra (+$)",it.extra.map(function(e){return cur.appMode?e[0]:(e[0]+" +$"+e[1])}),false,[]));
+  if(it.quesillo)push("quesillo",chipGroup(cur.appMode?"Quesillo extra":"Quesillo extra +$8",["Sí, agregar quesillo"],false,[]));
   updPrice();$("pDlg").showModal();
 }
 function curPrice(){
@@ -2679,7 +2791,14 @@ $("pAdd").addEventListener("click",function(ev){
     if(g.k==="quesillo")specs.push("Quesillo extra +$8");
   });
   var notes=$("pNotes").value.trim();if(notes)specs.push("Nota: "+notes);
-  state.vcart.push({name:it.n,qty:+($("pQty").value)||1,unit_price_cents:pc(curPrice()),specs:specs.join(" · "),eta:it.eta,prepKey:prepKeyOf(it)});
+  var qty=+($("pQty").value)||1;
+  if(cur.appMode){
+    /* Flujo de apps: el producto entra a la comanda de la app SIN
+       precio (el total se captura aparte, tal cual lo marca la app). */
+    addAppItem(it.n,specs.join(" · "),qty);
+    $("pDlg").close();drawAppGrid();return;
+  }
+  state.vcart.push({name:it.n,qty:qty,unit_price_cents:pc(curPrice()),specs:specs.join(" · "),eta:it.eta,prepKey:prepKeyOf(it)});
   $("pDlg").close();renderVCart();
 });
 
@@ -2735,6 +2854,7 @@ function renderVCart(){
 $("vSend").addEventListener("click",function(){
   if(!state.vcart.length){alert2("Comanda vacía","Agrega al menos un producto antes de registrar.");return}
   var ch=$("vChannel").value;
+  if(ch==="apps")return; /* las apps se registran con su propio botón (appSend) */
   var sub=state.vcart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);
   var e=etaFor(state.vcart);
   var name=$("vName").value.trim();
@@ -2766,59 +2886,264 @@ $("vSend").addEventListener("click",function(){
     .then(function(){btn.disabled=false;btn.textContent="Registrar y enviar a cocina"});
 });
 
-/* ===== PEDIDOS DE APPS (DiDi / Uber Eats / Rappi): solo monto, sin productos =====
-   Los precios en las apps ya van elevados para que, descontando el 33%,
-   el negocio gane lo de su menú. Por eso aquí NO se cargan productos:
-   se captura el total cobrado por la app y el Corte aparta el 33% solo
-   cuando el cobro fue en efectivo (vía payment_detail). */
+/* ===== PEDIDOS DE APPS (DiDi / Uber Eats / Rappi): productos SIN precios =====
+   Canal unificado "Apps" en el selector: dentro del flujo se elige
+   PRIMERO el cobro (efectivo/tarjeta) y DESPUÉS qué app llegó; el
+   channel que se guarda en el pedido sigue siendo la app específica
+   (didi/uber/rappi), para la regla del 33% y el desglose por app.
+   Decisión final del dueño: se muestra un CATÁLOGO
+   SENCILLO SIN PRECIOS (buscador + categorías): el equipo solo anexa
+   los productos que se deben preparar, con sus opciones esenciales.
+   La comanda entra a Cocina como cualquier pedido y al ENTREGARSE
+   descuenta la receta del almacén (insumos y empaques) igual que los
+   demás canales. El TOTAL se captura a mano, tal cual lo marca la app
+   (sin cálculo automático), y el Corte mantiene la regla: apps en
+   efectivo −33%, con tarjeta sin descuento y nacen cobradas. */
 function isAppChannel(ch){return ch==="didi"||ch==="uber"||ch==="rappi"}
 function syncChannelUI(){
-  var ch=$("vChannel").value, app=isAppChannel(ch);
+  var ch=$("vChannel").value, app=(ch==="apps");
   $("appForm").classList.toggle("hidden",!app);
   $("vCats").classList.toggle("hidden",app);
   $("vGrid").classList.toggle("hidden",app);
   $("comandaPanel").classList.toggle("hidden",app);
   $("ctrlPay").classList.toggle("hidden",app);
   $("ctrlName").classList.toggle("hidden",app);
-  if(app)$("appFormTitle").textContent="Pedido de "+(CH_LABEL[ch]||ch)+" — solo el monto";
-  if(app)refreshBusyNotes();
+  if(app){
+    syncAppChoiceUI();
+    buildAppCats();drawAppGrid();renderAppItems();syncAppPayUI();refreshBusyNotes();
+  }
 }
 $("vChannel").addEventListener("change",syncChannelUI);
 $("appSend").addEventListener("click",function(){
-  var ch=$("vChannel").value;
-  if(!isAppChannel(ch))return;
-  var amt=+($("appAmount").value);
-  if(!amt||amt<=0){alert2("Falta el monto","Escribe la cantidad total que cobró la app por este pedido (tal como aparece en la app).");return}
-  var cobro=$("appCobro").value; /* 'efectivo' o 'tarjeta' */
+  var ch=appWhich; /* el channel guardado es la app específica elegida (didi/uber/rappi) */
+  if(!isAppChannel(ch)){alert2("Falta la app","Primero toca qué app llegó: DiDi, Uber Eats o Rappi (paso 2, arriba del formulario).");return}
+  if(!state.appCart.length){alert2("Faltan los productos","Toca los productos que se deben preparar: sin productos no hay control de cocina ni de almacén.");return}
+  var amt=parseFloat($("appTotal").value);
+  if(!amt||amt<=0){alert2("Falta el total","Captura el total tal cual lo marca la app (sin transformarlo).");return}
+  var cobro=appCobroSel; /* 'efectivo' o 'tarjeta', elegido en el paso 1 */
   var note=$("appNote").value.trim();
   var cents=pc(amt);
+  var tipC=appCalc.tip?pc(parseFloat(appCalc.tip)||0):0;
+  var paidYa=(cobro==="tarjeta")||(cobro==="efectivo"&&appCalc.paid);
+  var recvC=null,changeC=null;
+  if(cobro==="efectivo"&&appCalc.paid){
+    if(appCalc.recv===""){alert2("Falta el recibido","Captura con cuánto pagó el cliente para calcular el cambio.");return}
+    recvC=pc(parseFloat(appCalc.recv)||0);changeC=recvC-cents;
+    if(changeC<0){alert2("Falta dinero","El recibido es menor que el total que marca la app.");return}
+  }
+  /* El detalle de pago arranca con el método ("efectivo"/"tarjeta"):
+     de ahí depende la regla del 33% en el corte. Recibido, cambio y
+     propina viajan en ese mismo texto (y en sus columnas cuando la
+     base ya las tenga — SQL paso 10; si aún no, se tolera su ausencia). */
+  var parts=[cobro];
+  if(recvC!=null)parts.push("pagó con "+money(recvC),"cambio "+money(changeC));
+  if(tipC>0)parts.push("propina "+money(tipC));
   var label="Pedido "+(CH_LABEL[ch]||ch);
   var e=etaFor([{prepKey:"apps"}]);
   var order={
     channel:ch,status:"confirmado",
     customer_name:label,
     delivery_type:"local",
-    items:[{name:label,qty:1,unit_price_cents:cents,specs:""}],
+    items:state.appCart.map(function(i){return{name:i.name,qty:i.qty,unit_price_cents:0,specs:i.specs}}),
     subtotal_cents:cents,discount_cents:0,promo_applied:false,shipping_cents:0,total_cents:cents,
     payment_method:cobro,
-    payment_detail:cobro,
-    paid:cobro==="tarjeta",
+    payment_detail:parts.join(" · "),
+    paid:paidYa,
     notes:note||null,
     eta_minutes:e.mins
   };
+  var full=null;
+  if(!state.payColsMissing&&!OFFLINE){
+    full=Object.assign({},order);
+    if(recvC!=null){full.pay_received_cents=recvC;full.pay_change_cents=changeC}
+    if(tipC>0)full.tip_cents=tipC;
+  }
   var btn=this;btn.disabled=true;btn.textContent="Registrando…";
-  insertOrder(order)
+  var attempt=full
+    ? insertOrder(full).catch(function(err){if(isNetErr(err))throw err;state.payColsMissing=true;return insertOrder(order)})
+    : insertOrder(order);
+  attempt
     .then(function(r){
-      $("appAmount").value="";$("appNote").value="";
-      if(r&&r[0]&&r[0].id)state.ownIds[r[0].id]=1;
+      if(r&&r[0]){
+        state.ownIds[r[0].id]=1;
+        if(tipC>0)r[0].tip_cents=tipC;
+        if(recvC!=null){r[0].pay_received_cents=recvC;r[0].pay_change_cents=changeC}
+      }
+      var nProd=state.appCart.reduce(function(a,i){return a+i.qty},0);
+      state.appCart=[];appCalc.recv="";appCalc.tip="";appCalc.paid=false;
+      appWhich=null;appCobroSel="efectivo";
+      $("appTotal").value="";$("appNote").value="";
+      renderAppItems();drawAppGrid();syncAppChoiceUI();syncAppPayUI();
       var folio=r&&r[0]?(r[0].folio||r[0].id):"—";
       var localMsg=(r&&r[0]&&r[0]._local)?"<br>📴 <b>Sin internet:</b> se guardó <b>local</b> en esta tablet y se sincroniza solo al volver la conexión.":"";
-      alert2("✅ Pedido de app registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(cents)+"</b>."+(cobro==="efectivo"?"<br>⏳ <b>Por cobrar:</b> el cliente paga en efectivo <b>al entregar</b>; al marcarlo cobrado, el corte apartará el 33% en automático.":"<br>💵 <b>Cobrado:</b> la app ya lo liquidó con tarjeta y retuvo su 33%; no se descuenta nada más.")+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> por la fila actual de cocina.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo."+localMsg);
+      var payMsg=paidYa
+        ?(cobro==="tarjeta"?"<br>💵 <b>Cobrado:</b> la app ya lo liquidó con tarjeta y retuvo su 33%; no se descuenta nada más.":"<br>💵 <b>Ya pagó en efectivo:</b> pagó con "+money(recvC)+", cambio "+money(changeC)+". Al corte se le apartará el 33% en automático.")
+        :"<br>⏳ <b>Por cobrar:</b> el cliente paga en efectivo <b>al entregar</b>; al marcarlo cobrado, el corte apartará el 33% en automático.";
+      alert2("✅ Pedido de app registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · "+nProd+" producto(s) para preparar · Total <b>"+money(cents)+"</b> (tal cual la app)."+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> por la fila actual de cocina.<br>La comanda ya está en Cocina; al entregarse descuenta su receta del almacén."+localMsg);
       loadOrders();
     })
     .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar el pedido de la app. Anótalo y reintenta en unos segundos; no lo registres dos veces.")})
     .then(function(){btn.disabled=false;btn.textContent="Registrar pedido y enviar a cocina"});
 });
+
+/* ===== CATÁLOGO DE APPS SIN PRECIOS + CALCULADORAS DE COBRO =====
+   Teclados numéricos grandes reutilizables (apps y «Marcar cobrado»):
+   botones rápidos de billetes, «Exacto» y captura LIBRE de la cantidad
+   exacta recibida, con el cambio calculado en vivo. Ningún monto de
+   pago o propina se anuncia por voz, como siempre. */
+function buildKeypad(el,cb){
+  if(!el||el.dataset.built)return;
+  el.dataset.built="1";
+  ["1","2","3","4","5","6","7","8","9","C","0","back","00","."].forEach(function(k){
+    var b=document.createElement("button");b.type="button";
+    b.className="key-btn"+((k==="C"||k==="back")?" util":"");
+    b.textContent=(k==="back"?"⌫":k);
+    b.addEventListener("click",function(){cb(k)});
+    el.appendChild(b);
+  });
+}
+function bufKey(buf,k){
+  buf=String(buf||"");
+  if(k==="C")return "";
+  if(k==="back")return buf.slice(0,-1);
+  if(k==="."){if(buf.indexOf(".")>=0)return buf;return (buf||"0")+"."}
+  if(buf.replace(".","").length>=7)return buf;
+  if(buf==="0"&&k!=="00")return k;
+  return buf+k;
+}
+function buildQuick(el,amounts,cb,exactCb){
+  if(!el||el.dataset.built)return;
+  el.dataset.built="1";
+  amounts.forEach(function(a){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent="$"+a;
+    b.addEventListener("click",function(){cb(String(a))});
+    el.appendChild(b);
+  });
+  if(exactCb){
+    var x=document.createElement("button");x.type="button";x.className="chip";x.textContent="Exacto";
+    x.addEventListener("click",exactCb);
+    el.appendChild(x);
+  }
+}
+/* --- Catálogo sencillo de apps --- */
+var appCat="all",appQuery="";
+var appCalc={recv:"",tip:"",paid:false};
+/* Canal "Apps" unificado: el selector de Venta solo dice "apps"; la
+   app específica elegida con los botones (didi/uber/rappi) vive en
+   appWhich y ESE es el channel que se guarda en el pedido. El cobro
+   (paso 1) vive en appCobroSel. */
+var appWhich=null, appCobroSel="efectivo";
+function syncAppChoiceUI(){
+  document.querySelectorAll("#appCobroBtns .app-pick").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-cobro")===appCobroSel)});
+  document.querySelectorAll("#appWhichBtns .app-pick").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-app")===appWhich)});
+  var t=$("appFormTitle");
+  if(t)t.textContent=appWhich?("Pedido de "+(CH_LABEL[appWhich]||appWhich)+" — productos y total de la app"):"Pedido de Apps — elige el cobro y la app";
+}
+function appHasOpts(it){return !!(it.vars||it.opts||it.salsa||it.consin||it.free||it.extra||it.quesillo)}
+function buildAppCats(){
+  var el=$("appCats");if(!el||el.dataset.built)return;
+  el.dataset.built="1";
+  function mk(label,cat){
+    var b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("data-acat",cat);
+    b.addEventListener("click",function(){appCat=cat;markAppCats();drawAppGrid()});
+    el.appendChild(b);
+  }
+  mk("Todo","all");
+  CAT.forEach(function(c){mk(c.name,c.id)});
+  markAppCats();
+}
+function markAppCats(){
+  document.querySelectorAll("#appCats button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-acat")===appCat)});
+}
+function appQtyOf(name){return state.appCart.reduce(function(a,i){return a+(i.name===name?(+i.qty||0):0)},0)}
+function addAppItem(name,specs,qty){
+  qty=qty||1;specs=specs||"";
+  var ex=null;
+  state.appCart.forEach(function(i){if(i.name===name&&i.specs===specs)ex=i});
+  if(ex)ex.qty+=qty;else state.appCart.push({name:name,qty:qty,unit_price_cents:0,specs:specs});
+  renderAppItems();
+}
+function drawAppGrid(){
+  var g=$("appGrid");if(!g)return;
+  g.innerHTML="";
+  var q=normName(appQuery);
+  var items=ALL.filter(function(it){
+    return (appCat==="all"||it.cat===appCat)&&(!q||normName(it.n).indexOf(q)>=0)&&!state.off[it.n];
+  });
+  if(!items.length){g.innerHTML="<p class='small'>Sin productos que coincidan.</p>";return}
+  items.forEach(function(it){
+    var d=document.createElement("div");d.className="card";
+    var h=document.createElement("h3");h.textContent=it.n;d.appendChild(h);
+    var ds=document.createElement("div");ds.className="desc";
+    ds.textContent=String(it.d||"").replace(/\s*\+\$\d+(\.\d+)?/g,"");
+    d.appendChild(ds);
+    var cnt=appQtyOf(it.n);
+    if(cnt){var bd=document.createElement("div");bd.innerHTML="<span class='badge'>En la comanda: <b>"+cnt+"</b></span>";d.appendChild(bd)}
+    var btn=document.createElement("button");btn.type="button";btn.className="add";
+    btn.textContent=appHasOpts(it)?"+ Agregar (elegir opciones)":"+ Agregar";
+    btn.addEventListener("click",function(){
+      if(appHasOpts(it)){openProduct(it,true)}
+      else{addAppItem(it.n,"",1);drawAppGrid()}
+    });
+    d.appendChild(btn);g.appendChild(d);
+  });
+}
+function renderAppItems(){
+  var el=$("appItems");if(!el)return;
+  if(!state.appCart.length){el.innerHTML="<p class='small'>Sin productos todavía. Toca los productos de arriba.</p>";return}
+  el.innerHTML="";
+  state.appCart.forEach(function(i,ix){
+    var d=document.createElement("div");d.className="citem";
+    var top=document.createElement("div");top.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap";
+    var b=document.createElement("b");b.textContent=i.name;top.appendChild(b);
+    var minus=document.createElement("button");minus.type="button";minus.className="rm";minus.textContent="−";
+    minus.addEventListener("click",function(){i.qty--;if(i.qty<=0)state.appCart.splice(ix,1);renderAppItems();drawAppGrid()});
+    var qt=document.createElement("b");qt.textContent="× "+i.qty;
+    var plus=document.createElement("button");plus.type="button";plus.className="rm";plus.textContent="+";
+    plus.addEventListener("click",function(){i.qty++;renderAppItems();drawAppGrid()});
+    var rm=document.createElement("button");rm.type="button";rm.className="rm";rm.textContent="Quitar";
+    rm.addEventListener("click",function(){state.appCart.splice(ix,1);renderAppItems();drawAppGrid()});
+    top.appendChild(minus);top.appendChild(qt);top.appendChild(plus);top.appendChild(rm);
+    d.appendChild(top);
+    if(i.specs){var s=document.createElement("div");s.className="small";s.textContent=i.specs;d.appendChild(s)}
+    el.appendChild(d);
+  });
+}
+function syncAppPayUI(){
+  var cobro=appCobroSel||"efectivo";
+  var cashBox=$("appCashBox");if(cashBox)cashBox.classList.toggle("hidden",cobro!=="efectivo");
+  var cardNote=$("appCardNote");if(cardNote)cardNote.classList.toggle("hidden",cobro!=="tarjeta");
+  var calc=$("appCashCalc");if(calc)calc.classList.toggle("hidden",!appCalc.paid);
+  var tgl=$("appPaidToggle");
+  if(tgl){tgl.textContent=appCalc.paid?"Sí, ya pagó":"No, paga al entregar";tgl.classList.toggle("on",appCalc.paid)}
+  var totalC=pc(parseFloat(($("appTotal")||{}).value)||0);
+  var rd=$("appRecvDisplay");if(rd)rd.textContent=appCalc.recv?("$"+appCalc.recv):"$0";
+  var ch=$("appChange");
+  if(ch){
+    if(!appCalc.paid){ch.innerHTML=""}
+    else if(appCalc.recv===""||totalC<=0){ch.innerHTML="<span class='small'>Captura el total de la app y la cantidad exacta recibida: el cambio sale solo.</span>"}
+    else{
+      var diff=pc(parseFloat(appCalc.recv)||0)-totalC;
+      ch.innerHTML=diff>=0?("Cambio: <span class='diff-ok'>"+money(diff)+"</span>"):("<span class='diff-bad'>Faltan "+money(-diff)+" para completar el total</span>");
+    }
+  }
+  var td=$("appTipDisplay");if(td)td.textContent=appCalc.tip?("$"+appCalc.tip):"$0";
+}
+(function initAppCalc(){
+  buildKeypad($("appKeypad"),function(k){appCalc.recv=bufKey(appCalc.recv,k);syncAppPayUI()});
+  buildKeypad($("appTipKeypad"),function(k){appCalc.tip=bufKey(appCalc.tip,k);syncAppPayUI()});
+  buildQuick($("appQuick"),[50,100,200,500],function(v){appCalc.recv=v;syncAppPayUI()},function(){
+    var t=parseFloat(($("appTotal")||{}).value);
+    if(t>0){appCalc.recv=String(t);syncAppPayUI()}
+  });
+  buildQuick($("appTipQuick"),[10,20,50],function(v){appCalc.tip=v;syncAppPayUI()},null);
+  var pt=$("appPaidToggle");if(pt)pt.addEventListener("click",function(){appCalc.paid=!appCalc.paid;syncAppPayUI()});
+  document.querySelectorAll("#appCobroBtns .app-pick").forEach(function(b){b.addEventListener("click",function(){appCobroSel=b.getAttribute("data-cobro");syncAppChoiceUI();syncAppPayUI()})});
+  document.querySelectorAll("#appWhichBtns .app-pick").forEach(function(b){b.addEventListener("click",function(){appWhich=b.getAttribute("data-app");syncAppChoiceUI()})});
+  syncAppChoiceUI();
+  var tt=$("appTotal");if(tt)tt.addEventListener("input",syncAppPayUI);
+  var as=$("appSearch");if(as)as.addEventListener("input",function(){appQuery=this.value;drawAppGrid()});
+})();
 
 /* ===== COCINA ===== */
 var FLOW=["nuevo","confirmado","preparando","listo","entregado"];
@@ -2844,7 +3169,7 @@ function loadOrders(){
       var arrivals=[];
       if(hadPrev){
         state.orders.forEach(function(o){
-          if(!prevIds[o.id]&&!state.ownIds[o.id]&&o.status!=="entregado")arrivals.push(o);
+          if(!prevIds[o.id]&&!state.ownIds[o.id]&&o.status!=="entregado"&&o.status!=="cancelado")arrivals.push(o);
         });
       }
       if(arrivals.length){beep();showNewAlert(arrivals)}
@@ -2861,7 +3186,8 @@ function loadOrders(){
       /* Descuento automático de almacén (SQL paso 9): un pedido que
          acaba de pasar a ENTREGADO descuenta los gramos de las recetas
          de sus productos, UNA sola vez por pedido (candado en la tabla
-         stock_deductions). Los de apps no traen productos: se omiten. */
+         stock_deductions). Los de apps ya traen productos (catálogo sin
+         precios): descuentan igual que los demás canales. */
       state.orders.forEach(function(o){
         if(prevStatus[o.id]&&prevStatus[o.id]!=="entregado"&&o.status==="entregado")queueStockDeduction(o);
       });
@@ -2903,7 +3229,7 @@ function orderTiming(o){
 }
 function renderKitchen(){
   var g=$("kGrid");
-  var act=state.orders.filter(function(o){return o.status!=="entregado"});
+  var act=state.orders.filter(function(o){return o.status!=="entregado"&&o.status!=="cancelado"});
   var menuNew=state.orders.filter(function(o){return o.channel==="menu"&&o.status==="nuevo"}).length;
   var pill=$("kPill");pill.textContent=act.length;pill.classList.toggle("hidden",!act.length);
   var mp=$("mPill");mp.textContent=menuNew+" del menú";mp.classList.toggle("hidden",!menuNew);
@@ -2952,7 +3278,7 @@ function renderKitchen(){
     }).join("");
     d.innerHTML=
       "<span class='folio'>#"+esc(o.folio||o.id)+"</span> "+
-      "<span class='badge ch ch-"+esc(o.channel)+"'>"+esc(CH_LABEL[o.channel]||o.channel)+"</span> "+
+      "<span class='badge ch ch-"+esc(chKey(o.channel))+"'>"+esc(CH_LABEL[o.channel]||o.channel)+"</span> "+
       "<span class='badge'>"+esc(ST_LABEL[o.status]||o.status)+"</span>"+
       (o.scheduled_for?" <span class='badge'>🕐 Programado "+fmtTime(o.scheduled_for)+"</span>":"")+
       " <span class='badge'>⏱️ ≈ "+(+o.eta_minutes||"—")+" min</span>"+
@@ -2995,10 +3321,58 @@ function renderKitchen(){
       xb.addEventListener("click",function(){openAddExtra(o)});
       d.appendChild(xb);
     }
+    /* Cancelar pedido: solo pedidos NO entregados. Pide el PIN del
+       dueño y un motivo breve opcional. El pedido pasa a "cancelado":
+       sale de Cocina y de la ruta, no suma en Corte ni en Por cobrar,
+       no descuenta almacén y queda en el historial del día (Corte). */
+    var cxb=document.createElement("button");cxb.type="button";cxb.className="btn-ghost";cxb.style.cssText="margin-top:8px;margin-left:8px;color:var(--red);border-color:var(--red)";
+    cxb.textContent="🚫 Cancelar pedido";
+    cxb.addEventListener("click",function(){
+      if(ownerAuthorized()){openCancel(o);return}
+      requireOwner(function(ok){if(ok)openCancel(o)});
+    });
+    d.appendChild(cxb);
     g.appendChild(d);
   });
 }
 $("kRefresh").addEventListener("click",loadOrders);
+
+/* ===== CANCELAR PEDIDO (PIN del dueño + motivo) =====
+   El motivo viaja en las NOTAS del pedido ("CANCELADO: motivo"), una
+   columna que ya existe: así el parche funciona igual en la base
+   actual, sin internet (bandeja de salida, como los demás cambios de
+   estado) y el motivo se puede leer al recargar desde el servidor. */
+var cancelTarget=null;
+function cancelReasonOf(o){
+  if(!o)return "";
+  if(o.cancel_reason)return String(o.cancel_reason);
+  var m=String(o.notes||"").match(/CANCELADO:?\s*([^·]+)/);
+  return m?m[1].trim():"";
+}
+function openCancel(o){
+  if(!o||o.status==="entregado"){alert2("No se puede cancelar","Este pedido ya está entregado: no se puede cancelar.");return}
+  if(o.status==="cancelado")return;
+  cancelTarget=o;
+  $("cancelTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · Total <b>"+money(o.total_cents||0)+"</b>.";
+  $("cancelReason").value="";
+  if(!$("cancelDlg").open)$("cancelDlg").showModal();
+}
+$("cancelNo").addEventListener("click",function(){$("cancelDlg").close();cancelTarget=null});
+$("cancelYes").addEventListener("click",function(){
+  if(!cancelTarget)return;
+  var o=cancelTarget,motive=$("cancelReason").value.trim();
+  var btn=this;btn.disabled=true;btn.textContent="Cancelando…";
+  var newNotes=(o.notes?String(o.notes)+" · ":"")+"CANCELADO"+(motive?": "+motive:"");
+  patchOrder(o,{status:"cancelado",notes:newNotes})
+    .then(function(){
+      o.cancel_reason=motive;
+      $("cancelDlg").close();cancelTarget=null;
+      alert2("🚫 Pedido cancelado","El pedido <b>#"+esc(o.folio||o.id)+"</b> quedó cancelado"+(motive?(" — motivo: "+esc(motive)):"")+". No suma en el corte ni descuenta almacén; queda en el historial del día en Corte.");
+      loadOrders();
+    })
+    .catch(function(){alert2("⚠️ Sin conexión","No se pudo cancelar el pedido. Reintenta.")})
+    .then(function(){btn.disabled=false;btn.textContent="Sí, cancelar pedido"});
+});
 
 /* ===== AGREGAR EXTRA A UN PEDIDO YA REGISTRADO =====
    Anexa un renglón libre a los ítems del pedido y suma subtotal y total
@@ -3038,6 +3412,82 @@ $("addExtraYes").addEventListener("click",function(){
    anuncia cobros ni montos. */
 var payTarget=null;
 var PAY_LABEL={efectivo:"Efectivo",transferencia:"Transferencia",tarjeta:"Tarjeta"};
+/* ===== CALCULADORA DE COBRO (dentro de «Marcar cobrado») =====
+   Efectivo: total en grande, botones rápidos $50/$100/$200/$500 y
+   «Exacto», teclado grande para la cantidad EXACTA recibida y cambio
+   en vivo en números grandes. Transferencia: solo el interruptor
+   «¿Ya llegó?». Propina opcional por comanda ($10/$20/$50 o teclado).
+   Recibido, cambio, llegada de transferencia y propina se guardan en
+   el pedido: en sus columnas (pay_received_cents, pay_change_cents,
+   transfer_ok, tip_cents) cuando la base ya las tenga (SQL paso 10) y
+   SIEMPRE dentro de payment_detail, para que todo funcione y se lea
+   aunque las columnas aún no existan. La voz nunca anuncia montos. */
+var payCalc={recv:"",tip:"",transOk:false};
+function orderTipCents(o){
+  if(!o)return 0;
+  if(typeof o.tip_cents==="number"&&o.tip_cents>0)return o.tip_cents;
+  var m=String(o.payment_detail||"").match(/propina \$([\d,]+(?:\.\d{1,2})?)/i);
+  return m?pc(parseFloat(m[1].replace(/,/g,""))||0):0;
+}
+function payDueCents(){
+  if(!payTarget)return 0;
+  var ex=parseFloat(($("payExtraAmount")||{}).value);
+  return (payTarget.total_cents||0)+((ex&&ex>0)?pc(ex):0);
+}
+function paySyncCalc(){
+  var sel=$("payMethod");if(!sel)return;
+  var m=sel.value;
+  $("payCash").classList.toggle("hidden",m!=="efectivo");
+  $("payTrans").classList.toggle("hidden",m!=="transferencia");
+  var due=payDueCents();
+  $("payDue").textContent=money(due);
+  $("payRecvDisplay").textContent=payCalc.recv?("$"+payCalc.recv):"$0";
+  var ch=$("payChange");
+  if(m==="efectivo"){
+    var recv=parseFloat(payCalc.recv);
+    if(payCalc.recv===""||isNaN(recv)){ch.innerHTML="<span class='small'>Toca un billete o teclea la cantidad exacta recibida: el cambio se calcula solo.</span>"}
+    else{
+      var diff=pc(recv)-due;
+      ch.innerHTML=diff>=0?("Cambio: <span class='diff-ok'>"+money(diff)+"</span>"):("<span class='diff-bad'>Faltan "+money(-diff)+" para completar el total</span>");
+    }
+  }
+  $("payTipDisplay").textContent=payCalc.tip?("$"+payCalc.tip):"$0";
+  var tgl=$("payTransOk");
+  tgl.textContent=payCalc.transOk?"Sí, ya llegó":"No";
+  tgl.classList.toggle("on",payCalc.transOk);
+}
+function applyPayLocal(o,full){
+  ["pay_received_cents","pay_change_cents","transfer_ok","tip_cents"].forEach(function(k){if(k in full)o[k]=full[k]});
+  cacheSave();
+}
+/* Cobro con tolerancia: primero intenta guardar también las columnas
+   nuevas; si la base aún no las tiene, reintenta solo con los campos
+   de siempre (el detalle completo ya va en payment_detail). Sin
+   internet se usa la forma segura en la bandeja de salida y los datos
+   quedan en el pedido local para el corte. */
+function patchPayOrder(o,full,fb){
+  if(o._local||OFFLINE||state.payColsMissing){
+    return patchOrder(o,fb).then(function(){applyPayLocal(o,full)});
+  }
+  return sb("orders?id=eq."+o.id,{method:"PATCH",body:JSON.stringify(full)})
+    .then(function(){applyPayLocal(o,full)})
+    .catch(function(err){
+      if(isNetErr(err)){noteOffline();return patchOrder(o,fb).then(function(){applyPayLocal(o,full)})}
+      state.payColsMissing=true;
+      return sb("orders?id=eq."+o.id,{method:"PATCH",body:JSON.stringify(fb)})
+        .then(function(){applyPayLocal(o,full)});
+    });
+}
+(function initPayCalc(){
+  buildKeypad($("payKeypad"),function(k){payCalc.recv=bufKey(payCalc.recv,k);paySyncCalc()});
+  buildKeypad($("payTipKeypad"),function(k){payCalc.tip=bufKey(payCalc.tip,k);paySyncCalc()});
+  buildQuick($("payQuick"),[50,100,200,500],function(v){payCalc.recv=v;paySyncCalc()},function(){
+    payCalc.recv=String(payDueCents()/100);paySyncCalc();
+  });
+  buildQuick($("payTipQuick"),[10,20,50],function(v){payCalc.tip=v;paySyncCalc()},null);
+  var pm=$("payMethod");if(pm)pm.addEventListener("change",paySyncCalc);
+  var tg=$("payTransOk");if(tg)tg.addEventListener("click",function(){payCalc.transOk=!payCalc.transOk;paySyncCalc()});
+})();
 function openPay(o){
   payTarget=o;
   $("payTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · Total <b>"+money(o.total_cents||0)+"</b>";
@@ -3048,6 +3498,7 @@ function openPay(o){
   });
   if(methods.indexOf(o.payment_method)>=0)sel.value=o.payment_method;
   $("payExtraConcept").value="";$("payExtraAmount").value="";updPayExtraNote();
+  payCalc.recv="";payCalc.tip="";payCalc.transOk=false;paySyncCalc();
   if(!$("payDlg").open)$("payDlg").showModal();
 }
 function updPayExtraNote(){
@@ -3056,13 +3507,29 @@ function updPayExtraNote(){
   if(payTarget&&amt&&amt>0){el.innerHTML="Nuevo total a cobrar: <b>"+money((payTarget.total_cents||0)+pc(amt))+"</b> (ya incluye el extra)."}
   else{el.textContent="Si al pagar el cliente anexa algo fuera del catálogo, escríbelo aquí: se suma al pedido antes de confirmar el cobro."}
 }
-$("payExtraAmount").addEventListener("input",updPayExtraNote);
+$("payExtraAmount").addEventListener("input",function(){updPayExtraNote();paySyncCalc()});
 $("payCancel").addEventListener("click",function(){$("payDlg").close()});
 $("payYes").addEventListener("click",function(){
   if(!payTarget)return;
   var o=payTarget,m=$("payMethod").value;
-  var body={paid:true,payment_method:m};
-  if(isAppChannel(o.channel))body.payment_detail=m;
+  var due=payDueCents();
+  var tipC=payCalc.tip?pc(parseFloat(payCalc.tip)||0):0;
+  var recvC=null,changeC=null;
+  if(m==="efectivo"){
+    if(payCalc.recv===""){recvC=due;changeC=0}
+    else{
+      recvC=pc(parseFloat(payCalc.recv)||0);changeC=recvC-due;
+      if(changeC<0){alert2("Falta dinero","El recibido ("+money(recvC)+") es menor que el total a cobrar ("+money(due)+"). Completa la cantidad exacta que entregó el cliente.");return}
+    }
+  }
+  /* Detalle de pago legible, guardado en el pedido. En apps arranca
+     con el método ("efectivo"/"tarjeta") porque de ese texto depende
+     la regla del 33% del corte. */
+  var parts=[m];
+  if(m==="efectivo")parts.push("pagó con "+money(recvC),"cambio "+money(changeC));
+  if(m==="transferencia")parts.push(payCalc.transOk?"transferencia confirmada":"transferencia sin confirmar");
+  if(tipC>0)parts.push("propina "+money(tipC));
+  var body={paid:true,payment_method:m,payment_detail:parts.join(" · ")};
   /* Extra anexado al pagar: se suma a ítems, subtotal y total del pedido
      en la misma actualización que confirma el cobro. */
   var exAmt=parseFloat($("payExtraAmount").value);
@@ -3075,8 +3542,12 @@ $("payYes").addEventListener("click",function(){
     body.subtotal_cents=(o.subtotal_cents||o.total_cents||0)+exCents;
     body.total_cents=(o.total_cents||0)+exCents;
   }
+  var full=Object.assign({},body);
+  if(recvC!=null){full.pay_received_cents=recvC;full.pay_change_cents=changeC}
+  if(m==="transferencia")full.transfer_ok=payCalc.transOk;
+  full.tip_cents=tipC;
   var btn=this;btn.disabled=true;btn.textContent="Guardando…";
-  patchOrder(o,body)
+  patchPayOrder(o,full,body)
     .then(function(){$("payDlg").close();payTarget=null;loadOrders()})
     .catch(function(){
       state.paidMissing=true;syncPaidNote();
@@ -3096,10 +3567,11 @@ function loadExpenses(){
 }
 function renderCorte(){
   if(!$("kpis"))return;
-  var sold=state.orders;
+  var sold=state.orders.filter(function(o){return o.status!=="cancelado"});
   /* Pago al final: TODOS los totales del corte se calculan solo con
      pedidos ya cobrados (paid=true). Los sin cobrar se listan aparte
-     en "Por cobrar" y NO suman al efectivo esperado. */
+     en "Por cobrar" y NO suman al efectivo esperado. Los CANCELADOS
+     no suman a nada: solo se listan en su historial de abajo. */
   var paidOrders=sold.filter(isPaid);
   var unpaidOrders=sold.filter(isUnpaid);
   var unpaidTotal=unpaidOrders.reduce(function(a,o){return a+(o.total_cents||0)},0);
@@ -3116,13 +3588,14 @@ function renderCorte(){
   var expected=cajaIni+cash-apart-exp;
   var disc=paidOrders.reduce(function(a,o){return a+(o.discount_cents||0)},0);
   var menuN=paidOrders.filter(function(o){return o.channel==="menu"}).length;
-  var propinas=state.propinasCents||0;
+  /* Propinas POR COMANDA: el corte las suma solo, desde la propina
+     capturada al cobrar cada pedido (tip_cents o el detalle de pago).
+     Ese total automático es el que se guarda en el cierre. */
+  var propinas=paidOrders.reduce(function(a,o){return a+orderTipCents(o)},0);
+  state.propinasCents=propinas;
   var totalCajaConPropinas=expected+propinas;
-  /* Sincroniza el campo de propinas sin pisar lo que se está escribiendo */
-  var propInp=$("propAmount");
-  if(propInp&&document.activeElement!==propInp){
-    propInp.value=propinas>0?(propinas/100):"";
-  }
+  var propAuto=$("propAutoTxt");
+  if(propAuto)propAuto.textContent=money(propinas);
   syncCajaCard();
   $("kpis").innerHTML=
     "<div>Venta cobrada del día<b>"+money(total)+"</b></div>"+
@@ -3140,7 +3613,7 @@ function renderCorte(){
     "<div>Efectivo cobrado del día<b>"+money(cash)+"</b></div>"+
     "<div class='hero-k'>Efectivo esperado en caja<b>"+money(expected)+"</b></div>"+
     "<div>Total en caja con propinas (referencia)<b>"+money(totalCajaConPropinas)+"</b></div>";
-  var by={};paidOrders.forEach(function(o){by[o.channel]=by[o.channel]||{n:0,t:0};by[o.channel].n++;by[o.channel].t+=(o.total_cents||0)});
+  var by={};paidOrders.forEach(function(o){var ck=chKey(o.channel);by[ck]=by[ck]||{n:0,t:0};by[ck].n++;by[ck].t+=(o.total_cents||0)});
   var keys=Object.keys(by);
   $("byChannel").innerHTML=keys.length?
     "<table><tr><th>Canal</th><th class='num'>Pedidos</th><th class='num'>Total</th></tr>"+
@@ -3192,6 +3665,22 @@ function renderCorte(){
       });
     }
   }
+  /* Historial del día: pedidos cancelados, con su motivo. No suman
+     a ningún total; quedan visibles solo como registro. */
+  var clist=$("cancelledList");
+  if(clist){
+    var cancelledOrders=state.orders.filter(function(o){return o.status==="cancelado"});
+    if(!cancelledOrders.length){clist.innerHTML="<p class='small'>Sin pedidos cancelados hoy.</p>"}
+    else{
+      clist.innerHTML="";
+      cancelledOrders.forEach(function(o){
+        var row=document.createElement("div");row.className="ins-row";
+        var rs=cancelReasonOf(o);
+        row.innerHTML="<span><b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(rs?" · Motivo: "+esc(rs):" · Sin motivo anotado")+"</span>";
+        clist.appendChild(row);
+      });
+    }
+  }
   /* Renglón informativo del consumo del equipo: NO es venta, no suma
      a ningún total del corte; solo el conteo de registros del día. */
   var sci=$("staffConsInfo");
@@ -3224,19 +3713,9 @@ $("cgSave").addEventListener("click",function(){
     .catch(function(){$("cgMsg").innerHTML="<span class='err'>No se pudo guardar el gasto. Reintenta.</span>"})
     .then(function(){btn.disabled=false;btn.textContent="Guardar gasto"});
 });
-/* Propinas: guardar/actualizar durante el día (solo tablet + cierre) */
-$("propSave").addEventListener("click",function(){
-  var v=parseFloat($("propAmount").value);
-  if(isNaN(v)||v<0){$("propMsg").innerHTML="<span class='err'>Escribe un monto válido de propinas (0 o más).</span>";return}
-  savePropinasCents(pc(v));
-  $("propMsg").innerHTML="<span class='ok'>✓ Propinas apartadas guardadas: "+money(state.propinasCents)+" — no suman a las ventas.</span>";
-  renderCorte();
-});
-$("propAmount").addEventListener("input",function(){
-  var v=parseFloat(this.value);
-  if(!isNaN(v)&&v>=0){savePropinasCents(pc(v));renderCorte()}
-  else if(this.value===""){savePropinasCents(0);renderCorte()}
-});
+/* Propinas: ya NO se capturan a mano en Corte. Se capturan por
+   comanda al cobrar (calculadora de cobro) y renderCorte las suma
+   solas en state.propinasCents, que es lo que guarda el cierre. */
 /* Caja inicial: guardarla pide el PIN del dueño (ajuste sensible, como
    el número de Ivan o borrar gastos). Se guarda por fecha en la tablet. */
 $("cajaSave").addEventListener("click",function(){
@@ -3348,7 +3827,7 @@ function checkClose(){
   $("closeWarn").classList.toggle("hidden",!(mins>=warn&&mins<close));
 }
 $("closeBtn").addEventListener("click",function(){
-  var pending=state.orders.filter(function(o){return o.status!=="entregado"}).length;
+  var pending=state.orders.filter(function(o){return o.status!=="entregado"&&o.status!=="cancelado"}).length;
   var uc=(state._corte||{}).unpaidCount||0,ut=(state._corte||{}).unpaidTotal||0;
   var propC=(state._corte||{}).propinas_cents||0;
   var c=state._corte||{};
@@ -3366,7 +3845,13 @@ $("cfCounted").addEventListener("input",function(){
   df.innerHTML="<span class='"+diffClass(d)+"'>"+diffLabel(d)+"</span>";
 });
 $("cfYes").addEventListener("click",function(ev){
-  ev.preventDefault();$("cfDlg").close();
+  ev.preventDefault();
+  /* Candado del dueño: confirmar el cierre de caja pide el PIN. */
+  var run=function(){$("cfDlg").close();closeBoxConfirmed()};
+  if(ownerAuthorized()){run();return}
+  requireOwner(function(ok){if(ok)run()});
+});
+function closeBoxConfirmed(){
   var key=new Date().toISOString().slice(0,10);
   var c=state._corte||{};
   /* Cuadre: si se capturó el efectivo contado, la diferencia contra el
@@ -3405,7 +3890,7 @@ $("cfYes").addEventListener("click",function(ev){
       if(isNetErr(err)){noteOffline();queueClosure();return}
       $("closeMsg").innerHTML="<span class='err'>⚠️ No se pudo guardar el cierre (¿ya se cerró hoy?). Revisa la conexión.</span>";
     });
-});
+}
 
 /* ===== INSUMOS FALTANTES O POR TERMINARSE (reporte al cierre) =====
    La lista se envía por WhatsApp al número personal de Ivan y queda
@@ -3583,10 +4068,10 @@ function fetchAnalysis(key){
   var qe="expenses?created_at=gte."+encodeURIComponent(r.start)+"&created_at=lt."+encodeURIComponent(r.end)+"&select=amount_cents&limit=2000";
   var qc="day_closures?closure_date=gte."+r.startD+"&closure_date=lt."+r.endD+"&select=data";
   return Promise.all([sb(qo),sb(qe),sb(qc)]).then(function(res){
-    var orders=res[0]||[],exps=res[1]||[],closures=res[2]||[];
+    var orders=(res[0]||[]).filter(function(o){return o.status!=="cancelado"}),exps=res[1]||[],closures=res[2]||[];
     var paidO=orders.filter(isPaid),unpaidO=orders.filter(isUnpaid);
     var total=paidO.reduce(function(a,o){return a+(o.total_cents||0)},0);
-    var by={};paidO.forEach(function(o){by[o.channel]=by[o.channel]||{n:0,t:0};by[o.channel].n++;by[o.channel].t+=(o.total_cents||0)});
+    var by={};paidO.forEach(function(o){var ck=chKey(o.channel);by[ck]=by[ck]||{n:0,t:0};by[ck].n++;by[ck].t+=(o.total_cents||0)});
     var appsCash=paidO.filter(function(o){return isAppChannel(o.channel)&&((o.payment_detail||"").indexOf("efectivo")>=0)}).reduce(function(a,o){return a+(o.total_cents||0)},0);
     var apart=Math.round(appsCash*0.33);
     var gastos=exps.reduce(function(a,e){return a+(e.amount_cents||0)},0);
@@ -3803,7 +4288,7 @@ function pinPrompt(title,sub){
     if(pinPending){var old=pinPending;pinPending=null;old(null)}
     pinPending=res;pinBuf="";
     $("pinTitle").textContent=title;
-    $("pinSub").textContent=sub||"";
+    $("pinSub").textContent=(sub||"")+(pinIsLocked()?(" ⛔ "+pinLockMsg()):"");
     pinDotsSync();
     if(!$("pinDlg").open)$("pinDlg").showModal();
   });
@@ -3815,6 +4300,7 @@ function pinFinish(val){
 }
 $("pinKeypad").addEventListener("click",function(ev){
   var b=ev.target.closest("[data-p]");if(!b||!pinPending)return;
+  if(pinIsLocked()){$("pinSub").textContent="⛔ "+pinLockMsg();return}
   var k=b.getAttribute("data-p");
   if(k==="C")pinBuf="";
   else if(k==="back")pinBuf=pinBuf.slice(0,-1);
@@ -3822,7 +4308,7 @@ $("pinKeypad").addEventListener("click",function(ev){
   pinDotsSync();
   if(pinBuf.length>=6)pinFinish(pinBuf);
 });
-$("pinOk").addEventListener("click",function(){if(pinBuf.length>=4)pinFinish(pinBuf)});
+$("pinOk").addEventListener("click",function(){if(pinIsLocked()){$("pinSub").textContent="⛔ "+pinLockMsg();return}if(pinBuf.length>=4)pinFinish(pinBuf)});
 $("pinCancel").addEventListener("click",function(){pinFinish(null)});
 $("pinDlg").addEventListener("close",function(){
   /* CORRECCIÓN (reporte del dueño: "al ingresar el PIN no me deja
@@ -3837,6 +4323,40 @@ $("pinDlg").addEventListener("close",function(){
   if($("pinDlg").open)return;
   if(pinPending){var r=pinPending;pinPending=null;r(null)}
 });
+/* ===== LÍMITE DE INTENTOS DEL PIN =====
+   Tras 5 intentos fallidos SEGUIDOS, el PIN se bloquea 1 minuto; si al
+   volver a intentarlo falla otras 5 veces, el bloqueo es de 5 minutos.
+   El contador vive en localStorage de esta tablet (lt_pos_pin_guard) y
+   sobrevive a recargas. Un acierto reinicia el conteo por completo.
+   Aplica al diálogo del PIN (requireOwner), al desbloqueo de pantalla
+   y a la verificación del PIN actual al cambiarlo. */
+var PIN_GUARD_KEY="lt_pos_pin_guard";
+function pinGuard(){try{var g=JSON.parse(localStorage.getItem(PIN_GUARD_KEY)||"{}");return g&&typeof g==="object"?g:{}}catch(e){return{}}}
+function pinGuardSave(g){try{localStorage.setItem(PIN_GUARD_KEY,JSON.stringify(g))}catch(e){}}
+function pinLockRemain(){var r=(+pinGuard().lockUntil||0)-Date.now();return r>0?Math.ceil(r/1000):0}
+function pinIsLocked(){return pinLockRemain()>0}
+function pinLockMsg(){var s=pinLockRemain();return "Demasiados intentos. Espera "+(s>=60?(Math.ceil(s/60)+" minuto"+(Math.ceil(s/60)===1?"":"s")):(s+" segundos"))+" para volver a intentarlo."}
+function pinRegisterFail(){
+  var g=pinGuard();
+  g.fails=(+g.fails||0)+1;
+  if(g.fails>=5){
+    g.fails=0;
+    g.lockCount=(+g.lockCount||0)+1;
+    g.lockUntil=Date.now()+(g.lockCount<=1?1:5)*60000;
+  }
+  pinGuardSave(g);
+}
+function pinRegisterSuccess(){pinGuardSave({fails:0,lockCount:0,lockUntil:0})}
+/* Verificación única del PIN: "ok" | "bad" | "locked". Cuenta los
+   fallos, aplica el bloqueo y, al acertar, desbloquea por 10 minutos. */
+function verifyOwnerPin(pin){
+  if(pinIsLocked())return Promise.resolve("locked");
+  return hashPin(pin).then(function(h){
+    if(h===ownerPinHash()){pinRegisterSuccess();unlockOwner();return "ok"}
+    pinRegisterFail();
+    return pinIsLocked()?"locked":"bad";
+  });
+}
 /* Puerta de las acciones protegidas: cb(true) = adelante, cb(false) = no. */
 function requireOwner(cb){
   if(!hasOwnerPin()){
@@ -3846,8 +4366,9 @@ function requireOwner(cb){
   if(ownerAuthorized()){cb(true);return}
   pinPrompt("🔒 PIN del dueño","Escribe el PIN del dueño para continuar. El desbloqueo dura 10 minutos.").then(function(pin){
     if(pin==null){cb(false);return}
-    hashPin(pin).then(function(h){
-      if(h===ownerPinHash()){unlockOwner();cb(true)}
+    verifyOwnerPin(pin).then(function(r){
+      if(r==="ok"){cb(true)}
+      else if(r==="locked"){alert2("🔒 PIN bloqueado por intentos",pinLockMsg()+" Espera a que pase el bloqueo para volver a intentarlo.");cb(false)}
       else{alert2("PIN incorrecto","Ese no es el PIN del dueño. La acción no se hizo.");cb(false)}
     });
   });
@@ -3880,9 +4401,10 @@ function setupPinFlow(){
   if(change){
     pinPrompt("🔒 PIN actual","Escribe tu PIN actual para poder cambiarlo.").then(function(cur){
       if(cur==null)return;
-      hashPin(cur).then(function(h){
-        if(h!==ownerPinHash()){alert2("PIN incorrecto","Ese no es el PIN actual. No se cambió nada.");return}
-        askNew();
+      verifyOwnerPin(cur).then(function(r){
+        if(r==="ok"){askNew()}
+        else if(r==="locked"){alert2("🔒 PIN bloqueado por intentos",pinLockMsg()+" No se cambió nada.")}
+        else{alert2("PIN incorrecto","Ese no es el PIN actual. No se cambió nada.")}
       });
     });
   }else{askNew()}
@@ -3935,8 +4457,9 @@ setInterval(function(){
 $("lockUnlockBtn").addEventListener("click",function(){
   pinPrompt("🔒 Sistema bloqueado","Escribe el PIN del dueño para desbloquear.").then(function(pin){
     if(pin==null)return;
-    hashPin(pin).then(function(h){
-      if(h===ownerPinHash()){unlockOwner();hideLock()}
+    verifyOwnerPin(pin).then(function(r){
+      if(r==="ok"){hideLock()}
+      else if(r==="locked"){alert2("🔒 PIN bloqueado por intentos",pinLockMsg()+" La pantalla sigue bloqueada.")}
       else{alert2("PIN incorrecto","Ese no es el PIN del dueño. La pantalla sigue bloqueada.")}
     });
   });
@@ -4093,8 +4616,17 @@ function saveAvailability(){
     });
 }
 
-/* ===== CATÁLOGO DEL EQUIPO ===== */
+/* ===== CATÁLOGO DEL EQUIPO =====
+   El «Agotado» de PRODUCTO persiste en esta tablet (localStorage
+   lt_pos_off_products), sin fecha: dura hasta que el equipo lo vuelva
+   a encender, y se aplica al arrancar (state.off + botones + Venta). */
+var OFF_PRODUCTS_KEY="lt_pos_off_products";
+function saveOffProducts(){try{localStorage.setItem(OFF_PRODUCTS_KEY,JSON.stringify(state.off))}catch(e){}}
 (function(){
+  try{
+    var savedOff=JSON.parse(localStorage.getItem(OFF_PRODUCTS_KEY)||"{}");
+    if(savedOff&&typeof savedOff==="object")Object.keys(savedOff).forEach(function(k){if(savedOff[k])state.off[k]=true});
+  }catch(e){}
   renderIngList();
   var el=$("catList");
   CAT.forEach(function(c){
@@ -4103,11 +4635,12 @@ function saveAvailability(){
       var r=document.createElement("div");r.className="cat-row";
       var s=document.createElement("span");
       s.innerHTML=esc(it.n)+" — <b>"+(it.p?money(pc(it.p)):"desde "+money(pc(it.vars[0][1])))+"</b>";
-      var b=document.createElement("button");b.type="button";b.textContent="Disponible";b.className="chip on";
+      var b=document.createElement("button");b.type="button";b.textContent=state.off[it.n]?"Agotado":"Disponible";b.className="chip"+(state.off[it.n]?"":" on");
       b.addEventListener("click",function(){
         /* Candado del dueño: editar el catálogo pide el PIN. */
         var doToggle=function(){
           state.off[it.n]=!state.off[it.n];
+          saveOffProducts();
           b.textContent=state.off[it.n]?"Agotado":"Disponible";
           b.classList.toggle("on",!state.off[it.n]);
           drawV(currentCat);
@@ -4930,7 +5463,8 @@ function recipeGramsForItems(items){
 }
 function queueStockDeduction(o){
   if(!o||!o.id)return;
-  if(isAppChannel(o.channel))return; /* apps: solo importe, sin productos — se omiten en silencio */
+  /* Apps: ya traen productos reales (catálogo sin precios), así que
+     descuentan su receta al entregarse, igual que los demás canales. */
   if(state.deductedIds[o.id])return;
   state.pendingDeduct[o.id]=o;
   processPendingDeductions();
@@ -5772,7 +6306,7 @@ function routeStopHTML(s,num,noloc){
     "<div class='route-num'>"+(noloc?"?":num)+"</div>"+
     "<div class='route-body'>"+
       "<b style='font-size:17px'>#"+esc(o.folio||o.id)+"</b> "+
-      "<span class='badge ch ch-"+esc(o.channel)+"'>"+esc(CH_LABEL[o.channel]||o.channel)+"</span> "+
+      "<span class='badge ch ch-"+esc(chKey(o.channel))+"'>"+esc(CH_LABEL[o.channel]||o.channel)+"</span> "+
       "<span class='badge'>"+esc(ST_LABEL[o.status]||o.status)+"</span> "+
       "<span class='badge'>"+esc(promisedLabel(o))+"</span>"+
       (isUnpaid(o)?" <span class='badge unpaid'>⏳ Cobrar al entregar</span>":"")+
@@ -5870,6 +6404,57 @@ if(loadSavedSession()||loadPersistedSession()){
     else{forceLogout("Tu sesión venció. Vuelve a iniciar sesión.")}
   })}
 }else{syncLoginOfflineBox()}
+</script>
+<script>
+/* ===== Venta eficiente: canal segmentado + barra de comanda =====
+   Solo presentación, sin lógica de negocio: el canal sigue viviendo
+   en el <select> oculto #vChannel (mismo id y mismo evento "change"
+   que el sistema ya escucha); los botones segmentados solo lo
+   alimentan. La barra de comanda resume lo que renderVCart ya pinta
+   en #vCart/#vTotal y se repliega sola cuando la comanda queda
+   vacía (p. ej. justo después de registrar y enviar a cocina). */
+(function(){
+  var sel=document.getElementById("vChannel"),seg=document.getElementById("chanSeg");
+  if(sel&&seg){
+    seg.addEventListener("click",function(ev){
+      var b=ev.target&&ev.target.closest?ev.target.closest("button[data-ch]"):null;
+      if(!b)return;
+      seg.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+      if(sel.value!==b.getAttribute("data-ch")){
+        sel.value=b.getAttribute("data-ch");
+        sel.dispatchEvent(new Event("change"));
+      }
+    });
+  }
+  var panel=document.getElementById("comandaPanel"),tog=document.getElementById("comandaToggle");
+  var cnt=document.getElementById("comandaCount"),mini=document.getElementById("comandaTotalMini");
+  var cart=document.getElementById("vCart"),tot=document.getElementById("vTotal");
+  if(panel&&tog){
+    tog.addEventListener("click",function(){
+      var open=panel.classList.toggle("open");
+      tog.setAttribute("aria-expanded",open?"true":"false");
+    });
+  }
+  function syncBar(){
+    if(!cart||!cnt)return;
+    var items=cart.querySelectorAll(".citem"),n=0;
+    items.forEach(function(d){
+      var b=d.querySelector("b"),m=b?/^(\d+)/.exec(b.textContent):null;
+      n+=m?parseInt(m[1],10):1;
+    });
+    cnt.textContent=items.length?(n+" producto"+(n===1?"":"s")+" · toca para ver la comanda"):"Sin productos";
+    if(mini)mini.textContent=tot?tot.textContent.replace(/^Total:\s*/,""):"";
+    if(!items.length&&panel&&panel.classList.contains("open")){
+      panel.classList.remove("open");
+      if(tog)tog.setAttribute("aria-expanded","false");
+    }
+  }
+  if(cart&&window.MutationObserver){
+    new MutationObserver(syncBar).observe(cart,{childList:true,subtree:true});
+    if(tot)new MutationObserver(syncBar).observe(tot,{childList:true,characterData:true,subtree:true});
+  }
+  syncBar();
+})();
 </script>
 <script>
 /* Registro del service worker para poder instalar la página como app en la
