@@ -155,7 +155,7 @@ body.hascart{padding-bottom:84px}
 <div id="pMore" class="hidden"><div id="pMoreOpts"></div>
 <label>Nota (opcional)</label><input id="pNotes" placeholder="Ej. bien dorados, poca salsa…">
 </div>
-<div class="dlgfoot"><div class="qty"><button type="button" id="qMinus" aria-label="Quitar uno">−</button><input type="number" id="pQty" value="1" min="1" max="30" inputmode="numeric" aria-label="Cantidad"><button type="button" id="qPlus" aria-label="Agregar uno">+</button></div><button id="pAdd" value="ok">Agregar</button><button value="cancel" class="cancelx">Cancelar</button></div></form></dialog>
+<div class="dlgfoot"><div class="qty"><button type="button" id="qMinus" aria-label="Quitar uno">−</button><input type="number" id="pQty" value="1" min="1" max="30" inputmode="numeric" aria-label="Cantidad"><button type="button" id="qPlus" aria-label="Agregar uno">+</button></div><button type="button" id="pAdd">Agregar</button><button type="button" class="cancelx" data-close>Cancelar</button></div></form></dialog>
 
 <dialog id="cDlg"><form method="dialog"><h3 style="margin:0">Tu pedido</h3><div id="cItems"></div>
 <div id="cTotals" style="margin:10px 0"></div>
@@ -191,9 +191,9 @@ body.hascart{padding-bottom:84px}
 </div>
 </div>
 <p class="small" id="cEta"></p><p id="cMsg"></p>
-<div class="dlgfoot"><button id="cSend" value="ok">Pedir por WhatsApp</button><button value="cancel" class="cancelx">Seguir viendo</button></div></form></dialog>
+<div class="dlgfoot"><button type="button" id="cSend">Pedir por WhatsApp</button><button type="button" class="cancelx" data-close>Seguir viendo</button></div></form></dialog>
 
-<dialog id="okDlg"><form method="dialog"><h3 style="margin:0" id="okTitle">✅ ¡Pedido enviado!</h3><p id="okTxt"></p><button type="button" id="okSendBtn" class="adv hidden" style="background:var(--green);color:#fff;margin:0 0 8px">Enviar mi pedido</button><button class="adv" value="ok">Entendido</button></form></dialog>
+<dialog id="okDlg"><form method="dialog"><h3 style="margin:0" id="okTitle">✅ ¡Pedido enviado!</h3><p id="okTxt"></p><button type="button" id="okSendBtn" class="adv hidden" style="background:var(--green);color:#fff;margin:0 0 8px">Enviar mi pedido</button><button type="button" class="adv" data-close>Entendido</button></form></dialog>
 
 <script>
 var SUPABASE_URL = "https://aczzvjhhrataxrgioone.supabase.co";
@@ -554,7 +554,8 @@ if(g&&order.delivery_type==="domicilio"){if(g.colonia)L.push("Colonia: "+g.colon
 L.push("Para: "+(order.scheduled_for?("Programado "+new Date(order.scheduled_for).toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})):"Lo antes posible"));L.push("——————————");order.items.forEach(function(i,ix){L.push((ix+1)+") "+i.qty+" × "+i.name+" — "+money(i.unit_price_cents*i.qty));if(i.specs)i.specs.split(" · ").forEach(function(s){L.push("    • "+s)})});L.push("——————————");L.push("Subtotal: "+money(order.subtotal_cents));if(order.discount_cents)L.push("🎉 Descuento lanzamiento 10%: −"+money(order.discount_cents));if(order.delivery_type==="domicilio")L.push("Envío: "+(g&&g.far?"por cotizar por WhatsApp":(order.shipping_cents?money(order.shipping_cents):"GRATIS")));L.push("*Total: "+money(order.total_cents)+"*");L.push("Pago: "+order.payment_method+(order.payment_detail?" — paga con: "+order.payment_detail:""));L.push("⏱️ Tiempo estimado: ≈ "+e.mins+" min");return L.join("\n")}
 function totals(cart,deliv){var sub=cart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);var promoOn=state.promoUsed!==null&&state.promoUsed<20;var disc=promoOn?Math.round(sub*0.10):0;var band=deliv==="domicilio"?shipBand(sub-disc,state.geo.km):{ship:0,far:false};return{sub:sub,disc:disc,ship:band.ship,far:band.far,total:sub-disc+band.ship,promoOn:promoOn}}
 function renderCart(){var n=state.cart.reduce(function(a,i){return a+i.qty},0),t=totals(state.cart,"recoger");var bar=document.getElementById("cartBar");bar.classList.toggle("hidden",!n);document.getElementById("cartCount").textContent=n;document.getElementById("cartTotal").textContent=money(t.total)+(t.disc?" (con 10% promo)":"");document.getElementById("openCart").textContent="Ver mi pedido ("+n+")";document.body.classList.toggle("hascart",n>0);refreshEta()}
-document.getElementById("openCart").onclick=function(){loadQueue();loadDeliveryStatus();loadSlots();prefillFromProfile();var box=document.getElementById("cItems");box.innerHTML="";state.cart.forEach(function(i,ix){var d=document.createElement("div");d.innerHTML="<b>"+i.qty+" × "+i.name+"</b> — "+money(i.unit_price_cents*i.qty)+"<br><span class='small'></span> ";d.querySelector("span").textContent=i.specs;var rm=document.createElement("button");rm.textContent="Quitar";rm.onclick=function(ev){ev.preventDefault();state.cart.splice(ix,1);renderCart();document.getElementById("cDlg").close()};d.appendChild(rm);box.appendChild(d)});
+function renderCartList(){var box=document.getElementById("cItems");box.innerHTML="";if(!state.cart.length){box.innerHTML="<p class='small'>Tu pedido está vacío.</p>";return}state.cart.forEach(function(i,ix){var d=document.createElement("div");d.innerHTML="<b>"+i.qty+" × "+i.name+"</b> — "+money(i.unit_price_cents*i.qty)+"<br><span class='small'></span> ";d.querySelector("span").textContent=i.specs;var rm=document.createElement("button");rm.type="button";rm.textContent="Quitar";rm.onclick=function(ev){ev.preventDefault();state.cart.splice(ix,1);renderCart();renderCartList();updTotals();refreshCheckoutEta()};d.appendChild(rm);box.appendChild(d)})}
+document.getElementById("openCart").onclick=function(){loadQueue();loadDeliveryStatus();loadSlots();prefillFromProfile();renderCartList();
 applyDeliveryStatus();syncSegUI();buildSummary();if(document.getElementById("fDeliv").value==="domicilio"&&state.geo.lat!=null&&state.geo.km==null&&!state.geoPending)calcGeo(state.geo.lat,state.geo.lng);updTotals();refreshCheckoutEta();document.getElementById("cDlg").showModal()};
 function updTotals(){var t=totals(state.cart,document.getElementById("fDeliv").value);var dom=document.getElementById("fDeliv").value==="domicilio";var shipTxt="";if(dom){shipTxt=t.far?"<br>Envío: <b>se cotiza por WhatsApp (más de 15 km)</b>":"<br>Envío: <b>"+(t.ship?money(t.ship):"GRATIS")+"</b>"+(state.geo.km!=null?" <span class='small'>("+state.geo.km.toFixed(1)+" km)</span>":(state.geo.lat==null?" <span class='small'>(comparte tu ubicación para calcularlo exacto)</span>":""))}
 document.getElementById("cTotals").innerHTML="Subtotal: <b>"+money(t.sub)+"</b>"+(t.disc?"<br>🎉 Descuento lanzamiento 10%: <b>−"+money(t.disc)+"</b>":"")+shipTxt+"<br>Total: <b style='font-size:20px'>"+money(t.total)+"</b>"+(t.far?" <span class='small'>+ envío por cotizar</span>":"")}
@@ -653,6 +654,16 @@ var dispatch=function(){msg.textContent="Enviando a cocina…";if(state.geoPendi
 Promise.all([loadAvail(),loadDeliveryStatus(),loadSlots()]).then(function(){if(state.deliveryStatus==="sin_repartidor"&&deliv==="domicilio"){applyDeliveryStatus();refreshCheckoutEta();msg.textContent=DELIVERY_SIN_TXT+" Tu pedido quedó en «Para recoger»: revísalo y vuelve a enviarlo.";return}if(state.availFresh){var offNow=cartOffOptions();if(offNow.length){msg.textContent="⚠️ Se acaba de agotar: "+offNow.map(function(k){return k.charAt(0).toUpperCase()+k.slice(1)}).join(", ")+". Quítalo o cámbialo de tu pedido para continuar.";return}}if(schedInfo&&state.slotsFresh&&slotClosed(schedInfo.hhmm,schedInfo.tipo)){var revOk=!!state.review&&schedInfo.tipo==="domicilio"&&state.deliveryStatus!=="sin_repartidor";if(!revOk){renderSlots();msg.textContent="⚠️ Ese horario se acaba de llenar. Elige otro horario para continuar.";return}}dispatch()},function(){dispatch()});
 });
 
+/* Blindaje de diálogos: ningún <form method="dialog"> se envía solo.
+   Antes, pulsar Enter en un campo (nombre, teléfono, nota, cantidad)
+   disparaba el botón de envío por defecto del formulario: en el checkout
+   ese botón era el primer «Quitar» (borraba un producto y cerraba el
+   pedido) o el propio «Pedir por WhatsApp» (enviaba sin querer). Ahora
+   todos los botones son type="button" con su propio manejador, el envío
+   implícito se cancela siempre y cerrar se hace solo con [data-close],
+   el botón Agregar/Pedir de cada diálogo o la tecla Esc. */
+document.querySelectorAll("dialog form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault()})});
+document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){var d=b.closest("dialog");if(d)d.close()})});
 loadProfile();prefillFromProfile();segWire();wireSearch();initWelcome();applyPrep();loadPromo();loadQueue();loadAvail();loadDeliveryStatus();loadPrep();loadSlots();loadHeartbeat();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);
 /* Disponibilidad CASI INMEDIATA: refresco cada 30 s (antes 2 min), al volver
    la página a primer plano y al recuperar el foco, para que el cliente no se

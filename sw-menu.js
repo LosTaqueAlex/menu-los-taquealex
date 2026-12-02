@@ -18,7 +18,7 @@
    Al publicar una versión nueva del menú, sube también este archivo y
    cambia el número de CACHE (v1 -> v2) para que los teléfonos tomen la
    versión nueva y borren la anterior. */
-var CACHE = "lt-menu-v1";
+var CACHE = "lt-menu-v2";
 var SHELL = [
   "./",
   "index.html",
