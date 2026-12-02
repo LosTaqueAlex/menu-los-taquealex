@@ -124,6 +124,17 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .comanda-bar .adv{width:auto;flex:0 0 auto;padding:12px 18px}
 .comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
 .comanda-panel.open .comanda-body{display:block}
+/* ===== Revisión de la comanda antes de registrar (Mostrador) =====
+   La barra compacta ya NO registra directo: expande la comanda en modo
+   revisión (.review). El selector de tipo de pedido (tipoBox) solo se
+   ve dentro de la revisión — salió de la vista principal de Venta — y
+   el registro final se confirma con el botón de .review-actions. */
+.comanda-panel.review{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,143,4,.28)}
+.comanda-panel:not(.review) #tipoBox{display:none}
+.review-head{background:var(--soft);border:1.5px dashed var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.review-actions{display:flex;gap:10px;align-items:center;margin-top:12px}
+.review-actions .adv{flex:1 1 auto;width:auto}
+.review-actions .btn-ghost{flex:0 0 auto}
 .comanda-sec-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 .comanda-sec-row>div{flex:1 1 190px}
 .comanda-sec-row .btn-ghost{flex:0 0 auto}
@@ -366,7 +377,6 @@ html.fs-x .kpi b{font-size:26px}
 .sup-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 10px;border:1px solid var(--gold);border-radius:12px;padding:12px;margin:8px 0;background:#FFFBEB}
 
 /* ===== Tiempos de preparación editables + tabla de insumos con gramaje ===== */
-.pt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 12px}
 .yield-box{border:1.5px solid var(--gold);border-radius:14px;padding:14px 16px;background:#FFFBEB;margin:14px 0}
 .yield-box .cfg-grid{margin-top:4px}
 .yield-out{font-size:19px;font-weight:800;margin-top:10px;line-height:1.45}
@@ -671,9 +681,13 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <div class="comanda-bar">
         <button class="comanda-toggle" id="comandaToggle" type="button" aria-expanded="false">🧾 Comanda <span class="cm-count" id="comandaCount">Sin productos</span><span class="cm-ar">▾</span></button>
         <span class="comanda-total-mini" id="comandaTotalMini"></span>
-        <button class="adv green" id="vSend" type="button">Registrar y enviar a cocina</button>
+        <button class="adv green" id="vSend" type="button">Revisar comanda →</button>
       </div>
       <div class="comanda-body">
+        <div class="review-head hidden" id="reviewHead">
+          <b>🔎 Revisa la comanda antes de registrar</b>
+          <p class="small" style="margin:2px 0 0">Checa los productos, el nombre y el <b>tipo de pedido</b>. Todavía <b>NO</b> se envió a cocina: se registra con el botón verde de abajo.</p>
+        </div>
         <div class="comanda-sec-row">
           <div id="ctrlName"><label for="vName">Nombre (opcional)</label>
             <input id="vName" placeholder="Ej. Juan, familia Pérez…"></div>
@@ -711,6 +725,10 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
         <div id="vCart" style="margin-top:8px"><p class="small">Sin productos todavía. Toca “+ Agregar” en el catálogo.</p></div>
         <div class="ctotal" id="vTotal"></div>
         <p class="small" id="vEta"></p>
+        <div class="review-actions hidden" id="reviewActions">
+          <button class="btn-ghost" id="reviewBack" type="button">← Seguir agregando</button>
+          <button class="adv green" id="vSendFinal" type="button">Registrar y enviar a cocina</button>
+        </div>
       </div>
     </aside>
   </section>
@@ -901,18 +919,6 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <button class="acc-h" type="button">⏱️ Pedidos y tiempos <span class="acc-ar">▾</span></button>
       <div class="acc-b">
         <div class="cfg-row">
-          <span class="lab">Minutos extra por pedido en la fila<small>Se suman al tiempo estimado por cada pedido activo en cocina (de todos los canales).</small></span>
-          <select id="cfgQueue" style="width:auto;min-width:120px">
-            <option value="0">0 min</option>
-            <option value="1">1 min</option>
-            <option value="2">2 min</option>
-            <option value="3">3 min</option>
-            <option value="4">4 min</option>
-            <option value="5">5 min</option>
-            <option value="6">6 min</option>
-          </select>
-        </div>
-        <div class="cfg-row">
           <span class="lab">Aviso “por vencer”<small>Cuando a un pedido le quedan estos minutos o menos, su tarjeta se marca en ámbar.</small></span>
           <select id="cfgSoon" style="width:auto;min-width:120px">
             <option value="3">3 min</option>
@@ -921,17 +927,11 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
             <option value="10">10 min</option>
           </select>
         </div>
-        <h4 style="margin:16px 0 4px">⏱️ Tiempos de preparación por producto — el criterio de cocina</h4>
-        <p class="small" style="margin:0 0 6px">Tiempos base de cocina: de aquí salen todos los estimados del sistema.</p>
-        <div class="pt-grid">
-          <div><label for="ptChilaquiles">Chilaquiles (min)</label><input type="number" id="ptChilaquiles" min="1" max="90" step="1" inputmode="numeric"></div>
-          <div><label for="ptPaquetes">Paquetes (min)</label><input type="number" id="ptPaquetes" min="1" max="90" step="1" inputmode="numeric"></div>
-          <div><label for="ptFamiliares">Familiares (min)</label><input type="number" id="ptFamiliares" min="1" max="90" step="1" inputmode="numeric"></div>
-          <div><label for="ptTortas">Tortas (min)</label><input type="number" id="ptTortas" min="1" max="90" step="1" inputmode="numeric"></div>
-          <div><label for="ptTacos">Tacos (min)</label><input type="number" id="ptTacos" min="1" max="90" step="1" inputmode="numeric"></div>
-          <div><label for="ptBebidas">Bebidas (min)</label><input type="number" id="ptBebidas" min="1" max="90" step="1" inputmode="numeric"></div>
-          <div><label for="ptDesayunos">Desayunos y otros (min)</label><input type="number" id="ptDesayunos" min="1" max="90" step="1" inputmode="numeric"></div>
-          <div><label for="ptApps">Pedidos de apps (min)</label><input type="number" id="ptApps" min="1" max="90" step="1" inputmode="numeric"></div>
+        <h4 style="margin:16px 0 4px">⏱️ Tiempo estándar de preparación</h4>
+        <p class="small" style="margin:0 0 6px">Un solo tiempo para <b>todos</b> los pedidos (Mostrador, Apps y los del menú digital): con él nace cada pedido nuevo y contra él corre la cuenta regresiva de Cocina. Si un pedido del menú digital ya trae un tiempo mayor guardado, se respeta el mayor: nunca se acorta lo ya prometido.</p>
+        <div class="cfg-row">
+          <span class="lab">Tiempo estándar de preparación (min)<small>Se guarda en esta tablet y aplica a los pedidos nuevos desde que lo cambias.</small></span>
+          <input type="number" id="cfgPrepStd" min="1" max="120" step="1" inputmode="numeric" style="width:110px;font-size:19px;font-weight:800">
         </div>
         <p class="small" id="ptMsg" style="margin:6px 0 0"></p>
         
@@ -999,7 +999,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
         <div class="note red hidden" id="paidSqlNote">⚠️ <b>Falta activar el pago al final:</b> corre el <b>SQL paso 4</b> en Supabase (agrega la columna <b>paid</b> a la tabla de pedidos). Mientras tanto el sistema sigue trabajando como antes: todo se trata como cobrado.</div>
         <div class="note red hidden" id="availSqlNote">⚠️ <b>Falta activar la disponibilidad de ingredientes:</b> corre el <b>SQL paso 5</b> en Supabase (crea la tabla <b>availability</b>). Mientras tanto, los interruptores de ingredientes de Catálogo funcionan solo en esta tablet y todavía no se reflejan en el menú digital.</div>
         <div class="note red hidden" id="suppliesSqlNote">⚠️ <b>Falta activar el registro de insumos:</b> corre el <b>SQL paso 6</b> en Supabase (crea la tabla <b>supplies</b>). Mientras tanto, la pantalla 🌽 Insumos y costos guarda la lista solo en esta tablet y el Excel descargable sigue funcionando.</div>
-        <div class="note red hidden" id="prepSqlNote">⚠️ <b>Falta activar los tiempos compartidos y el gramaje:</b> corre el <b>SQL paso 7</b> en Supabase (fila <b>prep_times</b> en settings y columnas de gramaje/existencia en <b>supplies</b>). Mientras tanto, los tiempos de preparación y el gramaje funcionan con los valores guardados en esta tablet y todavía no se comparten con el menú digital.</div>
+        <div class="note red hidden" id="prepSqlNote">⚠️ <b>Falta activar el gramaje de insumos:</b> corre el <b>SQL paso 7</b> en Supabase (columnas de gramaje/existencia en <b>supplies</b> y la fila <b>prep_times</b> en settings que usa el menú digital). Mientras tanto, el gramaje funciona con los valores guardados en esta tablet. El tiempo estándar de preparación del POS se guarda en esta tablet y no depende de este paso.</div>
         <div class="note red hidden" id="paso9SqlNote">⚠️ <b>Falta activar el consumo del equipo y las recetas:</b> corre el <b>SQL paso 9</b> en Supabase (crea las tablas <b>recipes</b>, <b>staff_consumption</b> y <b>stock_deductions</b>). Mientras tanto, el consumo del equipo y las recetas se guardan solo en esta tablet y el descuento automático de almacén trabaja con ese respaldo local.</div>
         <p class="small" style="margin-top:10px">Menú público de clientes (el del QR): <a href="https://lostaquealex.github.io/menu-los-taquealex/" target="_blank" rel="noopener">lostaquealex.github.io/menu-los-taquealex</a><br>
         Esta página (solo equipo, no compartir con clientes): <a href="https://lostaquealex.github.io/menu-los-taquealex/punto-de-venta-tablet-los-taquealex.html" target="_blank" rel="noopener">punto de venta de la tablet</a><br>
@@ -1028,16 +1028,17 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <div id="infoList">
 <div class="acc info-topic" data-k="sin internet offline local sincronizar luz conexion pendientes folio local trabajar sin internet senal de vida heartbeat tablet comunicada"><button class="acc-h" type="button">📴 Trabajar sin internet <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si se va la <b>luz o el internet</b>, sigue trabajando <b>normal</b>: Venta, Cocina, cobros, gastos, insumos y consumo funcionan con los datos <b>guardados en esta tablet</b>.</p><p>Arriba verás la barra ámbar <b>«📴 Sin internet — trabajando local»</b> con el conteo de <b>pendientes por sincronizar</b>. Los pedidos que crees sin conexión nacen con folio local <b>L-1, L-2…</b> y la insignia <b>«📴 Local · por sincronizar»</b>.</p><p>Todo cambio queda en la <b>bandeja de salida</b> de la tablet. Al volver el internet, el sistema <b>sincroniza todo solo, en orden y sin duplicar</b>, los folios locales se cambian por los folios normales, las insignias se quitan y aparece el aviso <b>«✅ Ya se sincronizó todo»</b>. Los pedidos del menú digital que hayan entrado mientras tanto <b>aparecen solos</b> al reconectar.</p><p>Para que la app <b>abra sin conexión</b> debe haber entrado <b>al menos una vez con internet</b> en esta tablet (la sesión y la app quedan guardadas). Si la tablet se apaga, al prenderla abre la app como siempre: entrará en modo local.</p><p>Mientras hay internet, la tablet deja una <b>señal de vida</b> automática cada 2 minutos: así el menú de clientes puede detectar si la tablet está comunicada y avisar a los clientes si se cae la comunicación.</p></div></div>
 <div class="acc info-topic" data-k="actualizar sistema version nueva boton recargar sin cerrar sesion ultima version publicada refrescar"><button class="acc-h" type="button">↻ Actualizar el sistema <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cuando se publica una mejora, <b>NO hay que cerrar sesión</b> para tomarla: toca el botón <b>«↻ Actualizar»</b> de la barra de arriba y el sistema carga la última versión publicada, volviendo a entrar <b>con la misma sesión</b>.</p><p>Tu <b>sesión y tu PIN se quedan</b> tal cual: actualizar solo refresca la pantalla del sistema; no borra pedidos, gastos, cortes ni ningún dato del negocio.</p><p>Si hay <b>pedidos registrados sin internet</b> pendientes de sincronizar, <b>se conservan</b> en esta tablet y se sincronizan solos cuando vuelva la conexión: actualizar no los pierde.</p><p>Cuando hay una versión nueva esperando, el botón lo avisa con un <b>punto dorado y el texto «Nueva versión»</b>: tócalo cuando puedas, entre pedidos.</p></div></div>
-<div class="acc info-topic" data-k="vender venta mostrador mesa canal comanda agregar productos registrar cocina tipo pedido comer aqui recoger"><button class="acc-h" type="button">🧾 Cómo vender (Mostrador) <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta</b> el canal es <b>Mostrador</b> (todo lo que se vende en el local, también lo que llega por teléfono o WhatsApp y se registra aquí) o <b>Apps</b>. Mesa y mostrador son el mismo canal.</p><p>En Mostrador elige el <b>tipo de pedido</b>: <b>🍽️ Comer aquí</b>, <b>🏠 Para recoger</b> o <b>🛵 A domicilio</b>, y el nombre si hace falta.</p><p>Toca <b>+ Agregar</b> en cada producto, elige sus opciones y agrégalo a la comanda.</p><p>Con todo listo, toca <b>«Registrar y enviar a cocina»</b>: la comanda aparece en Cocina al momento, con su insignia de canal y de tipo de pedido.</p></div></div>
+<div class="acc info-topic" data-k="vender venta mostrador mesa canal comanda agregar productos registrar cocina tipo pedido comer aqui recoger"><button class="acc-h" type="button">🧾 Cómo vender (Mostrador) <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta</b> el canal es <b>Mostrador</b> (todo lo que se vende en el local, también lo que llega por teléfono o WhatsApp y se registra aquí) o <b>Apps</b>. Mesa y mostrador son el mismo canal.</p><p>Toca <b>+ Agregar</b> en cada producto, elige sus opciones y agrégalo a la comanda.</p><p>Con todo listo, toca <b>«Revisar comanda →»</b> en la barra de la comanda: la comanda se <b>expande en modo revisión</b> (todavía NO se registra). Ahí checas los productos y el nombre, y eliges el <b>tipo de pedido</b>: <b>🍽️ Comer aquí</b>, <b>🏠 Para recoger</b> o <b>🛵 A domicilio</b>.</p><p>Al final toca <b>«Registrar y enviar a cocina»</b> dentro de la revisión: la comanda aparece en Cocina al momento, con su insignia de canal y de tipo de pedido.</p></div></div>
+<div class="acc info-topic" data-k="revisar comanda antes registrar revision expandir tipo pedido mostrador confirmar revisar primero"><button class="acc-h" type="button">🔎 Revisar la comanda antes de registrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Mostrador</b>, el botón de la barra de la comanda ahora dice <b>«Revisar comanda →»</b>: al tocarlo la comanda se <b>expande en modo revisión</b> y <b>todavía no se registra nada</b>.</p><p>En la revisión se ve todo junto: los <b>productos con cantidades</b>, el <b>nombre</b> del cliente, el botón de <b>Extras sueltos</b> y el <b>selector de tipo de pedido</b>: <b>🍽️ Comer aquí</b>, <b>🏠 Para recoger</b> o <b>🛵 A domicilio</b>. El tipo se decide aquí, al revisar — ya no está en la pantalla principal de Venta.</p><p>Si eliges <b>🛵 A domicilio</b>, ahí mismo aparecen la <b>dirección y referencias</b> y el campo para <b>pegar la ubicación</b> del cliente, con su confirmación de coordenadas; el pedido entra a la <b>Ruta de reparto</b> y a los tiempos de Cocina como siempre.</p><p>Para registrar, toca el botón final <b>«Registrar y enviar a cocina»</b> dentro de la revisión. Si falta algo, toca <b>«← Seguir agregando»</b> y la comanda se queda como estaba, sin registrar.</p><p>El canal <b>Apps</b> no cambió: conserva su propio panel de cobro, app y total.</p></div></div>
 <div class="acc info-topic" data-k="palomita teclado enter agregar cantidad mas menos botones subir bajar comanda renglon"><button class="acc-h" type="button">⌨️ Palomita del teclado y botones + / − <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al capturar la <b>cantidad</b> de un producto, la <b>palomita ✓ (Enter)</b> del teclado de la tablet funciona igual que el botón <b>«Agregar a la comanda»</b>: confirma y agrega con esa cantidad, sin tocar otro botón. Lo mismo en «Agregar extra a un pedido» y en el concepto de «Extras sueltos».</p><p>La cantidad también se ajusta con los botones grandes <b>−</b> y <b>+</b> junto al campo (mínimo 1), y teclear el número sigue siendo posible.</p><p>En cada <b>renglón de la comanda</b> hay − y + para subir o bajar la cantidad sin borrar y volver a agregar; si bajas hasta <b>0</b>, el renglón se quita, igual que con «Quitar». Los totales se recalculan solos.</p></div></div>
 <div class="acc info-topic" data-k="tacos varias proteinas carnes diferentes pastor suadero bistec campechano un solo paso cantidades"><button class="acc-h" type="button">🌮 Tacos de varias carnes en un solo paso <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cuando piden tacos de <b>distintas carnes</b> (ej. 2 de pastor y 1 de suadero), abre <b>Tacos</b> una sola vez: cada carne trae su propio <b>− / +</b> (Pastor, Pechuga, Longaniza y Chuleta $30; Suadero, Bistec y Campechanos $32).</p><p>Marca cuántos de cada carne y toca <b>«Agregar»</b>: se crea <b>un renglón por carne</b>, cada uno con su cantidad y su precio correcto.</p><p>El <b>quesillo extra (+$8)</b>, la <b>cebolla/cilantro</b> y las <b>notas</b> del diálogo aplican a <b>todos</b> los renglones creados. En este modo no hay cantidad general: mandan los contadores por carne.</p></div></div>
-<div class="acc info-topic" data-k="domicilio ubicacion enlace maps coordenadas ruta reparto direccion referencias mostrador enviar entrega"><button class="acc-h" type="button">🛵 Registrar un pedido para enviar a domicilio <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta → Mostrador</b>, en la comanda elige el tipo <b>🛵 A domicilio</b> (los otros tipos son <b>🍽️ Comer aquí</b> y <b>🏠 Para recoger</b>).</p><p>Si es a domicilio, captura la <b>dirección y referencias</b> y <b>pega la ubicación</b> que el cliente mandó (su enlace de Google Maps o las coordenadas). Si el texto trae coordenadas, el sistema las detecta solo y te lo confirma en verde; si es un enlace corto sin coordenadas, queda guardado como referencia y el pedido entra a la ruta con su dirección escrita.</p><p>El pedido se guarda como los del menú digital (<b>a domicilio + dirección</b>): entra a la <b>🗺️ Ruta de reparto</b> (salidas y enlace de Google Maps) y nace con su <b>tiempo estimado</b> en Cocina. <b>No se captura costo de envío</b>: el total es solo el de los productos, porque el envío se acuerda con el cliente.</p></div></div>
+<div class="acc info-topic" data-k="domicilio ubicacion enlace maps coordenadas ruta reparto direccion referencias mostrador enviar entrega"><button class="acc-h" type="button">🛵 Registrar un pedido para enviar a domicilio <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta → Mostrador</b>, al <b>revisar la comanda</b> (botón «Revisar comanda →») elige el tipo <b>🛵 A domicilio</b> (los otros tipos son <b>🍽️ Comer aquí</b> y <b>🏠 Para recoger</b>).</p><p>Si es a domicilio, captura la <b>dirección y referencias</b> y <b>pega la ubicación</b> que el cliente mandó (su enlace de Google Maps o las coordenadas). Si el texto trae coordenadas, el sistema las detecta solo y te lo confirma en verde; si es un enlace corto sin coordenadas, queda guardado como referencia y el pedido entra a la ruta con su dirección escrita.</p><p>El pedido se guarda como los del menú digital (<b>a domicilio + dirección</b>): entra a la <b>🗺️ Ruta de reparto</b> (salidas y enlace de Google Maps) y nace con su <b>tiempo estimado</b> en Cocina. <b>No se captura costo de envío</b>: el total es solo el de los productos, porque el envío se acuerda con el cliente.</p></div></div>
 <div class="acc info-topic" data-k="paquetes combo antojo pareja taquealazo familiar chilaquilero desayuno proteinas elegir exacto tacos repartir bloques bebida"><button class="acc-h" type="button">🎁 Paquetes: hay que elegir todo lo incluido <span class="acc-ar">▾</span></button><div class="acc-b"><p>En los paquetes con cosas a elegir, el diálogo <b>obliga a completar la selección exacta</b>: si falta o sobra algo, <b>no se agrega</b> y el aviso dice cuántos faltan o sobran.</p><p><b>Paquetes de tacos</b> (Antojo 3, Pareja Taquera 6, Taquealazo 12): reparte los tacos entre las carnes con <b>− / +</b>. La suma debe ser <b>exacta</b>: si capturas <b>2 paquetes</b>, se eligen el <b>doble</b> de tacos (2 Antojo = 6). El precio del paquete <b>no cambia</b> por las carnes elegidas.</p><p><b>Desayuno en Pareja</b>: un bloque por persona (<b>Desayuno 1</b>, <b>Desayuno 2</b>…). En cada bloque se elige <b>Huevos al Gusto</b> (con su proteína), <b>Hotcakes</b> o <b>Chilaquiles</b> (con su salsa y Con/Sin), y la <b>bebida de esa persona: Agua fresca o Café</b>. Sin bloque completo no se agrega, y el aviso indica qué bloque falta.</p><p><b>Familiar Chilaquilero</b>: sus <b>4 órdenes</b> se reparten entre las proteínas con − / +, suma exacta × cantidad; la salsa y el Con/Sin aplican a todo el paquete. En el <b>Paquete Huevos al Gusto</b>, el <b>Paquete Chilaquiles</b> y el <b>Chilaquilero Express</b> la proteína (y la salsa) se elige como siempre: una sola, obligatoria.</p><p>El desglose completo viaja en el renglón del paquete y <b>se lee en Cocina</b> tal como se eligió.</p></div></div>
 <div class="acc info-topic" data-k="apps didi uber rappi 33 comision descuento plataforma productos catalogo sin precios total"><button class="acc-h" type="button">📱 Pedidos de apps con productos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al elegir <b>Apps</b> en Venta, primero se elige el <b>cobro</b> (efectivo o tarjeta) y después <b>qué app llegó</b> (DiDi, Uber Eats o Rappi): el pedido guarda la app específica, por eso en Cocina, Corte y Análisis se ve como «Apps · DiDi», «Apps · Uber Eats» o «Apps · Rappi». Luego aparece un <b>catálogo sencillo SIN precios</b>: busca o filtra por categoría y toca los productos que se deben preparar, con sus opciones esenciales (salsa, proteína, Con/Sin).</p><p>El <b>total se captura tal cual lo marca la app</b>, sin cálculo automático. La comanda entra a Cocina como cualquier pedido y al marcarse <b>ENTREGADO</b> descuenta la <b>receta del almacén</b> (ingredientes y empaques), igual que los demás canales.</p><p>El pago se elige al inicio: en <b>efectivo</b>, si ya pagó, se captura con cuánto y el cambio (calculadora); con <b>tarjeta</b> la app ya liquidó y el pedido nace cobrado.</p><p>La regla del corte no cambia: apps en <b>efectivo −33%</b> de comisión; con tarjeta no se descuenta nada más.</p></div></div>
 <div class="acc info-topic" data-k="pago final cobrar por cobrar pendiente efectivo transferencia tarjeta entregar"><button class="acc-h" type="button">💵 Pago al final y «Marcar cobrado» <span class="acc-ar">▾</span></button><div class="acc-b"><p>En el local el cliente paga <b>al final</b>: la comanda va a cocina con la insignia <b>⏳ Por cobrar</b>. Igual a domicilio (al entregar) y en apps con efectivo.</p><p>Cuando pague, márcala con <b>«💵 Marcar cobrado»</b> en Cocina o en <b>Por cobrar</b> de Corte, y elige cómo pagó.</p><p>El corte solo suma pedidos <b>ya cobrados</b>; los pendientes se listan aparte y no se pierden.</p></div></div>
 <div class="acc info-topic" data-k="propinas comanda apartadas no son venta corte csv cobrar"><button class="acc-h" type="button">💰 Propinas en cada comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>La propina se captura <b>en cada comanda, al cobrarla</b>: en el panel de «Marcar cobrado» (y en el registro de apps) hay un campo opcional de propina con botones rápidos <b>$10 / $20 / $50</b> y teclado. Default: $0.</p><p>El <b>Corte suma solo</b> las propinas de las comandas cobradas del día en el renglón «Propinas (apartadas, no son venta)» y ese total es el que se guarda en el cierre y en el CSV. Ya no se captura un total a mano.</p><p>Las propinas <b>no son venta</b>: no suman a ventas, ni a canales, ni a métodos de pago. La voz nunca anuncia propinas ni dinero.</p></div></div>
 <div class="acc info-topic" data-k="extras sueltos venta rapida fuera de catalogo cigarro chicle monto teclado"><button class="acc-h" type="button">🧮 Extras sueltos / venta rápida <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para cobrar algo <b>fuera del menú</b> (un cigarro, un chicle): botón <b>«Extras sueltos — venta rápida»</b> en Venta.</p><p>Escribe el monto con el teclado en pantalla: <b>suma al total del día y al corte</b>, no pasa por cocina y no entra al catálogo.</p><p>A un pedido por cobrar también se le agrega un extra desde su <b>«Marcar cobrado»</b>.</p></div></div>
-<div class="acc info-topic" data-k="cocina estados nuevo confirmado preparando listo entregado tiempos por vencer retrasado barra proceso"><button class="acc-h" type="button">👨‍🍳 Cocina: estados y tiempos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cada comanda avanza: <b>Nuevo → Confirmado → Preparando → Listo → Entregado</b>, con su barra de proceso.</p><p>Trae cuenta regresiva: en <b>ámbar «por vencer»</b> cuando le quedan pocos minutos y en <b>rojo «¡RETRASADO!»</b> si se pasa del estimado; arriba se cuentan los retrasados.</p><p>Las del <b>menú digital (QR)</b> caen solas con sus especificaciones. La vista se actualiza cada 10 segundos y los pedidos nuevos suenan y se anuncian por voz.</p></div></div>
+<div class="acc info-topic" data-k="cocina estados nuevo confirmado preparando listo entregado tiempos por vencer retrasado barra proceso"><button class="acc-h" type="button">👨‍🍳 Cocina: estados y tiempos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cada comanda avanza: <b>Nuevo → Confirmado → Preparando → Listo → Entregado</b>, con su barra de proceso. Al pasar de <b>Confirmado</b> a <b>Preparando</b>, el cocinero puede <b>sumar tiempo extra</b> (+5/+10/+15) si hay mucha gente.</p><p>Trae cuenta regresiva: en <b>ámbar «por vencer»</b> cuando le quedan pocos minutos y en <b>rojo «¡RETRASADO!»</b> si se pasa del estimado; arriba se cuentan los retrasados.</p><p>Las del <b>menú digital (QR)</b> caen solas con sus especificaciones. La vista se actualiza cada 10 segundos y los pedidos nuevos suenan y se anuncian por voz.</p></div></div>
 <div class="acc info-topic" data-k="corte caja cierre 3 pm confirmacion gastos dia csv efectivo esperado descargar"><button class="acc-h" type="button">🧮 Corte de caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>La caja cierra a las <b>3:00 PM</b> y el aviso sale desde las 2:30 PM. El cierre pide <b>confirmación</b> por si llegan clientes de última hora.</p><p><b>Efectivo esperado</b> = caja inicial + ventas en efectivo cobradas − 33% de apps en efectivo cobradas − gastos del día. Lo no cobrado no suma.</p><p>Los gastos se registran en <b>☰ → Compras y gastos</b>. El botón <b>«Descargar corte (CSV)»</b> guarda el resumen del día.</p></div></div>
 <div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Guardarla pide el <b>PIN del dueño</b> y queda registrada por fecha en esta tablet.</p><p><b>Efectivo esperado</b> = caja inicial + efectivo cobrado del día (solo pedidos <b>cobrados</b> en efectivo, con el 33% de apps en efectivo apartado) − gastos del día. Tarjeta y transferencia no entran al efectivo; las propinas van apartadas y lo por cobrar queda fuera.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
@@ -1045,7 +1046,9 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p></div></div>
 <div class="acc info-topic" data-k="horarios menu digital programar 8:30 domicilio recoger topes 30 minutos saturacion"><button class="acc-h" type="button">🕐 Horarios del menú digital <span class="acc-ar">▾</span></button><div class="acc-b"><p>El cliente programa cada <b>30 min</b>: primer horario <b>8:30 AM</b>; último a domicilio <b>2:30 PM</b> y último para recoger <b>3:00 PM</b>.</p><p>Máximo <b>3 pedidos por horario y por tipo</b>; al llenarse, el horario se marca «Horario lleno». Si el recorrido de un horario pasa de ~8 km con 2+ pedidos, se cierra solo.</p><p>Los pedidos <b>«lo antes posible»</b> cuentan en el siguiente horario: si se satura, el menú avisa de saturación y suma tiempo al estimado.</p></div></div>
 <div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>acepta</b> con el botón <b>«✅ Aceptar»</b> de su tarjeta, pudiendo sumar minutos al tiempo estimado; si no, se <b>rechaza</b> desde ese mismo panel o con el botón <b>«🚫 Cancelar pedido»</b>: pide el <b>PIN del dueño</b> y un motivo breve. El pedido cancelado no suma en el corte, no queda en «Por cobrar», no descuenta almacén y queda visible en el historial del día en Corte, con su motivo. Con «Sin repartidor» no hay revisión.</p></div></div>
-<div class="acc info-topic" data-k="aceptar pedido sumar tiempo minutos estimado carga trabajo confirmar nuevo menu digital aceptar mas 5 10 15"><button class="acc-h" type="button">✅ Aceptar un pedido y ajustar su tiempo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Los pedidos del <b>menú digital</b> llegan a Cocina como <b>Nuevos</b> y se aceptan con el botón <b>«✅ Aceptar»</b> de su tarjeta (ya no se confirman de un solo toque).</p><p>Al tocarlo se abre un panel breve con el <b>tiempo estimado calculado</b> y las opciones para sumarle <b>+5, +10 o +15 minutos</b> según la carga de trabajo, o <b>dejarlo igual</b>. El panel muestra el <b>tiempo final</b> antes de confirmar.</p><p>Al aceptar, el pedido pasa a <b>Confirmado</b> y el tiempo ajustado queda <b>guardado</b>: la cuenta regresiva de Cocina corre contra ese tiempo, y la tarjeta muestra la marca <b>«+10 min al aceptar»</b> cuando se sumó tiempo. Sin internet también funciona: el ajuste se sincroniza solo al volver la conexión.</p><p>Las <b>solicitudes de revisión de envío</b> se resuelven en este mismo panel: <b>Aceptar</b> confirma con el tiempo elegido y <b>Rechazar</b> abre el cancelar pedido de siempre (PIN del dueño y motivo).</p><p>Al aceptar <b>no se envía ningún aviso automático al cliente</b>: el tiempo ajustado es el que ve el equipo en Cocina.</p></div></div>
+<div class="acc info-topic" data-k="aceptar pedido sumar tiempo minutos estimado carga trabajo confirmar nuevo menu digital aceptar mas 5 10 15"><button class="acc-h" type="button">✅ Aceptar un pedido y ajustar su tiempo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Los pedidos del <b>menú digital</b> llegan a Cocina como <b>Nuevos</b> y se aceptan con el botón <b>«✅ Aceptar»</b> de su tarjeta (ya no se confirman de un solo toque).</p><p>Al tocarlo se abre un panel breve con el <b>tiempo estimado calculado</b> y las opciones para sumarle <b>+5, +10 o +15 minutos</b> según la carga de trabajo, o <b>dejarlo igual</b>. El panel muestra el <b>tiempo final</b> antes de confirmar.</p><p>Al aceptar, el pedido pasa a <b>Confirmado</b> y el tiempo ajustado queda <b>guardado</b>: la cuenta regresiva de Cocina corre contra ese tiempo, y la tarjeta muestra la marca <b>«+10 min extra»</b> con el total de minutos sumados cuando se agregó tiempo. Sin internet también funciona: el ajuste se sincroniza solo al volver la conexión.</p><p>Las <b>solicitudes de revisión de envío</b> se resuelven en este mismo panel: <b>Aceptar</b> confirma con el tiempo elegido y <b>Rechazar</b> abre el cancelar pedido de siempre (PIN del dueño y motivo).</p><p>Al aceptar <b>no se envía ningún aviso automático al cliente</b>: el tiempo ajustado es el que ve el equipo en Cocina.</p></div></div>
+<div class="acc info-topic" data-k="tiempo estandar preparacion 15 minutos todos pedidos configuracion pedidos tiempos base"><button class="acc-h" type="button">⏱️ Tiempo estándar de preparación <span class="acc-ar">▾</span></button><div class="acc-b"><p><b>Todos</b> los pedidos — <b>Mostrador, Apps y los del menú digital</b> — trabajan con un <b>tiempo estándar de preparación</b>: por defecto <b>15 minutos</b>. Ya no hay tiempos distintos por producto ni minutos extra por la fila: cada pedido nuevo nace con el estándar y la <b>cuenta regresiva de Cocina</b> corre contra él.</p><p>El valor se cambia en <b>⚙️ Configuración → Pedidos y tiempos → «Tiempo estándar de preparación (min)»</b>: se guarda en esta tablet y aplica a los pedidos nuevos desde que lo cambias.</p><p>Si un pedido del <b>menú digital</b> ya trae un tiempo <b>mayor</b> guardado (por ejemplo, porque hubo saturación), <b>no se acorta</b>: manda el mayor entre el estándar y el tiempo ya prometido. Los extras de <b>aceptación</b> (+5/+10/+15) y los del <b>cocinero al empezar a preparar</b> se siguen sumando encima.</p></div></div>
+<div class="acc info-topic" data-k="tiempo extra cocinero empezar preparar confirmado preparando mucha gente sumar minutos limite"><button class="acc-h" type="button">👨‍🍳 Dar tiempo extra al empezar a preparar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al tocar <b>«Preparar →»</b> en un pedido <b>Confirmado</b>, ya no pasa directo: se abre un panel breve para el cocinero con el <b>tiempo restante</b> del pedido.</p><p>Ahí elige <b>«Empezar así»</b> (sin cambios) o sumar tiempo extra: <b>+5, +10 o +15 min</b>, por si hay mucha gente. Al confirmar, el pedido pasa a <b>Preparando</b> y el extra se <b>suma a su fecha límite</b>.</p><p>El extra se <b>acumula</b> con el que se haya sumado al <b>aceptar</b> el pedido: la tarjeta muestra el total con la marca discreta <b>«+N min extra»</b>. El ajuste queda guardado igual que los demás (con internet va a la base; sin internet se sincroniza al volver).</p></div></div>
 <div class="acc info-topic" data-k="editar comanda modificar pedido agregar quitar productos cambiar especificaciones pin cobrado total diferencia promo recalcular"><button class="acc-h" type="button">✏️ Editar una comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si el cliente cambia de opinión, en la tarjeta del pedido en <b>Cocina</b> (o en <b>Por cobrar</b> de Corte) toca <b>«✏️ Editar»</b>: puedes cambiar <b>cantidades con − / +</b>, <b>quitar renglones</b> y <b>agregar productos</b> con el botón «➕ Agregar producto», que abre el mismo catálogo y diálogo de opciones de Venta (tacos de varias proteínas y paquetes con selección exacta incluidos).</p><p>Para <b>cambiar las especificaciones</b> de un renglón (otra salsa, sin cebolla, otra proteína…): <b>quítalo y vuelve a agregarlo</b> con las opciones correctas. No se editan las especificaciones renglón por renglón.</p><p>Al guardar se <b>recalculan subtotal y total</b> solos. Si el pedido traía la <b>promo del menú digital</b>, el descuento se recalcula como el <b>10% del nuevo subtotal</b>; el costo de envío a domicilio no cambia. En pedidos de <b>apps</b> solo cambian los productos: el total se queda como lo marcó la app. El pedido actualizado se refleja en Cocina, en Corte y en «Por cobrar», y el almacén se descuenta al <b>entregar</b>, con los productos finales.</p><p>Si el pedido <b>ya está cobrado</b>, editar pide el <b>PIN del dueño</b> antes de abrir el editor y avisa que el total cambiará: habrá que <b>ajustar la diferencia con el cliente</b>. Los pedidos <b>entregados o cancelados ya no se pueden editar</b> (no traen el botón). Sin internet también funciona: la edición se sincroniza al volver la conexión.</p></div></div>
 <div class="acc info-topic" data-k="ticket camara nota insumos costos excel gramaje existencia leer foto ocr"><button class="acc-h" type="button">🎫 Leer ticket con la cámara e Insumos y costos <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Leer ticket</b>: foto del ticket o la nota. El sistema propone los renglones y ustedes los <b>revisan y corrigen</b> antes de guardar; nada se guarda solo desde la foto.</p><p>Al confirmar se registra <b>un gasto del día</b> por el total y cada renglón <b>actualiza costo y existencia</b> de su insumo, o lo crea si no existía.</p><p>En <b>☰ → 🌽 Almacén → Insumos y costos</b> se registra cada insumo en simple: <b>cómo lo compras</b> (kg, litro, pieza, paquete o caja), <b>cuánto trae</b> y <b>cuánto costó en total</b>. La pantalla calcula sola el <b>costo por kg y por gramo</b>.</p><p>Si un insumo se usa <b>por piezas</b> (ej. la tortilla), anota su <b>peso por pieza en gramos</b>: con eso las recetas por piezas sí descuentan almacén. Ahí mismo está la tabla completa y el botón del <b>Excel (CSV)</b>.</p></div></div>
 <div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90 tortilla piezas"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto, renglón por renglón: insumo, cantidad y unidad (<b>g, ml o piezas</b>). <b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g.</b> Editar pide el PIN.</p><p>Cada renglón muestra su <b>costo en vivo</b> y el producto su <b>costo estimado por porción</b>; si un insumo no tiene costo, el renglón se marca <b>«sin costo registrado»</b>.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta la receta, <b>una sola vez</b> por pedido. Lo capturado <b>por piezas</b> se convierte con el peso por pieza del insumo; si falta ese peso, el renglón queda <b>pendiente</b> y no descuenta. Los pedidos de <b>apps también descuentan</b> su receta al entregarse, porque ya traen sus productos marcados desde el catálogo sin precios.</p></div></div>
@@ -1385,6 +1388,25 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   </div>
 </dialog>
 
+<!-- Empezar a preparar: el cocinero puede sumar tiempo extra al límite -->
+<dialog id="prepDlg">
+  <h3 style="margin:0">👨‍🍳 Empezar a preparar</h3>
+  <p id="prepTxt"></p>
+  <p style="margin:6px 0 0">Tiempo restante de este pedido: <b id="prepRemain">—</b></p>
+  <p class="small" style="margin:10px 0 0">¿Necesita más tiempo? Si hay mucha gente, suma minutos extra a su tiempo límite:</p>
+  <div class="chips" id="prepChips">
+    <button type="button" class="chip on" data-add="0">Empezar así</button>
+    <button type="button" class="chip" data-add="5">+5 min</button>
+    <button type="button" class="chip" data-add="10">+10 min</button>
+    <button type="button" class="chip" data-add="15">+15 min</button>
+  </div>
+  <p class="accept-eta" id="prepEtaNew"></p>
+  <div class="dlg-actions">
+    <button id="prepNo" type="button">Todavía no</button>
+    <button id="prepYes" type="button" style="background:var(--green);color:#fff;border:0">Empezar a preparar</button>
+  </div>
+</dialog>
+
 <!-- Editar comanda ya registrada (agregar, quitar o cambiar productos) -->
 <dialog id="editDlg">
   <h3 style="margin:0">✏️ Editar comanda</h3>
@@ -1586,7 +1608,7 @@ var session={token:null,refresh:null,email:null,exp:0};
 var SETTINGS_DEFAULTS={bizName:"Los Taquealex",openTime:"08:00",closeTime:"15:00",warnMin:30,
   fontSize:"normal",welcome:true,reduceAnim:false,
   voice:true,voiceRate:0.9,sound:true,notif:true,visualAlert:true,keepScreenOn:true,
-  queueMin:3,soonMin:5,lockEnabled:false,lockMin:3,lowStockAlert:false,lowStockPct:30,
+  queueMin:3,soonMin:5,prepStandard:15,lockEnabled:false,lockMin:3,lowStockAlert:false,lowStockPct:30,
   prepTimes:{chilaquiles:10,paquetes:15,familiares:20,tortas:8,tacos:6,bebidas:3,desayunos:10,apps:10}};
 var settings=(function(){
   var s={};
@@ -1660,7 +1682,7 @@ function syncConfigUI(){
   v("cfgBizName",settings.bizName);
   v("cfgOpen",settings.openTime);v("cfgClose",settings.closeTime);
   v("cfgWarn",String(settings.warnMin));v("cfgFont",settings.fontSize);
-  v("cfgRate",String(settings.voiceRate));v("cfgQueue",String(settings.queueMin));
+  v("cfgRate",String(settings.voiceRate));
   v("cfgSoon",String(settings.soonMin));v("cfgLock",String(settings.lockMin));
   v("cfgLowPct",String(settings.lowStockPct||30));
   syncCfgToggle("cfgLowStock",settings.lowStockAlert,"Encendidas","Apagadas");
@@ -1676,13 +1698,9 @@ function syncConfigUI(){
   var lr=$("cfgLockRow");if(lr)lr.style.opacity=settings.lockEnabled?"1":".55";
   syncPrepUI();
 }
-var PREP_FIELDS={chilaquiles:"ptChilaquiles",paquetes:"ptPaquetes",familiares:"ptFamiliares",tortas:"ptTortas",tacos:"ptTacos",bebidas:"ptBebidas",desayunos:"ptDesayunos",apps:"ptApps"};
 function syncPrepUI(){
-  if(!settings.prepTimes)return;
-  Object.keys(PREP_FIELDS).forEach(function(k){
-    var el=$(PREP_FIELDS[k]);
-    if(el&&document.activeElement!==el)el.value=settings.prepTimes[k];
-  });
+  var el=$("cfgPrepStd");
+  if(el&&document.activeElement!==el)el.value=prepStandard();
 }
 function applySettings(){
   var hb=$("hdrBiz");if(hb)hb.textContent=settings.bizName;
@@ -1764,18 +1782,14 @@ $("askYes").addEventListener("click",function(){var cb=askCb;askCb=null;$("askDl
   on("cfgWarn","change",function(){settings.warnMin=parseInt(this.value,10)||30;saveSettings();applySettings()});
   on("cfgFont","change",function(){settings.fontSize=this.value;saveSettings();applySettings()});
   on("cfgRate","change",function(){settings.voiceRate=parseFloat(this.value)||0.9;saveSettings()});
-  on("cfgQueue","change",function(){settings.queueMin=parseInt(this.value,10)||0;saveSettings();renderVCart()});
   on("cfgSoon","change",function(){settings.soonMin=parseInt(this.value,10)||5;saveSettings();renderKitchen()});
-  Object.keys(PREP_FIELDS).forEach(function(k){
-    on(PREP_FIELDS[k],"change",function(){
-      var n=parseInt(this.value,10);
-      if(!n||n<1){this.value=settings.prepTimes[k];return}
-      if(n>90)n=90;
-      settings.prepTimes[k]=n;this.value=n;
-      saveSettings();renderVCart();refreshBusyNotes();
-      var pm=$("ptMsg");if(pm)pm.innerHTML="<span class='ok'>✓ Tiempos actualizados: desde ahora todos los estimados usan el criterio de cocina.</span>";
-      savePrepTimesRemote();
-    });
+  on("cfgPrepStd","change",function(){
+    var n=parseInt(this.value,10);
+    if(!n||n<1){this.value=prepStandard();return}
+    if(n>120)n=120;
+    settings.prepStandard=n;this.value=n;
+    saveSettings();renderVCart();refreshBusyNotes();
+    var pm=$("ptMsg");if(pm)pm.innerHTML="<span class='ok'>✓ Tiempo estándar actualizado: los pedidos nuevos nacen con "+n+" min de preparación.</span>";
   });
   on("cfgLock","change",function(){var n=parseInt(this.value,10);settings.lockMin=[3,5,15,30].indexOf(n)>=0?n:3;saveSettings();lastActivity=Date.now()});
   on("cfgLockOn","click",function(){
@@ -2088,7 +2102,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-02-v6d";
+var POS_VERSION="2026-12-02-v6e";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -2787,16 +2801,17 @@ $("naGo").addEventListener("click",function(){
 });
 
 /* ===== TIEMPO ESTIMADO =====
-   Base = la categoría más tardada del pedido, según los tiempos que el
-   equipo de cocina pone en ⚙️ Configuración → Pedidos y tiempos
-   (settings.prepTimes: chilaquiles, paquetes, familiares, tortas, tacos,
-   bebidas, desayunos/otros y pedidos de apps) + la fila de cocina:
-   +N min por cada pedido activo (nuevo/confirmado/preparando) que ya
-   esté en cocina (N también editable). Los tiempos base viven en
-   Supabase (settings.prep_times) con respaldo en esta tablet, para que
-   el menú digital de clientes use el MISMO criterio de los cocineros.
-   Las comandas del menú digital traen su eta_minutes ya calculado con
-   la misma fila y ese valor se respeta tal cual. */
+   TODOS los pedidos (Mostrador, Apps y los que llegan del menú
+   digital) trabajan con UN tiempo estándar de preparación como base:
+   el ajuste único «Tiempo estándar de preparación (min)» de
+   ⚙️ Configuración → Pedidos y tiempos (settings.prepStandard,
+   guardado en esta tablet; por defecto 15 min). Ya NO se calcula por
+   categoría (chilaquiles, tacos…) ni se suman minutos por la fila.
+   Los pedidos del menú digital traen su eta_minutes ya guardado: si
+   ese tiempo es MAYOR que el estándar (p. ej. por saturación), NO se
+   acorta — la base efectiva es el mayor entre el estándar y el eta
+   guardado (effEta). Los extras de aceptación (+5/+10/+15) y los del
+   cocinero al empezar a preparar se siguen sumando encima. */
 function prepKeyOf(it){
   if(!it)return "desayunos";
   if(it.cat==="bebidas")return "bebidas";
@@ -2809,14 +2824,21 @@ function prepKeyOf(it){
   }
   return "desayunos";
 }
+function prepStandard(){
+  var n=parseInt(settings.prepStandard,10);
+  if(!(n>=1&&n<=120))n=15;
+  return n;
+}
+/* Base efectiva de un pedido ya registrado: el mayor entre su
+   eta_minutes guardado y el tiempo estándar (nunca se acorta un
+   tiempo ya prometido, p. ej. el de un pedido del menú digital que
+   entró con saturación). */
+function effEta(o){
+  return Math.max(+((o&&o.eta_minutes)||0),prepStandard());
+}
 function etaFor(items){
-  var pt=settings.prepTimes||SETTINGS_DEFAULTS.prepTimes;
-  var base=items.reduce(function(m,i){
-    var v=i.prepKey?(+pt[i.prepKey]||pt.desayunos):(i.eta||pt.desayunos);
-    return Math.max(m,v);
-  },1);
-  var q=state.active*(+settings.queueMin||0);
-  return{mins:base+q,busy:state.active>=4,queue:q,base:base};
+  var base=prepStandard();
+  return{mins:base,busy:state.active>=4,queue:0,base:base};
 }
 function busyHTML(){
   return state.active>=4 ? "⚠️ <b>Cocina con mucho trabajo ("+state.active+" pedidos activos, de todos los canales):</b> los tiempos estimados ya subieron solos y el aviso de posible demora está activo para los clientes del menú digital." : "";
@@ -2826,16 +2848,16 @@ function refreshBusyNotes(){
   $("kBusy").innerHTML=h;$("kBusy").classList.toggle("hidden",!h);
   $("vBusy").innerHTML=h;$("vBusy").classList.toggle("hidden",!h);
   var ae=$("appEta");
-  if(ae){var ea=etaFor([{prepKey:"apps"}]);ae.textContent="⏱️ Tiempo estimado para este pedido: ≈ "+ea.mins+" min (base "+ea.base+" de pedidos de apps + "+ea.queue+" min por la fila actual de cocina)."}
+  if(ae){var ea=etaFor([]);ae.textContent="⏱️ Tiempo estimado para este pedido: ≈ "+ea.mins+" min (tiempo estándar de preparación)."}
 }
 
 /* ===== TIEMPOS DE PREPARACIÓN EN LA BASE (settings.prep_times) =====
-   Los tiempos base por categoría se guardan en Supabase (tabla settings,
-   fila key='prep_times', columna value jsonb — SQL paso 7) para que el
-   POS y el menú digital de clientes usen el mismo criterio del equipo
-   de cocina. Respaldo local: settings.prepTimes en esta tablet. Si la
-   fila/columna aún no existe, todo sigue con los valores locales y en
-   Configuración → Sistema y datos aparece el aviso del SQL paso 7. */
+   La fila key='prep_times' de Supabase (SQL paso 7) la sigue leyendo el
+   MENÚ DIGITAL de clientes para sus estimados; el POS ya no la usa
+   para sus tiempos: desde la v6e manda el tiempo estándar único
+   (settings.prepStandard, solo en esta tablet). Se conserva la carga
+   de respaldo local (settings.prepTimes) y el aviso del SQL paso 7 en
+   Configuración → Sistema y datos, que también cubre el gramaje. */
 function syncPrepNote(){
   var n=$("prepSqlNote");
   if(n)n.classList.toggle("hidden",!state.prepMissing);
@@ -3466,9 +3488,37 @@ function renderVCart(){
   var t=state.vcart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);
   $("vTotal").textContent="Total: "+money(t);
   var e=etaFor(state.vcart);
-  $("vEta").textContent="⏱️ Tiempo estimado: "+e.mins+" min por la fila actual (base "+e.base+" + "+e.queue+" min de fila). Díselo al cliente."+(e.busy?" Cocina con mucho trabajo, puede tardar más.":"");
+  $("vEta").textContent="⏱️ Tiempo estimado: "+e.mins+" min (tiempo estándar de preparación). Díselo al cliente."+(e.busy?" Cocina con mucho trabajo: puede tardar más.":"");
+}
+/* ===== REVISAR LA COMANDA ANTES DE REGISTRAR (Mostrador) =====
+   El botón de la barra compacta («Revisar comanda →») ya NO registra:
+   expande la comanda en MODO REVISIÓN, donde se ven los productos con
+   cantidades, el nombre, los Extras sueltos y el selector de TIPO de
+   pedido (Comer aquí · Para recoger · A domicilio, con sus campos de
+   dirección y ubicación pegada si es a domicilio). El registro real
+   ocurre con el botón final «Registrar y enviar a cocina» de la
+   revisión (#vSendFinal), con el tipo elegido — el pedido viaja con
+   su delivery_type (y dirección/coordenadas) como siempre, entrando
+   a la Ruta de reparto y a los tiempos de Cocina. El selector de tipo
+   salió de la vista principal de Venta: solo aparece en la revisión
+   (CSS: .comanda-panel:not(.review) #tipoBox). El canal Apps conserva
+   su flujo propio (appSend) y no pasa por esta revisión. */
+function setReviewMode(on){
+  var p=$("comandaPanel");if(!p)return;
+  p.classList.toggle("review",!!on);
+  if(on)p.classList.add("open");
+  var t=$("comandaToggle");if(t)t.setAttribute("aria-expanded",p.classList.contains("open")?"true":"false");
+  var rh=$("reviewHead");if(rh)rh.classList.toggle("hidden",!on);
+  var ra=$("reviewActions");if(ra)ra.classList.toggle("hidden",!on);
 }
 $("vSend").addEventListener("click",function(){
+  if($("vChannel").value==="apps")return; /* las apps se registran con su propio botón (appSend) */
+  if(!state.vcart.length){alert2("Comanda vacía","Agrega al menos un producto antes de revisar la comanda.");return}
+  setReviewMode(true);
+  var p=$("comandaPanel");if(p&&p.scrollIntoView)p.scrollIntoView({block:"nearest"});
+});
+$("reviewBack").addEventListener("click",function(){setReviewMode(false)});
+$("vSendFinal").addEventListener("click",function(){
   if(!state.vcart.length){alert2("Comanda vacía","Agrega al menos un producto antes de registrar.");return}
   var ch=$("vChannel").value;
   if(ch==="apps")return; /* las apps se registran con su propio botón (appSend) */
@@ -3504,7 +3554,7 @@ $("vSend").addEventListener("click",function(){
   var btn=this;btn.disabled=true;btn.textContent="Registrando…";
   insertOrder(order)
     .then(function(r){
-      state.vcart=[];renderVCart();$("vName").value="";
+      state.vcart=[];renderVCart();$("vName").value="";setReviewMode(false);
       if(isDom){pedTipo="aqui";$("vDomAddress").value="";$("vDomLoc").value="";syncTipoUI()}
       if(r&&r[0]&&r[0].id)state.ownIds[r[0].id]=1;
       var folio=r&&r[0]?(r[0].folio||r[0].id):"—";
@@ -3513,7 +3563,7 @@ $("vSend").addEventListener("click",function(){
         ?"💵 <b>Ya pagó</b> ("+esc(order.payment_method)+")."
         :"⏳ <b>Paga al final:</b> la comanda queda marcada <b>Por cobrar</b> hasta que el cliente pague (se cobra en Cocina o en Corte).";
       var domMsg=isDom?"<br>🛵 <b>A domicilio:</b> quedó conectado a la <b>Ruta de reparto</b> y a los tiempos de Cocina, igual que los del menú digital.":"";
-      alert2("✅ Pedido registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(sub)+"</b>.<br>"+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> por la fila actual — díselo al cliente.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo."+domMsg+localMsg);
+      alert2("✅ Pedido registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(sub)+"</b>.<br>"+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> (el estándar) — díselo al cliente.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo."+domMsg+localMsg);
       loadOrders();
     })
     .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar la venta. Anótala y reintenta en unos segundos; no la registres dos veces.")})
@@ -3616,7 +3666,7 @@ $("appSend").addEventListener("click",function(){
   if(recvC!=null)parts.push("pagó con "+money(recvC),"cambio "+money(changeC));
   if(tipC>0)parts.push("propina "+money(tipC));
   var label="Pedido "+(CH_LABEL[ch]||ch);
-  var e=etaFor([{prepKey:"apps"}]);
+  var e=etaFor([]);
   var order={
     channel:ch,status:"confirmado",
     customer_name:label,
@@ -3656,7 +3706,7 @@ $("appSend").addEventListener("click",function(){
       var payMsg=paidYa
         ?(cobro==="tarjeta"?"<br>💵 <b>Cobrado:</b> la app ya lo liquidó con tarjeta y retuvo su 33%; no se descuenta nada más.":"<br>💵 <b>Ya pagó en efectivo:</b> pagó con "+money(recvC)+", cambio "+money(changeC)+". Al corte se le apartará el 33% en automático.")
         :"<br>⏳ <b>Por cobrar:</b> el cliente paga en efectivo <b>al entregar</b>; al marcarlo cobrado, el corte apartará el 33% en automático.";
-      alert2("✅ Pedido de app registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · "+nProd+" producto(s) para preparar · Total <b>"+money(cents)+"</b> (tal cual la app)."+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> por la fila actual de cocina.<br>La comanda ya está en Cocina; al entregarse descuenta su receta del almacén."+localMsg);
+      alert2("✅ Pedido de app registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · "+nProd+" producto(s) para preparar · Total <b>"+money(cents)+"</b> (tal cual la app)."+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> (el estándar de preparación).<br>La comanda ya está en Cocina; al entregarse descuenta su receta del almacén."+localMsg);
       loadOrders();
     })
     .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar el pedido de la app. Anótalo y reintenta en unos segundos; no lo registres dos veces.")})
@@ -3893,7 +3943,7 @@ function loadOrders(){
    "Por vencer" = le quedan 5 min o menos. "Retrasado" = ya pasó su tiempo
    y el pedido sigue sin estar Listo (nuevo/confirmado/preparando). */
 function orderTiming(o){
-  var eta=+o.eta_minutes||0;
+  var eta=effEta(o);
   var deadline=null;
   if(o.scheduled_for){var st=new Date(o.scheduled_for).getTime();if(!isNaN(st))deadline=st}
   else if(eta>0){deadline=new Date(o.created_at).getTime()+eta*60000}
@@ -3959,8 +4009,8 @@ function renderKitchen(){
       (tipoBadge(o)?"<span class='badge'>"+esc(tipoBadge(o))+"</span> ":"")+
       "<span class='badge'>"+esc(ST_LABEL[o.status]||o.status)+"</span>"+
       (o.scheduled_for?" <span class='badge'>🕐 Programado "+fmtTime(o.scheduled_for)+"</span>":"")+
-      " <span class='badge'>⏱️ ≈ "+(+o.eta_minutes||"—")+" min</span>"+
-      (etaExtraOf(o)>0?" <span class='badge etaadd'>+"+etaExtraOf(o)+" min al aceptar</span>":"")+
+      " <span class='badge'>⏱️ ≈ "+effEta(o)+" min</span>"+
+      (etaExtraOf(o)>0?" <span class='badge etaadd'>+"+etaExtraOf(o)+" min extra</span>":"")+
       (t.late?" <span class='badge lateb'>⏰ ¡RETRASADO!</span>":t.soon?" <span class='badge soon'>⏰ Por vencer</span>":"")+
       (o.promo_applied?" <span class='badge'>🎉 Promo 10%</span>":"")+
       (isUnpaid(o)?" <span class='badge unpaid'>⏳ Por cobrar</span>":"")+
@@ -3981,6 +4031,11 @@ function renderKitchen(){
            con el panel que deja sumar +5/+10/+15 min al estimado. */
         b.textContent="✅ Aceptar";
         b.addEventListener("click",function(){openAccept(o)});
+      }else if(o.status==="confirmado"){
+        /* Al empezar a preparar, el cocinero puede sumar tiempo
+           extra (+5/+10/+15) si hay mucha gente: se abre el panel
+           breve #prepDlg en vez de avanzar directo. */
+        b.addEventListener("click",function(){openPrepStart(o)});
       }else b.addEventListener("click",function(){
         var ns=FLOW[FLOW.indexOf(o.status)+1];b.disabled=true;b.textContent="Actualizando…";
         patchOrder(o,{status:ns})
@@ -4129,7 +4184,7 @@ function etaExtraSet(o,extra){
 var acceptTarget=null,acceptExtra=0;
 function syncAcceptUI(){
   if(!acceptTarget)return;
-  var base=+acceptTarget.eta_minutes||0;
+  var base=effEta(acceptTarget);
   $("acceptEtaBase").textContent=base?("≈ "+base+" min"):"—";
   $("acceptEtaNew").textContent="Tiempo final al aceptar: ≈ "+(base+acceptExtra)+" min"+(acceptExtra?(" (se suman +"+acceptExtra+" min)"):" (sin cambio)");
   $("acceptChips").querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",+c.getAttribute("data-add")===acceptExtra)});
@@ -4162,7 +4217,7 @@ $("acceptReject").addEventListener("click",function(){
 $("acceptYes").addEventListener("click",function(){
   if(!acceptTarget)return;
   var o=acceptTarget,extra=acceptExtra,btn=this;
-  var newEta=(+o.eta_minutes||0)+extra;
+  var newEta=effEta(o)+extra;
   btn.disabled=true;btn.textContent="Aceptando…";
   patchOrder(o,{status:"confirmado",eta_minutes:newEta})
     .then(function(){
@@ -4173,6 +4228,59 @@ $("acceptYes").addEventListener("click",function(){
     })
     .catch(function(){alert2("⚠️ Sin conexión","No se pudo aceptar el pedido. Reintenta.")})
     .then(function(){btn.disabled=false;btn.textContent="Aceptar pedido"});
+});
+
+/* ===== EMPEZAR A PREPARAR CON TIEMPO EXTRA DEL COCINERO =====
+   El paso Confirmado → Preparando ya no es un toque directo: abre un
+   panel breve que muestra el TIEMPO RESTANTE del pedido y deja al
+   cocinero «Empezar así» (sin extra) o sumar +5, +10 o +15 min si hay
+   mucha gente. Al elegir, el pedido pasa a Preparando y el extra se
+   suma a su fecha límite (eta_minutes = base efectiva + extra),
+   ACUMULÁNDOSE con el extra de aceptación si lo hubo: la marca total
+   (etaExtraOf, «+N min extra» en la tarjeta) suma ambos. Viaja por
+   patchOrder, igual que la aceptación: Supabase en línea y bandeja de
+   salida sin conexión. El panel solo trae botones (sin campos), así
+   que no abre el teclado ni roba foco, como manda la regla de la
+   tablet. */
+var prepTarget=null,prepExtra=0;
+function syncPrepStartUI(){
+  if(!prepTarget)return;
+  var t=orderTiming(prepTarget);
+  $("prepRemain").textContent=t.remaining==null?"—":(t.remaining<0?("ya venció hace "+(-t.remaining)+" min"):("quedan "+t.remaining+" min"));
+  var base=effEta(prepTarget);
+  $("prepEtaNew").textContent="Tiempo límite al empezar: ≈ "+(base+prepExtra)+" min"+(prepExtra?(" (se suman +"+prepExtra+" min)"):" (sin cambio)");
+  $("prepChips").querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",+c.getAttribute("data-add")===prepExtra)});
+}
+function openPrepStart(o){
+  if(!o||o.status!=="confirmado")return;
+  prepTarget=o;prepExtra=0;
+  $("prepTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · "+esc(o.delivery_type||"")+(o.scheduled_for?" · 🕐 Programado "+fmtTime(o.scheduled_for):"");
+  syncPrepStartUI();
+  if(!$("prepDlg").open)$("prepDlg").showModal();
+}
+$("prepChips").addEventListener("click",function(ev){
+  var b=ev.target&&ev.target.closest?ev.target.closest("[data-add]"):null;
+  if(!b)return;
+  prepExtra=+b.getAttribute("data-add")||0;
+  syncPrepStartUI();
+});
+$("prepNo").addEventListener("click",function(){$("prepDlg").close();prepTarget=null});
+$("prepYes").addEventListener("click",function(){
+  if(!prepTarget)return;
+  var o=prepTarget,extra=prepExtra,btn=this;
+  var newEta=effEta(o)+extra;
+  var totalExtra=etaExtraOf(o)+extra;
+  btn.disabled=true;btn.textContent="Empezando…";
+  patchOrder(o,{status:"preparando",eta_minutes:newEta})
+    .then(function(){
+      if(extra>0)etaExtraSet(o,totalExtra);
+      o.eta_minutes=newEta;
+      cacheSave();
+      $("prepDlg").close();prepTarget=null;
+      loadOrders();
+    })
+    .catch(function(){alert2("⚠️ Sin conexión","No se pudo empezar a preparar el pedido. Reintenta.")})
+    .then(function(){btn.disabled=false;btn.textContent="Empezar a preparar"});
 });
 
 /* ===== EDITAR COMANDAS YA REGISTRADAS =====
@@ -7094,7 +7202,7 @@ function osrmMatrix(pts){
 }
 function promisedOf(o){
   if(o.scheduled_for){var t=new Date(o.scheduled_for).getTime();if(!isNaN(t))return t}
-  var c=new Date(o.created_at).getTime(),eta=+o.eta_minutes||0;
+  var c=new Date(o.created_at).getTime(),eta=effEta(o);
   return eta>0?c+eta*60000:c;
 }
 function promisedLabel(o){
@@ -7391,6 +7499,9 @@ if(loadSavedSession()||loadPersistedSession()){
     if(mini)mini.textContent=tot?tot.textContent.replace(/^Total:\s*/,""):"";
     if(!items.length&&panel&&panel.classList.contains("open")){
       panel.classList.remove("open");
+      panel.classList.remove("review");
+      var rh=document.getElementById("reviewHead");if(rh)rh.classList.add("hidden");
+      var ra=document.getElementById("reviewActions");if(ra)ra.classList.add("hidden");
       if(tog)tog.setAttribute("aria-expanded","false");
     }
   }
