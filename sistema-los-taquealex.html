@@ -73,7 +73,7 @@ footer{padding:20px 14px;text-align:center;color:var(--mut);font-size:13px}
 <input id="fMapLink" placeholder="…o pega aquí tu enlace de Google Maps" style="margin-top:8px">
 <div id="geoInfo" class="note hidden" style="margin:8px 0 0"></div></div>
 <label>¿Para cuándo?</label><select id="fWhen"><option value="asap">Lo antes posible</option><option value="prog">Programar hora</option></select>
-<div id="timeBox" class="hidden"><label>Hora (8:00 AM–2:15 PM, cada 15 min, mínimo 10 min de anticipación)</label><select id="fTime"></select></div>
+<div id="timeBox" class="hidden"><label>Hora (cada 30 min, desde 8:30 AM · a domicilio hasta 2:30 PM · para recoger hasta 3:00 PM · mínimo 30 min de anticipación)</label><select id="fTime"></select><p class="small" id="slotHint" style="margin:6px 0 0"></p></div>
 <label>Pago</label><select id="fPay"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="tarjeta">Tarjeta</option></select>
 <label>Si pagas en efectivo, ¿con cuánto? (para tu cambio)</label><input id="fChange" placeholder="Ej. billete de $200">
 <p class="small" id="cEta"></p><p id="cMsg"></p>
@@ -269,21 +269,50 @@ if(g&&order.delivery_type==="domicilio"){if(g.colonia)L.push("Colonia: "+g.colon
 L.push("Para: "+(order.scheduled_for?("Programado "+new Date(order.scheduled_for).toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})):"Lo antes posible"));L.push("——————————");order.items.forEach(function(i,ix){L.push((ix+1)+") "+i.qty+" × "+i.name+" — "+money(i.unit_price_cents*i.qty));if(i.specs)i.specs.split(" · ").forEach(function(s){L.push("    • "+s)})});L.push("——————————");L.push("Subtotal: "+money(order.subtotal_cents));if(order.discount_cents)L.push("🎉 Descuento lanzamiento 10%: −"+money(order.discount_cents));if(order.delivery_type==="domicilio")L.push("Envío: "+(g&&g.far?"por cotizar por WhatsApp":(order.shipping_cents?money(order.shipping_cents):"GRATIS")));L.push("*Total: "+money(order.total_cents)+"*");L.push("Pago: "+order.payment_method+(order.payment_detail?" — paga con: "+order.payment_detail:""));L.push("⏱️ Tiempo estimado: ≈ "+e.mins+" min");return L.join("\n")}
 function totals(cart,deliv){var sub=cart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);var promoOn=state.promoUsed!==null&&state.promoUsed<20;var disc=promoOn?Math.round(sub*0.10):0;var band=deliv==="domicilio"?shipBand(sub-disc,state.geo.km):{ship:0,far:false};return{sub:sub,disc:disc,ship:band.ship,far:band.far,total:sub-disc+band.ship,promoOn:promoOn}}
 function renderCart(){var n=state.cart.reduce(function(a,i){return a+i.qty},0),t=totals(state.cart,"recoger");var bar=document.getElementById("cartBar");bar.classList.toggle("hidden",!n);document.getElementById("cartCount").textContent=n;document.getElementById("cartTotal").textContent=money(t.total)+(t.disc?" (con 10% promo)":"");refreshEta()}
-document.getElementById("openCart").onclick=function(){loadQueue();loadDeliveryStatus();var box=document.getElementById("cItems");box.innerHTML="";state.cart.forEach(function(i,ix){var d=document.createElement("div");d.innerHTML="<b>"+i.qty+" × "+i.name+"</b> — "+money(i.unit_price_cents*i.qty)+"<br><span class='small'></span> ";d.querySelector("span").textContent=i.specs;var rm=document.createElement("button");rm.textContent="Quitar";rm.onclick=function(ev){ev.preventDefault();state.cart.splice(ix,1);renderCart();document.getElementById("cDlg").close()};d.appendChild(rm);box.appendChild(d)});
+document.getElementById("openCart").onclick=function(){loadQueue();loadDeliveryStatus();loadSlots();var box=document.getElementById("cItems");box.innerHTML="";state.cart.forEach(function(i,ix){var d=document.createElement("div");d.innerHTML="<b>"+i.qty+" × "+i.name+"</b> — "+money(i.unit_price_cents*i.qty)+"<br><span class='small'></span> ";d.querySelector("span").textContent=i.specs;var rm=document.createElement("button");rm.textContent="Quitar";rm.onclick=function(ev){ev.preventDefault();state.cart.splice(ix,1);renderCart();document.getElementById("cDlg").close()};d.appendChild(rm);box.appendChild(d)});
 applyDeliveryStatus();updTotals();refreshCheckoutEta();document.getElementById("cDlg").showModal()};
 function updTotals(){var t=totals(state.cart,document.getElementById("fDeliv").value);var dom=document.getElementById("fDeliv").value==="domicilio";var shipTxt="";if(dom){shipTxt=t.far?"<br>Envío: <b>se cotiza por WhatsApp (más de 15 km)</b>":"<br>Envío: <b>"+(t.ship?money(t.ship):"GRATIS")+"</b>"+(state.geo.km!=null?" <span class='small'>("+state.geo.km.toFixed(1)+" km)</span>":(state.geo.lat==null?" <span class='small'>(comparte tu ubicación para calcularlo exacto)</span>":""))}
 document.getElementById("cTotals").innerHTML="Subtotal: <b>"+money(t.sub)+"</b>"+(t.disc?"<br>🎉 Descuento lanzamiento 10%: <b>−"+money(t.disc)+"</b>":"")+shipTxt+"<br>Total: <b style='font-size:20px'>"+money(t.total)+"</b>"+(t.far?" <span class='small'>+ envío por cotizar</span>":"")}
-document.getElementById("fDeliv").onchange=function(){document.getElementById("addrBox").classList.toggle("hidden",this.value!=="domicilio");renderGeo();updTotals();applyDeliveryStatus();refreshCheckoutEta()};
+document.getElementById("fDeliv").onchange=function(){document.getElementById("addrBox").classList.toggle("hidden",this.value!=="domicilio");renderGeo();updTotals();applyDeliveryStatus();refreshCheckoutEta();renderSlots()};
 document.getElementById("geoBtn").addEventListener("click",function(){var el=document.getElementById("geoInfo");el.classList.remove("hidden");if(!navigator.geolocation){el.innerHTML="Tu navegador no puede compartir ubicación; pega tu enlace de Google Maps en el campo de arriba.";return}el.innerHTML="📍 Obteniendo tu ubicación…";navigator.geolocation.getCurrentPosition(function(p){calcGeo(p.coords.latitude,p.coords.longitude)},function(){el.innerHTML="No pudimos obtener tu ubicación. Pega tu enlace de Google Maps o escribe tu dirección y referencias: tu pedido sigue con la tarifa base."},{enableHighAccuracy:true,timeout:15000})});
 document.getElementById("fMapLink").addEventListener("change",function(){var c=parseCoords(this.value);if(c){calcGeo(c.lat,c.lng)}else if(this.value.trim()){var el=document.getElementById("geoInfo");el.classList.remove("hidden");el.innerHTML="No reconocimos coordenadas en ese enlace. En Google Maps usa «Compartir» para copiarlo, o toca el botón «Compartir mi ubicación»."}});
 document.getElementById("fAddr").addEventListener("change",function(){if(state.geo.lat==null){var c=parseCoords(this.value);if(c)calcGeo(c.lat,c.lng)}});
-document.getElementById("fWhen").onchange=function(){document.getElementById("timeBox").classList.toggle("hidden",this.value!=="prog")};
-(function(){var sel=document.getElementById("fTime");for(var h=8;h<=14;h++)for(var m=0;m<60;m+=15){if(h===14&&m>15)break;var v=("0"+h).slice(-2)+":"+("0"+m).slice(-2);var o=document.createElement("option");o.value=v;o.textContent=((h>12?h-12:h))+":"+("0"+m).slice(-2)+(h>=12?" PM":" AM");sel.appendChild(o)}})();
+document.getElementById("fWhen").onchange=function(){document.getElementById("timeBox").classList.toggle("hidden",this.value!=="prog");if(this.value==="prog"){loadSlots();renderSlots()}};
+/* ===== Programación de horarios (reglas del dueño) =====
+   Rejilla cada 30 min: primer horario 8:30 AM para AMBOS tipos; último a
+   domicilio 2:30 PM; último para recoger 3:00 PM. Un horario solo se puede
+   elegir si queda al menos 30 min en el futuro. "Lo antes posible" no se
+   afecta. TOPE: máximo 3 pedidos programados por horario y por tipo (los de
+   domicilio y los de recoger cuentan por separado). CIERRE POR RUTA (solo
+   domicilio): con 2+ pedidos y un recorrido encadenado mayor a 8 km, el
+   horario se cierra solo para no retrasar al repartidor. Para el cliente,
+   cupo lleno y cierre por ruta se ven igual: "Horario lleno".
+   Los datos vienen del RPC get_slot_load(fecha local de hoy), que devuelve
+   conteos y km por "HH:MM|tipo" SIN datos de clientes. Si el RPC no existe
+   o falla, los horarios se ofrecen SIN topes: un fallo técnico nunca
+   bloquea una venta. */
+var SLOT_CAP=3,SLOT_FIRST=8*60+30,SLOT_LAST_DOM=14*60+30,SLOT_LAST_REC=15*60,SLOT_MIN_AHEAD=30;
+state.slots={};state.slotsFresh=false;
+function slotTodayStr(){var n=new Date();return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}
+function slotHHMM(m){return("0"+Math.floor(m/60)).slice(-2)+":"+("0"+(m%60)).slice(-2)}
+function slotFmt(m){var h=Math.floor(m/60);return(h>12?h-12:h)+":"+("0"+(m%60)).slice(-2)+(h>=12?" PM":" AM")}
+function slotClosed(hhmm,tipo){if(!state.slotsFresh)return false;var s=state.slots[hhmm+"|"+tipo];if(!s)return false;if(s.count>=SLOT_CAP)return true;if(tipo==="domicilio"&&s.count>=2&&s.route_km>8)return true;return false}
+function parseSlotLoad(r){var out={};var put=function(k,c,km){if(!k)return;c=parseInt(c,10);km=parseFloat(km);out[k]={count:isNaN(c)?0:c,route_km:isNaN(km)?0:km}};
+if(Array.isArray(r)){r.forEach(function(row){if(!row||typeof row!=="object")return;var k=row.slot||row.key||row.slot_key||null;if(!k){var hh=row.hora||row.hhmm||row.time||row.slot_time,tipo=row.tipo||row.delivery_type;if(hh&&tipo)k=hh+"|"+tipo}put(k,row.count!=null?row.count:(row.n!=null?row.n:row.cnt),row.route_km!=null?row.route_km:row.km)})}
+else if(r&&typeof r==="object"){Object.keys(r).forEach(function(k){var v=r[k];if(typeof v==="number")put(k,v,0);else if(v&&typeof v==="object")put(k,v.count!=null?v.count:v.n,v.route_km!=null?v.route_km:v.km)})}
+return out}
+function loadSlots(){var d=slotTodayStr();var tries=[{p_date:d},{fecha:d},{day:d},{}];var i=0;var attempt=function(){if(i>=tries.length){state.slotsFresh=false;return false}return sb("rpc/get_slot_load",{method:"POST",body:JSON.stringify(tries[i++])}).then(function(r){state.slots=parseSlotLoad(r);state.slotsFresh=true;renderSlots();return true}).catch(function(){return attempt()})};return Promise.resolve(attempt()).catch(function(){state.slotsFresh=false;return false})}
+function renderSlots(){var sel=document.getElementById("fTime");if(!sel)return;var tipoEl=document.getElementById("fDeliv");var tipo=tipoEl?tipoEl.value:"recoger";var prev=sel.value;sel.innerHTML="";var now=new Date();var last=tipo==="domicilio"?SLOT_LAST_DOM:SLOT_LAST_REC;var anyOpen=false;
+for(var m=SLOT_FIRST;m<=last;m+=30){var v=slotHHMM(m);var o=document.createElement("option");o.value=v;var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),Math.floor(m/60),m%60);var full=slotClosed(v,tipo);o.textContent=slotFmt(m)+(full?" — Horario lleno":"");if(dt-now<SLOT_MIN_AHEAD*60000||full)o.disabled=true;else anyOpen=true;sel.appendChild(o)}
+var kept=false;if(prev){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===prev&&!sel.options[i].disabled){sel.selectedIndex=i;kept=true;break}}}
+if(!kept){sel.selectedIndex=-1;for(var j=0;j<sel.options.length;j++){if(!sel.options[j].disabled){sel.selectedIndex=j;break}}}
+var hint=document.getElementById("slotHint");if(hint){hint.textContent=!anyOpen?"Ya no quedan horarios programados disponibles hoy para esta opción; elige «Lo antes posible».":(tipo==="domicilio"?"Último envío a domicilio programado: 2:30 PM.":"Último horario para recoger en el local: 3:00 PM.")}}
+renderSlots();
 
 document.getElementById("cSend").addEventListener("click",function(ev){ev.preventDefault();var name=document.getElementById("fName").value.trim();var msg=document.getElementById("cMsg");if(!name){msg.textContent="⚠️ Escribe tu nombre para enviar el pedido.";return}
 var deliv=document.getElementById("fDeliv").value,addr=document.getElementById("fAddr").value.trim();if(state.deliveryStatus==="sin_repartidor"&&deliv==="domicilio"){applyDeliveryStatus();msg.textContent=DELIVERY_SIN_TXT+" Tu pedido quedó en «Para recoger».";return}
 if(deliv==="domicilio"&&!addr){msg.textContent="⚠️ Escribe tu dirección y referencias.";return}
-var sched=null;if(document.getElementById("fWhen").value==="prog"){var tv=document.getElementById("fTime").value;var now=new Date(),parts=tv.split(":");var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+parts[0],+parts[1]);if(dt-now<10*60000){msg.textContent="⚠️ La hora programada debe ser al menos 10 min después de ahorita.";return}sched=dt.toISOString()}
+var sched=null,schedInfo=null;if(document.getElementById("fWhen").value==="prog"){var tv=document.getElementById("fTime").value;if(!tv){msg.textContent="⚠️ Ya no quedan horarios programados disponibles hoy; elige «Lo antes posible».";return}var now=new Date(),parts=tv.split(":");var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+parts[0],+parts[1]);if(dt-now<SLOT_MIN_AHEAD*60000){msg.textContent="⚠️ La hora programada debe ser al menos 30 min después de ahorita.";return}sched=dt.toISOString();schedInfo={hhmm:tv,tipo:deliv}}
 msg.textContent="Revisando disponibilidad…";
 var begin=function(){loadQueue().then(function(){
 var eBase=refreshEta();var exDel=deliveryExtra(deliv);var e={mins:eBase.mins+exDel,busy:eBase.busy,queue:eBase.queue,base:eBase.base,extra:exDel};
@@ -301,19 +330,19 @@ var dispatch=function(){msg.textContent="Enviando a cocina…";if(state.geoPendi
    domicilio en curso, se avisa y NO se envía hasta que el cliente ajuste
    (a domicilio pasa a "Para recoger" con el aviso). Si una lectura falla,
    se envía como siempre: un fallo de red nunca bloquea al cliente. */
-Promise.all([loadAvail(),loadDeliveryStatus()]).then(function(){if(state.deliveryStatus==="sin_repartidor"&&deliv==="domicilio"){applyDeliveryStatus();refreshCheckoutEta();msg.textContent=DELIVERY_SIN_TXT+" Tu pedido quedó en «Para recoger»: revísalo y vuelve a enviarlo.";return}if(state.availFresh){var offNow=cartOffOptions();if(offNow.length){msg.textContent="⚠️ Se acaba de agotar: "+offNow.map(function(k){return k.charAt(0).toUpperCase()+k.slice(1)}).join(", ")+". Quítalo o cámbialo de tu pedido para continuar.";return}}dispatch()},function(){dispatch()});
+Promise.all([loadAvail(),loadDeliveryStatus(),loadSlots()]).then(function(){if(state.deliveryStatus==="sin_repartidor"&&deliv==="domicilio"){applyDeliveryStatus();refreshCheckoutEta();msg.textContent=DELIVERY_SIN_TXT+" Tu pedido quedó en «Para recoger»: revísalo y vuelve a enviarlo.";return}if(state.availFresh){var offNow=cartOffOptions();if(offNow.length){msg.textContent="⚠️ Se acaba de agotar: "+offNow.map(function(k){return k.charAt(0).toUpperCase()+k.slice(1)}).join(", ")+". Quítalo o cámbialo de tu pedido para continuar.";return}}if(schedInfo&&state.slotsFresh&&slotClosed(schedInfo.hhmm,schedInfo.tipo)){renderSlots();msg.textContent="⚠️ Ese horario se acaba de llenar. Elige otro horario para continuar.";return}dispatch()},function(){dispatch()});
 });
 
-applyPrep();loadPromo();loadQueue();loadAvail();loadDeliveryStatus();loadPrep();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);
+applyPrep();loadPromo();loadQueue();loadAvail();loadDeliveryStatus();loadPrep();loadSlots();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);
 /* Disponibilidad CASI INMEDIATA: refresco cada 30 s (antes 2 min), al volver
    la página a primer plano y al recuperar el foco, para que el cliente no se
    tope con una opción que el equipo acaba de apagar en el POS. El estado
    del repartidor (delivery_status) se refresca en el MISMO ciclo de 30 s y
    con los mismos disparadores. Los tiempos compartidos (prep_times)
    siguen en su ciclo de 2 minutos. */
-setInterval(function(){loadAvail();loadDeliveryStatus()},30000);setInterval(function(){loadPrep()},120000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden){loadAvail();loadDeliveryStatus()}});
-window.addEventListener("focus",function(){loadAvail();loadDeliveryStatus()});
+setInterval(function(){loadAvail();loadDeliveryStatus();loadSlots()},30000);setInterval(function(){loadPrep()},120000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){loadAvail();loadDeliveryStatus();loadSlots()}});
+window.addEventListener("focus",function(){loadAvail();loadDeliveryStatus();loadSlots()});
 </script>
 </body>
 </html>
