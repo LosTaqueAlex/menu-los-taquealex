@@ -191,9 +191,10 @@ body.hascart{padding-bottom:84px}
 </div>
 </div>
 <p class="small" id="cEta"></p><p id="cMsg"></p>
+<p class="small" style="margin:10px 0 0">Al confirmar, tu pedido entra directo a cocina; WhatsApp es solo el aviso.</p>
 <div class="dlgfoot"><button type="button" id="cSend">Pedir por WhatsApp</button><button type="button" class="cancelx" data-close>Seguir viendo</button></div></form></dialog>
 
-<dialog id="okDlg"><form method="dialog"><h3 style="margin:0" id="okTitle">✅ ¡Pedido enviado!</h3><p id="okTxt"></p><button type="button" id="okSendBtn" class="adv hidden" style="background:var(--green);color:#fff;margin:0 0 8px">Enviar mi pedido</button><button type="button" class="adv" data-close>Entendido</button></form></dialog>
+<dialog id="okDlg"><form method="dialog"><h3 style="margin:0" id="okTitle">🍳 ¡Pedido enviado! Ya entró a cocina</h3><p id="okTxt"></p><button type="button" id="okSendBtn" class="adv hidden" style="background:var(--green);color:#fff;margin:0 0 8px">Enviar mi pedido</button><button type="button" class="adv" data-close>Entendido</button></form></dialog>
 
 <script>
 var SUPABASE_URL = "https://aczzvjhhrataxrgioone.supabase.co";
@@ -290,7 +291,7 @@ l.forEach(function(p){chain=chain.then(function(){return sb("rpc/create_order",{
 chain.then(function(){var left=l.filter(function(p){return !p._done});if(left.length)lsSet("lt_pending",left);else{try{localStorage.removeItem("lt_pending")}catch(e){}}
 if(btn){btn.disabled=false;btn.textContent="Enviar mi pedido"}
 updatePendingUI();var osb=document.getElementById("okSendBtn");if(osb)osb.classList.toggle("hidden",!!left.length);
-if(sentUrls.length){window.open(sentUrls[0],"_blank");document.getElementById("okTitle").textContent="✅ ¡Pedido enviado!";var extra=sentUrls.slice(1).map(function(u){return "<br><span class='small'>Otro pedido guardado también se registró: <a href='"+u+"' target='_blank' rel='noopener'>envía su comanda por WhatsApp</a></span>"}).join("");document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado en el sistema</b> y va directo a cocina. ✅<br>Solo falta que envíes el <b>WhatsApp que se abrió</b> con tu comanda: es el aviso para nuestros colaboradores."+extra+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+sentUrls[0]+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";var dlg=document.getElementById("okDlg");if(!dlg.open)dlg.showModal();loadPromo();loadQueue()}
+if(sentUrls.length){window.open(sentUrls[0],"_blank");document.getElementById("okTitle").textContent="🍳 ¡Pedido enviado! Ya entró a cocina";var extra=sentUrls.slice(1).map(function(u){return "<br><span class='small'>Otro pedido guardado también se registró: <a href='"+u+"' target='_blank' rel='noopener'>envía su comanda por WhatsApp</a></span>"}).join("");document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado</b> y va directo a cocina. 🍳<br>Si WhatsApp se abrió, es <b>solo el aviso</b> para el equipo: aunque no envíes ese mensaje, tu pedido ya está registrado."+extra+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+sentUrls[0]+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";var dlg=document.getElementById("okDlg");if(!dlg.open)dlg.showModal();loadPromo();loadQueue()}
 else if(t){t.textContent="⚠️ No se pudo enviar todavía. Tu pedido sigue guardado; inténtalo de nuevo en un momento."}})}
 /* Aviso discreto de sin conexión (línea bajo el aviso principal) y oferta
    inmediata del envío pendiente cuando la conexión regresa. */
@@ -641,9 +642,9 @@ var order={channel:"menu",status:"nuevo",customer_name:name,delivery_type:deliv,
 var waUrl="https://wa.me/52"+WA+"?text="+encodeURIComponent(waText(order,e,g));
 var pendPayload={order:order,waUrl:waUrl,mins:e.mins,busy:!!e.busy,extra:e.extra||0,review:!!e.review,savedAt:Date.now()};
 return{order:order,waUrl:waUrl,pendPayload:pendPayload}};
-var registeredOK=function(waUrl){window.open(waUrl,"_blank");state.cart=[];renderCart();document.getElementById("cDlg").close();document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado en el sistema</b> y va directo a cocina. ✅<br>Solo falta que envíes el <b>WhatsApp que se abrió</b> con tu comanda: es el aviso para nuestros colaboradores.<br>Tiempo estimado: <b>≈ "+e.mins+" min</b>"+(e.busy?"<br>⚠️ Tenemos varios pedidos antes que el tuyo, puede tardar un poco más de lo esperado.":"")+(e.extra?"<br>🛵 "+DELIVERY_CAM_TXT+".":"")+(e.review?"<br>⚠️ Tu pedido va como <b>solicitud de revisión</b>: el equipo revisará tu ubicación y te confirmará por WhatsApp si puede entregarlo, <b>sin garantía de horario</b>.":"")+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";showThanks(function(){document.getElementById("okDlg").showModal()});loadPromo();loadQueue()};
+var registeredOK=function(waUrl){window.open(waUrl,"_blank");state.cart=[];renderCart();document.getElementById("cDlg").close();document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado</b> y va directo a cocina. 🍳<br>Si WhatsApp se abrió, es <b>solo el aviso</b> para el equipo: aunque no envíes ese mensaje, tu pedido ya está registrado.<br>Tiempo estimado: <b>≈ "+e.mins+" min</b>"+(e.busy?"<br>⚠️ Tenemos varios pedidos antes que el tuyo, puede tardar un poco más de lo esperado.":"")+(e.extra?"<br>🛵 "+DELIVERY_CAM_TXT+".":"")+(e.review?"<br>⚠️ Tu pedido va como <b>solicitud de revisión</b>: el equipo revisará tu ubicación y te confirmará por WhatsApp si puede entregarlo, <b>sin garantía de horario</b>.":"")+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";showThanks(function(){document.getElementById("okDlg").showModal()});loadPromo();loadQueue()};
 var deliverBuilt=function(built){if(!navigator.onLine){savePending(built.pendPayload);offlineSavedUI();return}
-document.getElementById("okTitle").textContent="✅ ¡Pedido enviado!";var _osb=document.getElementById("okSendBtn");if(_osb)_osb.classList.add("hidden");
+document.getElementById("okTitle").textContent="🍳 ¡Pedido enviado! Ya entró a cocina";var _osb=document.getElementById("okSendBtn");if(_osb)_osb.classList.add("hidden");
 sb("orders",{method:"POST",body:JSON.stringify(built.order)}).then(function(){registeredOK(built.waUrl)}).catch(function(){if(!navigator.onLine){savePending(built.pendPayload);offlineSavedUI();return}window.open(built.waUrl,"_blank");document.getElementById("cDlg").close();document.getElementById("okTxt").innerHTML="No pudimos registrar tu pedido en el sistema, pero <b>tu pedido no se perdió</b>: se abrió WhatsApp con tu comanda lista — solo falta que la envíes y lo preparamos igual. 💬<br><span class='small'>¿No se abrió? <a href='"+built.waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarla por WhatsApp</a></span>";document.getElementById("okDlg").showModal()})};
 var finish=function(promoClaimed){deliverBuilt(buildOrder(promoClaimed))};
 /* Pedido + promo en UNA sola operación (con respaldo): primero se intenta el
@@ -655,7 +656,7 @@ var finish=function(promoClaimed){deliverBuilt(buildOrder(promoClaimed))};
    usa la misma lógica (RPC primero, respaldo después). WhatsApp no se toca. */
 var firstBuilt=buildOrder(true);
 if(!navigator.onLine){savePending(firstBuilt.pendPayload);offlineSavedUI()}
-else{document.getElementById("okTitle").textContent="✅ ¡Pedido enviado!";var _osbF=document.getElementById("okSendBtn");if(_osbF)_osbF.classList.add("hidden");
+else{document.getElementById("okTitle").textContent="🍳 ¡Pedido enviado! Ya entró a cocina";var _osbF=document.getElementById("okSendBtn");if(_osbF)_osbF.classList.add("hidden");
 sb("rpc/create_order",{method:"POST",body:JSON.stringify({p_order:firstBuilt.order})}).then(function(){registeredOK(firstBuilt.waUrl)}).catch(function(){
 sb("rpc/claim_promo",{method:"POST",body:JSON.stringify({})}).then(function(r){finish(r===true||(r&&r[0]===true))}).catch(function(){finish(state.promoUsed!==null&&state.promoUsed<20)})})}
 });
