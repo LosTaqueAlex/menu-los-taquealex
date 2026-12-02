@@ -265,6 +265,18 @@ html.fs-x .comanda-panel h3{font-size:23px}
 html.fs-x .kpi div{font-size:16px}
 html.fs-x .kpi b{font-size:26px}
 
+/* ===== Ticket / Insumos ===== */
+.tk-drop{border:2px dashed var(--gold);border-radius:16px;padding:18px;text-align:center;background:#FFFBEB;margin:10px 0}
+.tk-drop img{max-width:100%;max-height:300px;border-radius:12px;margin-top:10px;border:1px solid var(--line)}
+.tk-prog{height:14px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.tk-prog i{display:block;height:100%;background:var(--gold);width:0%;transition:width .3s}
+.tk-row{display:grid;grid-template-columns:1fr;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#fff}
+@media(min-width:760px){.tk-row{grid-template-columns:2.2fr .7fr 1fr auto;align-items:end}}
+.tk-row label{margin:0 0 3px}
+.sup-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sup-row .meta{font-size:13px;color:var(--mut)}
+.sup-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 10px;border:1px solid var(--gold);border-radius:12px;padding:12px;margin:8px 0;background:#FFFBEB}
+
 /* ===== Animaciones reducidas (ajuste del dueño; además del sistema) ===== */
 html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 @media (prefers-reduced-motion:reduce){
@@ -358,6 +370,8 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <nav>
       <button type="button" id="dwAnalisis">📊 Análisis</button>
       <button type="button" id="dwConfig">⚙️ Configuración</button>
+      <button type="button" id="dwTicket">🎫 Leer ticket / nota</button>
+      <button type="button" id="dwSupplies">🌽 Insumos y costos</button>
       <button type="button" id="dwInsumos">🧾 Reportar insumos faltantes</button>
       <button type="button" id="dwLock">🔒 Bloquear pantalla</button>
       <button type="button" id="dwLogout">🚪 Cerrar sesión</button>
@@ -661,6 +675,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <div class="acc-b">
         <div class="note red hidden" id="paidSqlNote">⚠️ <b>Falta activar el pago al final:</b> corre el <b>SQL paso 4</b> en Supabase (agrega la columna <b>paid</b> a la tabla de pedidos). Mientras tanto el sistema sigue trabajando como antes: todo se trata como cobrado.</div>
         <div class="note red hidden" id="availSqlNote">⚠️ <b>Falta activar la disponibilidad de ingredientes:</b> corre el <b>SQL paso 5</b> en Supabase (crea la tabla <b>availability</b>). Mientras tanto, los interruptores de ingredientes de Catálogo funcionan solo en esta tablet y todavía no se reflejan en el menú digital.</div>
+        <div class="note red hidden" id="suppliesSqlNote">⚠️ <b>Falta activar el registro de insumos:</b> corre el <b>SQL paso 6</b> en Supabase (crea la tabla <b>supplies</b>). Mientras tanto, la pantalla 🌽 Insumos y costos guarda la lista solo en esta tablet y el Excel descargable sigue funcionando.</div>
         <p class="small" style="margin-top:10px">Menú público de clientes (el del QR): <a href="https://lostaquealex.github.io/menu-los-taquealex/" target="_blank" rel="noopener">lostaquealex.github.io/menu-los-taquealex</a><br>
         Esta página (solo equipo, no compartir con clientes): <a href="https://lostaquealex.github.io/menu-los-taquealex/punto-de-venta-tablet-los-taquealex.html" target="_blank" rel="noopener">punto de venta de la tablet</a><br>
         WhatsApp de pedidos: (56) 6269-5324 · Local: Calle Francisco Marquez, Alfredo del Mazo.</p>
@@ -676,6 +691,55 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
         <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>2 de diciembre de 2026</b>.</p>
       </div>
     </div>
+  </section>
+  <!-- ===== LEER TICKET / NOTA ===== -->
+  <section id="t-ticket" class="hidden">
+    <h3 style="margin-top:4px">🎫 Leer ticket / nota de compra</h3>
+    <p class="small">Cuando les den un ticket o una nota de una compra (mercado, tienda, proveedor), tómenle foto aquí. El sistema <b>lee la foto en esta misma tablet</b> y propone los renglones; ustedes los <b>revisan y corrigen</b> antes de guardar — <b>nada se guarda solo desde la foto</b>. Al confirmar: se registra <b>un gasto del día por el total</b> (se ve en Corte) y cada renglón <b>actualiza el costo</b> de su insumo en 🌽 Insumos y costos, o lo <b>agrega como nuevo</b> si no existía.</p>
+    <div class="tk-drop">
+      <b style="font-size:17px">📷 Foto del ticket o la nota</b>
+      <p class="small" style="margin:6px 0 10px">Con buena luz y el ticket completo. La primera lectura necesita internet (se descarga el lector de texto); si no lee bien, capturen los renglones a mano abajo — funciona igual.</p>
+      <input id="tkFile" type="file" accept="image/*" capture="environment" class="hidden">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button class="adv" id="tkPick" type="button" style="width:auto;padding:13px 22px">📷 Tomar foto / elegir imagen</button>
+        <button class="btn-ghost hidden" id="tkRead" type="button">🔍 Leer la foto</button>
+      </div>
+      <img id="tkImg" class="hidden" alt="Foto del ticket o nota cargada para revisar">
+      <div class="tk-prog hidden" id="tkProgWrap"><i id="tkProgBar"></i></div>
+      <p class="small" id="tkStatus" style="margin:6px 0 0"></p>
+    </div>
+    <label for="tkProvider">Proveedor / tienda (opcional)</label>
+    <input id="tkProvider" placeholder="Ej. Mercado, Walmart, carnicería…" maxlength="60" readonly data-guard>
+    <h4 style="margin:16px 0 4px">Renglones de la compra — revisa y corrige</h4>
+    <p class="small" style="margin:0">El <b>monto</b> es el total del renglón; si hay cantidad, el costo por unidad se calcula solo al guardar en Insumos. El <b>total detectado</b> del ticket, si apareció, se muestra solo como referencia: el gasto se registra con la <b>suma de los renglones confirmados</b>.</p>
+    <p class="small" id="tkDetected" style="margin:6px 0 0"></p>
+    <div id="tkRows"></div>
+    <button class="btn-ghost" id="tkAddRow" type="button">➕ Agregar renglón a mano</button>
+    <div class="ctotal" id="tkTotal"></div>
+    <button class="adv green" id="tkSave" type="button">✅ Confirmar: registrar gasto y actualizar insumos</button>
+    <p class="small" id="tkMsg" style="margin:8px 0 0"></p>
+  </section>
+
+  <!-- ===== INSUMOS Y COSTOS (el Excel vivo del dueño) ===== -->
+  <section id="t-insumos" class="hidden">
+    <h3 style="margin-top:4px">🌽 Insumos y costos</h3>
+    <p class="small">El registro vivo de <b>todos los insumos</b> del negocio: cada compra registrada (a mano o con 🎫 Leer ticket) <b>actualiza aquí el último costo y la fecha</b>, y si el insumo no existía, <b>se agrega solo</b>. El botón de abajo descarga el <b>Excel de insumos</b> (CSV que abre Excel) con lo más reciente. 🔒 Borrar un insumo pide el <b>PIN del dueño</b>.</p>
+    <div class="note red hidden" id="suppliesSqlNote2">⚠️ <b>Falta activar el registro de insumos en la base:</b> corre el <b>SQL paso 6</b> en Supabase (tabla <b>supplies</b>). Mientras tanto la lista se guarda <b>solo en esta tablet</b> y todo lo demás — editar, agregar y descargar el Excel — sigue funcionando.</div>
+    <div class="exp-row">
+      <input id="supSearch" placeholder="🔎 Buscar insumo…" readonly data-guard>
+      <button class="add" id="supExcel" type="button" style="background:var(--gold2)">⬇ Descargar Excel de insumos</button>
+    </div>
+    <h4 style="margin:16px 0 4px">Agregar insumo a mano</h4>
+    <div class="cfg-grid">
+      <div><label for="supNewName">Insumo</label><input id="supNewName" placeholder="Ej. Jitomate" maxlength="60" readonly data-guard></div>
+      <div><label for="supNewUnit">Unidad</label><input id="supNewUnit" placeholder="Ej. kg, litro, pieza, caja" maxlength="20" readonly data-guard></div>
+      <div><label for="supNewCost">Último costo ($ por unidad)</label><input id="supNewCost" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 28" readonly data-guard></div>
+      <div><label for="supNewQty">Cantidad última compra</label><input id="supNewQty" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 5" readonly data-guard></div>
+    </div>
+    <button class="add" id="supAdd" type="button" style="margin-top:8px">+ Agregar insumo</button>
+    <p class="small" id="supMsg" style="margin:6px 0 0"></p>
+    <h4 style="margin:16px 0 4px">Lista de insumos <span class="small" id="supCount"></span></h4>
+    <div id="supList"><p class="small">Cargando insumos…</p></div>
   </section>
   <footer>Los Taquealex · Punto de venta exclusivo del equipo · Calle Francisco Marquez, Alfredo del Mazo · (56) 6269-5324</footer>
   </div>
@@ -933,7 +997,7 @@ var CH_LABEL={menu:"Menú digital",mostrador:"Mostrador",whatsapp:"WhatsApp",mes
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,propinasCents:0,_analysis:null,anPending:null,ingOff:{},availMissing:false};
+var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,propinasCents:0,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== AJUSTES DEL SISTEMA (⚙️ Configuración) =====
@@ -1103,6 +1167,13 @@ document.querySelectorAll("[data-guard]").forEach(function(el){
   function unguard(){el.removeAttribute("readonly")}
   el.addEventListener("pointerdown",unguard);
   el.addEventListener("touchstart",unguard,{passive:true});
+});
+/* Los campos creados al momento (renglones del ticket, edición de
+   insumos) reciben la misma regla por delegación: el teclado solo se
+   abre cuando el usuario toca directamente el campo. */
+document.addEventListener("pointerdown",function(ev){
+  var el=ev.target;
+  if(el&&el.hasAttribute&&el.hasAttribute("data-guard"))el.removeAttribute("readonly");
 });
 
 /* ===== SESIÓN DEL EQUIPO (Supabase Auth por REST) ===== */
@@ -1462,7 +1533,7 @@ function loadPromo(){
    Corte · Catálogo). 📊 Análisis y ⚙️ Configuración viven en el menú
    lateral (☰) y se abren con openView(); al abrirlas, ninguna pestaña
    principal queda marcada. Análisis conserva su candado con PIN. */
-var VIEWS=["venta","cocina","corte","catalogo","analisis","config"];
+var VIEWS=["venta","cocina","corte","catalogo","analisis","config","ticket","insumos"];
 function openViewReal(name){
   document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x.dataset.t===name)});
   VIEWS.forEach(function(k){$("t-"+k).classList.toggle("hidden",k!==name)});
@@ -1470,6 +1541,7 @@ function openViewReal(name){
   if(name==="cocina")loadOrders();
   if(name==="corte"){loadOrders();loadExpenses();}
   if(name==="analisis")loadAnalysis();
+  if(name==="insumos")loadSupplies();
   if(name==="config"){loadPromo();syncSecurityUI();syncConfigUI()}
 }
 function openView(name){
@@ -1493,6 +1565,8 @@ function closeDrawer(){
 $("menuBtn").addEventListener("click",openDrawer);
 $("drawerClose").addEventListener("click",closeDrawer);
 $("drawerScrim").addEventListener("click",closeDrawer);
+$("dwTicket").addEventListener("click",function(){closeDrawer();openViewReal("ticket")});
+$("dwSupplies").addEventListener("click",function(){closeDrawer();openViewReal("insumos")});
 $("dwAnalisis").addEventListener("click",function(){closeDrawer();openView("analisis")});
 $("dwConfig").addEventListener("click",function(){closeDrawer();openView("config")});
 $("dwInsumos").addEventListener("click",function(){closeDrawer();openInsumos()});
@@ -2826,6 +2900,411 @@ function saveAvailability(){
   });
 })();
 
+/* ===== REGISTRO DE INSUMOS (tabla supplies — el “Excel de insumos”) =====
+   Registro vivo de TODOS los insumos del negocio: nombre, unidad,
+   último costo (por unidad), cantidad de la última compra, origen
+   (ticket / manual) y fecha de actualización. Vive en Supabase (tabla
+   supplies, SQL paso 6) y se descarga como CSV compatible con Excel.
+   TOLERANCIA: si la tabla aún no existe, la lista se guarda solo en
+   esta tablet (localStorage) y la pantalla muestra el aviso discreto;
+   editar, agregar, borrar y descargar el Excel siguen funcionando. */
+function normName(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+}
+function singularNorm(s){return normName(s).replace(/s\b/g,"")}
+function levDist(a,b){
+  if(a===b)return 0;
+  if(!a.length)return b.length;
+  if(!b.length)return a.length;
+  var prev=[],cur=[],i,j;
+  for(j=0;j<=b.length;j++)prev[j]=j;
+  for(i=1;i<=a.length;i++){
+    cur[0]=i;
+    for(j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1))}
+    var t=prev;prev=cur;cur=t;
+  }
+  return prev[b.length];
+}
+/* Cruce de un nombre contra el registro: exacto normalizado, singular/
+   plural, contenido, o distancia pequeña (typos del OCR). */
+function findSupply(name){
+  var n=normName(name);
+  if(!n)return null;
+  var sn=singularNorm(name),best=null,bestD=99;
+  for(var i=0;i<state.supplies.length;i++){
+    var s=state.supplies[i],sn2=singularNorm(s.name);
+    if(s.name_norm===n||sn2===sn)return s;
+    if(sn.length>=4&&(sn2.indexOf(sn)>=0||sn.indexOf(sn2)>=0))return s;
+    if(sn.length>=5){
+      var d=levDist(sn,sn2);
+      if(d<bestD){bestD=d;best=s}
+    }
+  }
+  if(best&&bestD<=2)return best;
+  return null;
+}
+function syncSuppliesNote(){
+  [$("suppliesSqlNote"),$("suppliesSqlNote2")].forEach(function(n){if(n)n.classList.toggle("hidden",!state.suppliesMissing)});
+}
+function saveSuppliesLocal(){try{localStorage.setItem("lt_pos_supplies_local",JSON.stringify(state.supplies))}catch(e){}}
+function loadSuppliesLocal(){
+  try{var raw=localStorage.getItem("lt_pos_supplies_local");state.supplies=raw?JSON.parse(raw)||[]:[]}catch(e){state.supplies=[]}
+}
+function loadSupplies(){
+  if(!session.token)return Promise.resolve();
+  return sb("supplies?order=name.asc&select=*").then(function(r){
+    state.supplies=r||[];
+    if(state.suppliesMissing){state.suppliesMissing=false;syncSuppliesNote()}
+    saveSuppliesLocal();
+    renderSupplies();
+  }).catch(function(){
+    if(!state.supplies.length)loadSuppliesLocal();
+    state.suppliesMissing=true;syncSuppliesNote();renderSupplies();
+  });
+}
+function fmtSupDate(iso){
+  if(!iso)return "—";
+  try{return new Date(iso).toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"})}catch(e){return "—"}
+}
+var SUP_SRC={ticket:"Ticket / nota",manual:"Manual",ticket_local:"Ticket (solo tablet)"};
+function renderSupplies(){
+  var el=$("supList");if(!el)return;
+  var q=normName(($("supSearch")||{}).value||"");
+  var list=state.supplies.filter(function(s){return !q||normName(s.name).indexOf(q)>=0});
+  var cnt=$("supCount");if(cnt)cnt.textContent="— "+state.supplies.length+" registrado"+(state.supplies.length===1?"":"s");
+  if(!list.length){el.innerHTML="<p class='small'>"+(state.supplies.length?"Ningún insumo coincide con la búsqueda.":"Todavía no hay insumos registrados. Agrega el primero a mano o registra una compra con 🎫 Leer ticket / nota.")+"</p>";return}
+  el.innerHTML="";
+  list.forEach(function(s){
+    var row=document.createElement("div");row.className="sup-row";
+    var info=document.createElement("div");
+    info.innerHTML="<b>"+esc(s.name)+"</b> · "+money(s.last_cost_cents||0)+" / "+esc(s.unit||"pieza")+
+      "<div class='meta'>Última compra: "+(s.last_qty!=null?esc(s.last_qty):"—")+" · Actualizado: "+fmtSupDate(s.updated_at)+" · Origen: "+esc(SUP_SRC[s.source]||s.source||"—")+"</div>";
+    var acts=document.createElement("div");acts.style.cssText="display:flex;gap:8px;flex:0 0 auto";
+    var eb=document.createElement("button");eb.type="button";eb.className="btn-ghost";eb.textContent="✏️ Editar";
+    eb.addEventListener("click",function(){openSupplyEdit(s,row)});
+    var db=document.createElement("button");db.type="button";db.className="exp-del";db.textContent="Borrar";
+    db.addEventListener("click",function(){
+      /* Candado del dueño: BORRAR insumos pide el PIN, como los gastos. */
+      var doDel=function(){
+        var done=function(){
+          state.supplies=state.supplies.filter(function(x){return x!==s});
+          saveSuppliesLocal();renderSupplies();
+          $("supMsg").innerHTML="<span class='ok'>✓ Insumo borrado: "+esc(s.name)+".</span>";
+        };
+        if(state.suppliesMissing||!s.id){done();return}
+        sb("supplies?id=eq."+s.id,{method:"DELETE"}).then(done).catch(function(){alert2("⚠️ Sin conexión","No se pudo borrar el insumo de la base. Reintenta.")});
+      };
+      if(ownerAuthorized()){doDel();return}
+      requireOwner(function(ok){if(ok)doDel()});
+    });
+    acts.appendChild(eb);acts.appendChild(db);
+    row.appendChild(info);row.appendChild(acts);el.appendChild(row);
+  });
+}
+function openSupplyEdit(s,anchor){
+  var old=anchor.nextElementSibling;
+  if(old&&old.className==="sup-edit"){old.remove();return}
+  var box=document.createElement("div");box.className="sup-edit";
+  box.innerHTML="<div><label>Nombre</label><input data-guard readonly maxlength='60' value='"+esc(s.name)+"'></div>"+
+    "<div><label>Unidad</label><input data-guard readonly maxlength='20' value='"+esc(s.unit||"")+"'></div>"+
+    "<div><label>Último costo ($ por unidad)</label><input data-guard readonly type='number' min='0' step='0.5' inputmode='decimal' value='"+((s.last_cost_cents||0)/100)+"'></div>"+
+    "<div><label>Cantidad última compra</label><input data-guard readonly type='number' min='0' step='0.5' inputmode='decimal' value='"+(s.last_qty!=null?s.last_qty:"")+"'></div>";
+  var save=document.createElement("button");save.type="button";save.className="add";save.style.cssText="margin-top:8px";save.textContent="Guardar cambios";
+  save.addEventListener("click",function(){
+    var ins=box.querySelectorAll("input");
+    var name=ins[0].value.trim(),unit=ins[1].value.trim()||"pieza",cost=parseFloat(ins[2].value),qty=parseFloat(ins[3].value);
+    if(!name){alert2("Falta el nombre","Escribe el nombre del insumo.");return}
+    if(isNaN(cost)||cost<0){alert2("Costo inválido","Escribe el último costo por unidad (0 o más).");return}
+    upsertSupply({name:name,unit:unit,costCents:pc(cost),qty:isNaN(qty)?null:qty,source:"manual"})
+      .then(function(){$("supMsg").innerHTML="<span class='ok'>✓ Insumo actualizado: "+esc(name)+".</span>";renderSupplies()})
+      .catch(function(){alert2("⚠️ Sin conexión","No se pudo guardar el insumo en la base. Reintenta.")});
+  });
+  box.appendChild(save);
+  anchor.parentNode.insertBefore(box,anchor.nextSibling);
+}
+/* Alta o actualización por nombre normalizado. Devuelve {supply, isNew}. */
+function upsertSupply(data){
+  var existing=findSupply(data.name);
+  var now=new Date().toISOString();
+  if(state.suppliesMissing){
+    if(existing){
+      existing.name=data.name;existing.unit=data.unit||existing.unit||"pieza";
+      existing.last_cost_cents=data.costCents;existing.last_qty=data.qty;
+      existing.source=data.source==="ticket"?"ticket_local":data.source;existing.updated_at=now;
+      saveSuppliesLocal();
+      return Promise.resolve({supply:existing,isNew:false});
+    }
+    var loc={id:null,name:data.name,name_norm:normName(data.name),unit:data.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source==="ticket"?"ticket_local":data.source,updated_at:now,created_at:now};
+    state.supplies.push(loc);saveSuppliesLocal();
+    return Promise.resolve({supply:loc,isNew:true});
+  }
+  if(existing&&existing.id){
+    var patch={name:data.name,name_norm:normName(data.name),unit:data.unit||existing.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source,updated_at:now};
+    return sb("supplies?id=eq."+existing.id,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(patch)})
+      .then(function(r){
+        var u=(r&&r[0])||Object.assign({},existing,patch);
+        var ix=state.supplies.indexOf(existing);if(ix>=0)state.supplies[ix]=u;
+        saveSuppliesLocal();
+        return{supply:u,isNew:false};
+      });
+  }
+  var body={name:data.name,name_norm:normName(data.name),unit:data.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source};
+  return sb("supplies",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)})
+    .then(function(r){
+      var u=r&&r[0];
+      if(u)state.supplies.push(u);
+      saveSuppliesLocal();
+      return{supply:u,isNew:true};
+    })
+    .catch(function(err){
+      /* Carrera o duplicado por name_norm: reintenta como actualización. */
+      return loadSupplies().then(function(){
+        var ex2=findSupply(data.name);
+        if(ex2&&ex2.id){
+          var patch2={unit:data.unit||ex2.unit||"pieza",last_cost_cents:data.costCents,last_qty:data.qty,source:data.source,updated_at:new Date().toISOString()};
+          return sb("supplies?id=eq."+ex2.id,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(patch2)})
+            .then(function(r2){var u2=(r2&&r2[0])||Object.assign({},ex2,patch2);var ix2=state.supplies.indexOf(ex2);if(ix2>=0)state.supplies[ix2]=u2;saveSuppliesLocal();return{supply:u2,isNew:false}});
+        }
+        throw err;
+      });
+    });
+}
+$("supSearch").addEventListener("input",renderSupplies);
+$("supAdd").addEventListener("click",function(){
+  var name=$("supNewName").value.trim();
+  var cost=parseFloat($("supNewCost").value);
+  var qty=parseFloat($("supNewQty").value);
+  if(!name){$("supMsg").innerHTML="<span class='err'>Escribe el nombre del insumo.</span>";return}
+  if(isNaN(cost)||cost<0){$("supMsg").innerHTML="<span class='err'>Escribe el último costo por unidad (0 o más).</span>";return}
+  var btn=this;btn.disabled=true;
+  upsertSupply({name:name,unit:$("supNewUnit").value.trim()||"pieza",costCents:pc(cost),qty:isNaN(qty)?null:qty,source:"manual"})
+    .then(function(res){
+      $("supNewName").value="";$("supNewUnit").value="";$("supNewCost").value="";$("supNewQty").value="";
+      $("supMsg").innerHTML="<span class='ok'>✓ "+(res.isNew?"Insumo agregado":"Insumo actualizado")+": "+esc(name)+" — "+money(pc(cost))+" por unidad. Ya está en el Excel de insumos.</span>";
+      renderSupplies();
+    })
+    .catch(function(){$("supMsg").innerHTML="<span class='err'>Sin conexión con la base: no se guardó el insumo. Reintenta.</span>"})
+    .then(function(){btn.disabled=false});
+});
+$("supExcel").addEventListener("click",function(){
+  var rows=[["Insumo","Unidad","Último costo","Cantidad última compra","Última actualización","Origen"]];
+  state.supplies.slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name),"es")}).forEach(function(s){
+    rows.push([s.name,s.unit||"pieza",((s.last_cost_cents||0)/100).toFixed(2),s.last_qty!=null?s.last_qty:"",fmtSupDate(s.updated_at),SUP_SRC[s.source]||s.source||""]);
+  });
+  var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+  a.download="insumos-los-taquealex-"+new Date().toISOString().slice(0,10)+".csv";
+  a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+
+/* ===== LECTOR DE TICKETS / NOTAS (OCR en el navegador) =====
+   La foto se lee AQUÍ, en la tablet, con Tesseract.js (CDN, español
+   'spa'): ningún texto sale a otro servidor. Del texto se proponen
+   renglones y el TOTAL, pero la pantalla de REVISIÓN es obligatoria:
+   el equipo corrige, borra o agrega renglones y nada se guarda hasta
+   tocar «Confirmar». Si el OCR falla o no hay internet la primera vez,
+   los renglones se capturan a mano en la misma pantalla. */
+var ticketRows=[],ticketImgFile=null,ticketDetectedTotal=null;
+function tkRowHTML(r){
+  var d=document.createElement("div");d.className="tk-row";
+  d.innerHTML="<div><label>Insumo / descripción</label><input data-guard readonly maxlength='70' placeholder='Ej. Jitomate saladet' value='"+esc(r.desc||"")+"'></div>"+
+    "<div><label>Cantidad</label><input data-guard readonly type='number' min='0' step='0.5' inputmode='decimal' placeholder='1' value='"+(r.qty!=null&&r.qty!==""?esc(r.qty):"")+"'></div>"+
+    "<div><label>Monto del renglón ($)</label><input data-guard readonly type='number' min='0' step='0.5' inputmode='decimal' placeholder='0' value='"+(r.amount!=null&&r.amount!==""?esc(r.amount):"")+"'></div>";
+  var del=document.createElement("button");del.type="button";del.className="exp-del";del.textContent="✕ Borrar";
+  del.addEventListener("click",function(){d.remove();tkSyncTotal()});
+  d.appendChild(del);
+  d.querySelectorAll("input").forEach(function(inp){inp.addEventListener("input",tkSyncTotal)});
+  return d;
+}
+function renderTicketRows(){
+  var el=$("tkRows");el.innerHTML="";
+  ticketRows.forEach(function(r){el.appendChild(tkRowHTML(r))});
+  tkSyncTotal();
+}
+function readTicketRows(){
+  var out=[];
+  $("tkRows").querySelectorAll(".tk-row").forEach(function(d){
+    var ins=d.querySelectorAll("input");
+    var desc=ins[0].value.trim();
+    var qty=parseFloat(ins[1].value);
+    var amt=parseFloat(ins[2].value);
+    if(!desc&&isNaN(amt))return;
+    out.push({desc:desc,qty:isNaN(qty)||qty<=0?1:qty,amount:isNaN(amt)?0:amt});
+  });
+  return out;
+}
+function tkSyncTotal(){
+  var rows=readTicketRows();
+  var sum=rows.reduce(function(a,r){return a+r.amount},0);
+  $("tkTotal").textContent=rows.length?("Total a registrar como gasto: "+money(pc(sum))+" ("+rows.length+" renglón"+(rows.length===1?"":"es")+")"):"";
+  var det=$("tkDetected");
+  if(ticketDetectedTotal!=null){
+    det.innerHTML="Total detectado en el ticket: <b>"+money(pc(ticketDetectedTotal))+"</b> — es solo referencia; si no coincide con la suma, revisa los renglones.";
+  }else{det.textContent=""}
+}
+$("tkAddRow").addEventListener("click",function(){
+  $("tkRows").appendChild(tkRowHTML({desc:"",qty:"",amount:""}));
+  tkSyncTotal();
+});
+$("tkPick").addEventListener("click",function(){$("tkFile").click()});
+$("tkFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0];
+  if(!f)return;
+  ticketImgFile=f;ticketDetectedTotal=null;
+  var img=$("tkImg");
+  img.src=URL.createObjectURL(f);img.classList.remove("hidden");
+  $("tkRead").classList.remove("hidden");
+  $("tkStatus").textContent="Foto lista. Toca «🔍 Leer la foto» para proponer los renglones, o captura los renglones a mano abajo.";
+});
+var tessLoading=null;
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve();
+  if(tessLoading)return tessLoading;
+  tessLoading=new Promise(function(res,rej){
+    var s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js";
+    s.onload=function(){res()};
+    s.onerror=function(){tessLoading=null;rej(new Error("No se pudo descargar el lector de texto"))};
+    document.head.appendChild(s);
+  });
+  return tessLoading;
+}
+function parseAmountStr(s){
+  var m=String(s||"").replace(/\s/g,"").match(/\$?\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})|\d+(?:\.\d{1,2}))/);
+  if(!m)return null;
+  var v=parseFloat(m[1].replace(/,/g,""));
+  return isNaN(v)?null:v;
+}
+function parseTicketText(text){
+  var lines=String(text||"").split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean);
+  var provider="";
+  var rows=[],total=null;
+  var skipRe=/^(subtotal|iva|impuestos?|cambio|efectivo|tarjeta|gracias|fecha|hora|rfc|ticket|folio|total\s*a\s*pagar)/i;
+  lines.forEach(function(line,ix){
+    if(/total/i.test(line)&&!provider&&ix<2){/* una primera línea con 'total' no es proveedor */}
+    if(!provider&&ix<3&&!/\d{2,}/.test(line)&&line.length>=3&&!/total/i.test(line))provider=line;
+    if(/^\s*(gran\s+)?total\b/i.test(line)||/total\s*a\s*pagar/i.test(line)){
+      var tv=parseAmountStr(line.replace(/.*total/i,""));
+      if(tv!=null)total=tv;
+      return;
+    }
+    var amt=null,work=line;
+    var mm=line.match(/(.+?)\s+\$?\s*(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})\s*$/);
+    if(mm){work=mm[1];amt=parseFloat(mm[2].replace(/,/g,""))}
+    else{
+      var m2=line.match(/(.+?)\s+\$\s*(\d+(?:\.\d{1,2})?)\s*$/);
+      if(m2){work=m2[1];amt=parseFloat(m2[2])}
+    }
+    if(amt==null||amt<=0)return;
+    if(skipRe.test(work))return;
+    var qty=1;
+    var qm=work.match(/^\s*(\d+(?:\.\d+)?)\s*[x×]\s*(.+)$/i)||work.match(/^\s*(\d+(?:\.\d+)?)\s+(.+)$/);
+    if(qm){var qv=parseFloat(qm[1]);if(qv>0&&qv<1000){qty=qv;work=qm[2]}}
+    work=work.replace(/\s{2,}/g," ").replace(/^[\-•·*]+\s*/,"").trim();
+    if(work.length<2)return;
+    rows.push({desc:work,qty:qty,amount:amt});
+  });
+  return{provider:provider,rows:rows,total:total};
+}
+$("tkRead").addEventListener("click",function(){
+  if(!ticketImgFile)return;
+  var btn=this;btn.disabled=true;btn.textContent="Leyendo…";
+  var wrap=$("tkProgWrap"),bar=$("tkProgBar"),st=$("tkStatus");
+  wrap.classList.remove("hidden");bar.style.width="4%";
+  st.textContent="Preparando el lector de texto (la primera vez descarga el idioma español)…";
+  loadTesseract()
+    .then(function(){
+      st.textContent="Leyendo la foto en esta tablet…";
+      return Tesseract.recognize(ticketImgFile,"spa",{
+        logger:function(m){
+          if(m&&m.status==="recognizing text"){
+            bar.style.width=Math.max(5,Math.round((m.progress||0)*100))+"%";
+            st.textContent="Leyendo la foto… "+Math.round((m.progress||0)*100)+"%";
+          }
+        }
+      });
+    })
+    .then(function(res){
+      bar.style.width="100%";
+      var parsed=parseTicketText(res&&res.data?res.data.text:"");
+      ticketDetectedTotal=parsed.total;
+      if(parsed.provider&&!$("tkProvider").value)$("tkProvider").value=parsed.provider;
+      if(parsed.rows.length){
+        ticketRows=parsed.rows;
+        renderTicketRows();
+        st.innerHTML="<span class='ok'>✓ Lectura lista: "+parsed.rows.length+" renglón(es) propuestos.</span> <b>Revísalos y corrígelos</b> antes de confirmar — nada se ha guardado todavía.";
+      }else{
+        st.innerHTML="<span class='err'>No se detectaron renglones con monto en la foto.</span> Captura los renglones a mano con «➕ Agregar renglón» — se registran igual.";
+        if(!$("tkRows").children.length)$("tkRows").appendChild(tkRowHTML({desc:"",qty:"",amount:""}));
+        tkSyncTotal();
+      }
+    })
+    .catch(function(){
+      bar.style.width="0%";wrap.classList.add("hidden");
+      st.innerHTML="<span class='err'>No se pudo leer la foto</span> (sin internet la primera vez o imagen borrosa). Captura los renglones a mano con «➕ Agregar renglón» — se registran igual.";
+      if(!$("tkRows").children.length)$("tkRows").appendChild(tkRowHTML({desc:"",qty:"",amount:""}));
+      tkSyncTotal();
+    })
+    .then(function(){btn.disabled=false;btn.textContent="🔍 Leer la foto"});
+});
+function detectUnit(desc,existing){
+  if(existing&&existing.unit)return existing.unit;
+  var s=" "+normName(desc)+" ";
+  if(/\bkg\b|kilo/.test(s))return "kg";
+  if(/\blt\b|litro/.test(s))return "litro";
+  if(/caja/.test(s))return "caja";
+  if(/costal|bulto/.test(s))return "costal";
+  if(/paquete/.test(s))return "paquete";
+  return "pieza";
+}
+$("tkSave").addEventListener("click",function(){
+  var rows=readTicketRows().filter(function(r){return r.desc&&r.amount>0});
+  if(!rows.length){$("tkMsg").innerHTML="<span class='err'>Agrega al menos un renglón con insumo y monto mayor a 0.</span>";return}
+  var btn=this;btn.disabled=true;btn.textContent="Guardando…";
+  var totalCents=rows.reduce(function(a,r){return a+pc(r.amount)},0);
+  var provider=$("tkProvider").value.trim();
+  var concept="Ticket: "+(provider||rows[0].desc);
+  if(concept.length>110)concept=concept.slice(0,110);
+  /* (a) Gasto del día por el total — un solo renglón en Corte. */
+  sb("expenses",{method:"POST",body:JSON.stringify({concept:concept,amount_cents:totalCents})})
+    .then(function(){loadExpenses()})
+    .then(function(){
+      /* (b) Cada renglón cruza con el registro de insumos. */
+      var news=[],updated=[];
+      var chain=Promise.resolve();
+      rows.forEach(function(r){
+        chain=chain.then(function(){
+          var existing=findSupply(r.desc);
+          var unitCost=Math.round(pc(r.amount)/(r.qty||1));
+          return upsertSupply({name:existing?existing.name:r.desc,unit:detectUnit(r.desc,existing),costCents:unitCost,qty:r.qty,source:"ticket"})
+            .then(function(res){(res.isNew?news:updated).push(r.desc)})
+            .catch(function(){updated.push(r.desc+" (no se pudo sincronizar)")});
+        });
+      });
+      return chain.then(function(){return{news:news,updated:updated}});
+    })
+    .then(function(res){
+      renderSupplies();
+      var msg="✅ <b>Compra registrada:</b> gasto de <b>"+money(totalCents)+"</b> como «"+esc(concept)+"» — ya se ve en <b>Corte → Gastos del día</b>.<br>"+
+        "🌽 <b>Insumos actualizados ("+res.updated.length+"):</b> "+(res.updated.length?esc(res.updated.join(", ")):"ninguno")+".<br>"+
+        "🆕 <b>Insumos NUEVOS agregados al registro ("+res.news.length+"):</b> "+(res.news.length?esc(res.news.join(", ")):"ninguno")+".<br>"+
+        "Su último costo y fecha quedaron al día en <b>🌽 Insumos y costos</b> (menú ☰) y en el Excel descargable.";
+      alert2("🎫 Ticket registrado",msg);
+      $("tkMsg").innerHTML="<span class='ok'>✓ Última compra registrada: "+money(totalCents)+" · "+res.news.length+" insumo(s) nuevo(s), "+res.updated.length+" actualizado(s).</span>";
+      ticketRows=[];ticketDetectedTotal=null;ticketImgFile=null;
+      $("tkRows").innerHTML="";$("tkTotal").textContent="";$("tkDetected").textContent="";
+      $("tkProvider").value="";$("tkStatus").textContent="";
+      $("tkImg").classList.add("hidden");$("tkRead").classList.add("hidden");
+      $("tkProgWrap").classList.add("hidden");$("tkFile").value="";
+    })
+    .catch(function(){
+      $("tkMsg").innerHTML="<span class='err'>Sin conexión con la base: no se registró el gasto. Los renglones siguen aquí; reintenta.</span>";
+    })
+    .then(function(){btn.disabled=false;btn.textContent="✅ Confirmar: registrar gasto y actualizar insumos"});
+});
+renderTicketRows();
+
 /* ===== ARRANQUE ===== */
 function enterApp(){
   $("loginView").classList.add("hidden");
@@ -2838,7 +3317,7 @@ function enterApp(){
   if($("anMonth")&&!$("anMonth").value)$("anMonth").value=monthKeyOf(new Date());
   syncSecurityUI();applySettings();
   lastActivity=Date.now();locked=false;$("lockScreen").classList.add("hidden");
-  loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();
+  loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();loadSupplies();
   clearInterval(window._ltPoll);
   window._ltPoll=setInterval(function(){loadOrders();checkClose()},10000);
   clearInterval(window._ltExpPoll);
