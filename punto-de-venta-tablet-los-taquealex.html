@@ -124,6 +124,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .order.late-card{border-color:var(--red);background:#FDF1EC;box-shadow:0 0 0 2px rgba(193,58,26,.22)}
 .badge.soon{background:var(--goldsoft);color:#5C4303;border:1px solid #C98F04}
 .badge.unpaid{background:#FFF1C9;color:#7A5200;border:1.5px solid #C98F04;font-size:13px;font-weight:800}
+.badge.review{background:#FFC107;color:#4A2E00;border:1.5px solid #C98F04;font-size:13.5px;font-weight:800;padding:4px 11px}
 .badge.lateb{background:var(--red);color:#fff;border:0}
 .tstatus{font-weight:800}
 .tstatus.soon{color:var(--gold2)}
@@ -1655,9 +1656,15 @@ function salsaSpeech(o){
   });
   return s.join(", ");
 }
+/* Solicitud de revisión de envío: el menú digital la marca en las notas
+   del pedido con el prefijo "SOLICITUD DE REVISIÓN:" (el cliente pidió
+   envío en un horario saturado y el equipo decide si puede entregarlo). */
+function isReviewOrder(o){
+  return !!(o&&o.notes&&String(o.notes).trim().indexOf("SOLICITUD DE REVISIÓN:")===0);
+}
 function announceNewOrder(o){
   if(o.channel==="menu"){
-    var t="Nuevo pedido, del menú digital.";
+    var t=(isReviewOrder(o)?"Atención: solicitud de revisión de envío. ":"")+"Nuevo pedido, del menú digital.";
     var items=itemsSpeech(o);
     if(items)t+=" Pidieron: "+items+".";
     var dt=(o.delivery_type||"").toLowerCase();
@@ -2202,6 +2209,7 @@ function renderKitchen(){
       (o.address_refs?"<br><span class='small'>📍 "+esc(o.address_refs)+"</span>":"")+
       "<div class='steps' aria-label='Proceso del pedido'>"+steps+"</div>"+
       "<ul>"+items+"</ul>"+
+      (isReviewOrder(o)?"<div style='margin:6px 0 2px'><span class='badge review'>⚠️ SOLICITUD: revisar envío</span></div>":"")+
       (o.notes?"<div class='small'>📝 "+esc(o.notes)+"</div>":"");
     if(NEXT[o.status]){
       var b=document.createElement("button");b.type="button";b.className="adv";b.textContent=NEXT[o.status];
