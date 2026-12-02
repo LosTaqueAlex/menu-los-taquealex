@@ -121,6 +121,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .order.warn-soon{border-color:#C98F04;background:#FFFBEB}
 .order.late-card{border-color:var(--red);background:#FDF1EC;box-shadow:0 0 0 2px rgba(193,58,26,.22)}
 .badge.soon{background:var(--goldsoft);color:#5C4303;border:1px solid #C98F04}
+.badge.unpaid{background:#FFF1C9;color:#7A5200;border:1.5px solid #C98F04;font-size:13px;font-weight:800}
 .badge.lateb{background:var(--red);color:#fff;border:0}
 .tstatus{font-weight:800}
 .tstatus.soon{color:var(--gold2)}
@@ -235,7 +236,7 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
   <div class="tabs" role="tablist">
     <button class="tab on" data-t="venta" type="button">Venta</button>
     <button class="tab" data-t="cocina" type="button">Cocina <span class="pill hidden" id="kPill">0</span><span class="pill gold hidden" id="mPill">0 del menú</span></button>
-    <button class="tab" data-t="corte" type="button">Corte</button>
+    <button class="tab" data-t="corte" type="button">Corte <span class="pill hidden" id="cPill">0</span></button>
     <button class="tab" data-t="catalogo" type="button">Catálogo</button>
     <button class="tab" data-t="info" type="button">Info</button>
   </div>
@@ -255,25 +256,31 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
               <option value="uber">Uber Eats</option>
               <option value="rappi">Rappi</option>
             </select></div>
-          <div id="ctrlPay"><label for="vPay">Forma de cobro</label>
+          <div id="ctrlPay"><label for="vPayWhen">¿Cuándo paga el cliente?</label>
+            <select id="vPayWhen">
+              <option value="final">⏳ Paga al final (pendiente)</option>
+              <option value="ya">💵 Ya pagó</option>
+            </select>
+            <label for="vPay">Forma de pago</label>
             <select id="vPay">
               <option value="efectivo">Efectivo</option>
               <option value="transferencia">Transferencia</option>
               <option value="tarjeta">Tarjeta</option>
-            </select></div>
+            </select>
+            <p class="small" style="margin:4px 0 0">En el local se paga al final: la comanda va a cocina y queda marcada <b>⏳ Por cobrar</b> hasta que el cliente pague. “Ya pagó” es para casos como una transferencia anticipada; la forma de pago queda como el método esperado.</p></div>
           <div id="ctrlName"><label for="vName">Nombre / mesa (opcional)</label>
             <input id="vName" placeholder="Ej. Mesa 3, Juan…"></div>
         </div>
         <div class="note hidden" id="vBusy"></div>
         <div id="appForm" class="hidden" style="border:1.5px solid var(--gold);border-radius:var(--radius);padding:18px;margin-top:10px;max-width:560px">
           <h3 id="appFormTitle" style="margin:0 0 4px;font-size:21px">Pedido de app</h3>
-          <p class="small" style="margin:0 0 6px">Sin productos: solo captura el total que cobró la app (sus precios ya van elevados). En el corte, el sistema aparta solo el 33% cuando el cobro fue en efectivo.</p>
+          <p class="small" style="margin:0 0 6px">Sin productos: solo captura el total que cobró la app (sus precios ya van elevados). Si el cliente paga en efectivo, se cobra al entregar el pedido y el corte aparta el 33% cuando se marca cobrado.</p>
           <label for="appAmount">Cantidad cobrada por la app ($)</label>
           <input id="appAmount" type="number" min="1" step="0.5" inputmode="decimal" placeholder="Ej. 185" style="font-size:22px;font-weight:800">
-          <label for="appCobro">¿Cómo se cobró?</label>
+          <label for="appCobro">¿Cómo paga el cliente?</label>
           <select id="appCobro">
-            <option value="efectivo">Efectivo (el corte aparta el 33%)</option>
-            <option value="tarjeta">Tarjeta (la app ya descontó el 33%)</option>
+            <option value="efectivo">Efectivo — paga al entregar (queda ⏳ por cobrar; al marcarlo cobrado, el corte aparta el 33%)</option>
+            <option value="tarjeta">Tarjeta — la app ya lo liquidó y descontó su 33% (queda cobrado)</option>
           </select>
           <label for="appNote">Folio o nota del pedido (opcional)</label>
           <input id="appNote" placeholder="Ej. Pedido #A1234, sin cebolla…">
@@ -288,8 +295,8 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
         <div id="vCart"><p class="small">Sin productos todavía. Toca “+ Agregar” en el catálogo.</p></div>
         <div class="ctotal" id="vTotal"></div>
         <p class="small" id="vEta"></p>
-        <button class="adv green" id="vSend" type="button">Cobrar y mandar a cocina</button>
-        <p class="small">La venta queda registrada en la base del negocio y la comanda aparece en <b>Cocina</b> al momento.</p>
+        <button class="adv green" id="vSend" type="button">Registrar y enviar a cocina</button>
+        <p class="small">La venta queda registrada en la base del negocio y la comanda aparece en <b>Cocina</b> al momento. Si el cliente <b>paga al final</b>, la comanda queda marcada <b>⏳ Por cobrar</b> hasta que se marque cobrada en Cocina o en la sección <b>Por cobrar</b> de Corte.</p>
       </aside>
     </div>
   </section>
@@ -300,7 +307,7 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     <div class="note red hidden" id="kLate" role="alert"></div>
     <div class="ktools">
       <button class="btn-ghost" id="kRefresh" type="button">↻ Actualizar ahora</button>
-      <span class="small">Las comandas del <b>menú digital (QR)</b> caen solas aquí, con sus especificaciones. Esta vista se refresca automáticamente cada 10 segundos. Si entra un pedido nuevo — de cualquier canal — suena el aviso (actívalo arriba con <b>🔔 Sonido</b>) y aparece un <b>letrero rojo arriba con el folio</b>, estés en la pestaña que estés. Cada comanda trae su <b>barra de proceso</b>: Nuevo → Confirmado → Preparando → Listo → Entregado, y su <b>cuenta de tiempo en vivo</b>: el tiempo estimado, cuánto lleva y cuánto le queda. Si le quedan <b>5 min o menos</b> se marca en <b>ámbar “por vencer”</b>; si el tiempo estimado se cumple y aún no está Listo, se marca en <b>rojo “¡RETRASADO!”</b>, suena el aviso y arriba aparece el <b>contador de pedidos retrasados</b>. Al marcarlo Listo o Entregado, el aviso desaparece.</span>
+      <span class="small">Las comandas del <b>menú digital (QR)</b> caen solas aquí, con sus especificaciones. Esta vista se refresca automáticamente cada 10 segundos. Si entra un pedido nuevo — de cualquier canal — suena el aviso (actívalo arriba con <b>🔔 Sonido</b>) y aparece un <b>letrero rojo arriba con el folio</b>, estés en la pestaña que estés. Cada comanda trae su <b>barra de proceso</b>: Nuevo → Confirmado → Preparando → Listo → Entregado, y su <b>cuenta de tiempo en vivo</b>: el tiempo estimado, cuánto lleva y cuánto le queda. Si le quedan <b>5 min o menos</b> se marca en <b>ámbar “por vencer”</b>; si el tiempo estimado se cumple y aún no está Listo, se marca en <b>rojo “¡RETRASADO!”</b>, suena el aviso y arriba aparece el <b>contador de pedidos retrasados</b>. Al marcarlo Listo o Entregado, el aviso desaparece. Las comandas con la insignia <b>⏳ Por cobrar</b> se pagan al final: cuando el cliente pague, márcalas con su botón <b>💵 Marcar cobrado</b> (también están en la sección <b>Por cobrar</b> de Corte, con contador en la pestaña).</span>
       <span class="small" id="kUpdated"></span>
     </div>
     <div class="kgrid" id="kGrid"><p class="small">Cargando comandas…</p></div>
@@ -309,8 +316,10 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
   <!-- ===== CORTE ===== -->
   <section id="t-corte" class="hidden">
     <div class="kpi" id="kpis"></div>
-    <h3>Ventas por canal</h3>
+    <h3>Ventas por canal <span class="small">(solo pedidos ya cobrados)</span></h3>
     <div id="byChannel"></div>
+    <h3>⏳ Por cobrar <span class="small">(pago al final — ninguna comanda se pierde)</span></h3>
+    <div id="unpaidList"></div>
     <h3>Gastos del día <span class="small">(bolillo, fruta, insumos…)</span></h3>
     <div class="exp-row">
       <input id="expConcept" placeholder="Concepto">
@@ -319,7 +328,7 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     </div>
     <div id="expList" style="margin-top:8px"></div>
     <h3>Cierre de caja — 3:00 PM</h3>
-    <p class="small">El efectivo que debe haber en caja = ventas en efectivo − 33% apartado de las apps pagadas en efectivo − gastos del día. La tarjeta de las apps ya trae su descuento y <b>no</b> se vuelve a quitar. El cierre pide confirmación porque pueden llegar clientes de última hora.</p>
+    <p class="small">El corte suma <b>solo los pedidos ya cobrados</b>: efectivo que debe haber en caja = ventas en efectivo cobradas − 33% apartado de las apps en efectivo ya cobradas − gastos del día. La tarjeta de las apps ya trae su descuento y <b>no</b> se vuelve a quitar. Los pedidos <b>sin cobrar</b> se listan arriba en “Por cobrar” y <b>no</b> suman al efectivo esperado. El cierre pide confirmación porque pueden llegar clientes de última hora.</p>
     <button class="adv" id="closeBtn" type="button">Cerrar caja de hoy</button>
     <p id="closeMsg"></p>
     <button class="add" id="insOpenBtn" type="button" style="background:var(--ink);color:var(--goldsoft)">🧾 Reportar insumos faltantes</button>
@@ -335,6 +344,7 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
 
   <!-- ===== INFO ===== -->
   <section id="t-info" class="hidden">
+    <div class="note red hidden" id="paidSqlNote">⚠️ <b>Falta activar el pago al final:</b> corre el <b>SQL paso 4</b> en Supabase (agrega la columna <b>paid</b> a la tabla de pedidos). Mientras tanto el sistema sigue trabajando como antes: todo se trata como cobrado.</div>
     <h3 style="margin-top:4px">Cómo se conecta todo (sin mezclar las páginas)</h3>
     <div class="flow">
       <div><b>1 · El cliente escanea el QR</b>El código QR abre el <b>menú digital público</b>, una página aparte pensada solo para clientes. Este punto de venta <b>no</b> está enlazado desde ese menú: ningún cliente puede llegar aquí.</div>
@@ -370,6 +380,9 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     <h3>🧾 Insumos faltantes al cierre</h3>
     <p class="small">Al confirmar el cierre de caja se abre la pantalla de insumos faltantes o por terminarse: el equipo los dicta por voz o los escribe, y la lista se envía por WhatsApp al número personal de Ivan, quedando guardada en el corte del día. También se puede abrir cuando sea desde el botón <b>🧾 Reportar insumos faltantes</b> de la vista Corte.</p>
 
+    <h3>💵 Pago al final (así se trabaja en el local)</h3>
+    <p class="small">El cliente pide, recibe sus alimentos y <b>paga al final</b> — en el local, a domicilio al entregar, y en las apps cuando el pago es en efectivo. Por eso al registrar una venta la comanda va a cocina marcada <b>⏳ Por cobrar</b> y se cobra después, con el botón <b>💵 Marcar cobrado</b> de su tarjeta en Cocina o desde la sección <b>Por cobrar</b> de Corte (la pestaña Corte muestra cuántos faltan). Solo los pedidos <b>cobrados</b> suman al corte del día; los pendientes quedan listados y registrados en el cierre. Excepciones que nacen cobradas: quien ya pagó al registrar (ej. transferencia anticipada) y los pedidos de apps pagados con tarjeta, que la plataforma liquida sola. La voz nunca anuncia cobros: los avisos de “por cobrar” son solo visuales.</p>
+
     <h3>🎉 Promoción de lanzamiento del menú digital</h3>
     <p class="small" id="infoPromo">Consultando…</p>
     <p class="small">El 10% a los primeros 20 clientes se aplica solo en el menú digital; aquí se refleja en el Corte como descuento dado y en las comandas con la marca “Promo 10%”.</p>
@@ -404,6 +417,18 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     <button id="cfYes" value="ok" style="background:var(--green);color:#fff;border:0">Sí, cerrar caja</button>
   </div>
 </form></dialog>
+
+<!-- Marcar cobrado (pago al final) -->
+<dialog id="payDlg">
+  <h3 style="margin:0">💵 Marcar cobrado</h3>
+  <p id="payTxt"></p>
+  <label for="payMethod">¿Con qué pagó el cliente?</label>
+  <select id="payMethod"></select>
+  <div class="dlg-actions">
+    <button id="payCancel" type="button">Cancelar</button>
+    <button id="payYes" type="button" style="background:var(--green);color:#fff;border:0">Confirmar cobro</button>
+  </div>
+</dialog>
 
 <!-- Insumos faltantes o por terminarse (al cierre) -->
 <dialog id="insDlg">
@@ -501,7 +526,7 @@ var CH_LABEL={menu:"Menú digital",mostrador:"Mostrador",whatsapp:"WhatsApp",mes
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[]};
+var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== SESIÓN DEL EQUIPO (Supabase Auth por REST) ===== */
@@ -597,6 +622,38 @@ function sb(path,opts){
 function setConn(ok,txt){
   var d=$("connDot");d.className="conn "+(ok?"live":"down");
   $("connTxt").textContent=txt||(ok?"Conectado":"Sin conexión");
+}
+
+/* ===== PAGO AL FINAL (columna paid en orders) =====
+   El flujo real del local: el cliente pide, recibe sus alimentos y paga
+   AL FINAL (en el local, a domicilio al entregar y en apps con efectivo
+   al entregar). Por eso las comandas nacen con paid=false y se marcan
+   cobradas cuando el cliente paga. TOLERANCIA: si la columna paid aún no
+   existe en la base (falta correr el SQL paso 4), ningún pedido trae la
+   propiedad y todo se trata como cobrado, como trabajaba el sistema
+   antes; en Info aparece el aviso discreto para correr el SQL. */
+function hasPaid(o){return !!o&&("paid" in o)}
+function isPaid(o){return !hasPaid(o)||o.paid===true}
+function isUnpaid(o){return hasPaid(o)&&o.paid!==true}
+function syncPaidNote(){
+  var n=$("paidSqlNote");
+  if(n)n.classList.toggle("hidden",!state.paidMissing);
+}
+/* Inserta un pedido; si la base rechaza el campo paid (columna aún no
+   creada), reintenta sin él y marca el aviso del SQL paso 4 en Info. */
+function insertOrder(order){
+  var body={};
+  Object.keys(order).forEach(function(k){body[k]=order[k]});
+  if(state.paidMissing)delete body.paid;
+  return sb("orders",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)})
+    .catch(function(err){
+      if("paid" in body){
+        delete body.paid;
+        return sb("orders",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)})
+          .then(function(r){state.paidMissing=true;syncPaidNote();return r});
+      }
+      throw err;
+    });
 }
 
 /* ===== Aviso sonoro (se activa con un toque, como pide la tablet) ===== */
@@ -942,10 +999,10 @@ function renderVCart(){
   var t=state.vcart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);
   $("vTotal").textContent="Total: "+money(t);
   var e=etaFor(state.vcart);
-  $("vEta").textContent="⏱️ Tiempo estimado: "+e.mins+" min por la fila actual (base "+e.base+" + "+e.queue+" min de fila). Díselo al cliente al cobrar."+(e.busy?" Cocina con mucho trabajo, puede tardar más.":"");
+  $("vEta").textContent="⏱️ Tiempo estimado: "+e.mins+" min por la fila actual (base "+e.base+" + "+e.queue+" min de fila). Díselo al cliente."+(e.busy?" Cocina con mucho trabajo, puede tardar más.":"");
 }
 $("vSend").addEventListener("click",function(){
-  if(!state.vcart.length){alert2("Comanda vacía","Agrega al menos un producto antes de cobrar.");return}
+  if(!state.vcart.length){alert2("Comanda vacía","Agrega al menos un producto antes de registrar.");return}
   var ch=$("vChannel").value;
   var sub=state.vcart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);
   var e=etaFor(state.vcart);
@@ -958,19 +1015,23 @@ $("vSend").addEventListener("click",function(){
     subtotal_cents:sub,discount_cents:0,promo_applied:false,shipping_cents:0,total_cents:sub,
     payment_method:$("vPay").value,
     payment_detail:null,
+    paid:$("vPayWhen").value==="ya",
     eta_minutes:e.mins
   };
   var btn=this;btn.disabled=true;btn.textContent="Registrando…";
-  sb("orders",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(order)})
+  insertOrder(order)
     .then(function(r){
       state.vcart=[];renderVCart();$("vName").value="";
       if(r&&r[0]&&r[0].id)state.ownIds[r[0].id]=1;
       var folio=r&&r[0]?(r[0].folio||r[0].id):"—";
-      alert2("✅ Venta registrada","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(sub)+"</b>.<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> por la fila actual — díselo al cliente.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo.");
+      var payMsg=order.paid
+        ?"💵 <b>Ya pagó</b> ("+esc(order.payment_method)+")."
+        :"⏳ <b>Paga al final:</b> la comanda queda marcada <b>Por cobrar</b> hasta que el cliente pague (se cobra en Cocina o en Corte).";
+      alert2("✅ Pedido registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(sub)+"</b>.<br>"+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> por la fila actual — díselo al cliente.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo.");
       loadOrders();
     })
-    .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar la venta. Anótala y reintenta en unos segundos; no la cobres dos veces.")})
-    .then(function(){btn.disabled=false;btn.textContent="Cobrar y mandar a cocina"});
+    .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar la venta. Anótala y reintenta en unos segundos; no la registres dos veces.")})
+    .then(function(){btn.disabled=false;btn.textContent="Registrar y enviar a cocina"});
 });
 
 /* ===== PEDIDOS DE APPS (DiDi / Uber Eats / Rappi): solo monto, sin productos =====
@@ -1009,16 +1070,17 @@ $("appSend").addEventListener("click",function(){
     subtotal_cents:cents,discount_cents:0,promo_applied:false,shipping_cents:0,total_cents:cents,
     payment_method:cobro,
     payment_detail:cobro,
+    paid:cobro==="tarjeta",
     notes:note||null,
     eta_minutes:e.mins
   };
   var btn=this;btn.disabled=true;btn.textContent="Registrando…";
-  sb("orders",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(order)})
+  insertOrder(order)
     .then(function(r){
       $("appAmount").value="";$("appNote").value="";
       if(r&&r[0]&&r[0].id)state.ownIds[r[0].id]=1;
       var folio=r&&r[0]?(r[0].folio||r[0].id):"—";
-      alert2("✅ Pedido de app registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(cents)+"</b> · Cobro: <b>"+esc(cobro)+"</b>."+(cobro==="efectivo"?"<br>El corte apartará el 33% de este pedido en automático.":"<br>Pagado con tarjeta: la app ya retuvo su 33%, no se descuenta nada más.")+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> por la fila actual de cocina.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo.");
+      alert2("✅ Pedido de app registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(cents)+"</b>."+(cobro==="efectivo"?"<br>⏳ <b>Por cobrar:</b> el cliente paga en efectivo <b>al entregar</b>; al marcarlo cobrado, el corte apartará el 33% en automático.":"<br>💵 <b>Cobrado:</b> la app ya lo liquidó con tarjeta y retuvo su 33%; no se descuenta nada más.")+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> por la fila actual de cocina.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo.");
       loadOrders();
     })
     .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar el pedido de la app. Anótalo y reintenta en unos segundos; no lo registres dos veces.")})
@@ -1035,6 +1097,10 @@ function loadOrders(){
       var prevIds={},prevStatus={};state.orders.forEach(function(o){prevIds[o.id]=1;prevStatus[o.id]=o.status});
       var hadPrev=Object.keys(prevIds).length>0;
       state.orders=r||[];
+      /* Si ningún pedido trae la columna paid, la base aún no la tiene:
+         se activa el modo tolerante (todo cobrado) y el aviso en Info. */
+      if(state.orders.length&&!("paid" in state.orders[0])&&!state.paidMissing){state.paidMissing=true}
+      syncPaidNote();
       state.active=state.orders.filter(function(o){return["nuevo","confirmado","preparando"].indexOf(o.status)>=0}).length;
       setConn(true);
       /* Detectar pedidos nuevos de CUALQUIER canal (sobre todo el menú digital)
@@ -1140,6 +1206,7 @@ function renderKitchen(){
       " <span class='badge'>⏱️ ≈ "+(+o.eta_minutes||"—")+" min</span>"+
       (t.late?" <span class='badge lateb'>⏰ ¡RETRASADO!</span>":t.soon?" <span class='badge soon'>⏰ Por vencer</span>":"")+
       (o.promo_applied?" <span class='badge'>🎉 Promo 10%</span>":"")+
+      (isUnpaid(o)?" <span class='badge unpaid'>⏳ Por cobrar</span>":"")+
       "<br><span class='small'>"+esc(o.customer_name||"")+" · "+esc(o.delivery_type||"")+" · Total <b>"+money(o.total_cents||0)+"</b> · "+esc(o.payment_method||"")+(o.payment_detail?" · "+esc(o.payment_detail):"")+"</span>"+
       " · <span class='elapsed"+(t.late?" late":"")+"'>hace "+mins+" min</span>"+
       (t.late?" · <span class='tstatus late'>⏰ ¡RETRASADO! "+t.overdue+" min de más</span>":t.remaining!=null?" · <span class='tstatus"+(t.soon?" soon":"")+"'>"+(o.scheduled_for?"faltan ":"quedan ")+t.remaining+" min"+(o.scheduled_for?" para su hora programada":"")+"</span>":"")+
@@ -1152,15 +1219,62 @@ function renderKitchen(){
       b.addEventListener("click",function(){
         var ns=FLOW[FLOW.indexOf(o.status)+1];b.disabled=true;b.textContent="Actualizando…";
         sb("orders?id=eq."+o.id,{method:"PATCH",body:JSON.stringify({status:ns})})
-          .then(loadOrders)
+          .then(function(){
+            /* Entregar NO se bloquea por falta de pago, pero se recuerda
+               cobrar: el pedido queda en la sección Por cobrar de Corte. */
+            if(ns==="entregado"&&isUnpaid(o)){
+              alert2("⏳ Recuerda cobrar este pedido","El pedido <b>#"+esc(o.folio||o.id)+"</b> ("+esc(CH_LABEL[o.channel]||o.channel)+") se entregó <b>sin cobrar</b>: total <b>"+money(o.total_cents||0)+"</b>.<br>Cuando el cliente pague, márcalo cobrado en la sección <b>Por cobrar</b> de la pestaña <b>Corte</b>.");
+            }
+            loadOrders();
+          })
           .catch(function(){b.disabled=false;b.textContent=NEXT[o.status];alert2("⚠️ Sin conexión","No se pudo cambiar el estado. Reintenta.")});
       });
       d.appendChild(b);
+    }
+    if(isUnpaid(o)){
+      var pb=document.createElement("button");pb.type="button";pb.className="adv";pb.style.cssText="background:var(--gold);margin-top:8px";
+      pb.textContent="💵 Marcar cobrado";
+      pb.addEventListener("click",function(){openPay(o)});
+      d.appendChild(pb);
     }
     g.appendChild(d);
   });
 }
 $("kRefresh").addEventListener("click",loadOrders);
+
+/* ===== MARCAR COBRADO (pago al final) =====
+   Confirmación del método con el que pagó el cliente. En apps solo
+   Efectivo/Tarjeta (y se actualiza payment_detail, del que depende la
+   regla del 33% en el corte). Avisos solo visuales: la voz nunca
+   anuncia cobros ni montos. */
+var payTarget=null;
+var PAY_LABEL={efectivo:"Efectivo",transferencia:"Transferencia",tarjeta:"Tarjeta"};
+function openPay(o){
+  payTarget=o;
+  $("payTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · Total <b>"+money(o.total_cents||0)+"</b>";
+  var sel=$("payMethod");sel.innerHTML="";
+  var methods=isAppChannel(o.channel)?["efectivo","tarjeta"]:["efectivo","transferencia","tarjeta"];
+  methods.forEach(function(m){
+    var op=document.createElement("option");op.value=m;op.textContent=PAY_LABEL[m];sel.appendChild(op);
+  });
+  if(methods.indexOf(o.payment_method)>=0)sel.value=o.payment_method;
+  if(!$("payDlg").open)$("payDlg").showModal();
+}
+$("payCancel").addEventListener("click",function(){$("payDlg").close()});
+$("payYes").addEventListener("click",function(){
+  if(!payTarget)return;
+  var o=payTarget,m=$("payMethod").value;
+  var body={paid:true,payment_method:m};
+  if(isAppChannel(o.channel))body.payment_detail=m;
+  var btn=this;btn.disabled=true;btn.textContent="Guardando…";
+  sb("orders?id=eq."+o.id,{method:"PATCH",body:JSON.stringify(body)})
+    .then(function(){$("payDlg").close();payTarget=null;loadOrders()})
+    .catch(function(){
+      state.paidMissing=true;syncPaidNote();
+      alert2("⚠️ No se pudo marcar cobrado","Puede faltar la columna <b>paid</b> en la base: corre el <b>SQL paso 4</b> en Supabase y reintenta (el aviso quedó en la pestaña Info). El pedido sigue marcado como por cobrar.");
+    })
+    .then(function(){btn.disabled=false;btn.textContent="Confirmar cobro"});
+});
 
 /* ===== CORTE + GASTOS ===== */
 function loadExpenses(){
@@ -1172,23 +1286,34 @@ function loadExpenses(){
 function renderCorte(){
   if(!$("kpis"))return;
   var sold=state.orders;
-  var total=sold.reduce(function(a,o){return a+(o.total_cents||0)},0);
-  var appsCash=sold.filter(function(o){return["didi","uber","rappi"].indexOf(o.channel)>=0&&((o.payment_detail||"").indexOf("efectivo")>=0)}).reduce(function(a,o){return a+(o.total_cents||0)},0);
+  /* Pago al final: TODOS los totales del corte se calculan solo con
+     pedidos ya cobrados (paid=true). Los sin cobrar se listan aparte
+     en "Por cobrar" y NO suman al efectivo esperado. */
+  var paidOrders=sold.filter(isPaid);
+  var unpaidOrders=sold.filter(isUnpaid);
+  var unpaidTotal=unpaidOrders.reduce(function(a,o){return a+(o.total_cents||0)},0);
+  var total=paidOrders.reduce(function(a,o){return a+(o.total_cents||0)},0);
+  var appsCash=paidOrders.filter(function(o){return["didi","uber","rappi"].indexOf(o.channel)>=0&&((o.payment_detail||"").indexOf("efectivo")>=0)}).reduce(function(a,o){return a+(o.total_cents||0)},0);
   var apart=Math.round(appsCash*0.33);
   var exp=state.expenses.reduce(function(a,e){return a+(e.amount_cents||0)},0);
-  var cash=sold.filter(function(o){return o.payment_method==="efectivo"}).reduce(function(a,o){return a+(o.total_cents||0)},0);
+  var cash=paidOrders.filter(function(o){return o.payment_method==="efectivo"}).reduce(function(a,o){return a+(o.total_cents||0)},0);
+  var transf=paidOrders.filter(function(o){return o.payment_method==="transferencia"}).reduce(function(a,o){return a+(o.total_cents||0)},0);
+  var card=paidOrders.filter(function(o){return o.payment_method==="tarjeta"}).reduce(function(a,o){return a+(o.total_cents||0)},0);
   var expected=cash-apart-exp;
-  var disc=sold.reduce(function(a,o){return a+(o.discount_cents||0)},0);
-  var menuN=sold.filter(function(o){return o.channel==="menu"}).length;
+  var disc=paidOrders.reduce(function(a,o){return a+(o.discount_cents||0)},0);
+  var menuN=paidOrders.filter(function(o){return o.channel==="menu"}).length;
   $("kpis").innerHTML=
-    "<div>Venta del día<b>"+money(total)+"</b></div>"+
+    "<div>Venta cobrada del día<b>"+money(total)+"</b></div>"+
     "<div>Pedidos de hoy<b>"+sold.length+"</b></div>"+
     "<div>Del menú digital (QR)<b>"+menuN+"</b></div>"+
+    "<div>Transferencias cobradas<b>"+money(transf)+"</b></div>"+
+    "<div>Tarjeta cobrada<b>"+money(card)+"</b></div>"+
     "<div>Descuento promo dado<b>−"+money(disc)+"</b></div>"+
-    "<div>33% apps en efectivo (apartado)<b>−"+money(apart)+"</b></div>"+
+    "<div>33% apps en efectivo cobrado (apartado)<b>−"+money(apart)+"</b></div>"+
     "<div>Gastos del día<b>−"+money(exp)+"</b></div>"+
+    "<div>⏳ Sin cobrar al cierre ("+unpaidOrders.length+" pedido"+(unpaidOrders.length===1?"":"s")+")<b>"+money(unpaidTotal)+"</b></div>"+
     "<div class='hero-k'>Efectivo que debe haber en caja<b>"+money(expected)+"</b></div>";
-  var by={};sold.forEach(function(o){by[o.channel]=by[o.channel]||{n:0,t:0};by[o.channel].n++;by[o.channel].t+=(o.total_cents||0)});
+  var by={};paidOrders.forEach(function(o){by[o.channel]=by[o.channel]||{n:0,t:0};by[o.channel].n++;by[o.channel].t+=(o.total_cents||0)});
   var keys=Object.keys(by);
   $("byChannel").innerHTML=keys.length?
     "<table><tr><th>Canal</th><th class='num'>Pedidos</th><th class='num'>Total</th></tr>"+
@@ -1208,7 +1333,29 @@ function renderCorte(){
       row.appendChild(s);row.appendChild(del);el.appendChild(row);
     });
   }
-  state._corte={total:total,orders:sold.length,appsCash:appsCash,apart:apart,expenses:exp,cash:cash,expected:expected,discount:disc,byChannel:by,promoUsed:state.promoUsed};
+  /* Sección "Por cobrar": pedidos del día con paid=false, con su botón
+     para marcarlos cobrados. El contador también va en la pestaña Corte. */
+  var ul=$("unpaidList");
+  if(ul){
+    if(!unpaidOrders.length){ul.innerHTML="<p class='small'>Nada pendiente: todos los pedidos de hoy están cobrados. 🎉</p>"}
+    else{
+      ul.innerHTML="";
+      unpaidOrders.forEach(function(o){
+        var row=document.createElement("div");row.className="ins-row";
+        var s=document.createElement("span");
+        s.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · pagará con "+esc(o.payment_method):"")+(o.status==="entregado"?" · ya entregado":"");
+        var b=document.createElement("button");b.type="button";b.className="add";b.style.cssText="padding:9px 16px;min-height:44px;flex:0 0 auto";b.textContent="💵 Marcar cobrado";
+        b.addEventListener("click",function(){openPay(o)});
+        row.appendChild(s);row.appendChild(b);ul.appendChild(row);
+      });
+    }
+  }
+  var cp=$("cPill");
+  if(cp){cp.textContent=unpaidOrders.length;cp.classList.toggle("hidden",!unpaidOrders.length)}
+  state._corte={total:total,orders:sold.length,appsCash:appsCash,apart:apart,expenses:exp,cash:cash,expected:expected,discount:disc,byChannel:by,promoUsed:state.promoUsed,
+    unpaidCount:unpaidOrders.length,unpaidTotal:unpaidTotal,
+    pendientes:unpaidOrders.map(function(o){return{folio:o.folio||o.id,channel:o.channel,customer:o.customer_name||"",total_cents:o.total_cents||0}}),
+    ordersDetail:sold.map(function(o){return{folio:o.folio||o.id,channel:o.channel,total_cents:o.total_cents||0,paid:isPaid(o)}})};
 }
 $("expAdd").addEventListener("click",function(){
   var c=$("expConcept").value.trim(),a=+($("expAmount").value);
@@ -1226,7 +1373,12 @@ $("csvBtn").addEventListener("click",function(){
   rows.push(["Apartado 33% apps en efectivo","-"+(c.apart/100).toFixed(2)]);
   rows.push(["Gastos del día","-"+(c.expenses/100).toFixed(2)]);
   state.expenses.forEach(function(e){rows.push(["Gasto: "+e.concept,(e.amount_cents/100).toFixed(2)])});
-  rows.push(["Efectivo esperado en caja",(c.expected/100).toFixed(2)]);
+  rows.push(["Efectivo esperado en caja (solo cobrados)",(c.expected/100).toFixed(2)]);
+  rows.push(["Sin cobrar al cierre",(c.unpaidCount||0)+" pedidos por $"+((c.unpaidTotal||0)/100).toFixed(2)]);
+  rows.push([]);
+  rows.push(["Detalle de pedidos del día","","",""]);
+  rows.push(["Folio","Canal","Total","Cobro"]);
+  (c.ordersDetail||[]).forEach(function(d){rows.push(["#"+d.folio,CH_LABEL[d.channel]||d.channel,(d.total_cents/100).toFixed(2),d.paid?"Cobrado":"Pendiente (por cobrar)"])});
   var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
@@ -1239,7 +1391,8 @@ function checkClose(){
 }
 $("closeBtn").addEventListener("click",function(){
   var pending=state.orders.filter(function(o){return o.status!=="entregado"}).length;
-  $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Efectivo esperado: <b>"+money((state._corte||{}).expected||0)+"</b>";
+  var uc=(state._corte||{}).unpaidCount||0,ut=(state._corte||{}).unpaidTotal||0;
+  $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Efectivo esperado (solo cobrados): <b>"+money((state._corte||{}).expected||0)+"</b>";
   $("cfDlg").showModal();
 });
 $("cfYes").addEventListener("click",function(ev){
