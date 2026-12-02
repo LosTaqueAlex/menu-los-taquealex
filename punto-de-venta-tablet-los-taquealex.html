@@ -60,6 +60,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .conn.live i{background:var(--green)}
 .conn.down i{background:var(--red)}
 .btn-ghost{border:1.5px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
+.upd-btn{white-space:nowrap;padding:8px 12px;font-size:14px}
+.upd-btn:disabled{opacity:.65}
+.upd-badge{display:inline-flex;align-items:center;gap:5px;margin-left:7px;font-size:12px;font-weight:800;color:var(--gold2)}
+.upd-badge i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 0 3px var(--soft)}
 .wrap{max-width:1240px;width:100%;margin:0 auto;padding:10px 12px;flex:1;min-height:0;display:flex;flex-direction:column}
 .view-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:8px}
 .note{background:var(--warn);border:1px solid var(--gold);border-radius:12px;padding:11px 13px;margin:10px 0;font-size:14px}
@@ -129,6 +133,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .prot-lab{flex:1 1 auto;min-width:0;font-size:16px}
 .prot-qty{min-width:34px;text-align:center;font-size:21px;font-weight:900}
 .citem .rm.cstep{min-width:42px;font-weight:900;font-size:17px;margin-left:6px;padding:2px 6px}
+.pack-sum{font-weight:800;font-size:15.5px;margin:8px 0 0}
+.pack-sum.ok{color:var(--green)}
+.pack-sum.bad{color:var(--red)}
+.dblock{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;background:var(--card)}
+.dblock h4{margin:0 0 2px;font-size:17px}
+.dblock .opt{margin:8px 0}
+.dblock.miss{border-color:var(--red)}
 .adv{background:var(--ink);color:var(--goldsoft);border:0;border-radius:12px;padding:13px 16px;font-weight:800;width:100%;font-size:16px;min-height:52px}
 .adv.green{background:var(--green);color:#fff}
 
@@ -160,6 +171,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .badge.unpaid{background:#FFF1C9;color:#7A5200;border:1.5px solid #C98F04;font-size:13px;font-weight:800}
 .badge.review{background:#FFC107;color:#4A2E00;border:1.5px solid #C98F04;font-size:13.5px;font-weight:800;padding:4px 11px}
 .badge.lateb{background:var(--red);color:#fff;border:0}
+.badge.etaadd{background:var(--soft);color:var(--gold2);border:1.5px solid var(--gold);font-size:12.5px;font-weight:800}
+/* ===== Aceptar pedido (ajuste de tiempo) y Editar comanda ===== */
+.accept-eta{font-size:19px;font-weight:900;margin:8px 0 0}
+.edit-row{border-bottom:1px solid var(--line);padding:9px 0;font-size:15px}
+.edit-row .rm{float:right;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:38px;padding:2px 10px;font-weight:700}
+.edit-row .rm.cstep{min-width:42px;font-weight:900;font-size:17px;margin-left:6px;padding:2px 6px}
+.edit-row .rm.del{color:var(--red);border-color:var(--red)}
+.edit-tot{font-size:16px;margin-top:10px}
+.edit-tot .grand{font-size:21px;font-weight:900}
+.edit-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;max-height:46dvh;overflow-y:auto;overscroll-behavior:contain}
+.edit-cat-grid .card{padding:10px}
+.edit-cat-grid .card h3{font-size:15.5px;margin:0 0 2px}
+.edit-cat-grid .card .price{font-size:14px}
 .tstatus{font-weight:800}
 .tstatus.soon{color:var(--gold2)}
 .tstatus.late{color:var(--red)}
@@ -503,6 +527,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <div class="who"><b id="hdrBiz">Los Taquealex</b><small id="hdrHours">Punto de venta: 8:00 AM a 3:00 PM · Tablet</small></div>
   <div class="right">
     <span class="conn" id="connDot"><i></i><span id="connTxt">Conectando…</span></span>
+    <button class="btn-ghost upd-btn" id="updateBtn" type="button"><span id="updLabel">↻ Actualizar</span><span class="upd-badge hidden" id="updBadge"><i></i>Nueva versión</span></button>
     <span class="small" id="userEmail"></span>
     <button class="btn-ghost" id="logoutBtn" type="button">Cerrar sesión</button>
   </div>
@@ -573,12 +598,10 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <div class="venta-top">
       <div class="chan-seg" id="chanSeg" role="group" aria-label="Canal de la venta">
         <button type="button" data-ch="mostrador" class="on">Mostrador</button>
-        <button type="button" data-ch="whatsapp">WhatsApp</button>
         <button type="button" data-ch="apps">Apps</button>
       </div>
       <select id="vChannel" class="hidden" aria-hidden="true" tabindex="-1">
         <option value="mostrador">Mostrador</option>
-        <option value="whatsapp">WhatsApp (registro manual)</option>
         <option value="apps">Apps</option>
       </select>
     </div>
@@ -647,19 +670,20 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
             <input id="vName" placeholder="Ej. Juan, familia Pérez…"></div>
           <button class="btn-ghost" id="extrasOpenBtn" type="button">🧮 Extras sueltos — venta rápida</button>
         </div>
-        <div id="waBox" class="hidden" style="border:1.5px solid var(--green);border-radius:12px;padding:12px;margin-top:10px">
-          <label style="margin-top:0">Pedido de WhatsApp: ¿cómo se entrega?</label>
-          <div class="app-picks c2" id="waTipoBtns" style="margin-bottom:2px">
-            <button type="button" class="app-pick on" data-wa="recoger">🏠 Recoger en el local</button>
-            <button type="button" class="app-pick" data-wa="domicilio">🛵 A domicilio</button>
+        <div id="tipoBox" style="border:1.5px solid var(--gold);border-radius:12px;padding:12px;margin-top:10px">
+          <label style="margin-top:0">Tipo de pedido (Mostrador): ¿cómo se entrega?</label>
+          <div class="app-picks c3" id="tipoBtns" style="margin-bottom:2px">
+            <button type="button" class="app-pick on" data-tipo="aqui">🍽️ Comer aquí</button>
+            <button type="button" class="app-pick" data-tipo="recoger">🏠 Para recoger</button>
+            <button type="button" class="app-pick" data-tipo="domicilio">🛵 A domicilio</button>
           </div>
-          <div id="waDomFields" class="hidden">
-            <label for="vWaAddress">Dirección y referencias</label>
-            <textarea id="vWaAddress" rows="2" placeholder="Calle y número, colonia, entre calles, color de fachada…" readonly data-guard></textarea>
-            <label for="vWaLoc">Ubicación que mandó el cliente (pega el enlace de Maps o las coordenadas)</label>
-            <input id="vWaLoc" placeholder="Pega aquí el enlace de Google Maps o «19.29…, -98.90…»" readonly data-guard>
-            <p class="small" id="vWaLocMsg" style="margin:4px 0 0"></p>
-            <p class="small" style="margin:4px 0 0">Sin costo de envío capturado: el total es solo el de los productos (el envío se acuerda por WhatsApp). El pedido entra a la <b>Ruta de reparto</b> y a los tiempos de Cocina.</p>
+          <div id="domFields" class="hidden">
+            <label for="vDomAddress">Dirección y referencias</label>
+            <textarea id="vDomAddress" rows="2" placeholder="Calle y número, colonia, entre calles, color de fachada…" readonly data-guard></textarea>
+            <label for="vDomLoc">Ubicación del cliente (pega el enlace de Maps o las coordenadas que mandó)</label>
+            <input id="vDomLoc" placeholder="Pega aquí el enlace de Google Maps o «19.29…, -98.90…»" readonly data-guard>
+            <p class="small" id="vDomLocMsg" style="margin:4px 0 0"></p>
+            <p class="small" style="margin:4px 0 0">Sin costo de envío capturado: el total es solo el de los productos (el envío se acuerda con el cliente). El pedido entra a la <b>Ruta de reparto</b> y a los tiempos de Cocina.</p>
           </div>
         </div>
         <div id="ctrlPay">
@@ -994,10 +1018,12 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     </div>
     <div id="infoList">
 <div class="acc info-topic" data-k="sin internet offline local sincronizar luz conexion pendientes folio local trabajar sin internet senal de vida heartbeat tablet comunicada"><button class="acc-h" type="button">📴 Trabajar sin internet <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si se va la <b>luz o el internet</b>, sigue trabajando <b>normal</b>: Venta, Cocina, cobros, gastos, insumos y consumo funcionan con los datos <b>guardados en esta tablet</b>.</p><p>Arriba verás la barra ámbar <b>«📴 Sin internet — trabajando local»</b> con el conteo de <b>pendientes por sincronizar</b>. Los pedidos que crees sin conexión nacen con folio local <b>L-1, L-2…</b> y la insignia <b>«📴 Local · por sincronizar»</b>.</p><p>Todo cambio queda en la <b>bandeja de salida</b> de la tablet. Al volver el internet, el sistema <b>sincroniza todo solo, en orden y sin duplicar</b>, los folios locales se cambian por los folios normales, las insignias se quitan y aparece el aviso <b>«✅ Ya se sincronizó todo»</b>. Los pedidos del menú digital que hayan entrado mientras tanto <b>aparecen solos</b> al reconectar.</p><p>Para que la app <b>abra sin conexión</b> debe haber entrado <b>al menos una vez con internet</b> en esta tablet (la sesión y la app quedan guardadas). Si la tablet se apaga, al prenderla abre la app como siempre: entrará en modo local.</p><p>Mientras hay internet, la tablet deja una <b>señal de vida</b> automática cada 2 minutos: así el menú de clientes puede detectar si la tablet está comunicada y avisar a los clientes si se cae la comunicación.</p></div></div>
-<div class="acc info-topic" data-k="vender venta mostrador whatsapp mesa canal comanda agregar productos registrar cocina"><button class="acc-h" type="button">🧾 Cómo vender (mostrador y WhatsApp) <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta</b> elige el canal: <b>Mostrador</b> (venta en el local) o <b>WhatsApp</b>, y el nombre si hace falta. Mesa y mostrador son el mismo canal: todo lo que se vende en el local es Mostrador.</p><p>Toca <b>+ Agregar</b> en cada producto, elige sus opciones y agrégalo a la comanda.</p><p>Con todo listo, toca <b>«Registrar y enviar a cocina»</b>: la comanda aparece en Cocina al momento.</p></div></div>
+<div class="acc info-topic" data-k="actualizar sistema version nueva boton recargar sin cerrar sesion ultima version publicada refrescar"><button class="acc-h" type="button">↻ Actualizar el sistema <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cuando se publica una mejora, <b>NO hay que cerrar sesión</b> para tomarla: toca el botón <b>«↻ Actualizar»</b> de la barra de arriba y el sistema carga la última versión publicada, volviendo a entrar <b>con la misma sesión</b>.</p><p>Tu <b>sesión y tu PIN se quedan</b> tal cual: actualizar solo refresca la pantalla del sistema; no borra pedidos, gastos, cortes ni ningún dato del negocio.</p><p>Si hay <b>pedidos registrados sin internet</b> pendientes de sincronizar, <b>se conservan</b> en esta tablet y se sincronizan solos cuando vuelva la conexión: actualizar no los pierde.</p><p>Cuando hay una versión nueva esperando, el botón lo avisa con un <b>punto dorado y el texto «Nueva versión»</b>: tócalo cuando puedas, entre pedidos.</p></div></div>
+<div class="acc info-topic" data-k="vender venta mostrador mesa canal comanda agregar productos registrar cocina tipo pedido comer aqui recoger"><button class="acc-h" type="button">🧾 Cómo vender (Mostrador) <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta</b> el canal es <b>Mostrador</b> (todo lo que se vende en el local, también lo que llega por teléfono o WhatsApp y se registra aquí) o <b>Apps</b>. Mesa y mostrador son el mismo canal.</p><p>En Mostrador elige el <b>tipo de pedido</b>: <b>🍽️ Comer aquí</b>, <b>🏠 Para recoger</b> o <b>🛵 A domicilio</b>, y el nombre si hace falta.</p><p>Toca <b>+ Agregar</b> en cada producto, elige sus opciones y agrégalo a la comanda.</p><p>Con todo listo, toca <b>«Registrar y enviar a cocina»</b>: la comanda aparece en Cocina al momento, con su insignia de canal y de tipo de pedido.</p></div></div>
 <div class="acc info-topic" data-k="palomita teclado enter agregar cantidad mas menos botones subir bajar comanda renglon"><button class="acc-h" type="button">⌨️ Palomita del teclado y botones + / − <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al capturar la <b>cantidad</b> de un producto, la <b>palomita ✓ (Enter)</b> del teclado de la tablet funciona igual que el botón <b>«Agregar a la comanda»</b>: confirma y agrega con esa cantidad, sin tocar otro botón. Lo mismo en «Agregar extra a un pedido» y en el concepto de «Extras sueltos».</p><p>La cantidad también se ajusta con los botones grandes <b>−</b> y <b>+</b> junto al campo (mínimo 1), y teclear el número sigue siendo posible.</p><p>En cada <b>renglón de la comanda</b> hay − y + para subir o bajar la cantidad sin borrar y volver a agregar; si bajas hasta <b>0</b>, el renglón se quita, igual que con «Quitar». Los totales se recalculan solos.</p></div></div>
 <div class="acc info-topic" data-k="tacos varias proteinas carnes diferentes pastor suadero bistec campechano un solo paso cantidades"><button class="acc-h" type="button">🌮 Tacos de varias carnes en un solo paso <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cuando piden tacos de <b>distintas carnes</b> (ej. 2 de pastor y 1 de suadero), abre <b>Tacos</b> una sola vez: cada carne trae su propio <b>− / +</b> (Pastor, Pechuga, Longaniza y Chuleta $30; Suadero, Bistec y Campechanos $32).</p><p>Marca cuántos de cada carne y toca <b>«Agregar»</b>: se crea <b>un renglón por carne</b>, cada uno con su cantidad y su precio correcto.</p><p>El <b>quesillo extra (+$8)</b>, la <b>cebolla/cilantro</b> y las <b>notas</b> del diálogo aplican a <b>todos</b> los renglones creados. En este modo no hay cantidad general: mandan los contadores por carne.</p></div></div>
-<div class="acc info-topic" data-k="whatsapp domicilio ubicacion enlace maps coordenadas ruta reparto recoger direccion referencias"><button class="acc-h" type="button">💬 WhatsApp a domicilio: ubicación y ruta <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al registrar un pedido del canal <b>WhatsApp</b>, en la comanda elige <b>🏠 Recoger en el local</b> o <b>🛵 A domicilio</b>.</p><p>Si es a domicilio, captura la <b>dirección y referencias</b> y <b>pega la ubicación</b> que el cliente mandó por WhatsApp (su enlace de Google Maps o las coordenadas). Si el texto trae coordenadas, el sistema las detecta solo y te lo confirma en verde; si es un enlace corto sin coordenadas, queda guardado como referencia y el pedido entra a la ruta con su dirección escrita.</p><p>El pedido se guarda como los del menú digital (<b>a domicilio + dirección</b>): entra a la <b>🗺️ Ruta de reparto</b> (salidas y enlace de Google Maps) y trae su <b>tiempo estimado</b> en Cocina. <b>No se captura costo de envío</b>: el total es solo el de los productos, porque el envío se acuerda por WhatsApp.</p></div></div>
+<div class="acc info-topic" data-k="domicilio ubicacion enlace maps coordenadas ruta reparto direccion referencias mostrador enviar entrega"><button class="acc-h" type="button">🛵 Registrar un pedido para enviar a domicilio <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta → Mostrador</b>, en la comanda elige el tipo <b>🛵 A domicilio</b> (los otros tipos son <b>🍽️ Comer aquí</b> y <b>🏠 Para recoger</b>).</p><p>Si es a domicilio, captura la <b>dirección y referencias</b> y <b>pega la ubicación</b> que el cliente mandó (su enlace de Google Maps o las coordenadas). Si el texto trae coordenadas, el sistema las detecta solo y te lo confirma en verde; si es un enlace corto sin coordenadas, queda guardado como referencia y el pedido entra a la ruta con su dirección escrita.</p><p>El pedido se guarda como los del menú digital (<b>a domicilio + dirección</b>): entra a la <b>🗺️ Ruta de reparto</b> (salidas y enlace de Google Maps) y nace con su <b>tiempo estimado</b> en Cocina. <b>No se captura costo de envío</b>: el total es solo el de los productos, porque el envío se acuerda con el cliente.</p></div></div>
+<div class="acc info-topic" data-k="paquetes combo antojo pareja taquealazo familiar chilaquilero desayuno proteinas elegir exacto tacos repartir bloques bebida"><button class="acc-h" type="button">🎁 Paquetes: hay que elegir todo lo incluido <span class="acc-ar">▾</span></button><div class="acc-b"><p>En los paquetes con cosas a elegir, el diálogo <b>obliga a completar la selección exacta</b>: si falta o sobra algo, <b>no se agrega</b> y el aviso dice cuántos faltan o sobran.</p><p><b>Paquetes de tacos</b> (Antojo 3, Pareja Taquera 6, Taquealazo 12): reparte los tacos entre las carnes con <b>− / +</b>. La suma debe ser <b>exacta</b>: si capturas <b>2 paquetes</b>, se eligen el <b>doble</b> de tacos (2 Antojo = 6). El precio del paquete <b>no cambia</b> por las carnes elegidas.</p><p><b>Desayuno en Pareja</b>: un bloque por persona (<b>Desayuno 1</b>, <b>Desayuno 2</b>…). En cada bloque se elige <b>Huevos al Gusto</b> (con su proteína), <b>Hotcakes</b> o <b>Chilaquiles</b> (con su salsa y Con/Sin), y la <b>bebida de esa persona: Agua fresca o Café</b>. Sin bloque completo no se agrega, y el aviso indica qué bloque falta.</p><p><b>Familiar Chilaquilero</b>: sus <b>4 órdenes</b> se reparten entre las proteínas con − / +, suma exacta × cantidad; la salsa y el Con/Sin aplican a todo el paquete. En el <b>Paquete Huevos al Gusto</b>, el <b>Paquete Chilaquiles</b> y el <b>Chilaquilero Express</b> la proteína (y la salsa) se elige como siempre: una sola, obligatoria.</p><p>El desglose completo viaja en el renglón del paquete y <b>se lee en Cocina</b> tal como se eligió.</p></div></div>
 <div class="acc info-topic" data-k="apps didi uber rappi 33 comision descuento plataforma productos catalogo sin precios total"><button class="acc-h" type="button">📱 Pedidos de apps con productos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al elegir <b>Apps</b> en Venta, primero se elige el <b>cobro</b> (efectivo o tarjeta) y después <b>qué app llegó</b> (DiDi, Uber Eats o Rappi): el pedido guarda la app específica, por eso en Cocina, Corte y Análisis se ve como «Apps · DiDi», «Apps · Uber Eats» o «Apps · Rappi». Luego aparece un <b>catálogo sencillo SIN precios</b>: busca o filtra por categoría y toca los productos que se deben preparar, con sus opciones esenciales (salsa, proteína, Con/Sin).</p><p>El <b>total se captura tal cual lo marca la app</b>, sin cálculo automático. La comanda entra a Cocina como cualquier pedido y al marcarse <b>ENTREGADO</b> descuenta la <b>receta del almacén</b> (ingredientes y empaques), igual que los demás canales.</p><p>El pago se elige al inicio: en <b>efectivo</b>, si ya pagó, se captura con cuánto y el cambio (calculadora); con <b>tarjeta</b> la app ya liquidó y el pedido nace cobrado.</p><p>La regla del corte no cambia: apps en <b>efectivo −33%</b> de comisión; con tarjeta no se descuenta nada más.</p></div></div>
 <div class="acc info-topic" data-k="pago final cobrar por cobrar pendiente efectivo transferencia tarjeta entregar"><button class="acc-h" type="button">💵 Pago al final y «Marcar cobrado» <span class="acc-ar">▾</span></button><div class="acc-b"><p>En el local el cliente paga <b>al final</b>: la comanda va a cocina con la insignia <b>⏳ Por cobrar</b>. Igual a domicilio (al entregar) y en apps con efectivo.</p><p>Cuando pague, márcala con <b>«💵 Marcar cobrado»</b> en Cocina o en <b>Por cobrar</b> de Corte, y elige cómo pagó.</p><p>El corte solo suma pedidos <b>ya cobrados</b>; los pendientes se listan aparte y no se pierden.</p></div></div>
 <div class="acc info-topic" data-k="propinas comanda apartadas no son venta corte csv cobrar"><button class="acc-h" type="button">💰 Propinas en cada comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>La propina se captura <b>en cada comanda, al cobrarla</b>: en el panel de «Marcar cobrado» (y en el registro de apps) hay un campo opcional de propina con botones rápidos <b>$10 / $20 / $50</b> y teclado. Default: $0.</p><p>El <b>Corte suma solo</b> las propinas de las comandas cobradas del día en el renglón «Propinas (apartadas, no son venta)» y ese total es el que se guarda en el cierre y en el CSV. Ya no se captura un total a mano.</p><p>Las propinas <b>no son venta</b>: no suman a ventas, ni a canales, ni a métodos de pago. La voz nunca anuncia propinas ni dinero.</p></div></div>
@@ -1009,7 +1035,9 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p></div></div>
 <div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p></div></div>
 <div class="acc info-topic" data-k="horarios menu digital programar 8:30 domicilio recoger topes 30 minutos saturacion"><button class="acc-h" type="button">🕐 Horarios del menú digital <span class="acc-ar">▾</span></button><div class="acc-b"><p>El cliente programa cada <b>30 min</b>: primer horario <b>8:30 AM</b>; último a domicilio <b>2:30 PM</b> y último para recoger <b>3:00 PM</b>.</p><p>Máximo <b>3 pedidos por horario y por tipo</b>; al llenarse, el horario se marca «Horario lleno». Si el recorrido de un horario pasa de ~8 km con 2+ pedidos, se cierra solo.</p><p>Los pedidos <b>«lo antes posible»</b> cuentan en el siguiente horario: si se satura, el menú avisa de saturación y suma tiempo al estimado.</p></div></div>
-<div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>confirma</b> como cualquier comanda; si no, se cancela con el botón <b>«🚫 Cancelar pedido»</b> de su tarjeta en Cocina: pide el <b>PIN del dueño</b> y un motivo breve. El pedido cancelado no suma en el corte, no queda en «Por cobrar», no descuenta almacén y queda visible en el historial del día en Corte, con su motivo. Con «Sin repartidor» no hay revisión.</p></div></div>
+<div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>acepta</b> con el botón <b>«✅ Aceptar»</b> de su tarjeta, pudiendo sumar minutos al tiempo estimado; si no, se <b>rechaza</b> desde ese mismo panel o con el botón <b>«🚫 Cancelar pedido»</b>: pide el <b>PIN del dueño</b> y un motivo breve. El pedido cancelado no suma en el corte, no queda en «Por cobrar», no descuenta almacén y queda visible en el historial del día en Corte, con su motivo. Con «Sin repartidor» no hay revisión.</p></div></div>
+<div class="acc info-topic" data-k="aceptar pedido sumar tiempo minutos estimado carga trabajo confirmar nuevo menu digital aceptar mas 5 10 15"><button class="acc-h" type="button">✅ Aceptar un pedido y ajustar su tiempo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Los pedidos del <b>menú digital</b> llegan a Cocina como <b>Nuevos</b> y se aceptan con el botón <b>«✅ Aceptar»</b> de su tarjeta (ya no se confirman de un solo toque).</p><p>Al tocarlo se abre un panel breve con el <b>tiempo estimado calculado</b> y las opciones para sumarle <b>+5, +10 o +15 minutos</b> según la carga de trabajo, o <b>dejarlo igual</b>. El panel muestra el <b>tiempo final</b> antes de confirmar.</p><p>Al aceptar, el pedido pasa a <b>Confirmado</b> y el tiempo ajustado queda <b>guardado</b>: la cuenta regresiva de Cocina corre contra ese tiempo, y la tarjeta muestra la marca <b>«+10 min al aceptar»</b> cuando se sumó tiempo. Sin internet también funciona: el ajuste se sincroniza solo al volver la conexión.</p><p>Las <b>solicitudes de revisión de envío</b> se resuelven en este mismo panel: <b>Aceptar</b> confirma con el tiempo elegido y <b>Rechazar</b> abre el cancelar pedido de siempre (PIN del dueño y motivo).</p><p>Al aceptar <b>no se envía ningún aviso automático al cliente</b>: el tiempo ajustado es el que ve el equipo en Cocina.</p></div></div>
+<div class="acc info-topic" data-k="editar comanda modificar pedido agregar quitar productos cambiar especificaciones pin cobrado total diferencia promo recalcular"><button class="acc-h" type="button">✏️ Editar una comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si el cliente cambia de opinión, en la tarjeta del pedido en <b>Cocina</b> (o en <b>Por cobrar</b> de Corte) toca <b>«✏️ Editar»</b>: puedes cambiar <b>cantidades con − / +</b>, <b>quitar renglones</b> y <b>agregar productos</b> con el botón «➕ Agregar producto», que abre el mismo catálogo y diálogo de opciones de Venta (tacos de varias proteínas y paquetes con selección exacta incluidos).</p><p>Para <b>cambiar las especificaciones</b> de un renglón (otra salsa, sin cebolla, otra proteína…): <b>quítalo y vuelve a agregarlo</b> con las opciones correctas. No se editan las especificaciones renglón por renglón.</p><p>Al guardar se <b>recalculan subtotal y total</b> solos. Si el pedido traía la <b>promo del menú digital</b>, el descuento se recalcula como el <b>10% del nuevo subtotal</b>; el costo de envío a domicilio no cambia. En pedidos de <b>apps</b> solo cambian los productos: el total se queda como lo marcó la app. El pedido actualizado se refleja en Cocina, en Corte y en «Por cobrar», y el almacén se descuenta al <b>entregar</b>, con los productos finales.</p><p>Si el pedido <b>ya está cobrado</b>, editar pide el <b>PIN del dueño</b> antes de abrir el editor y avisa que el total cambiará: habrá que <b>ajustar la diferencia con el cliente</b>. Los pedidos <b>entregados o cancelados ya no se pueden editar</b> (no traen el botón). Sin internet también funciona: la edición se sincroniza al volver la conexión.</p></div></div>
 <div class="acc info-topic" data-k="ticket camara nota insumos costos excel gramaje existencia leer foto ocr"><button class="acc-h" type="button">🎫 Leer ticket con la cámara e Insumos y costos <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Leer ticket</b>: foto del ticket o la nota. El sistema propone los renglones y ustedes los <b>revisan y corrigen</b> antes de guardar; nada se guarda solo desde la foto.</p><p>Al confirmar se registra <b>un gasto del día</b> por el total y cada renglón <b>actualiza costo y existencia</b> de su insumo, o lo crea si no existía.</p><p>En <b>☰ → 🌽 Almacén → Insumos y costos</b> se registra cada insumo en simple: <b>cómo lo compras</b> (kg, litro, pieza, paquete o caja), <b>cuánto trae</b> y <b>cuánto costó en total</b>. La pantalla calcula sola el <b>costo por kg y por gramo</b>.</p><p>Si un insumo se usa <b>por piezas</b> (ej. la tortilla), anota su <b>peso por pieza en gramos</b>: con eso las recetas por piezas sí descuentan almacén. Ahí mismo está la tabla completa y el botón del <b>Excel (CSV)</b>.</p></div></div>
 <div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90 tortilla piezas"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto, renglón por renglón: insumo, cantidad y unidad (<b>g, ml o piezas</b>). <b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g.</b> Editar pide el PIN.</p><p>Cada renglón muestra su <b>costo en vivo</b> y el producto su <b>costo estimado por porción</b>; si un insumo no tiene costo, el renglón se marca <b>«sin costo registrado»</b>.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta la receta, <b>una sola vez</b> por pedido. Lo capturado <b>por piezas</b> se convierte con el peso por pieza del insumo; si falta ese peso, el renglón queda <b>pendiente</b> y no descuenta. Los pedidos de <b>apps también descuentan</b> su receta al entregarse, porque ya traen sus productos marcados desde el catálogo sin precios.</p></div></div>
 <div class="acc info-topic" data-k="consumo equipo colaboradores comida bebida no es venta almacen receta"><button class="acc-h" type="button">🍽️ Consumo del equipo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un colaborador <b>toma o se prepara</b> algo, regístralo en <b>☰ → Consumo del equipo</b>: producto del menú o insumo directo, con nota de quién.</p><p><b>No es venta</b>: no suma a ningún total del corte; solo <b>descuenta del almacén</b> al momento (el producto descuenta su receta).</p><p>En Corte aparece solo el <b>conteo del día</b>, como información.</p></div></div>
@@ -1018,7 +1046,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="segundo plano notificaciones pantalla encendida cerrar app avisos wake lock volver"><button class="acc-h" type="button">📡 Segundo plano y notificaciones <span class="acc-ar">▾</span></button><div class="acc-b"><p>Deja la app <b>abierta e instalada</b>: con «Mantener pantalla encendida» la tablet no se duerme y ningún pedido pasa desapercibido.</p><p>Si sales a otra app o la tablet se bloquea, <b>al volver</b> el sistema se pone al corriente al instante y anuncia los pedidos que llegaron, <b>una sola vez</b>.</p><p>Si cierran la app <b>por completo</b>, los avisos vuelven al abrirla: por eso conviene dejarla abierta.</p></div></div>
 <div class="acc info-topic" data-k="cerrar sesion despedida bienvenida excelente trabajo animaciones sabado lunes"><button class="acc-h" type="button">👋 Cerrar sesión y animaciones <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al <b>cerrar sesión</b> (encabezado, menú ☰ o pantalla de bloqueo) aparece la despedida: <b>«¡Excelente trabajo, TaqueAlex's!»</b>.</p><p>El <b>sábado</b> dice «Nos vemos el lunes · ¡Bonito fin de semana!»; los demás días, «Nos vemos mañana». Al terminar o tocarla, aparece el inicio de sesión.</p><p>La bienvenida y la despedida se apagan en <b>Configuración → Apariencia</b>.</p></div></div>
 <div class="acc info-topic" data-k="cancelar pedido pin motivo cocina historial corte almacen entregado"><button class="acc-h" type="button">🚫 Cancelar un pedido <span class="acc-ar">▾</span></button><div class="acc-b"><p>En la tarjeta del pedido en <b>Cocina</b> toca <b>«🚫 Cancelar pedido»</b>: pide el <b>PIN del dueño</b> y un <b>motivo breve</b> (opcional, ej. «el cliente canceló»).</p><p>El pedido pasa a <b>cancelado</b>: desaparece de Cocina activa y de la Ruta de reparto, <b>no suma</b> en el Corte ni en «Por cobrar» y <b>no descuenta almacén</b>. Queda visible en <b>Corte → Pedidos cancelados hoy</b>, con su motivo.</p><p>Un pedido <b>ya entregado no se puede cancelar</b>. Funciona también sin internet: el cambio se sincroniza solo al volver la conexión.</p></div></div>
-<div class="acc info-topic" data-k="calculadora cobro cambio efectivo billetes exacto teclado recibido transferencia llego"><button class="acc-h" type="button">🧮 Calculadora de cobro y cambio <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al <b>«Marcar cobrado»</b> cualquier pedido (mostrador, WhatsApp, menú digital o apps) el apartado de pago es una calculadora:</p><p><b>Efectivo:</b> el total va en grande; botones rápidos <b>$50 / $100 / $200 / $500</b> y <b>Exacto</b>, más un teclado grande para teclear la cantidad <b>exacta</b> recibida (no siempre pagan con billetes cerrados). El <b>cambio se calcula en vivo</b>, en números grandes, y quedan guardados con el pedido el monto recibido y el cambio.</p><p><b>Transferencia:</b> solo el interruptor <b>«¿Ya llegó la transferencia?»</b> (sí/no), guardado con el pedido.</p><p>La voz nunca anuncia montos de pago.</p></div></div>
+<div class="acc info-topic" data-k="calculadora cobro cambio efectivo billetes exacto teclado recibido transferencia llego"><button class="acc-h" type="button">🧮 Calculadora de cobro y cambio <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al <b>«Marcar cobrado»</b> cualquier pedido (mostrador, menú digital o apps) el apartado de pago es una calculadora:</p><p><b>Efectivo:</b> el total va en grande; botones rápidos <b>$50 / $100 / $200 / $500</b> y <b>Exacto</b>, más un teclado grande para teclear la cantidad <b>exacta</b> recibida (no siempre pagan con billetes cerrados). El <b>cambio se calcula en vivo</b>, en números grandes, y quedan guardados con el pedido el monto recibido y el cambio.</p><p><b>Transferencia:</b> solo el interruptor <b>«¿Ya llegó la transferencia?»</b> (sí/no), guardado con el pedido.</p><p>La voz nunca anuncia montos de pago.</p></div></div>
 <div class="acc info-topic" data-k="pin intentos limite bloqueado demasiados espera seguridad dueno"><button class="acc-h" type="button">🔒 Límite de intentos del PIN <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si el PIN del dueño se escribe mal <b>5 veces seguidas</b>, el teclado del PIN se bloquea por <b>1 minuto</b> y el diálogo avisa: «Demasiados intentos. Espera…».</p><p>Si después del bloqueo vuelve a fallar <b>5 veces</b>, el bloqueo es de <b>5 minutos</b>. El conteo se guarda en esta tablet y no se borra recargando la página.</p><p>Al escribir el PIN correcto, el conteo se reinicia y el desbloqueo dura 10 minutos, como siempre.</p></div></div>
     </div>
   </section>
@@ -1327,6 +1355,54 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   </div>
 </dialog>
 
+<!-- Aceptar pedido del menú digital: confirmar pudiendo sumar tiempo -->
+<dialog id="acceptDlg">
+  <h3 style="margin:0">✅ Aceptar pedido</h3>
+  <p id="acceptTxt"></p>
+  <p style="margin:6px 0 0">Tiempo estimado calculado: <b id="acceptEtaBase">—</b></p>
+  <p class="small" style="margin:10px 0 0">Según la carga de trabajo, ¿sumar minutos al estimado?</p>
+  <div class="chips" id="acceptChips">
+    <button type="button" class="chip on" data-add="0">Dejarlo igual</button>
+    <button type="button" class="chip" data-add="5">+5 min</button>
+    <button type="button" class="chip" data-add="10">+10 min</button>
+    <button type="button" class="chip" data-add="15">+15 min</button>
+  </div>
+  <p class="accept-eta" id="acceptEtaNew"></p>
+  <p class="small hidden" id="acceptReviewNote" style="margin:8px 0 0">⚠️ Es una <b>solicitud de revisión de envío</b>: <b>Aceptar</b> confirma el pedido con el tiempo elegido; <b>Rechazar</b> lo cancela con el flujo de siempre (PIN del dueño y motivo).</p>
+  <div class="dlg-actions">
+    <button id="acceptNo" type="button">Todavía no</button>
+    <button id="acceptReject" type="button" class="hidden" style="background:var(--red);color:#fff;border:0">Rechazar</button>
+    <button id="acceptYes" type="button" style="background:var(--green);color:#fff;border:0">Aceptar pedido</button>
+  </div>
+</dialog>
+
+<!-- Editar comanda ya registrada (agregar, quitar o cambiar productos) -->
+<dialog id="editDlg">
+  <h3 style="margin:0">✏️ Editar comanda</h3>
+  <p id="editTxt" style="margin:6px 0 0"></p>
+  <p class="small hidden" id="editPaidNote" style="margin:8px 0 0;background:#FFF1C9;border:1.5px solid #C98F04;border-radius:10px;padding:8px 10px">⚠️ Este pedido <b>YA ESTÁ COBRADO</b>: al guardar, el total cambia y habrá que <b>ajustar la diferencia con el cliente</b> (cobrarle lo que falte o devolverle lo que sobre).</p>
+  <p class="small hidden" id="editAppNote" style="margin:8px 0 0">📱 Pedido de app: los productos no llevan precio en este sistema, así que aquí solo se ajusta <b>qué se prepara</b>; el total se queda <b>tal cual lo marcó la app</b>.</p>
+  <div id="editItems" style="margin-top:6px"></div>
+  <button class="btn-ghost" id="editAddBtn" type="button" style="margin-top:12px">➕ Agregar producto</button>
+  <div class="edit-tot" id="editTotals"></div>
+  <p class="err" id="editMsg" style="margin:6px 0 0;min-height:18px"></p>
+  <div class="dlg-actions">
+    <button id="editCancel" type="button">Cancelar</button>
+    <button id="editSave" type="button" style="background:var(--green);color:#fff;border:0">Guardar cambios</button>
+  </div>
+</dialog>
+
+<!-- Catálogo para agregar productos a la comanda en edición -->
+<dialog id="editCatDlg">
+  <h3 style="margin:0">➕ Agregar producto a la comanda</h3>
+  <p class="small" style="margin:6px 0 0">Toca un producto: se abre el mismo diálogo de opciones de Venta (tacos de varias proteínas y paquetes con selección exacta incluidos) y lo elegido se anexa a <b>esta</b> comanda.</p>
+  <div class="chips" id="editCats"></div>
+  <div class="edit-cat-grid" id="editGrid"></div>
+  <div class="dlg-actions">
+    <button id="editCatClose" type="button">Terminar de agregar</button>
+  </div>
+</dialog>
+
 <!-- Número personal de Ivan (se captura una vez; vive solo en la tablet) -->
 <dialog id="waNumDlg">
   <h3 style="margin:0">📱 Número de Ivan para los reportes</h3>
@@ -1411,10 +1487,10 @@ var SUPABASE_KEY = "sb_publishable_5yos5rIodzAF7XJne3Wc4g_HtUTBiHj";
 var CARNES=["Bistec","Suadero","Campechano","Pastor","Pechuga","Longaniza","Chuleta"];
 var CAT=[
 {id:"paquetes",name:"Paquetes",eta:15,items:[
-{n:"Paquete Antojo Individual",p:109,d:"3 tacos repartidos entre las carnes que quieras + agua fresca 1/2 L.",opts:CARNES,ol:"Carne principal"},
-{n:"Combo Pareja Taquera",p:199,d:"6 tacos a repartir + agua fresca 1 L.",opts:CARNES,ol:"Carne principal"},
-{n:"Desayuno en Pareja",p:169,d:"2 desayunos completos (Huevos al Gusto, Hotcakes o Chilaquiles) con fruta y bebida.",opts:["Huevos al Gusto","Hotcakes","Chilaquiles con carne"],ol:"Desayuno 1 (el 2 en notas)"},
-{n:"Paquete Familiar El Taquealazo",e:20,p:449,d:"12 tacos a repartir + 2 L de agua fresca + papas a la francesa.",opts:CARNES,ol:"Carne principal"}]},
+{n:"Paquete Antojo Individual",p:109,d:"3 tacos repartidos entre las carnes que quieras + agua fresca 1/2 L.",opts:CARNES,ol:"Carne principal",tacos:3},
+{n:"Combo Pareja Taquera",p:199,d:"6 tacos a repartir + agua fresca 1 L.",opts:CARNES,ol:"Carne principal",tacos:6},
+{n:"Desayuno en Pareja",p:169,d:"2 desayunos completos (Huevos al Gusto, Hotcakes o Chilaquiles) con fruta y bebida.",opts:["Huevos al Gusto","Hotcakes","Chilaquiles con carne"],ol:"Desayuno 1 (el 2 en notas)",desayunos:2},
+{n:"Paquete Familiar El Taquealazo",e:20,p:449,d:"12 tacos a repartir + 2 L de agua fresca + papas a la francesa.",opts:CARNES,ol:"Carne principal",tacos:12}]},
 {id:"desayunos-completos",name:"Desayunos Completos",eta:10,items:[
 {n:"Paquete Huevos al Gusto",p:85,d:"Huevos con proteína a elegir, frijoles, tortillas, fruta y bebida.",opts:["Jamón","Salchicha","Longaniza","A la Mexicana","Pechuga","Chuleta","Bistec","Suadero","Pastor","Campechano"],ol:"Proteína"},
 {n:"Paquete Hotcakes Completo",p:85,d:"Hotcakes con miel y mantequilla, fruta y bebida."}]},
@@ -1422,7 +1498,7 @@ var CAT=[
 {n:"Chilaquiles Solos",p:null,d:"Totopos con salsa a elegir, crema, queso, cebolla y bolillo.",vars:[["Chicos",25],["Grandes",45]],salsa:1,consin:["Crema","Cebolla","Queso"],extra:[["Huevo",20],["Pollo",20],["Longaniza",20],["Chuleta",20],["Suadero",25],["Bistec",25],["Campechano",25],["Pastor",25]]},
 {n:"Paquete Chilaquiles",p:85,d:"Chilaquiles con proteína, fruta y bebida.",opts:["Huevo","Pollo / Pechuga","Longaniza","Chuleta","Suadero","Bistec","Campechano","Pastor"],ol:"Proteína",salsa:1,consin:["Crema","Cebolla","Queso"]},
 {n:"Paquete Chilaquilero Express",p:65,d:"Chilaquiles chicos con carne a elegir + agua fresca 1/2 L.",opts:CARNES,ol:"Carne",salsa:1,consin:["Crema","Cebolla","Queso"]},
-{n:"Familiar Chilaquilero",e:20,p:329,d:"4 órdenes grandes a repartir + 2 L de agua fresca.",opts:["Huevo","Pollo / Pechuga","Longaniza","Chuleta","Suadero","Bistec","Campechano","Pastor"],ol:"Proteína principal",salsa:1,consin:["Crema","Cebolla","Queso"]}]},
+{n:"Familiar Chilaquilero",e:20,p:329,d:"4 órdenes grandes a repartir + 2 L de agua fresca.",opts:["Huevo","Pollo / Pechuga","Longaniza","Chuleta","Suadero","Bistec","Campechano","Pastor"],ol:"Proteína principal",salsa:1,consin:["Crema","Cebolla","Queso"],reparto:4}]},
 {id:"almuerzos",name:"Desayunos y Casi Almuerzos",eta:10,items:[
 {n:"Hotcakes (3 Piezas)",p:65,d:"Con miel y mantequilla."},
 {n:"Tortas Sencillas",p:35,d:"Bolillo con jamón, salchicha o huevo, mayonesa, lechuga, jitomate, cebolla, aguacate y rajas.",opts:["Jamón","Salchicha","Huevo"],ol:"Relleno",consin:["Mayonesa","Lechuga","Jitomate","Cebolla","Aguacate","Rajas"]},
@@ -1473,6 +1549,18 @@ var CH_LABEL={menu:"Menú digital",mostrador:"Mostrador",whatsapp:"WhatsApp",mes
    presentar y agrupar: los pedidos viejos guardados con channel
    "mesa" se ven y suman como Mostrador, sin tocar los datos. */
 function chKey(ch){return ch==="mesa"?"mostrador":ch}
+/* Insignia de TIPO de pedido en Cocina, además de la del canal:
+   traduce el delivery_type guardado a la etiqueta del equipo
+   (Comer aquí / Para recoger / A domicilio). Las apps no llevan
+   insignia de tipo: su entrega la maneja la plataforma. */
+function tipoBadge(o){
+  if(!o||isAppChannel(o.channel))return "";
+  var dt=String(o.delivery_type||"").toLowerCase();
+  if(!dt)return "";
+  if(dt.indexOf("domicilio")>=0)return "🛵 A domicilio";
+  if(dt.indexOf("recog")>=0)return "🏠 Para recoger";
+  return "🍽️ Comer aquí";
+}
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado",cancelado:"Cancelado"};
 
 /* ===== Estado ===== */
@@ -1984,6 +2072,146 @@ function noteOnline(){
 function scheduleSync(){if(offSyncTimer)return;offSyncTimer=setTimeout(function(){offSyncTimer=null;syncOutbox()},700)}
 window.addEventListener("offline",function(){noteOffline()});
 window.addEventListener("online",function(){noteOnline();if(document.visibilityState==="visible")resyncOnForeground()});
+
+/* ===== BOTÓN «↻ ACTUALIZAR» — última versión SIN cerrar sesión =====
+   La sesión del equipo y el PIN viven en localStorage: una recarga NO
+   cierra la sesión. Este flujo JAMÁS toca localStorage ni cierra la
+   sesión: solo se refresca el service worker y la Cache Storage de la
+   app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
+   persiste tras recargar, así que actualizar es seguro. */
+var POS_VERSION="2026-12-02-v6c";
+var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
+var updChecking=false,updLastCheck=0;
+
+function updReloadFresh(){
+  /* Recarga con parámetro anti-caché: ni GitHub Pages ni el navegador
+     pueden servir el HTML viejo desde su caché HTTP. La ruta se toma
+     de location.pathname (la misma página, sin leer su URL completa):
+     el resultado es idéntico — recargar esta misma página con el
+     parámetro anti-caché — y no se construye ningún enlace para
+     compartir (compartir es de la carcasa, no de esta página). */
+  try{
+    var u=location.pathname+"?lt_update="+Date.now();
+    location.replace(u);
+  }catch(e){try{location.reload()}catch(e2){}}
+}
+function updHardReload(){
+  /* Respaldo garantizado: se desregistra el service worker y se borran
+     SOLO las cachés de esta app; al cargar, la página vuelve a
+     registrar su SW como siempre. localStorage queda intacto. */
+  var jobs=[];
+  try{
+    if("serviceWorker" in navigator){
+      jobs.push(navigator.serviceWorker.getRegistration().then(function(reg){
+        if(reg)return reg.unregister();
+      }).catch(function(){}));
+    }
+    if("caches" in window){
+      jobs.push(caches.keys().then(function(keys){
+        return Promise.all(keys.filter(function(k){return k.indexOf("lt-pos")===0}).map(function(k){return caches.delete(k)}));
+      }).catch(function(){}));
+    }
+  }catch(e){}
+  var done=false;
+  var go=function(){if(done)return;done=true;updReloadFresh()};
+  if(jobs.length){Promise.all(jobs).then(go,go);setTimeout(go,2500)}
+  else go();
+}
+function doPosUpdate(){
+  var btn=$("updateBtn");
+  if(btn&&btn.disabled)return;
+  if(btn){btn.disabled=true;var lb=$("updLabel");if(lb)lb.textContent="↻ Actualizando…"}
+  /* (a) Pedidos sin sincronizar: aviso breve y la actualización sigue. */
+  try{
+    var n=outboxLoad().length;
+    if(n>0)showSyncToast("↻ Actualizando… "+n+" pedido"+(n===1?"":"s")+" sin sincronizar se conserva"+(n===1?"":"n")+" en la tablet y se sincroniza"+(n===1?"":"n")+" solo"+(n===1?"":"s")+" al volver la conexión.");
+  }catch(e){}
+  /* (d) Bandera con la versión que corría, para avisar al volver. */
+  try{sessionStorage.setItem(UPD_FLAG,POS_VERSION)}catch(e){}
+  /* (b) Flujo del service worker: update(); si aparece uno en espera,
+     SKIP_WAITING y recarga al cambiar el controlador. Si no hay worker
+     nuevo, cae al respaldo garantizado (c). */
+  var reloaded=false;
+  var ctrlReload=function(){if(reloaded)return;reloaded=true;updReloadFresh()};
+  try{
+    if("serviceWorker" in navigator&&navigator.serviceWorker.controller){
+      navigator.serviceWorker.addEventListener("controllerchange",ctrlReload);
+      navigator.serviceWorker.getRegistration().then(function(reg){
+        if(!reg){updHardReload();return}
+        var poke=function(){
+          if(reg.waiting){
+            try{reg.waiting.postMessage({type:"SKIP_WAITING"})}catch(e){}
+            try{reg.waiting.postMessage("SKIP_WAITING")}catch(e){}
+            setTimeout(function(){if(!reloaded)updHardReload()},2000);
+            return true;
+          }
+          return false;
+        };
+        reg.addEventListener("updatefound",function(){
+          var nw=reg.installing;if(!nw)return;
+          nw.addEventListener("statechange",function(){
+            if(nw.state==="installed"&&navigator.serviceWorker.controller&&!poke()){
+              setTimeout(function(){if(!reloaded)updHardReload()},2000);
+            }
+          });
+        });
+        var p;
+        try{p=reg.update()}catch(e){updHardReload();return}
+        Promise.resolve(p).then(function(){
+          setTimeout(function(){if(!reloaded&&!poke())updHardReload()},800);
+        },function(){if(!reloaded)updHardReload()});
+      },function(){updHardReload()});
+      /* Red de seguridad: pase lo que pase, se recarga. */
+      setTimeout(function(){if(!reloaded)updHardReload()},6000);
+    }else{
+      updHardReload();
+    }
+  }catch(e){updHardReload()}
+}
+/* ===== Detección discreta de versión nueva =====
+   Al volver la app a primer plano y cada ~15 min se pide la propia
+   página sin caché y se compara su marca de versión con la que corre.
+   Si difieren, el botón Actualizar muestra el indicador. Sin conexión
+   o con cualquier fallo: silencio total, no se muestra nada. */
+function updMarkAvailable(){
+  var b=$("updBadge");if(b)b.classList.remove("hidden");
+}
+function checkPosVersion(){
+  var now=Date.now();
+  if(updChecking||now-updLastCheck<60000)return;
+  updChecking=true;updLastCheck=now;
+  try{
+    var base=location.pathname; /* esta misma página, pedida por su ruta */
+    fetch(base+"?lt_vcheck="+now,{cache:"no-store",credentials:"same-origin"}).then(function(r){
+      return r.ok?r.text():"";
+    }).then(function(txt){
+      updChecking=false;
+      if(!txt)return;
+      var m=txt.match(/POS_VERSION\s*=\s*["']([^"']+)["']/);
+      if(m&&m[1]&&m[1]!==POS_VERSION)updMarkAvailable();
+    }).catch(function(){updChecking=false});
+  }catch(e){updChecking=false}
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible")checkPosVersion();
+});
+setInterval(checkPosVersion,900000);
+setTimeout(checkPosVersion,8000);
+(function(){
+  var b=$("updateBtn");
+  if(b)b.addEventListener("click",doPosUpdate);
+  /* Tras recargar por actualización: si la versión cambió respecto a
+     la bandera guardada, aviso breve y la bandera se limpia. */
+  try{
+    var prev=sessionStorage.getItem(UPD_FLAG);
+    if(prev!==null&&prev!==undefined){
+      sessionStorage.removeItem(UPD_FLAG);
+      if(prev&&prev!==POS_VERSION){
+        setTimeout(function(){showSyncToast("Sistema actualizado ✓")},900);
+      }
+    }
+  }catch(e){}
+})();
 /* Toda respuesta real de Supabase afina el estado de conexión: éxito =
    hay red; fallo de red (no un error HTTP) = no hay red. */
 var sbRaw=sb;
@@ -2832,6 +3060,145 @@ function multiTotals(){
   cur.it.vars.forEach(function(v){var c=(cur.tacoCounts&&cur.tacoCounts[v[0]])||0;cnt+=c;tot+=c*(v[1]+per)});
   return{cnt:cnt,tot:tot,per:per};
 }
+/* ===== PAQUETES CON SELECCIÓN EXACTA Y COMPLETA (dic-2026) =====
+   Regla del dueño: donde un paquete trae componentes A ELEGIR, el
+   diálogo obliga a completar la selección EXACTA antes de agregar;
+   si falta o sobra, NO se agrega y el error dice cuántos faltan o
+   sobran. El precio del paquete es CERRADO: no cambia por lo elegido.
+   Mapeo paquete → regla (contra el catálogo de arriba):
+   - Paquete Antojo Individual (tacos:3), Combo Pareja Taquera
+     (tacos:6) y Paquete Familiar El Taquealazo (tacos:12): panel de
+     reparto con − / + por carne (sus opts = CARNES); la suma debe ser
+     EXACTAMENTE tacos × cantidad del paquete (2 Antojo = 6 tacos).
+   - Familiar Chilaquilero (reparto:4): sus 4 órdenes se reparten con
+     − / + entre sus proteínas (opts), suma exacta × cantidad; la
+     salsa y el Con/Sin del catálogo aplican a todo el paquete.
+   - Desayuno en Pareja (desayunos:2): un BLOQUE por desayuno (2 por
+     paquete × cantidad). Cada bloque: UNA opción (Huevos al Gusto,
+     Hotcakes o Chilaquiles, las opts del catálogo) CON sus
+     especificaciones (huevos: la proteína del Paquete Huevos al
+     Gusto; chilaquiles: salsa + Con/Sin del Paquete Chilaquiles;
+     hotcakes no trae opciones en el catálogo) y la bebida DE ESA
+     PERSONA: Agua fresca o Café, obligatoria.
+   - Paquete Huevos al Gusto, Paquete Chilaquiles y Paquete
+     Chilaquilero Express: su elección es UNA sola proteína (y salsa),
+     ya obligatoria en el diálogo de hoy (chip único preseleccionado):
+     quedan como están. Los paquetes sin nada que elegir, igual.
+   El desglose viaja en el specs del renglón (el mecanismo de siempre):
+   en Cocina se lee completo bajo el nombre del paquete, como líneas
+   de detalle del renglón, nunca como productos separados. */
+function packPerOf(it){return it?(it.tacos||it.reparto||0):0}
+function packUnitOf(it){return (it&&it.tacos)?{s:"taco",p:"tacos"}:{s:"orden",p:"órdenes"}}
+function packSum(){var s=0;if(cur&&cur.packCounts)Object.keys(cur.packCounts).forEach(function(k){s+=cur.packCounts[k]||0});return s}
+function packCountMsg(sum,target,it){
+  var u=packUnitOf(it);
+  if(sum===target)return "";
+  if(sum<target){var f=target-sum;return "Te falta"+(f===1?"":"n")+" "+f+" "+(f===1?u.s:u.p)+" por elegir: van "+sum+" de "+target+"."}
+  var x=sum-target;return "Ya elegiste "+sum+" "+u.p+" y este pedido lleva "+target+": quita "+x+" para poder agregarlo."
+}
+function packStepperGroup(it){
+  var u=packUnitOf(it);
+  var w=document.createElement("div");w.className="opt";
+  var s=document.createElement("span");
+  s.textContent="Reparte los "+u.p+" del paquete con − / + en cada renglón. La suma debe ser exacta; el precio del paquete no cambia por lo que elijas.";
+  w.appendChild(s);
+  cur.packCounts={};
+  it.opts.forEach(function(name){
+    cur.packCounts[name]=0;
+    var off=ingOffLabel(name);
+    var row=document.createElement("div");row.className="prot-row";
+    var lab=document.createElement("div");lab.className="prot-lab";
+    lab.innerHTML="<b>"+esc(name)+"</b>"+(off?" <span class='badge'>Agotado</span>":"");
+    var minus=document.createElement("button");minus.type="button";minus.className="qty-btn sm";minus.textContent="−";minus.setAttribute("aria-label","Quitar uno de "+name);
+    var q=document.createElement("span");q.className="prot-qty";q.textContent="0";q.setAttribute("aria-label","Cantidad de "+name);
+    var plus=document.createElement("button");plus.type="button";plus.className="qty-btn sm";plus.textContent="+";plus.setAttribute("aria-label","Agregar uno de "+name);
+    if(off){minus.disabled=true;plus.disabled=true}
+    minus.addEventListener("click",function(){if(cur.packCounts[name]>0){cur.packCounts[name]--;q.textContent=cur.packCounts[name];updPrice()}});
+    plus.addEventListener("click",function(){if(cur.packCounts[name]<40){cur.packCounts[name]++;q.textContent=cur.packCounts[name];updPrice()}});
+    row.appendChild(lab);row.appendChild(minus);row.appendChild(q);row.appendChild(plus);
+    w.appendChild(row);
+  });
+  var sum=document.createElement("p");sum.className="pack-sum";
+  cur.packSummaryEl=sum;w.appendChild(sum);
+  w.getSel=function(){return[]};
+  return w;
+}
+/* Bloques del Desayuno en Pareja: el estado vive en cur.dblocks (un
+   objeto por desayuno) para que cambiar la cantidad del paquete
+   conserve lo ya elegido y solo agregue o quite bloques. */
+var HUEVOS_PROTS=["Jamón","Salchicha","Longaniza","A la Mexicana","Pechuga","Chuleta","Bistec","Suadero","Pastor","Campechano"];
+var CHILA_CONSIN=["Crema","Cebolla","Queso"];
+var DESAYUNO_BEBIDAS=["Agua fresca","Café"];
+function emptyDesayuno(){return{choice:"",prot:"",salsa:"",sin:[],bebida:""}}
+function desayunoMissing(b){
+  if(!b||!b.choice)return "elige qué desayuno quiere (Huevos al Gusto, Hotcakes o Chilaquiles)";
+  if(b.choice==="Huevos al Gusto"&&!b.prot)return "elige la proteína de los huevos";
+  if(b.choice==="Chilaquiles con carne"&&!b.salsa)return "elige la salsa de los chilaquiles (Rojos, Verdes o Divorciados)";
+  if(!b.bebida)return "elige su bebida (Agua fresca o Café)";
+  return "";
+}
+function desayunoSpec(b,i){
+  var s="Desayuno "+(i+1)+": ";
+  if(b.choice==="Huevos al Gusto")s+="Huevos al Gusto ("+b.prot+")";
+  else if(b.choice==="Chilaquiles con carne")s+="Chilaquiles (Salsa: "+b.salsa+(b.sin.length?"; SIN: "+b.sin.join(", "):"")+")";
+  else s+="Hotcakes";
+  return s+" · Bebida: "+b.bebida;
+}
+function blockChips(vals,single,isOn,onPick,useOff){
+  var c=document.createElement("div");c.className="chips";
+  vals.forEach(function(v){
+    var b=document.createElement("button");b.type="button";
+    var off=useOff&&ingOffLabel(v);
+    b.className="chip"+(!off&&isOn(v)?" on":"");
+    b.textContent=off?(v+" · Agotado"):v;
+    if(off){b.disabled=true;b.classList.add("off")}
+    b.addEventListener("click",function(){
+      onPick(v);
+      if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
+      else b.classList.toggle("on");
+    });
+    c.appendChild(b);
+  });
+  return c;
+}
+function optWrap(label,el){
+  var w=document.createElement("div");w.className="opt";
+  var s=document.createElement("span");s.textContent=label;w.appendChild(s);w.appendChild(el);
+  return w;
+}
+function buildDesayunoBlock(idx){
+  var b=cur.dblocks[idx];
+  var box=document.createElement("div");box.className="dblock";
+  var h=document.createElement("h4");h.textContent="Desayuno "+(idx+1);box.appendChild(h);
+  var subH=null,subC=null;
+  function refreshSubs(){
+    if(subH)subH.classList.toggle("hidden",b.choice!=="Huevos al Gusto");
+    if(subC)subC.classList.toggle("hidden",b.choice!=="Chilaquiles con carne");
+  }
+  box.appendChild(optWrap("¿Qué desayuno quiere?",blockChips(cur.it.opts,true,function(v){return v===b.choice},function(v){b.choice=v;refreshSubs()})));
+  subH=optWrap("Proteína de los huevos",blockChips(HUEVOS_PROTS,true,function(v){return v===b.prot},function(v){b.prot=v},true));
+  box.appendChild(subH);
+  subC=document.createElement("div");
+  subC.appendChild(optWrap("Salsa de los chilaquiles",blockChips(["Rojos","Verdes","Divorciados"],true,function(v){return v===b.salsa},function(v){b.salsa=v})));
+  subC.appendChild(optWrap("Quitar (SIN…)",blockChips(CHILA_CONSIN,false,function(v){return b.sin.indexOf(v)>=0},function(v){var i=b.sin.indexOf(v);if(i>=0)b.sin.splice(i,1);else b.sin.push(v)})));
+  box.appendChild(subC);
+  box.appendChild(optWrap("Su bebida",blockChips(DESAYUNO_BEBIDAS,true,function(v){return v===b.bebida},function(v){b.bebida=v})));
+  if(cur.dblocksErr&&desayunoMissing(b))box.classList.add("miss");
+  refreshSubs();
+  return box;
+}
+function renderDesayunoBlocks(){
+  var box=cur.dblocksEl;if(!box)return;
+  box.innerHTML="";
+  cur.dblocks.forEach(function(b,i){box.appendChild(buildDesayunoBlock(i))});
+}
+function syncDesayunoCount(){
+  if(!cur||!cur.dblocks)return;
+  var target=(cur.it.desayunos||0)*((+($("pQty").value))||1),changed=false;
+  while(cur.dblocks.length<target){cur.dblocks.push(emptyDesayuno());changed=true}
+  if(cur.dblocks.length>target){cur.dblocks.length=target;changed=true}
+  if(changed)renderDesayunoBlocks();
+}
 function openProduct(it,appMode){
   cur={it:it,groups:[],appMode:!!appMode};
   $("pName").textContent=it.n;
@@ -2842,12 +3209,23 @@ function openProduct(it,appMode){
   $("pNotes").value="";$("pQty").value=1;
   var dm=$("pDlgMsg");if(dm)dm.textContent="";
   cur.multi=isTacosMulti(it);cur.tacoCounts=null;
+  cur.packPer=packPerOf(it);cur.packCounts=null;cur.packSummaryEl=null;
+  cur.dblocks=null;cur.dblocksEl=null;cur.dblocksErr=false;
   var qr=$("pQtyRow");if(qr)qr.classList.toggle("hidden",cur.multi);
   var box=$("pOpts");box.innerHTML="";cur.groups=[];
   function push(k,el){cur.groups.push({k:k,el:el});box.appendChild(el)}
   if(it.vars&&cur.multi)push("multi",protStepperGroup(it));
   else if(it.vars)push("var",chipGroup("Tamaño / carne a elegir",it.vars.map(function(v){return v[0]}),true,[firstAvail(it.vars.map(function(v){return v[0]}))]));
-  if(it.opts)push("opt",chipGroup(it.ol||"A elegir",it.opts,true,[firstAvail(it.opts)]));
+  if(cur.packPer&&it.opts)push("pack",packStepperGroup(it));
+  else if(it.desayunos){
+    /* Desayuno en Pareja: bloques por desayuno (la cantidad del
+       paquete multiplica los bloques; ver syncDesayunoCount). */
+    cur.dblocks=[];for(var di=0;di<it.desayunos;di++)cur.dblocks.push(emptyDesayuno());
+    var dw=document.createElement("div");dw.getSel=function(){return[]};
+    cur.dblocksEl=dw;cur.groups.push({k:"desayunos",el:dw});box.appendChild(dw);
+    renderDesayunoBlocks();
+  }
+  else if(it.opts)push("opt",chipGroup(it.ol||"A elegir",it.opts,true,[firstAvail(it.opts)]));
   if(it.salsa)push("salsa",chipGroup("Salsa",["Rojos","Verdes","Divorciados"],true,["Rojos"]));
   if(it.consin)push("sin",chipGroup("Quitar (SIN…)",it.consin,false,[]));
   if(it.free)push("free",chipGroup("Extras SIN costo (agregar)",it.free,false,[]));
@@ -2874,6 +3252,23 @@ function updPrice(){
   if(cur.multi){
     var t=multiTotals();
     $("pPrice").textContent=t.cnt?(money(pc(t.tot))+" · "+t.cnt+" taco"+(t.cnt===1?"":"s")):"$0 · elige al menos una carne";
+    return;
+  }
+  if(cur.packPer){
+    /* Precio cerrado del paquete × cantidad; el contador del reparto
+       se actualiza en vivo (faltan / exacto / sobran). */
+    var q=+($("pQty").value)||1,target=cur.packPer*q,sum=packSum(),u=packUnitOf(cur.it);
+    if(cur.packSummaryEl){
+      if(sum===target){cur.packSummaryEl.textContent="✓ Listo: "+sum+" de "+target+" "+u.p+" elegidos.";cur.packSummaryEl.className="pack-sum ok"}
+      else if(sum<target){cur.packSummaryEl.textContent="Elegidos: "+sum+" de "+target+" "+u.p+" — te faltan "+(target-sum)+".";cur.packSummaryEl.className="pack-sum bad"}
+      else{cur.packSummaryEl.textContent="Elegidos: "+sum+" de "+target+" "+u.p+" — sobran "+(sum-target)+", quita con −.";cur.packSummaryEl.className="pack-sum bad"}
+    }
+    $("pPrice").textContent=money(pc(curPrice()*q));
+    return;
+  }
+  if(cur.dblocks){
+    syncDesayunoCount();
+    $("pPrice").textContent=money(pc(curPrice()*(+($("pQty").value)||1)));
     return;
   }
   $("pPrice").textContent=money(pc(curPrice()*(+($("pQty").value)||1)));
@@ -2933,6 +3328,52 @@ function confirmProductAdd(){
     });
     $("pDlg").close();
     if(mApp)drawAppGrid();else renderVCart();
+    return;
+  }
+  if(cur.packPer){
+    /* Paquete con reparto (tacos u órdenes): suma EXACTA × cantidad.
+       Si falta o sobra NO se agrega y el error dice cuántos. */
+    var qtyP=+($("pQty").value)||1,targetP=cur.packPer*qtyP,sumP=packSum();
+    var msgP=packCountMsg(sumP,targetP,cur.it);
+    if(msgP){var mp=$("pDlgMsg");if(mp)mp.textContent=msgP;return}
+    var uP=packUnitOf(cur.it),partsP=[];
+    cur.it.opts.forEach(function(nm){var c=cur.packCounts[nm]||0;if(c)partsP.push(c+" de "+nm)});
+    var specsP=[targetP+" "+uP.p+": "+partsP.join(", ")];
+    cur.groups.forEach(function(g){
+      var s=g.el.getSel();if(!s.length)return;
+      if(g.k==="salsa")specsP.push("Salsa: "+s[0]);
+      if(g.k==="sin")specsP.push("SIN: "+s.join(", "));
+      if(g.k==="free")specsP.push("Con: "+s.join(", "));
+      if(g.k==="extra")specsP.push("Extra: "+s.join(", "));
+      if(g.k==="quesillo")specsP.push("Quesillo extra +$8");
+    });
+    var notesP=$("pNotes").value.trim();if(notesP)specsP.push("Nota: "+notesP);
+    var itP=cur.it,appP=cur.appMode;
+    if(appP){addAppItem(itP.n,specsP.join(" · "),qtyP)}
+    else{state.vcart.push({name:itP.n,qty:qtyP,unit_price_cents:pc(curPrice()),specs:specsP.join(" · "),eta:itP.eta,prepKey:prepKeyOf(itP)})}
+    $("pDlg").close();
+    if(appP)drawAppGrid();else renderVCart();
+    return;
+  }
+  if(cur.dblocks){
+    /* Desayuno en Pareja: TODOS los bloques completos o no se agrega;
+       el error nombra el primer bloque incompleto y qué le falta. */
+    syncDesayunoCount();
+    for(var bi=0;bi<cur.dblocks.length;bi++){
+      var miss=desayunoMissing(cur.dblocks[bi]);
+      if(miss){
+        cur.dblocksErr=true;renderDesayunoBlocks();
+        var md=$("pDlgMsg");if(md)md.textContent="Desayuno "+(bi+1)+": falta "+miss+". Completa todos los bloques para agregar el paquete.";
+        return;
+      }
+    }
+    var specsD=cur.dblocks.map(function(b,i){return desayunoSpec(b,i)});
+    var notesD=$("pNotes").value.trim();if(notesD)specsD.push("Nota: "+notesD);
+    var itD=cur.it,qtyD=+($("pQty").value)||1,appD=cur.appMode;
+    if(appD){addAppItem(itD.n,specsD.join(" · "),qtyD)}
+    else{state.vcart.push({name:itD.n,qty:qtyD,unit_price_cents:pc(curPrice()),specs:specsD.join(" · "),eta:itD.eta,prepKey:prepKeyOf(itD)})}
+    $("pDlg").close();
+    if(appD)drawAppGrid();else renderVCart();
     return;
   }
   var it=cur.it,specs=[];
@@ -3025,22 +3466,24 @@ $("vSend").addEventListener("click",function(){
   var sub=state.vcart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);
   var e=etaFor(state.vcart);
   var name=$("vName").value.trim();
-  /* WhatsApp a domicilio: mismo formato que el menú digital
+  /* Mostrador a domicilio: mismo formato que el menú digital
      (delivery_type "domicilio" + address_refs con la dirección y la
      ubicación pegada), para que entre a la Ruta de reparto y a los
-     tiempos de Cocina. Sin costo de envío capturado. */
-  var isWaDom=(ch==="whatsapp"&&waTipo==="domicilio");
-  var waRefs=null;
-  if(isWaDom){
-    var waAddr=$("vWaAddress").value.trim(),waLoc=$("vWaLoc").value.trim();
-    if(!waAddr&&!waLoc){alert2("Falta la ubicación del envío","Este pedido de WhatsApp es <b>a domicilio</b>: captura la <b>dirección y referencias</b> o <b>pega la ubicación</b> que mandó el cliente por WhatsApp.");return}
-    var rp=[];if(waAddr)rp.push(waAddr);if(waLoc)rp.push("Ubicación: "+waLoc);
-    waRefs=rp.join(" | ");
+     tiempos de Cocina. Sin costo de envío capturado. El tipo de
+     pedido de Mostrador manda: Comer aquí = "local", Para recoger =
+     "recoger", A domicilio = "domicilio". */
+  var isDom=(ch==="mostrador"&&pedTipo==="domicilio");
+  var domRefs=null;
+  if(isDom){
+    var domAddr=$("vDomAddress").value.trim(),domLoc=$("vDomLoc").value.trim();
+    if(!domAddr&&!domLoc){alert2("Falta la ubicación del envío","Este pedido es <b>a domicilio</b>: captura la <b>dirección y referencias</b> o <b>pega la ubicación</b> que mandó el cliente.");return}
+    var rp=[];if(domAddr)rp.push(domAddr);if(domLoc)rp.push("Ubicación: "+domLoc);
+    domRefs=rp.join(" | ");
   }
   var order={
     channel:ch,status:"confirmado",
     customer_name:name||("Venta "+(CH_LABEL[ch]||ch)),
-    delivery_type:isWaDom?"domicilio":"local",
+    delivery_type:isDom?"domicilio":(pedTipo==="recoger"?"recoger":"local"),
     items:state.vcart.map(function(i){var o={name:i.name,qty:i.qty,unit_price_cents:i.unit_price_cents,specs:i.specs};if(i.free)o.free=true;return o}),
     subtotal_cents:sub,discount_cents:0,promo_applied:false,shipping_cents:0,total_cents:sub,
     payment_method:$("vPay").value,
@@ -3048,19 +3491,19 @@ $("vSend").addEventListener("click",function(){
     paid:$("vPayWhen").value==="ya",
     eta_minutes:e.mins
   };
-  if(waRefs)order.address_refs=waRefs;
+  if(domRefs)order.address_refs=domRefs;
   var btn=this;btn.disabled=true;btn.textContent="Registrando…";
   insertOrder(order)
     .then(function(r){
       state.vcart=[];renderVCart();$("vName").value="";
-      if(isWaDom){waTipo="recoger";$("vWaAddress").value="";$("vWaLoc").value="";syncWaUI()}
+      if(isDom){pedTipo="aqui";$("vDomAddress").value="";$("vDomLoc").value="";syncTipoUI()}
       if(r&&r[0]&&r[0].id)state.ownIds[r[0].id]=1;
       var folio=r&&r[0]?(r[0].folio||r[0].id):"—";
       var localMsg=(r&&r[0]&&r[0]._local)?"<br>📴 <b>Sin internet:</b> se guardó <b>local</b> en esta tablet y se sincroniza solo al volver la conexión.":"";
       var payMsg=order.paid
         ?"💵 <b>Ya pagó</b> ("+esc(order.payment_method)+")."
         :"⏳ <b>Paga al final:</b> la comanda queda marcada <b>Por cobrar</b> hasta que el cliente pague (se cobra en Cocina o en Corte).";
-      var domMsg=isWaDom?"<br>🛵 <b>A domicilio:</b> quedó conectado a la <b>Ruta de reparto</b> y a los tiempos de Cocina, igual que los del menú digital.":"";
+      var domMsg=isDom?"<br>🛵 <b>A domicilio:</b> quedó conectado a la <b>Ruta de reparto</b> y a los tiempos de Cocina, igual que los del menú digital.":"";
       alert2("✅ Pedido registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(sub)+"</b>.<br>"+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> por la fila actual — díselo al cliente.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo."+domMsg+localMsg);
       loadOrders();
     })
@@ -3090,49 +3533,55 @@ function syncChannelUI(){
   $("comandaPanel").classList.toggle("hidden",app);
   $("ctrlPay").classList.toggle("hidden",app);
   $("ctrlName").classList.toggle("hidden",app);
-  var wb=$("waBox");if(wb)wb.classList.toggle("hidden",ch!=="whatsapp");
+  var tb=$("tipoBox");if(tb)tb.classList.toggle("hidden",app);
   if(app){
     syncAppChoiceUI();
     buildAppCats();drawAppGrid();renderAppItems();syncAppPayUI();refreshBusyNotes();
   }
 }
 $("vChannel").addEventListener("change",syncChannelUI);
-/* ===== WHATSAPP A DOMICILIO CON UBICACIÓN CONECTADA =====
-   En el canal WhatsApp la comanda trae el selector «Recoger en el
-   local / A domicilio». A domicilio se captura la dirección/
-   referencias y se PEGA la ubicación que el cliente mandó por
-   WhatsApp (enlace de Google Maps o coordenadas): si el texto trae
-   coordenadas (q=lat,lng, @lat,lng o lat,lng suelto) la Ruta de
-   reparto las extrae sola con parseCoordsTxt — el mismo lector que
-   usa para los pedidos del menú digital —; si es un enlace corto sin
-   coordenadas visibles (maps.app.goo.gl), el enlace queda guardado
-   como referencia en address_refs y el pedido entra a la ruta como
-   parada sin ubicación precisa, sin romper nada. El pedido se guarda
-   con el MISMO formato del menú digital: delivery_type "domicilio" +
-   address_refs, así entra a la Ruta de reparto (salidas y enlace de
-   Google Maps) y nace con su eta_minutes para los tiempos de Cocina.
-   NO se calcula costo de envío: el total sigue siendo el de los
-   productos (shipping_cents 0), como se acuerda por WhatsApp. */
-var waTipo="recoger";
-function syncWaUI(){
-  document.querySelectorAll("#waTipoBtns .app-pick").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-wa")===waTipo)});
-  var f=$("waDomFields");if(f)f.classList.toggle("hidden",waTipo!=="domicilio");
-  updWaLocMsg();
+/* ===== MOSTRADOR: TIPO DE PEDIDO Y DOMICILIO CON UBICACIÓN =====
+   El canal WhatsApp de Venta desapareció (dic-2026): el selector de
+   canal solo trae Mostrador · Apps. Lo que antes se registraba por
+   WhatsApp ahora entra por Mostrador, donde la comanda trae el
+   selector de TIPO de pedido: «Comer aquí» (delivery_type "local"),
+   «Para recoger» ("recoger") o «A domicilio» ("domicilio"). Los
+   pedidos viejos guardados con channel "whatsapp" se siguen
+   mostrando y sumando con su etiqueta (CH_LABEL), como los de "mesa".
+   A domicilio se captura la dirección/referencias y se PEGA la
+   ubicación que el cliente mandó (enlace de Google Maps o
+   coordenadas): si el texto trae coordenadas (q=lat,lng, @lat,lng o
+   lat,lng suelto) la Ruta de reparto las extrae sola con
+   parseCoordsTxt — el mismo lector que usa para los pedidos del
+   menú digital —; si es un enlace corto sin coordenadas visibles
+   (maps.app.goo.gl), el enlace queda guardado como referencia en
+   address_refs y el pedido entra a la ruta como parada sin ubicación
+   precisa, sin romper nada. El pedido se guarda con el MISMO formato
+   del menú digital: delivery_type "domicilio" + address_refs, así
+   entra a la Ruta de reparto (salidas y enlace de Google Maps) y
+   nace con su eta_minutes para los tiempos de Cocina. NO se calcula
+   costo de envío: el total sigue siendo el de los productos
+   (shipping_cents 0), como se acuerda con el cliente. */
+var pedTipo="aqui";
+function syncTipoUI(){
+  document.querySelectorAll("#tipoBtns .app-pick").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-tipo")===pedTipo)});
+  var f=$("domFields");if(f)f.classList.toggle("hidden",pedTipo!=="domicilio");
+  updDomLocMsg();
 }
-function updWaLocMsg(){
-  var m=$("vWaLocMsg");if(!m)return;
-  var inp=$("vWaLoc");var t=inp?inp.value.trim():"";
+function updDomLocMsg(){
+  var m=$("vDomLocMsg");if(!m)return;
+  var inp=$("vDomLoc");var t=inp?inp.value.trim():"";
   if(!t){m.textContent="Pega el enlace de Google Maps que mandó el cliente o escribe las coordenadas: la ubicación se detecta sola.";return}
   var c=parseCoordsTxt(t);
   if(c){m.innerHTML="<span class='ok'>✓ Ubicación detectada ("+c.lat.toFixed(5)+", "+c.lng.toFixed(5)+"): este pedido entra a la Ruta de reparto.</span>";return}
   if(/https?:\/\//i.test(t)){m.textContent="Enlace guardado como referencia: no trae coordenadas visibles, así que el pedido entra a la ruta con su dirección escrita (captúrala arriba) y su enlace queda en la comanda.";return}
   m.textContent="Se guardará como referencia escrita, sin coordenadas.";
 }
-document.querySelectorAll("#waTipoBtns .app-pick").forEach(function(b){
-  b.addEventListener("click",function(){waTipo=b.getAttribute("data-wa");syncWaUI()});
+document.querySelectorAll("#tipoBtns .app-pick").forEach(function(b){
+  b.addEventListener("click",function(){pedTipo=b.getAttribute("data-tipo");syncTipoUI()});
 });
-(function(){var el=$("vWaLoc");if(el)el.addEventListener("input",updWaLocMsg)})();
-syncWaUI();
+(function(){var el=$("vDomLoc");if(el)el.addEventListener("input",updDomLocMsg)})();
+syncTipoUI();
 $("appSend").addEventListener("click",function(){
   var ch=appWhich; /* el channel guardado es la app específica elegida (didi/uber/rappi) */
   if(!isAppChannel(ch)){alert2("Falta la app","Primero toca qué app llegó: DiDi, Uber Eats o Rappi (paso 2, arriba del formulario).");return}
@@ -3498,9 +3947,11 @@ function renderKitchen(){
     d.innerHTML=
       "<span class='folio'>#"+esc(o.folio||o.id)+"</span> "+
       "<span class='badge ch ch-"+esc(chKey(o.channel))+"'>"+esc(CH_LABEL[o.channel]||o.channel)+"</span> "+
+      (tipoBadge(o)?"<span class='badge'>"+esc(tipoBadge(o))+"</span> ":"")+
       "<span class='badge'>"+esc(ST_LABEL[o.status]||o.status)+"</span>"+
       (o.scheduled_for?" <span class='badge'>🕐 Programado "+fmtTime(o.scheduled_for)+"</span>":"")+
       " <span class='badge'>⏱️ ≈ "+(+o.eta_minutes||"—")+" min</span>"+
+      (etaExtraOf(o)>0?" <span class='badge etaadd'>+"+etaExtraOf(o)+" min al aceptar</span>":"")+
       (t.late?" <span class='badge lateb'>⏰ ¡RETRASADO!</span>":t.soon?" <span class='badge soon'>⏰ Por vencer</span>":"")+
       (o.promo_applied?" <span class='badge'>🎉 Promo 10%</span>":"")+
       (isUnpaid(o)?" <span class='badge unpaid'>⏳ Por cobrar</span>":"")+
@@ -3515,7 +3966,13 @@ function renderKitchen(){
       (o.notes?"<div class='small'>📝 "+esc(o.notes)+"</div>":"");
     if(NEXT[o.status]){
       var b=document.createElement("button");b.type="button";b.className="adv";b.textContent=NEXT[o.status];
-      b.addEventListener("click",function(){
+      if(o.status==="nuevo"){
+        /* Aceptación explícita: los pedidos Nuevos (los del menú
+           digital, incluidas las solicitudes de revisión) se aceptan
+           con el panel que deja sumar +5/+10/+15 min al estimado. */
+        b.textContent="✅ Aceptar";
+        b.addEventListener("click",function(){openAccept(o)});
+      }else b.addEventListener("click",function(){
         var ns=FLOW[FLOW.indexOf(o.status)+1];b.disabled=true;b.textContent="Actualizando…";
         patchOrder(o,{status:ns})
           .then(function(){
@@ -3551,6 +4008,14 @@ function renderKitchen(){
       requireOwner(function(ok){if(ok)openCancel(o)});
     });
     d.appendChild(cxb);
+    /* Editar comanda: esta lista solo trae pedidos NO entregados y NO
+       cancelados, así que el botón va en todas las tarjetas. Si el
+       pedido ya está cobrado, requestEditOrder pide el PIN del dueño
+       antes de abrir el editor. */
+    var eb=document.createElement("button");eb.type="button";eb.className="btn-ghost";eb.style.cssText="margin-top:8px;margin-left:8px";
+    eb.textContent="✏️ Editar";
+    eb.addEventListener("click",function(){requestEditOrder(o)});
+    d.appendChild(eb);
     g.appendChild(d);
   });
 }
@@ -3622,6 +4087,244 @@ $("addExtraYes").addEventListener("click",function(){
     .then(function(){$("addExtraDlg").close();addExtraTarget=null;loadOrders()})
     .catch(function(){alert2("⚠️ Sin conexión","No se pudo agregar el extra al pedido. Reintenta.")})
     .then(function(){btn.disabled=false;btn.textContent="Agregar al pedido"});
+});
+
+/* ===== ACEPTAR PEDIDO PUDIENDO SUMAR TIEMPO =====
+   Los pedidos en estado Nuevo (los del menú digital) se aceptan con
+   un paso explícito: el panel muestra el tiempo estimado calculado
+   (su eta_minutes) y deja sumarle +5, +10 o +15 min según la carga
+   de trabajo, o dejarlo igual. Al confirmar, el pedido pasa a
+   Confirmado con el eta_minutes AJUSTADO persistido: con conexión va
+   a Supabase y sin conexión viaja por la bandeja de salida
+   (patchOrder, como las demás mutaciones de estado); la cuenta
+   regresiva de Cocina corre contra ese tiempo ajustado. La marca de
+   cuánto se sumó («+10 min») se guarda en esta tablet
+   (lt_pos_eta_marks_v1) y en el propio pedido (eta_extra) para
+   mostrarla en la tarjeta; el valor que manda es eta_minutes.
+   Las SOLICITUDES DE REVISIÓN usan este mismo paso: Aceptar confirma
+   con el tiempo elegido y Rechazar abre el flujo de cancelar pedido
+   ya existente (PIN del dueño + motivo). NO se avisa al cliente por
+   WhatsApp al aceptar (el dueño lo descartó expresamente). */
+var ETA_MARKS_KEY="lt_pos_eta_marks_v1";
+function etaMarksLoad(){try{var m=JSON.parse(localStorage.getItem(ETA_MARKS_KEY)||"{}");return m&&typeof m==="object"?m:{}}catch(e){return{}}}
+function etaExtraOf(o){
+  if(!o)return 0;
+  if(typeof o.eta_extra==="number"&&o.eta_extra>0)return o.eta_extra;
+  return +etaMarksLoad()[o.id]||0;
+}
+function etaExtraSet(o,extra){
+  if(!o)return;
+  o.eta_extra=extra;
+  try{var m=etaMarksLoad();if(extra>0)m[o.id]=extra;else delete m[o.id];localStorage.setItem(ETA_MARKS_KEY,JSON.stringify(m))}catch(e){}
+}
+var acceptTarget=null,acceptExtra=0;
+function syncAcceptUI(){
+  if(!acceptTarget)return;
+  var base=+acceptTarget.eta_minutes||0;
+  $("acceptEtaBase").textContent=base?("≈ "+base+" min"):"—";
+  $("acceptEtaNew").textContent="Tiempo final al aceptar: ≈ "+(base+acceptExtra)+" min"+(acceptExtra?(" (se suman +"+acceptExtra+" min)"):" (sin cambio)");
+  $("acceptChips").querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",+c.getAttribute("data-add")===acceptExtra)});
+}
+function openAccept(o){
+  if(!o||o.status!=="nuevo")return;
+  acceptTarget=o;acceptExtra=0;
+  $("acceptTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · "+esc(o.delivery_type||"")+(o.scheduled_for?" · 🕐 Programado "+fmtTime(o.scheduled_for):"");
+  var rev=isReviewOrder(o);
+  $("acceptReviewNote").classList.toggle("hidden",!rev);
+  $("acceptReject").classList.toggle("hidden",!rev);
+  syncAcceptUI();
+  if(!$("acceptDlg").open)$("acceptDlg").showModal();
+}
+$("acceptChips").addEventListener("click",function(ev){
+  var b=ev.target&&ev.target.closest?ev.target.closest("[data-add]"):null;
+  if(!b)return;
+  acceptExtra=+b.getAttribute("data-add")||0;
+  syncAcceptUI();
+});
+$("acceptNo").addEventListener("click",function(){$("acceptDlg").close();acceptTarget=null});
+$("acceptReject").addEventListener("click",function(){
+  /* Rechazar una solicitud de revisión = cancelar el pedido con el
+     flujo ya existente (PIN del dueño + motivo breve). */
+  var o=acceptTarget;$("acceptDlg").close();acceptTarget=null;
+  if(!o)return;
+  if(ownerAuthorized()){openCancel(o);return}
+  requireOwner(function(ok){if(ok)openCancel(o)});
+});
+$("acceptYes").addEventListener("click",function(){
+  if(!acceptTarget)return;
+  var o=acceptTarget,extra=acceptExtra,btn=this;
+  var newEta=(+o.eta_minutes||0)+extra;
+  btn.disabled=true;btn.textContent="Aceptando…";
+  patchOrder(o,{status:"confirmado",eta_minutes:newEta})
+    .then(function(){
+      etaExtraSet(o,extra);
+      cacheSave();
+      $("acceptDlg").close();acceptTarget=null;
+      loadOrders();
+    })
+    .catch(function(){alert2("⚠️ Sin conexión","No se pudo aceptar el pedido. Reintenta.")})
+    .then(function(){btn.disabled=false;btn.textContent="Aceptar pedido"});
+});
+
+/* ===== EDITAR COMANDAS YA REGISTRADAS =====
+   Botón «✏️ Editar» en las tarjetas de pedidos NO entregados y NO
+   cancelados (Cocina, y la lista «Por cobrar» de Corte cuando el
+   pedido aún no se entrega). El editor permite cambiar cantidades
+   con −/+, quitar renglones y AGREGAR productos con el MISMO diálogo
+   de opciones de Venta (openProduct: tacos multi-proteína y paquetes
+   con selección exacta incluidos, reutilizando la construcción de
+   renglones existente): durante la captura, state.vcart apunta
+   temporalmente a los renglones del pedido en edición y al cerrar el
+   catálogo se restaura la comanda de Venta intacta. Cambiar las
+   ESPECIFICACIONES de un renglón se resuelve quitándolo y volviéndolo
+   a agregar con las opciones correctas (no hay editor de specs por
+   renglón; así se explica en la ayuda).
+   Al guardar se recalculan subtotal y total; si el pedido traía la
+   promo del menú digital (promo_applied), el descuento se recalcula
+   como el 10% del NUEVO subtotal y el costo de envío NO cambia. En
+   pedidos de APPS los productos no llevan precio: solo cambian los
+   renglones y el total se queda tal cual lo marcó la app. Si el
+   pedido YA ESTÁ COBRADO (paid), editar pide el PIN del dueño
+   (requireOwner) ANTES de abrir el editor y avisa que el total
+   cambiará y habrá que ajustar la diferencia con el cliente. Todo
+   viaja por patchOrder: sin conexión, la edición (items, subtotal,
+   descuento y total) entra a la bandeja de salida como cualquier otro
+   cambio. El descuento de almacén ocurre al ENTREGAR, con los
+   productos finales: editar no descuenta inventario dos veces. */
+var editCtx=null;
+function editTotalsCalc(){
+  var o=editCtx.o;
+  var sub=editCtx.items.reduce(function(a,i){return a+(+i.unit_price_cents||0)*(+i.qty||1)},0);
+  var disc=o.promo_applied?Math.round(sub*0.10):(+o.discount_cents||0);
+  var ship=+o.shipping_cents||0;
+  return{sub:sub,disc:disc,ship:ship,total:sub-disc+ship};
+}
+function renderEditItems(){
+  if(!editCtx)return;
+  var box=$("editItems");box.innerHTML="";
+  var app=editCtx.appMode;
+  if(!editCtx.items.length){
+    box.innerHTML="<p class='small'>La comanda quedó sin productos. Agrega al menos uno para poder guardar; si el cliente ya no quiere nada, mejor cancela el pedido.</p>";
+  }
+  editCtx.items.forEach(function(i,ix){
+    var d=document.createElement("div");d.className="edit-row";
+    var rm=document.createElement("button");rm.type="button";rm.className="rm del";rm.textContent="Quitar";
+    rm.addEventListener("click",function(){editCtx.items.splice(ix,1);renderEditItems()});
+    d.appendChild(rm);
+    var plus=document.createElement("button");plus.type="button";plus.className="rm cstep";plus.textContent="+";plus.setAttribute("aria-label","Agregar uno más de "+i.name);
+    plus.addEventListener("click",function(){if(i.qty<99)i.qty++;renderEditItems()});
+    d.appendChild(plus);
+    var minus=document.createElement("button");minus.type="button";minus.className="rm cstep";minus.textContent="−";minus.setAttribute("aria-label","Quitar uno de "+i.name);
+    minus.addEventListener("click",function(){i.qty--;if(i.qty<=0)editCtx.items.splice(ix,1);renderEditItems()});
+    d.appendChild(minus);
+    var b=document.createElement("b");
+    b.textContent=(+i.qty||1)+" × "+i.name+(app?"":" — "+money((+i.unit_price_cents||0)*(+i.qty||1)));
+    d.appendChild(b);
+    if(i.specs){var s=document.createElement("div");s.className="small";s.textContent=i.specs;d.appendChild(s)}
+    box.appendChild(d);
+  });
+  var t=$("editTotals");
+  if(app){
+    t.innerHTML="Total (lo marcó la app, no cambia aquí): <span class='grand'>"+money(editCtx.o.total_cents||0)+"</span>";
+  }else{
+    var c=editTotalsCalc();
+    t.innerHTML="Subtotal: <b>"+money(c.sub)+"</b>"+
+      (editCtx.o.promo_applied?" · Promo 10%: <b>−"+money(c.disc)+"</b>":"")+
+      (c.ship?" · Envío: <b>"+money(c.ship)+"</b>":"")+
+      "<br>Total: <span class='grand'>"+money(c.total)+"</span>";
+  }
+}
+function openEdit(o){
+  editCtx={o:o,appMode:isAppChannel(o.channel),savedCart:null,
+    items:(o.items||[]).map(function(i){var x={};Object.keys(i).forEach(function(k){x[k]=i[k]});return x})};
+  $("editTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · "+esc(ST_LABEL[o.status]||o.status);
+  $("editPaidNote").classList.toggle("hidden",!(hasPaid(o)&&isPaid(o)));
+  $("editAppNote").classList.toggle("hidden",!editCtx.appMode);
+  $("editMsg").textContent="";
+  renderEditItems();
+  if(!$("editDlg").open)$("editDlg").showModal();
+}
+function requestEditOrder(o){
+  if(!o||o.status==="entregado"||o.status==="cancelado")return;
+  if(hasPaid(o)&&isPaid(o)){
+    /* Ya cobrado: PIN del dueño ANTES de abrir el editor, y aviso de
+       que el total cambiará y habrá que ajustar con el cliente. */
+    var warn=function(){
+      askConfirm("✏️ Editar un pedido YA COBRADO","El pedido <b>#"+esc(o.folio||o.id)+"</b> ya está cobrado ("+money(o.total_cents||0)+"). Si lo editas, <b>el total va a cambiar</b> y habrá que <b>ajustar la diferencia con el cliente</b>: cobrarle lo que falte o devolverle lo que sobre. ¿Abrir el editor?","Sí, editar",function(){openEdit(o)});
+    };
+    if(ownerAuthorized()){warn();return}
+    requireOwner(function(ok){if(ok)warn()});
+    return;
+  }
+  openEdit(o);
+}
+$("editCancel").addEventListener("click",function(){$("editDlg").close()});
+$("editDlg").addEventListener("close",function(){
+  if(editCtx&&editCtx.savedCart!=null){state.vcart=editCtx.savedCart;renderVCart()}
+  editCtx=null;
+});
+$("editSave").addEventListener("click",function(){
+  if(!editCtx)return;
+  if(!editCtx.items.length){$("editMsg").textContent="La comanda no puede quedar vacía: agrega al menos un producto o cancela el pedido.";return}
+  var o=editCtx.o,btn=this;
+  var clean=editCtx.items.map(function(i){
+    var x={name:i.name,qty:+i.qty||1,unit_price_cents:+i.unit_price_cents||0,specs:i.specs||""};
+    if(i.free)x.free=true;
+    return x;
+  });
+  var body;
+  if(editCtx.appMode){body={items:clean}}
+  else{var c=editTotalsCalc();body={items:clean,subtotal_cents:c.sub,discount_cents:c.disc,total_cents:c.total}}
+  btn.disabled=true;btn.textContent="Guardando…";
+  patchOrder(o,body)
+    .then(function(){
+      $("editDlg").close();
+      alert2("✅ Comanda actualizada","El pedido <b>#"+esc(o.folio||o.id)+"</b> quedó con los productos nuevos"+(body.total_cents!=null?(" y total <b>"+money(body.total_cents)+"</b>"):"")+". Ya se refleja en Cocina, en Corte y en «Por cobrar».");
+      loadOrders();
+    })
+    .catch(function(){$("editMsg").textContent="No se pudo guardar la edición. Reintenta."})
+    .then(function(){btn.disabled=false;btn.textContent="Guardar cambios"});
+});
+/* Catálogo del editor: mismas categorías y productos de Venta. Al
+   tocar un producto se abre openProduct (el diálogo de opciones de
+   siempre); lo confirmado se anexa a los renglones en edición porque
+   state.vcart apunta a ellos mientras este catálogo está abierto. */
+function drawEditCat(c){
+  var grid=$("editGrid");grid.innerHTML="";
+  $("editCats").querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-cat")===c.name)});
+  c.items.forEach(function(it){
+    if(state.off[it.n])return;
+    var d=document.createElement("div");d.className="card";
+    var h=document.createElement("h3");h.textContent=it.n;d.appendChild(h);
+    var p=document.createElement("div");p.className="price";
+    p.textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));
+    d.appendChild(p);
+    var btn=document.createElement("button");btn.type="button";btn.className="add";btn.textContent="+ Agregar";
+    btn.addEventListener("click",function(){openProduct(it)});
+    d.appendChild(btn);grid.appendChild(d);
+  });
+  if(!grid.children.length)grid.innerHTML="<p class='small'>Todos los productos de esta categoría están marcados como agotados.</p>";
+}
+function buildEditCats(){
+  var box=$("editCats");box.innerHTML="";
+  CAT.forEach(function(c,i){
+    var b=document.createElement("button");b.type="button";b.className="chip"+(i===0?" on":"");b.textContent=c.name;b.setAttribute("data-cat",c.name);
+    b.addEventListener("click",function(){drawEditCat(c)});
+    box.appendChild(b);
+  });
+}
+$("editAddBtn").addEventListener("click",function(){
+  if(!editCtx)return;
+  if(editCtx.savedCart==null){editCtx.savedCart=state.vcart;state.vcart=editCtx.items}
+  buildEditCats();drawEditCat(CAT[0]);
+  if(!$("editCatDlg").open)$("editCatDlg").showModal();
+});
+$("editCatClose").addEventListener("click",function(){$("editCatDlg").close()});
+$("editCatDlg").addEventListener("close",function(){
+  if(editCtx&&editCtx.savedCart!=null){
+    state.vcart=editCtx.savedCart;editCtx.savedCart=null;
+    renderVCart();renderEditItems();
+  }
 });
 
 /* ===== MARCAR COBRADO (pago al final) =====
@@ -3880,6 +4583,13 @@ function renderCorte(){
         var xb=document.createElement("button");xb.type="button";xb.className="btn-ghost";xb.style.cssText="padding:9px 14px;min-height:44px;flex:0 0 auto";xb.textContent="➕ Agregar extra";
         xb.addEventListener("click",function(){openAddExtra(o)});
         acts.appendChild(xb);
+        /* Editar comanda también desde «Por cobrar», pero SOLO si el
+           pedido aún no se entrega (los entregados no se editan). */
+        if(o.status!=="entregado"){
+          var eb2=document.createElement("button");eb2.type="button";eb2.className="btn-ghost";eb2.style.cssText="padding:9px 14px;min-height:44px;flex:0 0 auto";eb2.textContent="✏️ Editar";
+          eb2.addEventListener("click",function(){requestEditOrder(o)});
+          acts.appendChild(eb2);
+        }
         row.appendChild(s);row.appendChild(acts);ul.appendChild(row);
       });
     }
