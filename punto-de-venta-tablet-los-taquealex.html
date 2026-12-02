@@ -50,20 +50,29 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 
 /* ===== App frame (fijo tipo app: el cuerpo no se desplaza) ===== */
 #appView{display:flex;flex-direction:column;flex:1;min-height:0}
-.top{flex:none;z-index:40;background:var(--bg);border-bottom:2px solid var(--gold);padding:7px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.top img{height:44px;width:auto;max-width:150px;object-fit:contain;border-radius:10px;background:#fff;padding:2px;border:2px solid var(--gold)}
-.top .who b{font-family:Fraunces,serif;font-size:20px;display:block;line-height:1.1}
-.top .who small{color:var(--mut);font-size:12.5px}
-.top .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.conn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--mut)}
-.conn i{width:10px;height:10px;border-radius:50%;background:#B9A888;display:inline-block}
+.top{flex:none;z-index:40;background:var(--bg);border-bottom:2px solid var(--gold);padding:5px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top img{height:36px;width:auto;max-width:130px;object-fit:contain;border-radius:8px;background:#fff;padding:2px;border:2px solid var(--gold)}
+.top .who{min-width:0}
+.top .who b{font-family:Fraunces,serif;font-size:18px;display:block;line-height:1.1;white-space:nowrap}
+.top .who small{color:var(--mut);font-size:11.5px;white-space:nowrap}
+.top .right{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.top .btn-ghost{min-height:36px;padding:4px 11px;font-size:13.5px}
+.conn{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.conn i{width:9px;height:9px;border-radius:50%;background:#B9A888;display:inline-block;flex:none}
 .conn.live i{background:var(--green)}
 .conn.down i{background:var(--red)}
 .btn-ghost{border:1.5px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
-.upd-btn{white-space:nowrap;padding:8px 12px;font-size:14px}
+.upd-btn{white-space:nowrap}
 .upd-btn:disabled{opacity:.65}
-.upd-badge{display:inline-flex;align-items:center;gap:5px;margin-left:7px;font-size:12px;font-weight:800;color:var(--gold2)}
-.upd-badge i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 0 3px var(--soft)}
+.upd-badge{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:11px;font-weight:800;color:var(--gold2);white-space:nowrap}
+.upd-badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 0 3px var(--soft);flex:none}
+html.fs-g .top .who b{font-size:19.5px}
+html.fs-g .conn{font-size:13px}
+html.fs-g .top .btn-ghost{font-size:14.5px}
+html.fs-x .top .who b{font-size:21px}
+html.fs-x .conn{font-size:14px}
+html.fs-x .top .btn-ghost{font-size:15.5px}
+#drawer .d-email{font-size:12.5px;color:var(--mut);margin-top:6px;word-break:break-all;line-height:1.35}
 .wrap{max-width:1240px;width:100%;margin:0 auto;padding:10px 12px;flex:1;min-height:0;display:flex;flex-direction:column}
 .view-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:8px}
 .note{background:var(--warn);border:1px solid var(--gold);border-radius:12px;padding:11px 13px;margin:10px 0;font-size:14px}
@@ -528,7 +537,6 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <div class="right">
     <span class="conn" id="connDot"><i></i><span id="connTxt">Conectando…</span></span>
     <button class="btn-ghost upd-btn" id="updateBtn" type="button"><span id="updLabel">↻ Actualizar</span><span class="upd-badge hidden" id="updBadge"><i></i>Nueva versión</span></button>
-    <span class="small" id="userEmail"></span>
     <button class="btn-ghost" id="logoutBtn" type="button">Cerrar sesión</button>
   </div>
 </header>
@@ -545,6 +553,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     </div>
     <div class="d-biz" id="drawerBiz">Los Taquealex</div>
     <div class="d-sub">El placer de un buen taco</div>
+    <div class="d-email" id="userEmail"></div>
     <nav>
       <button type="button" class="dw-group-h" data-dwg="gOps">🍳 Operación <span class="dw-ar">▾</span></button>
       <div class="dw-group open" id="dwg-gOps">
@@ -2079,7 +2088,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-02-v6c";
+var POS_VERSION="2026-12-02-v6d";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
