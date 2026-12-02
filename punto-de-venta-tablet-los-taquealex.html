@@ -154,6 +154,7 @@ td.num,th.num{text-align:right}
 .cat-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700}
 .chip.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.chip.off{opacity:.55;background:#f1f1f1;color:#777;border-style:dashed;cursor:not-allowed}
 
 /* ===== Dialogs ===== */
 dialog{border:1.5px solid var(--gold);border-radius:18px;max-width:540px;width:94vw;background:var(--card);color:var(--ink);max-height:92dvh;overflow:auto;padding:20px}
@@ -263,7 +264,6 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
   <div class="right">
     <span class="conn" id="connDot"><i></i><span id="connTxt">Conectando…</span></span>
     <span class="small" id="userEmail"></span>
-    <button class="btn-ghost" id="fsBtn" type="button">⛶ Pantalla completa</button>
     <button class="btn-ghost" id="soundBtn" type="button">🔔 Sonido: apagado</button>
     <button class="btn-ghost" id="voiceBtn" type="button">🔊 Voz: encendida</button>
     <button class="btn-ghost" id="notifBtn" type="button">💬 Notificaciones: apagadas</button>
@@ -409,6 +409,11 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
 
   <!-- ===== CATÁLOGO ===== -->
   <section id="t-catalogo" class="hidden">
+    <h3 style="margin-top:4px">Disponibilidad de ingredientes</h3>
+    <p class="small">Si se acaba un insumo, apágalo aquí: se cancela <b>solo esa opción</b> en todos los productos donde aparece (tacos, tortas, chilaquiles, paquetes y extras) — el producto sigue vendiéndose con sus demás opciones. El cambio se guarda al momento en la base y se refleja <b>directamente en el menú digital</b> de los clientes y en la Venta de esta tablet, donde la opción apagada se ve como <b>Agotado</b> y no se puede elegir. 🔒 Cambiar un interruptor pide el <b>PIN del dueño</b>.</p>
+    <div id="ingList"></div>
+    <p class="small" id="ingMsg"></p>
+    <h3>Productos</h3>
     <p class="small">Catálogo oficial de 40 productos — el mismo del menú digital y de Loyverse. Si algo se acabó, márcalo <b>Agotado</b> y desaparece de la pantalla de Venta en esta tablet. 🔒 Activar o desactivar productos pide el <b>PIN del dueño</b> (se crea en Info → Seguridad).</p>
     <div id="catList"></div>
   </section>
@@ -416,6 +421,7 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
   <!-- ===== INFO ===== -->
   <section id="t-info" class="hidden">
     <div class="note red hidden" id="paidSqlNote">⚠️ <b>Falta activar el pago al final:</b> corre el <b>SQL paso 4</b> en Supabase (agrega la columna <b>paid</b> a la tabla de pedidos). Mientras tanto el sistema sigue trabajando como antes: todo se trata como cobrado.</div>
+    <div class="note red hidden" id="availSqlNote">⚠️ <b>Falta activar la disponibilidad de ingredientes:</b> corre el <b>SQL paso 5</b> en Supabase (crea la tabla <b>availability</b>). Mientras tanto, los interruptores de ingredientes de Catálogo funcionan solo en esta tablet y todavía no se reflejan en el menú digital.</div>
     <h3 style="margin-top:4px">Cómo se conecta todo (sin mezclar las páginas)</h3>
     <div class="flow">
       <div><b>1 · El cliente escanea el QR</b>El código QR abre el <b>menú digital público</b>, una página aparte pensada solo para clientes. Este punto de venta <b>no</b> está enlazado desde ese menú: ningún cliente puede llegar aquí.</div>
@@ -431,7 +437,7 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
     <ol>
       <li>Abre <b>esta</b> dirección (la del punto de venta) en el navegador de la tablet. No la compartas con clientes: es solo del equipo.</li>
       <li><b>Instálala como app:</b> menú ⋮ del navegador → <b>“Instalar app”</b> o <b>“Agregar a pantalla de inicio”</b>. Queda un ícono propio en la pantalla de inicio y, al abrirla desde ahí, entra <b>a pantalla completa: sin barra de direcciones, sin pestañas y sin botones del navegador</b>, como una app normal y sin tienda de aplicaciones.</li>
-      <li>Si no la instalas, usa el botón <b>⛶ Pantalla completa</b> del encabezado: la página ocupa toda la pantalla (en horizontal) y se sale con el mismo botón.</li>
+      <li>Si no la instalas, la página se usa tal cual en el navegador, como se ve: trabaja igual, solo que con la barra del navegador visible.</li>
       <li>La página ya está hecha como app fija: el encabezado y las pestañas <b>no se mueven</b>; al deslizar solo se desplaza el contenido de cada vista por dentro, así ya no aparece la barra de direcciones ni se mueve feo la pantalla.</li>
       <li>Inicia sesión una vez con el correo y la contraseña del equipo; la sesión se mantiene en la tablet.</li>
       <li>Deja abierta la pestaña <b>Cocina</b>: las comandas nuevas aparecen solas cada 10 segundos. Arriba, activa <b>🔔 Sonido</b> para oír un tono con cada pedido nuevo y <b>💬 Notificaciones</b> para que la tablet avise también con una notificación del sistema (el navegador pedirá permiso una sola vez). Además, cada pedido nuevo muestra un <b>letrero rojo con su folio y canal</b> aunque estés en otra pestaña del sistema, y el título de la página marca cuántos pedidos nuevos hay.</li>
@@ -481,6 +487,9 @@ footer{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px}
 
     <h3>📊 Análisis del mes</h3>
     <p class="small">La pestaña <b>📊 Análisis</b> resume cualquier mes desde la base: ventas cobradas, ventas por canal, número de pedidos, ticket promedio, apartado del 33% de apps, gastos del mes, propinas apartadas, pedidos sin cobrar y los productos más vendidos — siempre solo con pedidos cobrados, como el corte. El botón <b>“Enviar análisis a Ivan”</b> lo manda por WhatsApp a su número personal. Además, al confirmarse el <b>primer cierre de caja de un mes nuevo</b>, el sistema prepara solo el resumen del mes anterior y lo ofrece junto a la pantalla de insumos, listo para enviar; queda visible en la pestaña Análisis hasta que se envíe o se descarte (WhatsApp pide el toque humano para enviarlo, por eso no sale solo).</p>
+
+    <h3>🥩 Disponibilidad de ingredientes</h3>
+    <p class="small">En <b>Catálogo → Disponibilidad de ingredientes</b> se apaga una opción cuando se acaba un insumo — por ejemplo la longaniza o el chorizo — y se cancela <b>solo esa opción</b> en todos los productos donde aparece (el taco sigue, solo ya no se puede pedir de longaniza), tanto en la Venta de esta tablet como <b>directamente en el menú digital</b> que ven los clientes. Al volver a marcarla disponible, la opción regresa sola en ambos lados. Cambiar un interruptor pide el <b>PIN del dueño</b> y se guarda al momento en la base del negocio (tabla <b>availability</b>).</p>
 
     <h3>🎉 Promoción de lanzamiento del menú digital</h3>
     <p class="small" id="infoPromo">Consultando…</p>
@@ -722,7 +731,7 @@ var CH_LABEL={menu:"Menú digital",mostrador:"Mostrador",whatsapp:"WhatsApp",mes
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,propinasCents:0,_analysis:null,anPending:null};
+var state={vcart:[],orders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,propinasCents:0,_analysis:null,anPending:null,ingOff:{},availMissing:false};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== SESIÓN DEL EQUIPO (Supabase Auth por REST) ===== */
@@ -918,7 +927,10 @@ function beep(){
 function alert2(title,txt){$("okTitle").textContent=title;$("okTxt").innerHTML=txt;$("okDlg").showModal()}
 
 /* ===== NOTIFICACIONES DE VOZ (síntesis de voz del navegador) =====
-   Voz femenina cálida en español (se elige sola la mejor disponible).
+   Voz femenina cálida en español (se elige sola la mejor disponible,
+   prefiriendo las que suenan más naturales). Para que suene suave y
+   menos robótica se habla despacio (rate 0.9) con tono natural
+   (pitch 1.0), y las frases se redactan cortas y con pausas (comas).
    REGLA DEL DUEÑO: la voz NUNCA anuncia dinero — nada de cobros, totales,
    subtotales ni datos del corte. Solo anuncia pedidos nuevos (qué pidieron,
    si es a domicilio o para recoger y su hora programada), pedidos de apps,
@@ -932,13 +944,15 @@ function pickVoice(){
   var vs=speechSynthesis.getVoices()||[];
   var es=vs.filter(function(v){return /^es([-_]|$)/i.test(v.lang||"")});
   if(!es.length)return null;
-  var pref=["paulina","sabina","helena","laura","mónica","monica","google español","lucía","lucia","elena","carmen"];
-  for(var i=0;i<pref.length;i++){
-    for(var j=0;j<es.length;j++){
-      if((es[j].name||"").toLowerCase().indexOf(pref[i])>=0)return es[j];
-    }
-  }
-  var mx=es.filter(function(v){return /es[-_]MX/i.test(v.lang||"")});
+  function find(re){for(var i=0;i<es.length;i++){if(re.test(es[i].name||""))return es[i]}return null}
+  /* Primero las voces que suenan más humanas: “Google español” y las
+     marcadas como Natural/Neural/Premium; después las femeninas
+     conocidas en español, y al final cualquier voz es-MX. */
+  var v=find(/google\s+español/i);if(v)return v;
+  v=find(/natural|neural|premium|enhanced/i);if(v)return v;
+  var pref=["paulina","sabina","helena","laura","mónica","monica","lucía","lucia","elena","carmen"];
+  for(var i=0;i<pref.length;i++){v=find(new RegExp(pref[i],"i"));if(v)return v}
+  var mx=es.filter(function(x){return /es[-_]MX/i.test(x.lang||"")});
   return mx[0]||es[0];
 }
 if("speechSynthesis" in window){
@@ -969,7 +983,7 @@ function speakNext(){
     var v=voiceObj||pickVoice();
     if(v)u.voice=v;
     u.lang=(v&&v.lang)||"es-MX";
-    u.rate=0.97;u.pitch=1.05;
+    u.rate=0.9;u.pitch=1.0; /* más despacio y tono natural: suena más suave, menos robótica */
     voiceSpeaking=true;
     u.onend=function(){voiceSpeaking=false;speakNext()};
     u.onerror=function(){voiceSpeaking=false;speakNext()};
@@ -1020,19 +1034,19 @@ function salsaSpeech(o){
 }
 function announceNewOrder(o){
   if(o.channel==="menu"){
-    var t="Nuevo pedido del menú digital.";
+    var t="Nuevo pedido, del menú digital.";
     var items=itemsSpeech(o);
     if(items)t+=" Pidieron: "+items+".";
     var dt=(o.delivery_type||"").toLowerCase();
     if(dt.indexOf("domicilio")>=0)t+=" Es a domicilio.";
     else if(dt.indexOf("recoger")>=0||dt.indexOf("recogida")>=0)t+=" Es para recoger.";
     else if(dt.indexOf("local")>=0||dt.indexOf("mesa")>=0)t+=" Es para comer en el local.";
-    if(o.scheduled_for)t+=" Programado para las "+fmtTime(o.scheduled_for)+".";
+    if(o.scheduled_for)t+=" Está programado para las "+fmtTime(o.scheduled_for)+".";
     var sa=salsaSpeech(o);
     if(sa)t+=" "+sa+".";
     say(t);
   }else if(isAppChannel(o.channel)){
-    say("Nuevo pedido de "+(CH_LABEL[o.channel]||o.channel)+".");
+    say("Nuevo pedido, de "+(CH_LABEL[o.channel]||o.channel)+".");
   }
 }
 
@@ -1132,13 +1146,37 @@ document.querySelectorAll(".tab").forEach(function(t){
 
 /* ===== CONFIGURADOR DE PRODUCTO (Venta) ===== */
 var cur=null;
+/* Clave normalizada de ingrediente de una etiqueta de opción (“Longaniza”,
+   “Campechanos”, “Pollo / Pechuga”, “Huevo +$20”…), o null si la opción no
+   es un ingrediente controlable. La usa la disponibilidad: si la clave está
+   apagada en state.ingOff, la opción se muestra deshabilitada “Agotado”. */
+function ingKey(label){
+  var s=String(label||"").toLowerCase().replace(/\s*\+\$.*$/,"").trim();
+  if(!s)return null;
+  if(s.indexOf("campechan")>=0)return "campechano";
+  if(s.indexOf("longaniza")>=0)return "longaniza";
+  if(s.indexOf("chuleta")>=0)return "chuleta";
+  if(s.indexOf("pastor")>=0)return "pastor";
+  if(s.indexOf("suadero")>=0)return "suadero";
+  if(s.indexOf("bistec")>=0)return "bistec";
+  if(s.indexOf("pechuga")>=0)return "pechuga";
+  if(s.indexOf("pollo")>=0)return "pollo";
+  if(s.indexOf("huevo")>=0)return "huevo";
+  if(s.indexOf("quesillo")>=0)return "quesillo";
+  return null;
+}
+function ingOffLabel(label){var k=ingKey(label);return !!(k&&state.ingOff[k])}
+function firstAvail(vals){for(var i=0;i<vals.length;i++){if(!ingOffLabel(vals[i]))return vals[i]}return vals[0]}
 function chipGroup(label,vals,single,sel){
   var w=document.createElement("div");w.className="opt";
   var s=document.createElement("span");s.textContent=label;w.appendChild(s);
   var c=document.createElement("div");c.className="chips";
   vals.forEach(function(v){
     var b=document.createElement("button");b.type="button";
-    b.className="chip"+(sel.indexOf(v)>=0?" on":"");b.textContent=v;
+    var off=ingOffLabel(v);
+    b.className="chip"+(!off&&sel.indexOf(v)>=0?" on":"");
+    b.textContent=off?(v+" · Agotado"):v;
+    if(off){b.disabled=true;b.classList.add("off")}
     b.addEventListener("click",function(){
       if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
       else{b.classList.toggle("on")}
@@ -1156,8 +1194,8 @@ function openProduct(it){
   $("pNotes").value="";$("pQty").value=1;
   var box=$("pOpts");box.innerHTML="";cur.groups=[];
   function push(k,el){cur.groups.push({k:k,el:el});box.appendChild(el)}
-  if(it.vars)push("var",chipGroup("Tamaño / carne a elegir",it.vars.map(function(v){return v[0]}),true,[it.vars[0][0]]));
-  if(it.opts)push("opt",chipGroup(it.ol||"A elegir",it.opts,true,[it.opts[0]]));
+  if(it.vars)push("var",chipGroup("Tamaño / carne a elegir",it.vars.map(function(v){return v[0]}),true,[firstAvail(it.vars.map(function(v){return v[0]}))]));
+  if(it.opts)push("opt",chipGroup(it.ol||"A elegir",it.opts,true,[firstAvail(it.opts)]));
   if(it.salsa)push("salsa",chipGroup("Salsa",["Rojos","Verdes","Divorciados"],true,["Rojos"]));
   if(it.consin)push("sin",chipGroup("Quitar (SIN…)",it.consin,false,[]));
   if(it.free)push("free",chipGroup("Extras SIN costo (agregar)",it.free,false,[]));
@@ -1384,7 +1422,7 @@ function loadOrders(){
         arrivals.forEach(announceNewOrder);
         state.orders.forEach(function(o){
           if(prevStatus[o.id]&&prevStatus[o.id]!=="listo"&&o.status==="listo"){
-            say("Pedido listo: "+(CH_LABEL[o.channel]||o.channel)+(o.customer_name?", de "+o.customer_name:"")+", folio número "+(o.folio||o.id)+".");
+            say("Pedido listo, "+(CH_LABEL[o.channel]||o.channel)+(o.customer_name?", de "+o.customer_name:"")+", folio número "+(o.folio||o.id)+".");
           }
         });
       }
@@ -1441,11 +1479,11 @@ function renderKitchen(){
       var t=orderTiming(o),k="v"+o.id;
       if(t.soon&&!state.voiceFlags[k+"-soon"]){
         state.voiceFlags[k+"-soon"]=1;
-        say("El pedido número "+(o.folio||o.id)+", de "+(CH_LABEL[o.channel]||o.channel)+", está por vencer.");
+        say("El pedido número "+(o.folio||o.id)+", de "+(CH_LABEL[o.channel]||o.channel)+", ya está por vencer.");
       }
       if(t.late&&!state.voiceFlags[k+"-late"]){
         state.voiceFlags[k+"-late"]=1;
-        say("Atención: pedido retrasado, el número "+(o.folio||o.id)+" de "+(CH_LABEL[o.channel]||o.channel)+".");
+        say("Atención, hay un pedido retrasado: el número "+(o.folio||o.id)+", de "+(CH_LABEL[o.channel]||o.channel)+".");
       }
     });
   }
@@ -2290,8 +2328,88 @@ $("lockLogoutBtn").addEventListener("click",function(){
   $("logoutBtn").click();
 });
 
+/* ===== DISPONIBILIDAD DE INGREDIENTES (tabla availability) =====
+   Si un insumo se acaba (ej. la longaniza), el equipo lo apaga en
+   Catálogo y se cancela SOLO esa opción en todos los productos donde
+   aparece: en la Venta de esta tablet (chip deshabilitado “Agotado”) y
+   directamente en el menú digital de los clientes, que lee la misma
+   tabla. El estado vive en Supabase: fila key='ingredientes', columna
+   off_options (jsonb con el arreglo de claves apagadas). Cambiar un
+   interruptor pide el PIN del dueño, como el resto del Catálogo.
+   TOLERANCIA: si la tabla aún no existe (falta correr el SQL paso 5),
+   los interruptores funcionan localmente en esta tablet sin romper
+   nada y en Info aparece el aviso discreto para correr el SQL. */
+var INGREDIENTES=[
+  {k:"pastor",n:"Pastor"},
+  {k:"longaniza",n:"Longaniza"},
+  {k:"chuleta",n:"Chuleta"},
+  {k:"pechuga",n:"Pechuga (pollo)"},
+  {k:"suadero",n:"Suadero"},
+  {k:"bistec",n:"Bistec"},
+  {k:"campechano",n:"Campechano"},
+  {k:"huevo",n:"Huevo"},
+  {k:"pollo",n:"Pollo deshebrado"},
+  {k:"quesillo",n:"Quesillo (extra)"}
+];
+function syncAvailNote(){
+  var n=$("availSqlNote");
+  if(n)n.classList.toggle("hidden",!state.availMissing);
+}
+function renderIngList(){
+  var el=$("ingList");if(!el)return;
+  el.innerHTML="";
+  INGREDIENTES.forEach(function(g){
+    var r=document.createElement("div");r.className="cat-row";
+    var s=document.createElement("span");s.textContent=g.n;
+    var b=document.createElement("button");b.type="button";
+    var off=!!state.ingOff[g.k];
+    b.textContent=off?"Agotado":"Disponible";b.className="chip"+(off?"":" on");
+    b.addEventListener("click",function(){
+      /* Candado del dueño: cambiar disponibilidad pide el PIN. */
+      var doToggle=function(){
+        state.ingOff[g.k]=!state.ingOff[g.k];
+        renderIngList();
+        saveAvailability();
+        var m=$("ingMsg");
+        if(m)m.textContent=state.ingOff[g.k]
+          ?("⛔ "+g.n+" marcado como agotado: esa opción se apaga en el menú digital y en la Venta de esta tablet.")
+          :("✅ "+g.n+" disponible de nuevo en el menú digital y en la Venta de esta tablet.");
+      };
+      if(ownerAuthorized()){doToggle();return}
+      requireOwner(function(ok){if(ok)doToggle()});
+    });
+    r.appendChild(s);r.appendChild(b);el.appendChild(r);
+  });
+}
+function loadAvailability(){
+  return sb("availability?key=eq.ingredientes&select=off_options").then(function(r){
+    var row=r&&r[0],off={};
+    if(row&&row.off_options){
+      var oo=row.off_options;
+      if(Array.isArray(oo))oo.forEach(function(k){off[k]=true});
+      else Object.keys(oo).forEach(function(k){if(oo[k])off[k]=true});
+    }
+    state.ingOff=off;
+    if(state.availMissing){state.availMissing=false;syncAvailNote()}
+    renderIngList();
+  }).catch(function(){
+    state.availMissing=true;syncAvailNote();renderIngList();
+  });
+}
+function saveAvailability(){
+  var off=Object.keys(state.ingOff).filter(function(k){return state.ingOff[k]});
+  var body=JSON.stringify({key:"ingredientes",off_options:off});
+  return sb("availability",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},body:body})
+    .catch(function(){
+      return sb("availability?key=eq.ingredientes",{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({off_options:off})});
+    })
+    .then(function(){if(state.availMissing){state.availMissing=false;syncAvailNote()}})
+    .catch(function(){state.availMissing=true;syncAvailNote()});
+}
+
 /* ===== CATÁLOGO DEL EQUIPO ===== */
 (function(){
+  renderIngList();
   var el=$("catList");
   CAT.forEach(function(c){
     var h=document.createElement("h3");h.textContent=c.name;el.appendChild(h);
@@ -2316,32 +2434,6 @@ $("lockLogoutBtn").addEventListener("click",function(){
   });
 })();
 
-/* ===== PANTALLA COMPLETA (oculta la barra del navegador en la tablet) ===== */
-function syncFsBtn(){
-  var on=!!document.fullscreenElement;
-  $("fsBtn").textContent=on?"⛶ Salir de pantalla completa":"⛶ Pantalla completa";
-}
-$("fsBtn").addEventListener("click",function(){
-  try{
-    if(document.fullscreenElement){
-      document.exitFullscreen();
-    }else{
-      var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
-      if(p&&p.then){
-        p.then(function(){
-          try{
-            if(screen.orientation&&screen.orientation.lock){
-              var lp=screen.orientation.lock("landscape");
-              if(lp&&lp.catch)lp.catch(function(){});
-            }
-          }catch(e){}
-        }).catch(function(){});
-      }
-    }
-  }catch(e){}
-});
-document.addEventListener("fullscreenchange",syncFsBtn);
-
 /* ===== ARRANQUE ===== */
 function enterApp(){
   $("loginView").classList.add("hidden");
@@ -2353,11 +2445,11 @@ function enterApp(){
   if($("ownerWaInput")&&!$("ownerWaInput").value)$("ownerWaInput").value=ownerWa();
   if($("anMonth")&&!$("anMonth").value)$("anMonth").value=monthKeyOf(new Date());
   syncSecurityUI();lastActivity=Date.now();locked=false;$("lockScreen").classList.add("hidden");
-  loadOrders();loadExpenses();loadPromo();checkClose();
+  loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();
   clearInterval(window._ltPoll);
   window._ltPoll=setInterval(function(){loadOrders();checkClose()},10000);
   clearInterval(window._ltExpPoll);
-  window._ltExpPoll=setInterval(loadExpenses,60000);
+  window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability()},60000);
 }
 if(loadSavedSession()){
   if(session.exp&&session.exp>Date.now()+60000){enterApp()}
