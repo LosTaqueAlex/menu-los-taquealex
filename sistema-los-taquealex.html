@@ -141,7 +141,7 @@ var pc=function(x){return Math.round(x*100)};
    (6) SELECT de la columna prep_times en settings (tiempos base por categoría que ajusta el equipo).
    Esta página NUNCA lee la tabla orders. */
 function sb(path,opts){opts=opts||{};opts.headers=Object.assign({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},opts.headers||{});return fetch(SUPABASE_URL+"/rest/v1/"+path,opts).then(function(r){if(!r.ok)throw new Error("Supabase "+r.status);return r.status===204?null:r.json().catch(function(){return null})})}
-var state={cart:[],active:0,promoUsed:null,off:[],geo:{lat:null,lng:null,km:null,colonia:null,far:false},geoPending:null};
+var state={cart:[],active:0,promoUsed:null,off:[],availFresh:false,geo:{lat:null,lng:null,km:null,colonia:null,far:false},geoPending:null};
 
 /* ===== Envío a domicilio por distancia =====
    Origen: el local (Francisco Márquez, Alfredo del Mazo, Ixtapaluca). */
@@ -177,7 +177,15 @@ function isOptOff(s){if(!state.off||!state.off.length)return false;var ks=keysFo
 function isQuesilloProduct(name){return normTxt(name).indexOf("quesillo extra")>=0}
 function refreshCardAvailability(){document.querySelectorAll(".card .add").forEach(function(btn){var pn=btn.getAttribute("data-product")||"";if(isQuesilloProduct(pn)&&isOptOff(pn)){btn.disabled=true;btn.textContent="Agotado por hoy"}else if(btn.disabled){btn.disabled=false;btn.textContent="+ Agregar"}})}
 function refreshOpenDialogAvailability(){if(typeof cur==="undefined"||!cur)return;document.querySelectorAll("#pOpts .chip").forEach(function(ch){var v=ch.getAttribute("data-v");if(v==null)return;var off=isOptOff(v);var selected=ch.classList.contains("on");if(off&&!selected){ch.classList.add("off");ch.disabled=true;if(!ch.querySelector("small")){var sm=document.createElement("small");sm.textContent="Agotado";ch.appendChild(sm)}}else if(!off&&ch.classList.contains("off")){ch.classList.remove("off");ch.disabled=false;var sm2=ch.querySelector("small");if(sm2)sm2.remove()}})}
-function loadAvail(){return sb("availability?key=eq.ingredientes&select=off_options").then(function(r){var row=(Array.isArray(r)&&r.length)?r[0]:(r&&!Array.isArray(r)?r:null);var arr=[];if(row){if(Array.isArray(row.off_options))arr=row.off_options;else if(typeof row.off_options==="string"){try{var p=JSON.parse(row.off_options);arr=Array.isArray(p)?p:row.off_options.split(",")}catch(e){arr=row.off_options.split(",")}}else if(Array.isArray(row.value))arr=row.value;else if(typeof row.value==="string"){try{var p2=JSON.parse(row.value);if(Array.isArray(p2))arr=p2}catch(e2){}}}state.off=arr.map(function(x){return normTxt(x).trim()}).filter(function(x){return !!x});refreshCardAvailability();refreshOpenDialogAvailability();return state.off}).catch(function(){return state.off})}
+function loadAvail(){return sb("availability?key=eq.ingredientes&select=off_options").then(function(r){var row=(Array.isArray(r)&&r.length)?r[0]:(r&&!Array.isArray(r)?r:null);var arr=[];if(row){if(Array.isArray(row.off_options))arr=row.off_options;else if(typeof row.off_options==="string"){try{var p=JSON.parse(row.off_options);arr=Array.isArray(p)?p:row.off_options.split(",")}catch(e){arr=row.off_options.split(",")}}else if(Array.isArray(row.value))arr=row.value;else if(typeof row.value==="string"){try{var p2=JSON.parse(row.value);if(Array.isArray(p2))arr=p2}catch(e2){}}}state.off=arr.map(function(x){return normTxt(x).trim()}).filter(function(x){return !!x});state.availFresh=true;refreshCardAvailability();refreshOpenDialogAvailability();return state.off}).catch(function(){state.availFresh=false;return state.off})}
+/* Opciones ya elegidas en el carrito que estén apagadas ahorita (para la
+   validación al confirmar: si el equipo apagó un insumo mientras el cliente
+   armaba su pedido, se le avisa antes de enviar y no se manda el pedido). */
+function cartOffOptions(){var found=[];if(!state.off.length)return found;state.cart.forEach(function(ci){var texts=[];if(isQuesilloProduct(ci.name))texts.push(ci.name);if(ci.specs)ci.specs.split(" · ").forEach(function(s){if(s.indexOf("Nota:")!==0)texts.push(s)});texts.forEach(function(t){keysFor(t).forEach(function(k){if(state.off.indexOf(k)>=0&&found.indexOf(k)<0)found.push(k)})})});return found}
+/* Al abrir las opciones de un producto se pide una comprobación rápida de
+   disponibilidad; si tarda más de ~1.2 s o falla, el diálogo se muestra con
+   el último estado conocido, sin bloquear al cliente. */
+function openProductFresh(it,target,after){var opened=false;var open=function(){if(opened)return;opened=true;openProduct(it,target,after)};loadAvail().then(open);setTimeout(open,1200)}
 
 /* ===== Tiempos de preparación por categoría (settings.prep_times) =====
    El equipo ajusta los minutos base por categoría en el POS, con el criterio
@@ -199,7 +207,7 @@ return first.then(function(ok){if(ok)return true;return sb("settings?key=eq.prep
 var catsEl=document.getElementById("cats"),secsEl=document.getElementById("menuSecs");
 CAT.forEach(function(c,i){var b=document.createElement("button");b.textContent=c.name;if(!i)b.className="on";b.onclick=function(){document.querySelectorAll("#cats button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("sec-"+c.id).scrollIntoView({behavior:"smooth"})};catsEl.appendChild(b);
 var s=document.createElement("section");s.id="sec-"+c.id;s.innerHTML="<h2>"+c.name+"</h2>";var g=document.createElement("div");g.className="grid";
-c.items.forEach(function(it){var d=document.createElement("div");d.className="card";d.innerHTML="<h3></h3><div class='price'></div><div class='desc'></div>";d.querySelector("h3").textContent=it.n;d.querySelector(".price").textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));d.querySelector(".desc").textContent=it.d;var btn=document.createElement("button");btn.className="add";btn.textContent="+ Agregar";btn.setAttribute("data-product",it.n);btn.onclick=function(){if(isQuesilloProduct(it.n)&&isOptOff(it.n))return;openProduct(it,state.cart,renderCart)};d.appendChild(btn);g.appendChild(d)});s.appendChild(g);secsEl.appendChild(s)});
+c.items.forEach(function(it){var d=document.createElement("div");d.className="card";d.innerHTML="<h3></h3><div class='price'></div><div class='desc'></div>";d.querySelector("h3").textContent=it.n;d.querySelector(".price").textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));d.querySelector(".desc").textContent=it.d;var btn=document.createElement("button");btn.className="add";btn.textContent="+ Agregar";btn.setAttribute("data-product",it.n);btn.onclick=function(){if(isQuesilloProduct(it.n)&&isOptOff(it.n))return;openProductFresh(it,state.cart,renderCart)};d.appendChild(btn);g.appendChild(d)});s.appendChild(g);secsEl.appendChild(s)});
 
 var cur=null;
 function chipGroup(label,vals,single,sel){sel=(sel||[]).filter(function(v){return !isOptOff(v)});if(single&&!sel.length){for(var fi=0;fi<vals.length;fi++){if(!isOptOff(vals[fi])){sel=[vals[fi]];break}}}var w=document.createElement("div");w.className="opt";w.innerHTML="<span></span>";w.querySelector("span").textContent=label;var c=document.createElement("div");c.className="chips";vals.forEach(function(v){var off=isOptOff(v);var b=document.createElement("button");b.type="button";b.setAttribute("data-v",v);b.className="chip"+((!off&&sel.indexOf(v)>=0)?" on":"")+(off?" off":"");if(off){b.disabled=true;b.appendChild(document.createTextNode(v+" "));var sm=document.createElement("small");sm.textContent="Agotado";b.appendChild(sm)}else{b.textContent=v}b.onclick=function(){if(isOptOff(v))return;if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}else b.classList.toggle("on");if(typeof updPrice==="function"&&typeof cur!=="undefined"&&cur)updPrice()};c.appendChild(b)});w.appendChild(c);w.getSel=function(){return Array.prototype.map.call(c.querySelectorAll(".chip.on"),function(x){return x.getAttribute("data-v")||x.textContent})};return w}
@@ -238,7 +246,7 @@ document.getElementById("fWhen").onchange=function(){document.getElementById("ti
 document.getElementById("cSend").addEventListener("click",function(ev){ev.preventDefault();var name=document.getElementById("fName").value.trim();var msg=document.getElementById("cMsg");if(!name){msg.textContent="⚠️ Escribe tu nombre para enviar el pedido.";return}
 var deliv=document.getElementById("fDeliv").value,addr=document.getElementById("fAddr").value.trim();if(deliv==="domicilio"&&!addr){msg.textContent="⚠️ Escribe tu dirección y referencias.";return}
 var sched=null;if(document.getElementById("fWhen").value==="prog"){var tv=document.getElementById("fTime").value;var now=new Date(),parts=tv.split(":");var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+parts[0],+parts[1]);if(dt-now<10*60000){msg.textContent="⚠️ La hora programada debe ser al menos 10 min después de ahorita.";return}sched=dt.toISOString()}
-msg.textContent="Enviando a cocina…";
+msg.textContent="Revisando disponibilidad…";
 var begin=function(){loadQueue().then(function(){
 var e=refreshEta();
 var finish=function(promoClaimed){var t=totals(state.cart,deliv);if(!promoClaimed)t.disc=0,t.total=t.sub+t.ship;
@@ -248,10 +256,22 @@ var waUrl="https://wa.me/52"+WA+"?text="+encodeURIComponent(waText(order,e,g));
 sb("orders",{method:"POST",body:JSON.stringify(order)}).then(function(){window.open(waUrl,"_blank");state.cart=[];renderCart();document.getElementById("cDlg").close();document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado en el sistema</b> y va directo a cocina. ✅<br>Solo falta que envíes el <b>WhatsApp que se abrió</b> con tu comanda: es el aviso para nuestros colaboradores.<br>Tiempo estimado: <b>≈ "+e.mins+" min</b>"+(e.busy?"<br>⚠️ Tenemos varios pedidos antes que el tuyo, puede tardar un poco más de lo esperado.":"")+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";document.getElementById("okDlg").showModal();loadPromo();loadQueue()}).catch(function(){window.open(waUrl,"_blank");document.getElementById("cDlg").close();document.getElementById("okTxt").innerHTML="No pudimos registrar tu pedido en el sistema, pero <b>tu pedido no se perdió</b>: se abrió WhatsApp con tu comanda lista — solo falta que la envíes y lo preparamos igual. 💬<br><span class='small'>¿No se abrió? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarla por WhatsApp</a></span>";document.getElementById("okDlg").showModal()})};
 sb("rpc/claim_promo",{method:"POST",body:JSON.stringify({})}).then(function(r){finish(r===true||(r&&r[0]===true))}).catch(function(){finish(state.promoUsed!==null&&state.promoUsed<20)})});
 };
-if(state.geoPending){msg.textContent="Calculando tu envío…";state.geoPending.then(begin,begin)}else{begin()}
+var dispatch=function(){msg.textContent="Enviando a cocina…";if(state.geoPending){msg.textContent="Calculando tu envío…";state.geoPending.then(begin,begin)}else{begin()}};
+/* Validación al confirmar: se relee la disponibilidad FRESCA antes de enviar.
+   Si alguna opción ya elegida en el carrito se apagó mientras tanto, se avisa
+   y NO se envía el pedido hasta que el cliente lo ajuste. Si la lectura falla,
+   se envía como siempre: un fallo de red nunca bloquea al cliente. */
+loadAvail().then(function(){if(state.availFresh){var offNow=cartOffOptions();if(offNow.length){msg.textContent="⚠️ Se acaba de agotar: "+offNow.map(function(k){return k.charAt(0).toUpperCase()+k.slice(1)}).join(", ")+". Quítalo o cámbialo de tu pedido para continuar.";return}}dispatch()},function(){dispatch()});
 });
 
-applyPrep();loadPromo();loadQueue();loadAvail();loadPrep();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);setInterval(function(){loadAvail();loadPrep()},120000);
+applyPrep();loadPromo();loadQueue();loadAvail();loadPrep();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);
+/* Disponibilidad CASI INMEDIATA: refresco cada 30 s (antes 2 min), al volver
+   la página a primer plano y al recuperar el foco, para que el cliente no se
+   tope con una opción que el equipo acaba de apagar en el POS. Los tiempos
+   compartidos (prep_times) siguen en su ciclo de 2 minutos. */
+setInterval(function(){loadAvail()},30000);setInterval(function(){loadPrep()},120000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)loadAvail()});
+window.addEventListener("focus",function(){loadAvail()});
 </script>
 </body>
 </html>
