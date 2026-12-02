@@ -31,6 +31,7 @@ dialog{border:1.5px solid var(--gold);border-radius:18px;max-width:520px;width:9
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .opt{margin:10px 0}.opt>span{font-weight:800;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;min-height:38px}.chip.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.chip.off{opacity:.55;background:var(--soft);color:var(--mut);border-style:dashed;cursor:not-allowed;text-decoration:line-through}.chip.off small{font-weight:800;text-decoration:none;font-size:11px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:1px 6px;margin-left:4px}.chip:disabled{cursor:not-allowed}.add:disabled{opacity:.55;cursor:not-allowed;background:var(--mut)}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
 input,select,textarea{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 .cartbar{position:sticky;bottom:10px;z-index:20;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
@@ -135,10 +136,11 @@ var money=function(c){return "$"+(c/100).toFixed(2).replace(/\.00$/,"")};
 var pc=function(x){return Math.round(x*100)};
 
 /* Supabase REST — acceso limitado para clientes (rol anon):
-   (1) INSERT en orders, (2) SELECT en settings, (3) RPC claim_promo, (4) RPC get_queue_count.
+   (1) INSERT en orders, (2) SELECT en settings, (3) RPC claim_promo, (4) RPC get_queue_count,
+   (5) SELECT en availability (solo la fila de ingredientes, para apagar opciones agotadas).
    Esta página NUNCA lee la tabla orders. */
 function sb(path,opts){opts=opts||{};opts.headers=Object.assign({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},opts.headers||{});return fetch(SUPABASE_URL+"/rest/v1/"+path,opts).then(function(r){if(!r.ok)throw new Error("Supabase "+r.status);return r.status===204?null:r.json().catch(function(){return null})})}
-var state={cart:[],active:0,promoUsed:null,geo:{lat:null,lng:null,km:null,colonia:null,far:false},geoPending:null};
+var state={cart:[],active:0,promoUsed:null,off:[],geo:{lat:null,lng:null,km:null,colonia:null,far:false},geoPending:null};
 
 /* ===== Envío a domicilio por distancia =====
    Origen: el local (Francisco Márquez, Alfredo del Mazo, Ixtapaluca). */
@@ -163,14 +165,27 @@ function loadQueue(){return sb("rpc/get_queue_count",{method:"POST",body:JSON.st
 function loadPromo(){sb("settings?key=eq.promo_used&select=value").then(function(r){var v=r&&r[0]?parseInt(r[0].value,10):0;state.promoUsed=isNaN(v)?0:v;renderPromo()}).catch(function(){state.promoUsed=null;renderPromo()})}
 function renderPromo(){var u=state.promoUsed,left=u===null?null:Math.max(0,20-u);document.getElementById("promoTxt").textContent=u===null?"No se pudo consultar el contador; el descuento se valida al enviar tu pedido.":left>0?"Quedan "+left+" de 20 lugares. El 10% se aplica solo en tu carrito.":"La promoción ya se cerró: se completaron los 20 clientes. ¡Gracias!";document.getElementById("promoBar").style.width=u===null?"0%":Math.min(100,u*5)+"%"}
 
+/* ===== Disponibilidad de ingredientes (tabla pública availability) =====
+   El equipo apaga un insumo en el POS y aquí solo se apaga ESA opción
+   (ej. longaniza/chorizo) en tacos, tortas, paquetes, chilaquiles y extras.
+   El producto sigue disponible con sus demás opciones.
+   Si la tabla no existe o la lectura falla, todo queda disponible. */
+function normTxt(s){var t=String(s==null?"":s).toLowerCase();try{t=t.normalize("NFD").replace(/[̀-ͯ]/g,"")}catch(e){}return t}
+function keysFor(s){var t=normTxt(s),ks=[];if(t.indexOf("quesillo")>=0)ks.push("quesillo");if(t.indexOf("campechan")>=0)ks.push("campechano");if(t.indexOf("longaniza")>=0||t.indexOf("chorizo")>=0)ks.push("longaniza");if(t.indexOf("pastor")>=0)ks.push("pastor");if(t.indexOf("chuleta")>=0)ks.push("chuleta");if(t.indexOf("suadero")>=0)ks.push("suadero");if(t.indexOf("bistec")>=0)ks.push("bistec");if(t.indexOf("huevo")>=0)ks.push("huevo");if(t.indexOf("pollo")>=0)ks.push("pollo");if(t.indexOf("pechuga")>=0)ks.push("pechuga");return ks}
+function isOptOff(s){if(!state.off||!state.off.length)return false;var ks=keysFor(s);for(var i=0;i<ks.length;i++){if(state.off.indexOf(ks[i])>=0)return true}return false}
+function isQuesilloProduct(name){return normTxt(name).indexOf("quesillo extra")>=0}
+function refreshCardAvailability(){document.querySelectorAll(".card .add").forEach(function(btn){var pn=btn.getAttribute("data-product")||"";if(isQuesilloProduct(pn)&&isOptOff(pn)){btn.disabled=true;btn.textContent="Agotado por hoy"}else if(btn.disabled){btn.disabled=false;btn.textContent="+ Agregar"}})}
+function refreshOpenDialogAvailability(){if(typeof cur==="undefined"||!cur)return;document.querySelectorAll("#pOpts .chip").forEach(function(ch){var v=ch.getAttribute("data-v");if(v==null)return;var off=isOptOff(v);var selected=ch.classList.contains("on");if(off&&!selected){ch.classList.add("off");ch.disabled=true;if(!ch.querySelector("small")){var sm=document.createElement("small");sm.textContent="Agotado";ch.appendChild(sm)}}else if(!off&&ch.classList.contains("off")){ch.classList.remove("off");ch.disabled=false;var sm2=ch.querySelector("small");if(sm2)sm2.remove()}})}
+function loadAvail(){return sb("availability?key=eq.ingredientes&select=off_options").then(function(r){var row=(Array.isArray(r)&&r.length)?r[0]:(r&&!Array.isArray(r)?r:null);var arr=[];if(row){if(Array.isArray(row.off_options))arr=row.off_options;else if(typeof row.off_options==="string"){try{var p=JSON.parse(row.off_options);arr=Array.isArray(p)?p:row.off_options.split(",")}catch(e){arr=row.off_options.split(",")}}else if(Array.isArray(row.value))arr=row.value;else if(typeof row.value==="string"){try{var p2=JSON.parse(row.value);if(Array.isArray(p2))arr=p2}catch(e2){}}}state.off=arr.map(function(x){return normTxt(x).trim()}).filter(function(x){return !!x});refreshCardAvailability();refreshOpenDialogAvailability();return state.off}).catch(function(){return state.off})}
+
 var catsEl=document.getElementById("cats"),secsEl=document.getElementById("menuSecs");
 CAT.forEach(function(c,i){var b=document.createElement("button");b.textContent=c.name;if(!i)b.className="on";b.onclick=function(){document.querySelectorAll("#cats button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("sec-"+c.id).scrollIntoView({behavior:"smooth"})};catsEl.appendChild(b);
 var s=document.createElement("section");s.id="sec-"+c.id;s.innerHTML="<h2>"+c.name+"</h2>";var g=document.createElement("div");g.className="grid";
-c.items.forEach(function(it){var d=document.createElement("div");d.className="card";d.innerHTML="<h3></h3><div class='price'></div><div class='desc'></div>";d.querySelector("h3").textContent=it.n;d.querySelector(".price").textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));d.querySelector(".desc").textContent=it.d;var btn=document.createElement("button");btn.className="add";btn.textContent="+ Agregar";btn.onclick=function(){openProduct(it,state.cart,renderCart)};d.appendChild(btn);g.appendChild(d)});s.appendChild(g);secsEl.appendChild(s)});
+c.items.forEach(function(it){var d=document.createElement("div");d.className="card";d.innerHTML="<h3></h3><div class='price'></div><div class='desc'></div>";d.querySelector("h3").textContent=it.n;d.querySelector(".price").textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));d.querySelector(".desc").textContent=it.d;var btn=document.createElement("button");btn.className="add";btn.textContent="+ Agregar";btn.setAttribute("data-product",it.n);btn.onclick=function(){if(isQuesilloProduct(it.n)&&isOptOff(it.n))return;openProduct(it,state.cart,renderCart)};d.appendChild(btn);g.appendChild(d)});s.appendChild(g);secsEl.appendChild(s)});
 
 var cur=null;
-function chipGroup(label,vals,single,sel){var w=document.createElement("div");w.className="opt";w.innerHTML="<span></span>";w.querySelector("span").textContent=label;var c=document.createElement("div");c.className="chips";vals.forEach(function(v){var b=document.createElement("button");b.type="button";b.className="chip"+(sel.indexOf(v)>=0?" on":"");b.textContent=v;b.onclick=function(){if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}else b.classList.toggle("on")};c.appendChild(b)});w.appendChild(c);w.getSel=function(){return Array.prototype.map.call(c.querySelectorAll(".chip.on"),function(x){return x.textContent})};return w}
-function openProduct(it,target,after){cur={it:it,target:target,after:after,groups:[]};document.getElementById("pName").textContent=it.n;document.getElementById("pDesc").textContent=it.d;document.getElementById("pNotes").value="";document.getElementById("pQty").value=1;var box=document.getElementById("pOpts");box.innerHTML="";cur.groups=[];
+function chipGroup(label,vals,single,sel){sel=(sel||[]).filter(function(v){return !isOptOff(v)});if(single&&!sel.length){for(var fi=0;fi<vals.length;fi++){if(!isOptOff(vals[fi])){sel=[vals[fi]];break}}}var w=document.createElement("div");w.className="opt";w.innerHTML="<span></span>";w.querySelector("span").textContent=label;var c=document.createElement("div");c.className="chips";vals.forEach(function(v){var off=isOptOff(v);var b=document.createElement("button");b.type="button";b.setAttribute("data-v",v);b.className="chip"+((!off&&sel.indexOf(v)>=0)?" on":"")+(off?" off":"");if(off){b.disabled=true;b.appendChild(document.createTextNode(v+" "));var sm=document.createElement("small");sm.textContent="Agotado";b.appendChild(sm)}else{b.textContent=v}b.onclick=function(){if(isOptOff(v))return;if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}else b.classList.toggle("on");if(typeof updPrice==="function"&&typeof cur!=="undefined"&&cur)updPrice()};c.appendChild(b)});w.appendChild(c);w.getSel=function(){return Array.prototype.map.call(c.querySelectorAll(".chip.on"),function(x){return x.getAttribute("data-v")||x.textContent})};return w}
+function openProduct(it,target,after){if(isQuesilloProduct(it.n)&&isOptOff(it.n))return;cur={it:it,target:target,after:after,groups:[]};document.getElementById("pName").textContent=it.n;document.getElementById("pDesc").textContent=it.d;document.getElementById("pNotes").value="";document.getElementById("pQty").value=1;var box=document.getElementById("pOpts");box.innerHTML="";cur.groups=[];
 if(it.vars)cur.groups.push({k:"var",el:chipGroup("Tamaño / carne a elegir",it.vars.map(function(v){return v[0]}),true,[it.vars[0][0]])}),box.appendChild(cur.groups[0].el);
 if(it.opts)cur.groups.push({k:"opt",el:chipGroup(it.ol||"A elegir",it.opts,true,[it.opts[0]])}),box.appendChild(cur.groups[cur.groups.length-1].el);
 if(it.salsa)cur.groups.push({k:"salsa",el:chipGroup("Salsa",["Rojos","Verdes","Divorciados"],true,["Rojos"])}),box.appendChild(cur.groups[cur.groups.length-1].el);
@@ -179,10 +194,10 @@ if(it.free)cur.groups.push({k:"free",el:chipGroup("Extras SIN costo (agregar)",i
 if(it.extra)cur.groups.push({k:"extra",el:chipGroup("Proteína extra (+$)",it.extra.map(function(e){return e[0]+" +$"+e[1]}),false,[])}),box.appendChild(cur.groups[cur.groups.length-1].el);
 if(it.quesillo)cur.groups.push({k:"quesillo",el:chipGroup("Quesillo extra +$8",["Sí, agregar quesillo"],false,[])}),box.appendChild(cur.groups[cur.groups.length-1].el);
 updPrice();document.getElementById("pDlg").showModal()}
-function curPrice(){var it=cur.it,base=it.p;if(it.vars){var s=cur.groups.filter(function(g){return g.k==="var"})[0].el.getSel()[0];it.vars.forEach(function(v){if(v[0]===s)base=v[1]})}var ex=0;cur.groups.forEach(function(g){if(g.k==="extra")g.el.getSel().forEach(function(s){it.extra.forEach(function(e){if(s.indexOf(e[0])===0)ex+=e[1]})});if(g.k==="quesillo"&&g.el.getSel().length)ex+=8});return(base+ex)}
+function curPrice(){var it=cur.it,base=it.p;if(it.vars){var vg=cur.groups.filter(function(g){return g.k==="var"})[0];var s=vg?vg.el.getSel()[0]:null;if(s==null){for(var vi=0;vi<it.vars.length;vi++){if(!isOptOff(it.vars[vi][0])){s=it.vars[vi][0];break}}if(s==null)s=it.vars[0][0]}it.vars.forEach(function(v){if(v[0]===s)base=v[1]})}var ex=0;cur.groups.forEach(function(g){if(g.k==="extra")g.el.getSel().forEach(function(s){it.extra.forEach(function(e){if(s.indexOf(e[0])===0)ex+=e[1]})});if(g.k==="quesillo"&&g.el.getSel().length)ex+=8});return((base||0)+ex)}
 function updPrice(){if(cur)document.getElementById("pPrice").textContent=money(pc(curPrice()*(+document.getElementById("pQty").value||1)))}
 document.getElementById("pQty").addEventListener("input",updPrice);
-document.getElementById("pAdd").addEventListener("click",function(ev){ev.preventDefault();var it=cur.it,specs=[];cur.groups.forEach(function(g){var s=g.el.getSel();if(!s.length)return;if(g.k==="var"||g.k==="opt")specs.push(s[0]);if(g.k==="salsa")specs.push("Salsa: "+s[0]);if(g.k==="sin")specs.push("SIN: "+s.join(", "));if(g.k==="free")specs.push("Con: "+s.join(", "));if(g.k==="extra")specs.push("Extra: "+s.join(", "));if(g.k==="quesillo")specs.push("Quesillo extra +$8")});
+document.getElementById("pAdd").addEventListener("click",function(ev){ev.preventDefault();if(!cur)return;if(isQuesilloProduct(cur.it.n)&&isOptOff(cur.it.n))return;var blocked=false;cur.groups.forEach(function(g){if((g.k==="var"||g.k==="opt")&&!g.el.getSel().length)blocked=true});if(blocked)return;var it=cur.it,specs=[];cur.groups.forEach(function(g){var s=g.el.getSel();if(!s.length)return;if(g.k==="var"||g.k==="opt")specs.push(s[0]);if(g.k==="salsa")specs.push("Salsa: "+s[0]);if(g.k==="sin")specs.push("SIN: "+s.join(", "));if(g.k==="free")specs.push("Con: "+s.join(", "));if(g.k==="extra")specs.push("Extra: "+s.join(", "));if(g.k==="quesillo")specs.push("Quesillo extra +$8")});
 var notes=document.getElementById("pNotes").value.trim();if(notes)specs.push("Nota: "+notes);
 cur.target.push({name:it.n,qty:+document.getElementById("pQty").value||1,unit_price_cents:pc(curPrice()),specs:specs.join(" · "),eta:it.eta});document.getElementById("pDlg").close();cur.after()});
 
@@ -218,7 +233,7 @@ sb("rpc/claim_promo",{method:"POST",body:JSON.stringify({})}).then(function(r){f
 if(state.geoPending){msg.textContent="Calculando tu envío…";state.geoPending.then(begin,begin)}else{begin()}
 });
 
-loadPromo();loadQueue();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);
+loadPromo();loadQueue();loadAvail();renderCart();setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);setInterval(loadAvail,120000);
 </script>
 </body>
 </html>
