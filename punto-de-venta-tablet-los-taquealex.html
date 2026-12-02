@@ -328,6 +328,10 @@ html.fs-x .kpi b{font-size:26px}
 .route-leg{flex:0 0 auto;text-align:right;font-weight:800;color:var(--gold2);font-size:14.5px}
 @media(max-width:560px){.route-leg{text-align:left}}
 a.adv{display:block;text-align:center;text-decoration:none;line-height:1.3}
+.salida-head{border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;margin:18px 0 4px;background:var(--soft)}
+.salida-head b{font-family:Fraunces,serif;font-size:19px}
+.salida-head.direct{border-style:dashed;background:#fff}
+.salida-maps{margin:10px 0 4px}
 
 /* ===== Animaciones reducidas (ajuste del dueño; además del sistema) ===== */
 html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -883,9 +887,10 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   </section>
   <!-- ===== RUTA DE REPARTO ===== -->
   <section id="t-ruta" class="hidden">
-    <p class="small">El recorrido sugerido para entregar los pedidos <b>a domicilio de hoy</b> que todavía no se entregan, saliendo del local. Ábrelo en el celular del repartidor con el botón de Google Maps y a repartir en orden.</p>
-    <p class="small"><b>Cómo se ordena:</b> primero se respeta la <b>hora prometida</b> — los pedidos se agrupan en franjas de 45 minutos para no atrasar a nadie — y <b>dentro de cada franja</b> se acorta el camino: parada más cercana primero, con un ajuste fino del orden (2-opt). Las distancias se calculan <b>por calle con OSRM</b>; si OSRM no responde, se estiman en línea recta ×1.35. Si un pedido no trae coordenadas (solo la dirección escrita), se intenta ubicarlo por su dirección; si no se puede, queda al final como <b>“sin ubicación precisa”</b> con su dirección escrita y su propio enlace de cómo llegar.</p>
-    <button class="adv" id="rutaCalc" type="button">↻ Actualizar ruta con los pedidos actuales</button>
+    <p class="small">Las entregas a domicilio de hoy que todavía no se entregan, organizadas para salir a repartir sin vueltas innecesarias.</p>
+    <p class="small"><b>Los pedidos se agrupan en salidas cuando sus horas quedan cerca (≤45 min). Un pedido aislado se entrega directo</b> — por ejemplo, si uno entró para las 8 y otro para las 9, no forman ruta: cada uno es una entrega directa con su botón «Cómo llegar». La planeación de ruta solo aparece cuando hay pedidos juntos o seguidos en el tiempo.</p>
+    <p class="small"><b>Dentro de cada salida con 2 o más pedidos</b> se respeta la <b>hora prometida</b> y se acorta el camino por calle: parada más cercana primero, con un ajuste fino del orden (2-opt). Cada salida trae <b>su propio</b> botón de Google Maps, solo con sus paradas. Las distancias se calculan <b>por calle con OSRM</b>; si OSRM no responde, se estiman en línea recta ×1.35. Si un pedido no trae coordenadas (solo la dirección escrita), se intenta ubicarlo por su dirección; si no se puede, queda al final de su salida como <b>“sin ubicación precisa”</b> con su dirección escrita y su propio enlace de cómo llegar.</p>
+    <button class="adv" id="rutaCalc" type="button">↻ Actualizar salidas con los pedidos actuales</button>
     <div id="rutaSummary" style="margin-top:12px"></div>
     <div id="rutaList" style="margin-top:6px"><p class="small">Calculando la ruta…</p></div>
     <a id="rutaMaps" class="adv green hidden" href="#" target="_blank" rel="noopener" style="margin-top:14px">🗺️ Abrir ruta en Google Maps</a>
@@ -4161,13 +4166,13 @@ var routeBusy=false;
 function calcRoute(){
   if(routeBusy)return;
   routeBusy=true;
-  var btn=$("rutaCalc");if(btn){btn.disabled=true;btn.textContent="Calculando la ruta…"}
+  var btn=$("rutaCalc");if(btn){btn.disabled=true;btn.textContent="Calculando las salidas…"}
   var listEl=$("rutaList"),sumEl=$("rutaSummary"),mapsA=$("rutaMaps"),msgEl=$("rutaMsg");
   if(listEl)listEl.innerHTML="<p class='small'>Buscando los pedidos a domicilio de hoy y calculando el mejor orden…</p>";
   if(sumEl)sumEl.innerHTML="";
   if(mapsA)mapsA.classList.add("hidden");
   if(msgEl)msgEl.textContent="";
-  var done=function(){routeBusy=false;if(btn){btn.disabled=false;btn.textContent="↻ Actualizar ruta con los pedidos actuales"}};
+  var done=function(){routeBusy=false;if(btn){btn.disabled=false;btn.textContent="↻ Actualizar salidas con los pedidos actuales"}};
   sb("orders?created_at=gte."+encodeURIComponent(todayISO())+"&order=created_at.asc&select=*")
     .then(function(r){
       if(r)state.orders=r;
@@ -4201,38 +4206,66 @@ function buildRoute(pend){
       .then(function(){return new Promise(function(res){setTimeout(res,300)})});
   });
   return chain.then(function(){
-    var located=stops.filter(function(s){return s.coords});
-    var unlocated=stops.filter(function(s){return !s.coords});
-    unlocated.sort(function(a,b){return a.promised-b.promised});
-    var pts=[LOCAL_PT].concat(located.map(function(s){return s.coords}));
-    function finish(matrix,road){
-      var dist=function(i,j){
-        if(matrix&&matrix[i]&&matrix[i][j]!=null)return matrix[i][j]/1000;
-        return havKm(pts[i],pts[j])*1.35;
-      };
-      located.forEach(function(s,ix){s._pi=ix+1});
-      var sorted=located.slice().sort(function(a,b){return a.promised-b.promised});
-      var bands=[],curBand=null,bandStart=0;
-      sorted.forEach(function(s){
-        if(!curBand||s.promised-bandStart>45*60000){curBand=[];bands.push(curBand);bandStart=s.promised}
-        curBand.push(s);
-      });
-      var ordered=[],entry=0,totalKm=0;
-      bands.forEach(function(band){
-        var ord=twoOpt(entry,nnOrder(entry,band.map(function(s){return s._pi}),dist),dist);
-        var prev=entry;
-        ord.forEach(function(pi){
-          var s=located[pi-1];
-          s.legKm=dist(prev,pi);totalKm+=s.legKm;ordered.push(s);prev=pi;
+    /* SALIDAS por cercanía en el tiempo: se ordena por hora prometida
+       y se encadena en la MISMA salida cada pedido cuya hora prometida
+       diste ≤45 min de la del pedido ANTERIOR. Un hueco mayor abre una
+       salida nueva. Así, uno de las 8 y otro de las 9 quedan en salidas
+       distintas (entregas directas), y solo los pedidos juntos o
+       seguidos forman una ruta que valga la pena planear. */
+    var byTime=stops.slice().sort(function(a,b){return a.promised-b.promised});
+    var salidas=[],cur=null,prevPromised=null;
+    byTime.forEach(function(s){
+      if(!cur||s.promised-prevPromised>45*60000){cur=[];salidas.push(cur)}
+      cur.push(s);prevPromised=s.promised;
+    });
+    /* Cada salida se optimiza por separado, saliendo del local:
+       dentro de ella se respeta la hora prometida (sub-franjas de
+       45 min desde su primer pedido) y se acorta el camino con
+       vecino más cercano + 2-opt, como ya hacía la vista. */
+    function processSalida(group){
+      var located=group.filter(function(s){return s.coords});
+      var unlocated=group.filter(function(s){return !s.coords});
+      var pts=[LOCAL_PT].concat(located.map(function(s){return s.coords}));
+      function finish(matrix,road){
+        var dist=function(i,j){
+          if(matrix&&matrix[i]&&matrix[i][j]!=null)return matrix[i][j]/1000;
+          return havKm(pts[i],pts[j])*1.35;
+        };
+        located.forEach(function(s,ix){s._pi=ix+1;s.legKm=null});
+        var sorted=located.slice().sort(function(a,b){return a.promised-b.promised});
+        var bands=[],curBand=null,bandStart=0;
+        sorted.forEach(function(s){
+          if(!curBand||s.promised-bandStart>45*60000){curBand=[];bands.push(curBand);bandStart=s.promised}
+          curBand.push(s);
         });
-        entry=prev;
-      });
-      renderRoute(ordered,unlocated,totalKm,road);
+        var ordered=[],entry=0,totalKm=0;
+        bands.forEach(function(band){
+          var ord=twoOpt(entry,nnOrder(entry,band.map(function(s){return s._pi}),dist),dist);
+          var prev=entry;
+          ord.forEach(function(pi){
+            var s=located[pi-1];
+            s.legKm=dist(prev,pi);totalKm+=s.legKm;ordered.push(s);prev=pi;
+          });
+          entry=prev;
+        });
+        return{group:group,ordered:ordered,unlocated:unlocated,totalKm:totalKm,road:road,firstPromised:group[0].promised};
+      }
+      if(located.length)return osrmMatrix(pts).then(function(m){return finish(m,true)}).catch(function(){return finish(null,false)});
+      return Promise.resolve(finish(null,false));
     }
-    if(located.length)return osrmMatrix(pts).then(function(m){finish(m,true)}).catch(function(){finish(null,false)});
-    finish(null,false);
-    return null;
+    return Promise.all(salidas.map(processSalida)).then(function(results){renderSalidas(results)});
   });
+}
+function salidaMapsURL(res){
+  var parts=res.ordered.map(function(s){return s.coords.lat+","+s.coords.lng})
+    .concat(res.unlocated.filter(function(s){return s.addr}).map(function(s){return encodeURIComponent(s.addr)}));
+  if(!parts.length)return null;
+  var dest=parts[parts.length-1],wps=parts.slice(0,-1);
+  return "https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+dest+(wps.length?("&waypoints="+wps.join("|")):"")+"&travelmode=driving";
+}
+function salidaDirURL(s){
+  var place=s.colonia?("Col. "+s.colonia):(s.addr||"Sin dirección escrita");
+  return "https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+(s.coords?(s.coords.lat+","+s.coords.lng):encodeURIComponent(s.addr||place));
 }
 function routeStopHTML(s,num,noloc){
   var o=s.o;
@@ -4262,35 +4295,55 @@ function routeStopHTML(s,num,noloc){
     "<div class='route-leg'>"+legHTML+"</div>"+
   "</div>";
 }
-function renderRoute(ordered,unlocated,totalKm,road){
+function renderSalidas(results){
   var sumEl=$("rutaSummary"),listEl=$("rutaList"),mapsA=$("rutaMaps"),msgEl=$("rutaMsg");
-  var total=ordered.length+unlocated.length;
+  /* El botón global de Maps ya no se usa: cada salida con 2+ pedidos
+     trae el suyo, solo con sus paradas. */
+  if(mapsA)mapsA.classList.add("hidden");
+  var totalPed=0,nRutas=0,nDirectas=0,anyUnlocated=false,anyEstimated=false;
+  results.forEach(function(r){
+    totalPed+=r.group.length;
+    if(r.group.length>=2)nRutas++;else nDirectas++;
+    if(r.unlocated.length)anyUnlocated=true;
+    if(r.ordered.length&&!r.road)anyEstimated=true;
+  });
   if(sumEl){
-    sumEl.innerHTML="<div class='note' style='margin:0'>🚗 <b>Recorrido sugerido: "+total+" parada"+(total===1?"":"s")+"</b>"+
-      (ordered.length?(" · Distancia total estimada: <b>"+totalKm.toFixed(1)+" km</b> ("+(road?"por calle, calculada con OSRM":"estimada en línea recta ×1.35; OSRM no respondió")+") · Salida: el local. El total no incluye el regreso."):"")+
-      (unlocated.length?(" · <b>"+unlocated.length+" sin ubicación precisa</b>, al final de la lista."):"")+
-      "</div>";
+    sumEl.innerHTML="<div class='note' style='margin:0'>🛵 <b>"+totalPed+" pedido"+(totalPed===1?"":"s")+" a domicilio por entregar</b> en <b>"+results.length+" salida"+(results.length===1?"":"s")+"</b>"+
+      (nRutas?(" · "+nRutas+" con ruta planeada (2+ pedidos juntos)"):"")+
+      (nDirectas?(" · "+nDirectas+" entrega"+(nDirectas===1?"":"s")+" directa"+(nDirectas===1?"":"s")+" (pedido aislado, sin ruta)"):"")+
+      " · Cada salida sale del local; los km no incluyen el regreso.</div>";
   }
-  var html="",n=0;
-  ordered.forEach(function(s){n++;html+=routeStopHTML(s,n,false)});
-  unlocated.forEach(function(s){n++;html+=routeStopHTML(s,n,true)});
+  var html="";
+  results.forEach(function(r,ix){
+    var num=ix+1,hora=fmtTime(new Date(r.firstPromised).toISOString());
+    if(r.group.length===1){
+      /* Pedido aislado: NO se presenta como ruta, sino como entrega
+         directa a ese único destino, con su botón «Cómo llegar». */
+      var s=r.group[0],noloc=!s.coords;
+      var kmTxt="—";
+      if(s.coords){var kmv=(s.legKm!=null?s.legKm:havKm(LOCAL_PT,s.coords)*1.35);kmTxt=kmv.toFixed(1)}
+      html+="<div class='salida-head direct'><b>Salida "+num+" · Entrega directa · ~"+hora+"</b> · 1 pedido"+
+        (noloc?" · sin ubicación precisa":" · a "+kmTxt+" km del local")+
+        "<div class='small' style='margin-top:2px'>Este pedido quedó solo en su horario (el siguiente está a más de 45 min): no necesita ruta, se entrega directo.</div></div>";
+      html+=routeStopHTML(s,1,noloc);
+      html+="<a class='adv salida-maps' href='"+salidaDirURL(s)+"' target='_blank' rel='noopener'>🧭 Cómo llegar a este pedido</a>";
+    }else{
+      html+="<div class='salida-head'><b>Salida "+num+" · ~"+hora+" · "+r.group.length+" pedidos</b>"+
+        (r.ordered.length?(" · Distancia total estimada: <b>"+r.totalKm.toFixed(1)+" km</b> ("+(r.road?"por calle, OSRM":"estimada en línea recta ×1.35")+")"):"")+
+        (r.unlocated.length?(" · "+r.unlocated.length+" sin ubicación precisa, al final de esta salida"):"")+
+        "</div>";
+      var n=0;
+      r.ordered.forEach(function(s){n++;html+=routeStopHTML(s,n,false)});
+      r.unlocated.forEach(function(s){n++;html+=routeStopHTML(s,n,true)});
+      var url=salidaMapsURL(r);
+      if(url)html+="<a class='adv green salida-maps' href='"+url+"' target='_blank' rel='noopener'>🗺️ Abrir ruta en Google Maps — Salida "+num+"</a>";
+    }
+  });
   if(listEl)listEl.innerHTML=html;
-  /* Enlace multi-parada de Google Maps: origen el local, paradas en el
-     orden calculado (coordenadas si las hay; si no, la dirección
-     escrita). La última parada es el destino; las demás, waypoints. */
-  var parts=ordered.map(function(s){return s.coords.lat+","+s.coords.lng})
-    .concat(unlocated.filter(function(s){return s.addr}).map(function(s){return encodeURIComponent(s.addr)}));
-  if(mapsA){
-    if(parts.length){
-      var dest=parts[parts.length-1],wps=parts.slice(0,-1);
-      mapsA.href="https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+dest+(wps.length?("&waypoints="+wps.join("|")):"")+"&travelmode=driving";
-      mapsA.classList.remove("hidden");
-    }else{mapsA.classList.add("hidden")}
-  }
   if(msgEl){
     var notes=[];
-    if(unlocated.length)notes.push("Los pedidos sin ubicación precisa van al final, en orden de hora prometida: entrégalos guiándote por su dirección escrita o por su enlace «Cómo llegar».");
-    if(ordered.length&&!road)notes.push("OSRM no respondió en esta ocasión: el orden se calculó con distancias estimadas y puede variar un poco del camino real por calle.");
+    if(anyUnlocated)notes.push("Los pedidos sin ubicación precisa van al final de su salida, en orden de hora prometida: entrégalos guiándote por su dirección escrita o por su enlace «Cómo llegar».");
+    if(anyEstimated)notes.push("OSRM no respondió en alguna salida: su orden se calculó con distancias estimadas y puede variar un poco del camino real por calle.");
     msgEl.textContent=notes.join(" ");
   }
 }
