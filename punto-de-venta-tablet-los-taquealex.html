@@ -93,6 +93,14 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .voice-res{display:block;width:100%;text-align:left;margin:6px 0;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;min-height:56px}
 .voice-res b{font-size:17px}
 .voice-res small{display:block;color:var(--muted,#666);margin-top:2px}
+/* Asistente por voz: UNA sola fila — campo de texto ocupando el ancho,
+   micrófono pegado a su derecha y botón «Ir» compacto junto a él. */
+.voice-row{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+.voice-row input{flex:1 1 auto;width:auto;min-width:0}
+.voice-row button{flex:0 0 auto;border:0;border-radius:12px;background:var(--ink);color:var(--goldsoft);font-weight:800;min-height:56px}
+.voice-row #voiceTalk{width:60px;font-size:24px;padding:0}
+.voice-row #voiceTalk.listening{background:var(--red);color:#fff}
+.voice-row #voiceRun{font-size:17px;padding:0 20px}
 .chan-seg{display:flex;gap:6px;flex:1 1 auto;min-width:0}
 .chan-seg button{flex:1 1 0;min-width:0;border:1.5px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 6px;font-weight:800;font-size:15.5px;min-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chan-seg button.on{background:var(--ink);color:var(--goldsoft);border-color:var(--ink)}
@@ -488,6 +496,9 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 #testBar b{font-size:16.5px;letter-spacing:.01em}
 #testBar .btn-ghost{border-color:#fff;color:#fff;background:#4C1D95;margin-left:auto;min-height:42px;font-weight:800}
 #testBar .btn-ghost:active{background:#F59E0B;color:#1C1710}
+.test-qr{display:block;margin:12px auto 4px;text-align:center}
+.test-qr canvas{width:264px;height:264px;max-width:78vw;background:#fff;border:1px solid var(--line,#d8cfc0);border-radius:10px}
+.test-qr .qr-cap{display:block;margin-top:6px}
 /* ===== Propina compacta (una sola fila discreta) ===== */
 .tip-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-top:8px;background:#fff}
 .tip-row .tip-lab{font-size:13.5px;font-weight:700;white-space:nowrap;margin:0}
@@ -1089,7 +1100,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <button class="btn-ghost" id="infoShowAll" type="button">Ver todos los temas</button>
     </div>
     <div id="infoList">
-<div class="acc info-topic" data-k="modo pruebas practica practicar ensayo simulacro no se guarda borrar terminar pruebas datos reales separar contaminar cierre prueba"><button class="acc-h" type="button">🧪 Modo de pruebas <span class="acc-ar">▾</span></button><div class="acc-b"><p>El <b>Modo de pruebas</b> es una ejecución separada y desechable para <b>practicar</b> sin contaminar los datos reales: está en <b>☰ → 📊 Administración → 🧪 Modo de pruebas</b>. Sirve para ensayar el sistema, capacitar a alguien o probar un cierre de caja sin miedo.</p><p><b>Qué NO se guarda:</b> nada de lo que hagas adentro llega a la base de datos — ni ventas, ni estados de Cocina, ni cobros, ni gastos, ni compras, ni la caja (abrir, cerrar o reabrir), ni cierres, ni insumos, recetas, disponibilidad o historial de precios. Todo vive solo en un almacén de práctica de esta tablet (claves <b>lt_test_</b>) que <b>arranca vacío</b> cada vez; el único dato compartido es el catálogo de productos, que es el mismo.</p><p>Mientras está activo se ve la franja permanente <b>«🧪 MODO PRUEBAS · Nada de esto se guarda»</b> en todas las pantallas. Los <b>pedidos reales del menú digital NO aparecen</b> adentro: siguen llegando a la base con normalidad y los verás al salir; el sondeo y la sincronización reales quedan en pausa y la bandeja de salida real no se toca. El <b>cierre de caja de prueba no cierra la sesión</b>: simula el flujo completo, incluido el reporte de insumos, y termina con el aviso «Cierre de prueba terminado» quedándote dentro de las pruebas.</p><p><b>Cómo se sale:</b> la ÚNICA salida es el botón <b>«Terminar pruebas»</b> de la franja (o el de Cerrar sesión, que en pruebas lleva al mismo lugar). Al confirmar, <b>todo lo de práctica se borra por completo</b> y vuelves al sistema real, con tus datos reales intactos. Cerrar sesión normal no está disponible dentro de pruebas.</p><p><b>Si la app se cierra o la tablet se reinicia</b> con el modo activo, al abrir <b>sigues en modo pruebas</b>, con tu práctica intacta: nadie cae al sistema real por accidente. Y cada entrada nueva empieza de cero, sin arrastrar restos de una práctica anterior.</p><p><b>📱 Menú de prueba:</b> también puedes probar el menú digital de punta a punta con este enlace: <b>https://lostaquealex.github.io/menu-los-taquealex/?prueba=1</b> <button type="button" class="btn-ghost" id="testMenuCopyBtn2" style="min-height:34px;padding:2px 10px">📋 Copiar enlace</button> <span id="testMenuCopyMsg2" class="small" role="status"></span><br>Abre este enlace en un celular para hacer pedidos de prueba: llegan aquí, a la cocina de pruebas, y no son reales. Se trabajan en Cocina como cualquier comanda (aceptar con su tiempo, preparar, entregar con la barrera de cobro), pero <b>no descuentan almacén</b>; al <b>Terminar pruebas</b> se borran también de la nube, y en el sistema real <b>nunca aparecen</b>.</p></div></div>
+<div class="acc info-topic" data-k="modo pruebas practica practicar ensayo simulacro no se guarda borrar terminar pruebas datos reales separar contaminar cierre prueba"><button class="acc-h" type="button">🧪 Modo de pruebas <span class="acc-ar">▾</span></button><div class="acc-b"><p>El <b>Modo de pruebas</b> es una ejecución separada y desechable para <b>practicar</b> sin contaminar los datos reales: está en <b>☰ → 📊 Administración → 🧪 Modo de pruebas</b>. Sirve para ensayar el sistema, capacitar a alguien o probar un cierre de caja sin miedo.</p><p><b>Qué NO se guarda:</b> nada de lo que hagas adentro llega a la base de datos — ni ventas, ni estados de Cocina, ni cobros, ni gastos, ni compras, ni la caja (abrir, cerrar o reabrir), ni cierres, ni insumos, recetas, disponibilidad o historial de precios. Todo vive solo en un almacén de práctica de esta tablet (claves <b>lt_test_</b>) que <b>arranca vacío</b> cada vez; el único dato compartido es el catálogo de productos, que es el mismo.</p><p>Mientras está activo se ve la franja permanente <b>«🧪 MODO PRUEBAS · Nada de esto se guarda»</b> en todas las pantallas. Los <b>pedidos reales del menú digital NO aparecen</b> adentro: siguen llegando a la base con normalidad y los verás al salir; el sondeo y la sincronización reales quedan en pausa y la bandeja de salida real no se toca. El <b>cierre de caja de prueba no cierra la sesión</b>: simula el flujo completo, incluido el reporte de insumos, y termina con el aviso «Cierre de prueba terminado» quedándote dentro de las pruebas.</p><p><b>Cómo se sale:</b> la ÚNICA salida es el botón <b>«Terminar pruebas»</b> de la franja (o el de Cerrar sesión, que en pruebas lleva al mismo lugar). Al confirmar, <b>todo lo de práctica se borra por completo</b> y vuelves al sistema real, con tus datos reales intactos. Cerrar sesión normal no está disponible dentro de pruebas.</p><p><b>Si la app se cierra o la tablet se reinicia</b> con el modo activo, al abrir <b>sigues en modo pruebas</b>, con tu práctica intacta: nadie cae al sistema real por accidente. Y cada entrada nueva empieza de cero, sin arrastrar restos de una práctica anterior.</p><p><b>📱 Menú de prueba:</b> también puedes probar el menú digital de punta a punta con este enlace: <b>https://lostaquealex.github.io/menu-los-taquealex/?prueba=1</b> <button type="button" class="btn-ghost" id="testMenuCopyBtn2" style="min-height:34px;padding:2px 10px">📋 Copiar enlace</button> <button type="button" class="btn-ghost" id="testMenuShareBtn2" style="min-height:34px;padding:2px 10px">📤 Compartir</button> <span id="testMenuCopyMsg2" class="small" role="status"></span><span class="test-qr"><canvas id="testMenuQr2" width="264" height="264" role="img" aria-label="Código QR del enlace del menú de prueba"></canvas><span class="qr-cap small">Escanea este código con la cámara de tu celular para abrir el menú de prueba ahí.</span></span>Abre este enlace en un celular para hacer pedidos de prueba: llegan aquí, a la cocina de pruebas, y no son reales. Se trabajan en Cocina como cualquier comanda (aceptar con su tiempo, preparar, entregar con la barrera de cobro), pero <b>no descuentan almacén</b>; al <b>Terminar pruebas</b> se borran también de la nube, y en el sistema real <b>nunca aparecen</b>.</p></div></div>
 <div class="acc info-topic" data-k="sin internet offline local sincronizar luz conexion pendientes folio local trabajar sin internet senal de vida heartbeat tablet comunicada"><button class="acc-h" type="button">📴 Trabajar sin internet <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si se va la <b>luz o el internet</b>, sigue trabajando <b>normal</b>: Venta, Cocina, cobros, gastos, insumos y consumo funcionan con los datos <b>guardados en esta tablet</b>.</p><p>Arriba verás la barra ámbar <b>«📴 Sin internet — trabajando local»</b> con el conteo de <b>pendientes por sincronizar</b>. Los pedidos que crees sin conexión nacen con folio local <b>L-1, L-2…</b> y la insignia <b>«📴 Local · por sincronizar»</b>.</p><p>Todo cambio queda en la <b>bandeja de salida</b> de la tablet. Al volver el internet, el sistema <b>sincroniza todo solo, en orden y sin duplicar</b>, los folios locales se cambian por los folios normales, las insignias se quitan y aparece el aviso <b>«✅ Ya se sincronizó todo»</b>. Los pedidos del menú digital que hayan entrado mientras tanto <b>aparecen solos</b> al reconectar.</p><p>Para que la app <b>abra sin conexión</b> debe haber entrado <b>al menos una vez con internet</b> en esta tablet (la sesión y la app quedan guardadas). Si la tablet se apaga, al prenderla abre la app como siempre: entrará en modo local.</p><p>Mientras hay internet, la tablet deja una <b>señal de vida</b> automática cada 2 minutos: así el menú de clientes puede detectar si la tablet está comunicada y avisar a los clientes si se cae la comunicación.</p></div></div>
 <div class="acc info-topic" data-k="actualizar sistema version nueva boton recargar sin cerrar sesion ultima version publicada refrescar"><button class="acc-h" type="button">↻ Actualizar el sistema <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cuando se publica una mejora, <b>NO hay que cerrar sesión</b> para tomarla: toca el botón <b>«↻ Actualizar»</b> de la barra de arriba y el sistema carga la última versión publicada, volviendo a entrar <b>con la misma sesión</b>.</p><p>Tu <b>sesión y tu PIN se quedan</b> tal cual: actualizar solo refresca la pantalla del sistema; no borra pedidos, gastos, cortes ni ningún dato del negocio.</p><p>Si hay <b>pedidos registrados sin internet</b> pendientes de sincronizar, <b>se conservan</b> en esta tablet y se sincronizan solos cuando vuelva la conexión: actualizar no los pierde.</p><p>Cuando hay una versión nueva esperando, el botón lo avisa con un <b>punto dorado y el texto «Nueva versión»</b>: tócalo cuando puedas, entre pedidos.</p></div></div>
 <div class="acc info-topic" data-k="vender venta mostrador mesa canal comanda agregar productos registrar cocina tipo pedido comer aqui recoger"><button class="acc-h" type="button">🧾 Cómo vender (Mostrador) <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Venta</b> el canal es <b>Mostrador</b> (todo lo que se vende en el local, también lo que llega por teléfono o WhatsApp y se registra aquí) o <b>Apps</b>. Mesa y mostrador son el mismo canal.</p><p>Toca <b>+ Agregar</b> en cada producto, elige sus opciones y agrégalo a la comanda.</p><p>Con todo listo, toca <b>«Revisar comanda →»</b> en la barra de la comanda: la comanda se <b>expande en modo revisión</b> (todavía NO se registra). Ahí checas los productos y el nombre, y eliges el <b>tipo de pedido</b>: <b>🍽️ Comer aquí</b>, <b>🏠 Para recoger</b> o <b>🛵 A domicilio</b>.</p><p>Al final toca <b>«Registrar y enviar a cocina»</b> dentro de la revisión: la comanda aparece en Cocina al momento, con su insignia de canal y de tipo de pedido.</p></div></div>
@@ -1110,7 +1121,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada por fecha en esta tablet, con su hora de apertura.</p><p><b>Efectivo esperado</b> = caja inicial + efectivo cobrado del día (solo pedidos <b>cobrados</b> en efectivo, con el 33% de apps en efectivo apartado) − gastos del día. Tarjeta y transferencia no entran al efectivo; las propinas van apartadas y lo por cobrar queda fuera.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin salsa roja verde divorciados campechano bistec dependencias"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>Las <b>salsas también tienen su interruptor</b>: <b>Salsa Roja</b> y <b>Salsa Verde</b>. Si se acaba la roja, se apagan los chilaquiles <b>Rojos</b>; si se acaba la verde, se apagan los <b>Verdes</b>. Los <b>Divorciados se apagan solos si se acaba cualquiera de las dos salsas</b>, porque llevan las dos. Y si se acaban <b>las dos salsas</b>, los <b>chilaquiles dejan de venderse por completo</b> (salen como agotados en la venta).</p><p>El <b>campechano se apaga solo si se acaba el bistec o la longaniza</b>, porque el campechano lleva los dos: no hace falta apagarlo a mano, se bloquea en tacos, tortas, huevos, paquetes y extras.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p></div></div>
-<div class="acc info-topic" data-k="voz asistente microfono comandos apaga prende busca aprende reconocimiento chrome internet hablar dictar salsa longaniza bistec chilaquiles pausa pausar pedidos reanuda saturado cocina sugerencia quisiste decir"><button class="acc-h" type="button">🎤 Asistente por voz y comandos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Hay <b>UN solo botón: «🎤 Buscar o dar un comando»</b>, en <b>Venta</b> (arriba, junto a los canales) y en <b>Catálogo → Disponibilidad de ingredientes</b>. Sirve <b>por voz o por teclado</b>: tocas <b>«🎤 Tocar y hablar»</b> y dices el comando, o lo <b>escribes</b> en el campo y tocas <b>«Ejecutar»</b> — las dos formas hacen exactamente lo mismo. El diálogo abre <b>sin enfocar nada</b>: como en todo el sistema, el teclado <b>no se abre solo</b>; aparece solo cuando tocas directamente el campo para escribir.</p><p><b>⛔ APAGAR un ingrediente</b> (cuando se acaba). Formas aceptadas: <b>«apaga X»</b>, <b>«apagar X»</b>, <b>«apaguen X»</b>, <b>«se acabó X»</b>, <b>«se terminó X»</b>, <b>«ya no hay X»</b>, <b>«no hay X»</b>, <b>«no queda X»</b>, <b>«ya no queda X»</b>, <b>«agota X»</b>, <b>«quita X»</b>, <b>«desactiva X»</b>, <b>«suspende X»</b>, <b>«marca agotado X»</b>, <b>«pon agotado X»</b>. Ejemplos reales: <b>«apaga salsa roja»</b> · <b>«apaga la salsa verde»</b> · <b>«se acabó el bistec»</b> · <b>«apaga la longaniza»</b> (también entiende <b>«apaga el chorizo»</b>) · <b>«ya no hay huevo»</b> · <b>«apaga el quesillo»</b> · <b>«apaga el pastor»</b> · <b>«se terminó el suadero»</b> · <b>«quita la chuleta»</b> · <b>«desactiva la pechuga»</b> · <b>«apaga el pollo»</b> · <b>«apaga el campechano»</b>.</p><p><b>✅ PRENDER un ingrediente</b> (cuando vuelve a haber). Formas aceptadas: <b>«prende X»</b>, <b>«prender X»</b>, <b>«prenden X»</b>, <b>«enciende X»</b>, <b>«activa X»</b>, <b>«reactiva X»</b>, <b>«habilita X»</b>, <b>«ya hay X»</b>, <b>«hay X»</b>, <b>«ya llegó X»</b>, <b>«llegó X»</b>, <b>«volvió X»</b>, <b>«tenemos X»</b>, <b>«pon disponible X»</b>, <b>«marca disponible X»</b>. Ejemplos reales: <b>«prende la longaniza»</b> · <b>«enciende la salsa roja»</b> · <b>«ya hay bistec»</b> · <b>«prende la salsa verde»</b> · <b>«activa el quesillo»</b> · <b>«ya llegó el pollo»</b>.</p><p>Apagar o prender por comando es <b>el mismo camino que el interruptor manual</b>: pide el <b>PIN del dueño</b> igual (si el desbloqueo de 10 minutos sigue activo, aplica directo) y se refleja en seguida en el menú digital. Al aplicar, el asistente <b>confirma en pantalla Y TAMBIÉN POR VOZ</b> lo que hizo, incluidos los efectos automáticos: ej. al apagar la salsa roja anuncia <i>«Se apagó la Salsa Roja. También se apagaron los chilaquiles rojos y los divorciados»</i>; al acabarse el bistec avisa que también se apagó el <b>Campechano</b>; y si se acaban las dos salsas, avisa que los <b>chilaquiles dejan de venderse</b>. La voz <b>nunca anuncia dinero</b>: estas confirmaciones no llevan montos. Si la voz está apagada en Configuración, queda solo la confirmación escrita. Los ingredientes que entiende son solo los 12 de la lista de disponibilidad: pastor, bistec, suadero, chuleta, pechuga, pollo, longaniza (o chorizo), huevo, quesillo, campechano, salsa roja y salsa verde.</p><p><b>⏸️ PAUSAR PEDIDOS del menú digital</b> (cuando la cocina está saturada). Formas aceptadas: <b>«pausa pedidos»</b>, <b>«pausar pedidos»</b>, <b>«pausa los pedidos»</b>, <b>«pausa el menú»</b>, <b>«pausar el menú»</b>, <b>«pausa el menú digital»</b>, <b>«deja de recibir pedidos»</b>, <b>«dejar de recibir pedidos»</b>, <b>«cierra pedidos»</b>, <b>«cerrar pedidos»</b>, <b>«cierra el menú»</b>, <b>«detén pedidos»</b>. El menú digital deja de recibir pedidos y el asistente lo confirma por voz: <i>«Pedidos pausados. El menú ya no recibe pedidos»</i>. En <b>Cocina</b> queda visible la franja <b>«⏸️ Pedidos del menú PAUSADOS»</b> y ahí mismo está el interruptor manual <b>«⏸️ Pausar pedidos del menú»</b>, que hace exactamente lo mismo sin hablar.</p><p><b>▶️ REANUDAR PEDIDOS</b>. Formas aceptadas: <b>«reanuda pedidos»</b>, <b>«reanudar pedidos»</b>, <b>«reanuda el menú»</b>, <b>«activa pedidos»</b>, <b>«activar pedidos»</b>, <b>«abre pedidos»</b>, <b>«abrir pedidos»</b>, <b>«seguir recibiendo pedidos»</b>, <b>«sigue recibiendo pedidos»</b>, <b>«vuelve a recibir pedidos»</b>. Confirmación hablada: <i>«Pedidos reanudados»</i>. También con el botón <b>«▶️ Reanudar pedidos del menú»</b> en Cocina.</p><p><b>🔎 BUSCAR un producto</b>: <b>«busca X»</b>, <b>«buscar X»</b>, <b>«busco X»</b>, <b>«búscame X»</b>, <b>«encuentra X»</b>, <b>«encuéntrame X»</b>, <b>«muestra X»</b>, <b>«muéstrame X»</b>, <b>«quiero X»</b>, <b>«quiero ver X»</b>. Busca en el catálogo real por <b>nombre, categoría, opciones, proteínas y tamaños</b>, entendiendo por palabras aunque el orden cambie o falte alguna: <b>«busca chilaquiles grandes»</b> encuentra los Chilaquiles y al abrirlos deja elegido el tamaño <b>Grande</b>; <b>«busca cuernito con pollo»</b> encuentra el Cuernito de Pollo. Los resultados salen como <b>botones grandes dentro del asistente</b>: al tocar uno, el asistente se cierra y el producto se abre en <b>Venta</b>, listo para agregarlo, con la opción buscada <b>preseleccionada</b> cuando es válida. Si esa opción está <b>apagada por disponibilidad</b>, el sistema avisa y <b>no la preselecciona</b>. Nunca inventa productos: si no hay coincidencias, lo dice.</p><p><b>🧠 El asistente aprende (solo en esta tablet)</b>: todo se guarda en la propia tablet, con claves <b>lt_voice_</b>, y nada sale de ahí ni toca la base de datos. Aprende tres cosas: (a) la <b>frase que buscaste y el producto que elegiste</b>, (b) el <b>conteo de uso</b> de cada producto elegido desde la búsqueda — con eso ordena los resultados: primero la <b>coincidencia exacta</b>, después lo <b>aprendido</b>, después los productos <b>más usados</b> y al final la coincidencia por palabras — y (c) <b>frases nuevas completas</b>: si un comando no se entiende pero se parece a uno conocido, el asistente pregunta <b>«¿Quisiste decir: apagar Salsa Roja?»</b> con botones <b>Sí / No</b>; si tocas <b>Sí</b>, la acción se ejecuta y <b>esa frase queda aprendida</b>: la próxima vez que la digas o escribas tal cual, se ejecuta <b>directo, sin preguntar</b>. Si tocas <b>No</b>, no se aplica nada. En <b>Modo Pruebas</b> el asistente funciona igual, operando sobre el almacén de pruebas (la pausa de pedidos también: solo mueve el estado de pruebas).</p><p><b>📴 Sin internet:</b> el intérprete de comandos <b>escritos</b>, el aprendizaje y la aplicación de cambios dentro del POS funcionan <b>sin internet</b>: todo es local. Los cambios de disponibilidad y la pausa de pedidos <b>rigen de inmediato en el POS</b> y se guardan en la base <b>cuando vuelve la conexión</b>, solos, con el mismo mecanismo de sincronización de siempre. Lo único que puede necesitar internet es el <b>reconocimiento de voz</b> del navegador (y el permiso de micrófono de Chrome): si la voz no responde, el asistente lo dice en palabras simples — <b>sin marcar error grave</b> — y sugiere <b>escribir el comando</b>: la función nunca se pierde. El asistente entiende los comandos de esta lista; no es un chat libre.</p></div></div>
+<div class="acc info-topic" data-k="voz asistente microfono permiso candado bloqueado permitir comandos apaga prende busca aprende reconocimiento chrome internet hablar dictar salsa longaniza bistec chilaquiles pausa pausar pedidos reanuda saturado cocina sugerencia quisiste decir"><button class="acc-h" type="button">🎤 Asistente por voz y comandos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Hay <b>UN solo botón: «🎤 Buscar o dar un comando»</b>, en <b>Venta</b> (arriba, junto a los canales) y en <b>Catálogo → Disponibilidad de ingredientes</b>. Sirve <b>por voz o por teclado</b>: el diálogo tiene <b>una sola fila</b> — el campo de texto ocupando el ancho y, pegados a su derecha, el botón del <b>micrófono 🎤</b> y el botón <b>«Ir»</b>. Tocas el <b>micrófono 🎤</b> y dices el comando, o lo <b>escribes</b> en el campo y tocas <b>«Ir»</b> (o Enter) — las dos formas hacen exactamente lo mismo. El diálogo abre <b>sin enfocar nada</b>: como en todo el sistema, el teclado <b>no se abre solo</b>; aparece solo cuando tocas directamente el campo para escribir.</p><p><b>🔒 Permiso del micrófono (como en las apps):</b> la <b>primera vez</b> que tocas el micrófono 🎤, el sistema te <b>pregunta si permites usar el micrófono</b>: toca <b>«Permitir»</b> y di tu comando. Si el micrófono quedó <b>bloqueado</b>, actívalo así: toca el <b>candado 🔒</b> en la <b>barra de dirección</b> → <b>Configuración del sitio</b> → <b>Micrófono</b> → <b>Permitir</b>, y vuelve a intentarlo. La voz trabaja sobre la <b>página publicada en Chrome</b> (la dirección de internet del punto de venta); en un archivo suelto sin publicar ni dentro de otra ventana, el micrófono no puede pedir permiso ni escuchar. Si la voz falla, el diálogo muestra abajo, en texto chico y gris, el <b>código del último intento</b>: mándale una captura a Ivan para diagnosticarlo.</p><p><b>⛔ APAGAR un ingrediente</b> (cuando se acaba). Formas aceptadas: <b>«apaga X»</b>, <b>«apagar X»</b>, <b>«apaguen X»</b>, <b>«se acabó X»</b>, <b>«se terminó X»</b>, <b>«ya no hay X»</b>, <b>«no hay X»</b>, <b>«no queda X»</b>, <b>«ya no queda X»</b>, <b>«agota X»</b>, <b>«quita X»</b>, <b>«desactiva X»</b>, <b>«suspende X»</b>, <b>«marca agotado X»</b>, <b>«pon agotado X»</b>. Ejemplos reales: <b>«apaga salsa roja»</b> · <b>«apaga la salsa verde»</b> · <b>«se acabó el bistec»</b> · <b>«apaga la longaniza»</b> (también entiende <b>«apaga el chorizo»</b>) · <b>«ya no hay huevo»</b> · <b>«apaga el quesillo»</b> · <b>«apaga el pastor»</b> · <b>«se terminó el suadero»</b> · <b>«quita la chuleta»</b> · <b>«desactiva la pechuga»</b> · <b>«apaga el pollo»</b> · <b>«apaga el campechano»</b>.</p><p><b>✅ PRENDER un ingrediente</b> (cuando vuelve a haber). Formas aceptadas: <b>«prende X»</b>, <b>«prender X»</b>, <b>«prenden X»</b>, <b>«enciende X»</b>, <b>«activa X»</b>, <b>«reactiva X»</b>, <b>«habilita X»</b>, <b>«ya hay X»</b>, <b>«hay X»</b>, <b>«ya llegó X»</b>, <b>«llegó X»</b>, <b>«volvió X»</b>, <b>«tenemos X»</b>, <b>«pon disponible X»</b>, <b>«marca disponible X»</b>. Ejemplos reales: <b>«prende la longaniza»</b> · <b>«enciende la salsa roja»</b> · <b>«ya hay bistec»</b> · <b>«prende la salsa verde»</b> · <b>«activa el quesillo»</b> · <b>«ya llegó el pollo»</b>.</p><p>Apagar o prender por comando es <b>el mismo camino que el interruptor manual</b>: pide el <b>PIN del dueño</b> igual (si el desbloqueo de 10 minutos sigue activo, aplica directo) y se refleja en seguida en el menú digital. Al aplicar, el asistente <b>confirma en pantalla Y TAMBIÉN POR VOZ</b> lo que hizo, incluidos los efectos automáticos: ej. al apagar la salsa roja anuncia <i>«Se apagó la Salsa Roja. También se apagaron los chilaquiles rojos y los divorciados»</i>; al acabarse el bistec avisa que también se apagó el <b>Campechano</b>; y si se acaban las dos salsas, avisa que los <b>chilaquiles dejan de venderse</b>. La voz <b>nunca anuncia dinero</b>: estas confirmaciones no llevan montos. Si la voz está apagada en Configuración, queda solo la confirmación escrita. Los ingredientes que entiende son solo los 12 de la lista de disponibilidad: pastor, bistec, suadero, chuleta, pechuga, pollo, longaniza (o chorizo), huevo, quesillo, campechano, salsa roja y salsa verde.</p><p><b>⏸️ PAUSAR PEDIDOS del menú digital</b> (cuando la cocina está saturada). Formas aceptadas: <b>«pausa pedidos»</b>, <b>«pausar pedidos»</b>, <b>«pausa los pedidos»</b>, <b>«pausa el menú»</b>, <b>«pausar el menú»</b>, <b>«pausa el menú digital»</b>, <b>«deja de recibir pedidos»</b>, <b>«dejar de recibir pedidos»</b>, <b>«cierra pedidos»</b>, <b>«cerrar pedidos»</b>, <b>«cierra el menú»</b>, <b>«detén pedidos»</b>. El menú digital deja de recibir pedidos y el asistente lo confirma por voz: <i>«Pedidos pausados. El menú ya no recibe pedidos»</i>. En <b>Cocina</b> queda visible la franja <b>«⏸️ Pedidos del menú PAUSADOS»</b> y ahí mismo está el interruptor manual <b>«⏸️ Pausar pedidos del menú»</b>, que hace exactamente lo mismo sin hablar.</p><p><b>▶️ REANUDAR PEDIDOS</b>. Formas aceptadas: <b>«reanuda pedidos»</b>, <b>«reanudar pedidos»</b>, <b>«reanuda el menú»</b>, <b>«activa pedidos»</b>, <b>«activar pedidos»</b>, <b>«abre pedidos»</b>, <b>«abrir pedidos»</b>, <b>«seguir recibiendo pedidos»</b>, <b>«sigue recibiendo pedidos»</b>, <b>«vuelve a recibir pedidos»</b>. Confirmación hablada: <i>«Pedidos reanudados»</i>. También con el botón <b>«▶️ Reanudar pedidos del menú»</b> en Cocina.</p><p><b>🔎 BUSCAR un producto</b>: <b>«busca X»</b>, <b>«buscar X»</b>, <b>«busco X»</b>, <b>«búscame X»</b>, <b>«encuentra X»</b>, <b>«encuéntrame X»</b>, <b>«muestra X»</b>, <b>«muéstrame X»</b>, <b>«quiero X»</b>, <b>«quiero ver X»</b>. Busca en el catálogo real por <b>nombre, categoría, opciones, proteínas y tamaños</b>, entendiendo por palabras aunque el orden cambie o falte alguna: <b>«busca chilaquiles grandes»</b> encuentra los Chilaquiles y al abrirlos deja elegido el tamaño <b>Grande</b>; <b>«busca cuernito con pollo»</b> encuentra el Cuernito de Pollo. Los resultados salen como <b>botones grandes dentro del asistente</b>: al tocar uno, el asistente se cierra y el producto se abre en <b>Venta</b>, listo para agregarlo, con la opción buscada <b>preseleccionada</b> cuando es válida. Si esa opción está <b>apagada por disponibilidad</b>, el sistema avisa y <b>no la preselecciona</b>. Nunca inventa productos: si no hay coincidencias, lo dice.</p><p><b>🧠 El asistente aprende (solo en esta tablet)</b>: todo se guarda en la propia tablet, con claves <b>lt_voice_</b>, y nada sale de ahí ni toca la base de datos. Aprende tres cosas: (a) la <b>frase que buscaste y el producto que elegiste</b>, (b) el <b>conteo de uso</b> de cada producto elegido desde la búsqueda — con eso ordena los resultados: primero la <b>coincidencia exacta</b>, después lo <b>aprendido</b>, después los productos <b>más usados</b> y al final la coincidencia por palabras — y (c) <b>frases nuevas completas</b>: si un comando no se entiende pero se parece a uno conocido, el asistente pregunta <b>«¿Quisiste decir: apagar Salsa Roja?»</b> con botones <b>Sí / No</b>; si tocas <b>Sí</b>, la acción se ejecuta y <b>esa frase queda aprendida</b>: la próxima vez que la digas o escribas tal cual, se ejecuta <b>directo, sin preguntar</b>. Si tocas <b>No</b>, no se aplica nada. En <b>Modo Pruebas</b> el asistente funciona igual, operando sobre el almacén de pruebas (la pausa de pedidos también: solo mueve el estado de pruebas).</p><p><b>📴 Sin internet:</b> el intérprete de comandos <b>escritos</b>, el aprendizaje y la aplicación de cambios dentro del POS funcionan <b>sin internet</b>: todo es local. Los cambios de disponibilidad y la pausa de pedidos <b>rigen de inmediato en el POS</b> y se guardan en la base <b>cuando vuelve la conexión</b>, solos, con el mismo mecanismo de sincronización de siempre. Lo único que puede necesitar internet es el <b>reconocimiento de voz</b> del navegador (y el permiso de micrófono de Chrome): si la voz no responde, el asistente lo dice en palabras simples — <b>sin marcar error grave</b> — y sugiere <b>escribir el comando</b>: la función nunca se pierde. El asistente entiende los comandos de esta lista; no es un chat libre.</p></div></div>
 <div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p></div></div>
 <div class="acc info-topic" data-k="horarios menu digital programar 8:30 domicilio recoger topes 30 minutos saturacion"><button class="acc-h" type="button">🕐 Horarios del menú digital <span class="acc-ar">▾</span></button><div class="acc-b"><p>El cliente programa cada <b>30 min</b>: primer horario <b>8:30 AM</b>; último a domicilio <b>2:30 PM</b> y último para recoger <b>3:00 PM</b>.</p><p>Máximo <b>3 pedidos por horario y por tipo</b>; al llenarse, el horario se marca «Horario lleno». Si el recorrido de un horario pasa de ~8 km con 2+ pedidos, se cierra solo.</p><p>Los pedidos <b>«lo antes posible»</b> cuentan en el siguiente horario: si se satura, el menú avisa de saturación y suma tiempo al estimado.</p></div></div>
 <div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>acepta</b> con el botón <b>«✅ Aceptar»</b> de su tarjeta, pudiendo sumar minutos al tiempo estimado; si no, se <b>rechaza</b> desde ese mismo panel o con el botón <b>«🚫 Cancelar pedido»</b>: pide el <b>PIN del dueño</b> y un motivo breve. El pedido cancelado no suma en el corte, no queda en «Por cobrar», no descuenta almacén y queda visible en el historial del día en Corte, con su motivo. Con «Sin repartidor» no hay revisión.</p></div></div>
@@ -1590,7 +1601,8 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <div class="note" style="margin-top:12px">
     <p style="margin:0 0 4px">📱 <b>Menú de prueba:</b> <span style="word-break:break-all">https://lostaquealex.github.io/menu-los-taquealex/?prueba=1</span></p>
     <p class="small" style="margin:0 0 8px">Abre este enlace en un celular para hacer pedidos de prueba: llegan aquí, a la cocina de pruebas, y no son reales.</p>
-    <button id="testMenuCopyBtn" type="button" class="btn-ghost">📋 Copiar enlace</button> <span id="testMenuCopyMsg" class="small" role="status"></span>
+    <button id="testMenuCopyBtn" type="button" class="btn-ghost">📋 Copiar enlace</button> <button id="testMenuShareBtn" type="button" class="btn-ghost">📤 Compartir</button> <span id="testMenuCopyMsg" class="small" role="status"></span>
+    <span class="test-qr"><canvas id="testMenuQr" width="264" height="264" role="img" aria-label="Código QR del enlace del menú de prueba"></canvas><span class="qr-cap small">Escanea este código con la cámara de tu celular para abrir el menú de prueba ahí.</span></span>
   </div>
   <div class="dlg-actions">
     <button id="testEnterNo" type="button">Cancelar</button>
@@ -1643,15 +1655,19 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   </div>
 </dialog>
 
-<!-- Asistente por voz y comandos (v15) -->
+<!-- Asistente por voz y comandos (v16): una sola fila — campo de
+     texto ocupando el ancho, micrófono pegado a su derecha y botón
+     «Ir» compacto. Debajo, una sola línea de estado y el resultado. -->
 <dialog id="voiceDlg">
   <h3 style="margin:0">🎤 Buscar o dar un comando</h3>
-  <p class="small" style="margin:6px 0 0">Un solo botón para todo: <b>habla</b> o <b>escribe</b> tu comando — <b>«apaga salsa roja»</b>, <b>«prende la longaniza»</b>, <b>«se acabó el bistec»</b>, <b>«busca chilaquiles grandes»</b> o <b>«pausa pedidos»</b> si la cocina está saturada. La lista completa de comandos está en <b>ℹ️ Información</b>. Los comandos escritos funcionan también <b>sin internet</b>.</p>
-  <button class="adv" id="voiceTalk" type="button" style="margin-top:12px;font-size:19px;min-height:60px">🎤 Tocar y hablar</button>
-  <p class="small" id="voiceHeard" style="min-height:20px;margin:8px 0 0" role="status"></p>
-  <label for="voiceInput">O escribe el comando aquí</label>
-  <input id="voiceInput" type="text" placeholder="Ej. apaga salsa roja · busca cuernito con pollo" autocomplete="off" enterkeyhint="go" readonly data-guard>
-  <button class="adv" id="voiceRun" type="button" style="margin-top:10px">Ejecutar</button>
+  <p class="small" style="margin:6px 0 0">Di o escribe un comando: <b>«apaga salsa roja»</b> · <b>«busca chilaquiles grandes»</b> · <b>«pausa pedidos»</b>. La lista completa está en <b>ℹ️ Información</b>.</p>
+  <div class="voice-row">
+    <input id="voiceInput" type="text" placeholder="Ej. apaga salsa roja · busca cuernito con pollo" autocomplete="off" enterkeyhint="go" readonly data-guard aria-label="Escribe el comando aquí">
+    <button id="voiceTalk" type="button" aria-label="Hablar por micrófono" title="Hablar por micrófono">🎤</button>
+    <button id="voiceRun" type="button">Ir</button>
+  </div>
+  <p class="small" id="voiceHeard" style="min-height:20px;margin:8px 0 0" role="status">Toca el micrófono y di tu comando…</p>
+  <p id="voiceDiag" style="margin:2px 0 0;font-size:12px;color:var(--muted,#888)" aria-hidden="true"></p>
   <p id="voiceResult" style="margin:12px 0 0;font-size:16.5px" role="status"></p>
   <div id="voiceResults" style="margin-top:6px"></div>
   <div class="dlg-actions">
@@ -2449,7 +2465,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-03-v15";
+var POS_VERSION="2026-12-03-v16";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -8768,6 +8784,1261 @@ function renderSalidas(results){
    sale de inmediato sin llamar a nada, su temporizador solo se
    crea en enterApp con el modo activo, y el RPC de limpieza solo
    se invoca desde doTestExit. */
+/* ===== QR LOCAL (sin internet, sin servicios externos) =====
+   Generador de códigos QR integrado en la propia página: librería
+   «QRCode for JavaScript» de Kazuhiko Arase (licencia MIT),
+   incrustada aquí para que el QR del menú de prueba se genere en
+   esta tablet aunque no haya conexión. */
+var LTQR=(function(){
+var QRMode = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+var QRErrorCorrectLevel = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+var QRMaskPattern = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+
+
+
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+
+
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+
+
+
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+
+
+
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+
+
+
+
+
+
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+
+
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+
+
+
+
+
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+
+
+  return {
+    matrix:function(text){
+      for(var t=1;t<=10;t++){
+        try{
+          var qr=new QRCode(t,QRErrorCorrectLevel.M);
+          qr.addData(text);
+          qr.make();
+          return qr;
+        }catch(e){ /* versión chica: probar la siguiente */ }
+      }
+      return null;
+    }
+  };
+})();
 var TEST_MENU_URL="https://lostaquealex.github.io/menu-los-taquealex/?prueba=1";
 var TEST_EXIT_NOTE_KEY="lt_pos_test_exit_note";
 function pollTestMenuOrders(){
@@ -8799,6 +10070,48 @@ function copyTestMenuLink(msgEl){
     }else done(false);
   }catch(e){done(false)}
 }
+/* ===== COMPARTIR Y QR DEL MENÚ DE PRUEBA =====
+   El QR se dibuja en esta misma página con LTQR (arriba), sin
+   servicios externos y sin internet, codificando EXACTAMENTE
+   TEST_MENU_URL: el mismo enlace que se muestra, se copia y se
+   comparte. El botón «Compartir» usa navigator.share cuando el
+   navegador lo tiene; si no, el respaldo es copiar el enlace,
+   igual que el botón «Copiar enlace» de siempre. */
+function drawTestMenuQR(canvas){
+  if(!canvas||typeof LTQR==="undefined")return;
+  try{
+    var qr=LTQR.matrix(TEST_MENU_URL);
+    if(!qr)return;
+    var n=qr.getModuleCount(),quiet=4,total=n+quiet*2;
+    var size=canvas.width,cell=size/total;
+    var ctx=canvas.getContext("2d");
+    if(!ctx)return;
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,size,size);
+    ctx.fillStyle="#000000";
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+      if(qr.isDark(r,c))ctx.fillRect(Math.floor((c+quiet)*cell),Math.floor((r+quiet)*cell),Math.ceil(cell),Math.ceil(cell));
+    }
+    canvas.setAttribute("data-qr-ok","1");
+  }catch(e){/* si el QR no se pudiera dibujar, el enlace y los botones siguen visibles */}
+}
+function drawTestMenuQRs(){
+  drawTestMenuQR($("testMenuQr"));
+  drawTestMenuQR($("testMenuQr2"));
+}
+function shareTestMenuLink(msgEl){
+  if(navigator.share){
+    navigator.share({title:"Menú de prueba Los Taquealex",text:"Menú de prueba Los Taquealex",url:TEST_MENU_URL})
+      .then(function(){if(msgEl)msgEl.textContent="✅ Enlace compartido"})
+      .catch(function(err){
+        /* Cancelar el panel de compartir no es error: no se avisa nada. */
+        if(err&&err.name==="AbortError")return;
+        copyTestMenuLink(msgEl);
+      });
+  }else{
+    /* Sin navigator.share en este navegador: el respaldo es copiar. */
+    copyTestMenuLink(msgEl);
+  }
+}
 function syncTestUI(){
   var bar=$("testBar");if(bar)bar.classList.toggle("hidden",!TEST_MODE);
   var dw=$("dwTestMode");if(dw)dw.classList.toggle("hidden",TEST_MODE);
@@ -8813,6 +10126,7 @@ function syncTestUI(){
 function openTestEnter(){
   if(TEST_MODE)return;
   closeDrawer();
+  drawTestMenuQRs();
   if(!$("testEnterDlg").open)$("testEnterDlg").showModal();
 }
 function openTestExit(){
@@ -8870,6 +10184,11 @@ function doTestExit(){
   var xy=$("testExitYes");if(xy)xy.addEventListener("click",function(){doTestExit()}); /* doTestExit limpia la nube (RPC) antes de borrar lo local y recargar */
   var cb=$("testMenuCopyBtn");if(cb)cb.addEventListener("click",function(){copyTestMenuLink($("testMenuCopyMsg"))});
   var cb2=$("testMenuCopyBtn2");if(cb2)cb2.addEventListener("click",function(){copyTestMenuLink($("testMenuCopyMsg2"))});
+  var shb=$("testMenuShareBtn");if(shb)shb.addEventListener("click",function(){shareTestMenuLink($("testMenuCopyMsg"))});
+  var shb2=$("testMenuShareBtn2");if(shb2)shb2.addEventListener("click",function(){shareTestMenuLink($("testMenuCopyMsg2"))});
+  drawTestMenuQRs();
+  var qc2=$("testMenuQr2");
+  if(qc2&&qc2.closest){var tacc=qc2.closest(".acc");if(tacc){var thd=tacc.querySelector(".acc-h");if(thd)thd.addEventListener("click",function(){if(tacc.classList.contains("open"))drawTestMenuQRs()});}}
   var kr=$("kRefresh");if(kr)kr.addEventListener("click",function(){if(TEST_MODE)pollTestMenuOrders()});
   syncTestUI();
 })();
@@ -9359,23 +10678,55 @@ function voiceRunCommand(raw){
   voiceShowMsg("🤔 No entendí el comando «"+raw+"». Ejemplos: «apaga salsa roja» · «prende la longaniza» · «pausa pedidos» · «busca chilaquiles grandes».");
 }
 /* ===== Reconocimiento de voz (Web Speech API) ===== */
-var voiceRec=null;
+var voiceRec=null,voiceNetRetried=false,voiceRetryStart=false,voiceMicAsking=false;
+/* Mensajes del micrófono SIEMPRE en lenguaje simple: nunca se muestra
+   el texto técnico del error del navegador. */
+var VOICE_MSG_BLOCKED="El micrófono está bloqueado. Toca el candado 🔒 en la barra de dirección → Configuración del sitio → Micrófono → Permitir, y vuelve a intentarlo.";
+var VOICE_MSG_CONTEXT="La voz solo funciona con la página publicada abierta en Chrome (la dirección https del punto de venta), no como archivo suelto ni dentro de otra ventana. Mientras tanto, escribe el comando en el campo y toca «Ir».";
+var VOICE_MSG_NOSPEECH="No te escuché. Toca el micrófono e inténtalo de nuevo.";
+var VOICE_MSG_NOMIC="No se encontró micrófono en este equipo.";
+var VOICE_MSG_NOCONTEXT=VOICE_MSG_CONTEXT;
+var VOICE_MSG_NOSUPPORT="Este navegador no tiene reconocimiento de voz: escribe el comando y toca «Ir».";
+var VOICE_MSG_GENERIC="La voz no respondió. Escribe el comando y toca «Ir».";
 function voiceSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition)}
+function voiceMicBtn(listening){
+  var b=$("voiceTalk");if(!b)return;
+  b.textContent=listening?"⏹️":"🎤";
+  b.classList.toggle("listening",!!listening);
+  b.setAttribute("aria-label",listening?"Detener el micrófono":"Hablar por micrófono");
+}
+/* Línea de diagnóstico DISCRETA (texto chico y gris bajo el estado):
+   muestra el dato técnico del último intento — «escuchando…» o el
+   código crudo del error — para diagnosticar con una captura. Nunca
+   es el mensaje principal. */
+function voiceSetDiag(t){var d=$("voiceDiag");if(d)d.textContent=t}
 function voiceStopRec(){
+  voiceRetryStart=false;
   if(voiceRec){try{voiceRec.abort()}catch(e){}voiceRec=null}
-  var b=$("voiceTalk");if(b)b.textContent="🎤 Tocar y hablar";
+  voiceMicBtn(false);
+  voiceSetDiag("");
 }
-function voiceMicFail(){
-  voiceStopRec();
+function voiceShowMicError(msg){
+  voiceMicAsking=false;
   var h=$("voiceHeard");if(h)h.textContent="";
-  /* Sin marcar error grave: el reconocimiento de voz del navegador
-     puede necesitar internet; los comandos ESCRITOS no. */
-  voiceShowMsg("🎤 La voz no respondió (el reconocimiento de voz del navegador puede necesitar internet o permiso de micrófono). No pasa nada: escribe el comando aquí abajo y toca «Ejecutar» — los comandos escritos funcionan también sin internet.");
+  voiceShowMsg(msg);
 }
-function voiceTalkToggle(){
-  if(voiceRec){voiceStopRec();return}
+/* Cada tipo de error del reconocimiento tiene SU mensaje simple. */
+function voiceRecErrorMsg(code){
+  if(code==="not-allowed")return VOICE_MSG_BLOCKED;
+  /* 'service-not-allowed' y el 'network' que se repite tras el
+     reintento: casi siempre es contexto no válido (archivo suelto o
+     ventana incrustada), no falta de internet. */
+  if(code==="service-not-allowed"||code==="network")return VOICE_MSG_CONTEXT;
+  if(code==="no-speech")return VOICE_MSG_NOSPEECH;
+  if(code==="audio-capture")return VOICE_MSG_NOMIC;
+  return VOICE_MSG_GENERIC;
+}
+function voiceStartRecognition(){
+  if(voiceRec)return; /* protección: nunca doble arranque */
+  voiceMicAsking=false;
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){voiceMicFail();return}
+  if(!SR){voiceShowMicError(VOICE_MSG_NOSUPPORT);return}
   var heard=$("voiceHeard"),finalTxt="";
   try{
     var r=new SR();voiceRec=r;
@@ -9387,28 +10738,83 @@ function voiceTalkToggle(){
         else interim+=ev.results[i][0].transcript;
       }
       if(fin){finalTxt=fin;if(heard)heard.textContent="🗣️ Escuché: «"+fin+"»"}
-      else if(interim&&heard)heard.textContent="🎧 Escuchando… «"+interim+"»";
+      else if(interim&&heard)heard.textContent="Escuchando… «"+interim+"»";
     };
     r.onerror=function(ev){
-      if(ev&&ev.error==="aborted")return;
-      voiceMicFail();
+      var code=ev&&ev.error?String(ev.error):"";
+      if(code==="aborted")return;
+      voiceSetDiag("código: "+code); /* diagnóstico discreto, no es el mensaje */
+      /* 'network': UN reintento automático antes de mostrar el mensaje. */
+      if(code==="network"&&!voiceNetRetried){
+        voiceNetRetried=true;voiceRetryStart=true;
+        if(heard)heard.textContent="Escuchando…";
+        return;
+      }
+      /* Estado limpio tras el error: onend termina de resetear
+         voiceRec y el botón, y siempre se puede reintentar. */
+      voiceRetryStart=false;
+      voiceShowMicError(voiceRecErrorMsg(code));
     };
     r.onend=function(){
-      voiceRec=null;
-      var b=$("voiceTalk");if(b)b.textContent="🎤 Tocar y hablar";
+      voiceRec=null;voiceMicBtn(false);
+      if(voiceRetryStart){voiceRetryStart=false;voiceStartRecognition();return}
       if(finalTxt){
+        voiceSetDiag("");
         var inp=$("voiceInput");if(inp)inp.value=finalTxt;
         voiceRunCommand(finalTxt);
       }
     };
-    var b2=$("voiceTalk");if(b2)b2.textContent="🎧 Escuchando… toca para detener";
-    if(heard)heard.textContent="🎧 Escuchando… di tu comando.";
+    voiceMicBtn(true);
+    voiceSetDiag("escuchando…");
+    if(heard)heard.textContent="Escuchando…";
     r.start();
-  }catch(e){voiceMicFail()}
+  }catch(e){voiceRec=null;voiceMicBtn(false);voiceSetDiag("código: start");voiceShowMicError(VOICE_MSG_GENERIC)}
+}
+/* Al tocar el micrófono, el arranque depende del ESTADO DEL PERMISO
+   (se consulta primero con la Permissions API):
+   - 'granted': el reconocimiento arranca DIRECTO, sin getUserMedia —
+     abrir y cerrar su stream justo antes hace fallar el
+     reconocimiento en algunos Chrome (lo que le pasaba a Ivan: el
+     permiso ya estaba concedido y aun así no lo dejaba hablar).
+   - 'prompt': getUserMedia COMO LAS APPS — el sistema muestra solo la
+     solicitud de permiso; al concederse se detienen las pistas de
+     inmediato y arranca el reconocimiento.
+   - 'denied': directo las instrucciones del candado 🔒.
+   Sin Permissions API, respaldo: getUserMedia primero. */
+function voiceTalkToggle(){
+  if(voiceRec){voiceStopRec();var h0=$("voiceHeard");if(h0)h0.textContent="Toca el micrófono y di tu comando…";return}
+  if(voiceMicAsking)return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){voiceShowMicError(VOICE_MSG_NOSUPPORT);return}
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){voiceShowMicError(VOICE_MSG_NOCONTEXT);return}
+  voiceNetRetried=false;voiceRetryStart=false;voiceMicAsking=true;
+  var heard=$("voiceHeard");if(heard)heard.textContent="Pidiendo permiso del micrófono…";
+  var ask=function(){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});
+      if($("voiceDlg").open)voiceStartRecognition();
+      else voiceMicAsking=false;
+    }).catch(function(err){
+      var n=err&&err.name?String(err.name):"";
+      voiceSetDiag("código: "+(n||"error"));
+      if(n==="NotAllowedError"||n==="SecurityError")voiceShowMicError(VOICE_MSG_BLOCKED);
+      else if(n==="NotFoundError"||n==="OverconstrainedError")voiceShowMicError(VOICE_MSG_NOMIC);
+      else voiceShowMicError(VOICE_MSG_GENERIC);
+    });
+  };
+  if(navigator.permissions&&navigator.permissions.query){
+    try{
+      navigator.permissions.query({name:"microphone"}).then(function(st){
+        if(st&&st.state==="denied"){voiceSetDiag("código: not-allowed");voiceShowMicError(VOICE_MSG_BLOCKED);return}
+        if(st&&st.state==="granted"){voiceStartRecognition();return} /* directo: NO pasa por getUserMedia */
+        ask(); /* 'prompt': la solicitud del sistema sale con getUserMedia */
+      }).catch(function(){ask()});
+    }catch(e){ask()}
+  }else ask();
 }
 function openVoiceAssistant(){
   voiceStopRec();
-  var h=$("voiceHeard");if(h)h.textContent=voiceSupported()?"":"Este navegador no tiene reconocimiento de voz: escribe el comando aquí abajo y toca «Ejecutar».";
+  var h=$("voiceHeard");if(h)h.textContent=voiceSupported()?"Toca el micrófono y di tu comando…":"Este navegador no tiene reconocimiento de voz: escribe el comando y toca «Ir».";
   var r=$("voiceResult");if(r)r.textContent="";
   var box=$("voiceResults");if(box)box.innerHTML="";
   var inp=$("voiceInput");if(inp)inp.value="";
