@@ -664,13 +664,13 @@ var CATEGORIES = [
   note:"En los tacos, la <b>cebolla y el cilantro</b> son extras sin costo: agrégalos al armar tu taco si los quieres. Todas nuestras tortas llevan <b>chiles toreados</b>.",
   groups:[
     {title:"Tacos", items:[
-      {name:"Tacos", price:null, priceLabel:"$30 – $32", desc:"Tacos con la carne de tu elección. La cebolla y el cilantro no van incluidos: agrégalos como extras sin costo si los quieres. Quesillo extra +$8.", variants:[{n:"Pechuga",p:30},{n:"Longaniza",p:30},{n:"Chuleta",p:30},{n:"Pastor",p:30},{n:"Campechanos",p:32},{n:"Suadero",p:32},{n:"Bistec",p:32}], variantsLabel:"Carne a elegir", quesilloExtra:true, freeExtras:["Cebolla","Cilantro"]},
-      {name:"Quesillo Extra (Tacos)", price:8, desc:"Quesillo extra para tus tacos."}
+      {name:"Tacos", price:null, priceLabel:"$30 – $32", desc:"Tacos con la carne de tu elección. La cebolla y el cilantro no van incluidos: agrégalos como extras sin costo si los quieres. Quesillo extra +$15.", variants:[{n:"Pechuga",p:30},{n:"Longaniza",p:30},{n:"Chuleta",p:30},{n:"Pastor",p:30},{n:"Campechanos",p:32},{n:"Suadero",p:32},{n:"Bistec",p:32}], variantsLabel:"Carne a elegir", quesilloExtra:true, freeExtras:["Cebolla","Cilantro"]},
+      {name:"Quesillo Extra (Tacos)", price:15, desc:"Quesillo extra para tus tacos."}
     ]},
     {title:"Tortas", items:[
       {name:"Torta Básica", price:50, desc:"Torta con la carne de tu elección. Todas nuestras tortas llevan chiles toreados.", options:["Pechuga","Chuleta","Longaniza","Bistec","Suadero","Pastor"], optionsLabel:"Carne a elegir", quesilloExtra:true},
       {name:"Torta Especial", price:58, desc:"La especial de la casa, con chiles toreados.", options:["Campechana","Arrachera"], optionsLabel:"A elegir", quesilloExtra:true},
-      {name:"Agrega Quesillo Extra (Tortas)", price:8, desc:"Quesillo extra para tu torta."}
+      {name:"Agrega Quesillo Extra (Tortas)", price:15, desc:"Quesillo extra para tu torta."}
     ]},
     {title:"Complementos", items:[
       {name:"Orden de Cebollitas", price:55, desc:"Orden de cebollitas para acompañar tus tacos."},
@@ -792,7 +792,7 @@ function configuratorHTML(item){
     h+='</div>';
   }
   if(item.quesilloExtra){
-    h+='<div class="cfg-label">Extra</div><div class="toggle-row" data-quesillo><div class="t-txt">🧀 Quesillo extra <small>+$8 por pieza</small></div><button type="button" class="switch" aria-label="Agregar quesillo extra"></button></div>';
+    h+='<div class="cfg-label">Extra</div><div class="toggle-row" data-quesillo><div class="t-txt">🧀 Quesillo extra <small>+$15 por pieza</small></div><button type="button" class="switch" aria-label="Agregar quesillo extra"></button></div>';
   }
   if(item.freeExtras){
     h+='<div class="cfg-label">Extras sin costo <span class="hint">El taco no los trae: agrégalos si los quieres</span></div>';
@@ -860,7 +860,7 @@ function bindConfigurator(bodyEl, item){
     if(item.variants) base=item.variants[state.variantIdx].p;
     else if(item.price) base=item.price;
     if(item.extra && state.extraIdx>=0) base+=item.extra.rows[state.extraIdx].p;
-    if(item.quesilloExtra && state.quesillo) base+=8;
+    if(item.quesilloExtra && state.quesillo) base+=15;
     return base;
   }
   function refresh(){
@@ -1091,7 +1091,7 @@ function shortSpec(s){
   t=t.replace(/^(Proteína|Carne|Sabor|Relleno) a elegir: /,"");
   t=t.replace(/^Opción: /,"");
   t=t.replace(/^A elegir: /,"");
-  t=t.replace(/^Quesillo extra: Sí \(\+\$8\)$/,"+ Quesillo");
+  t=t.replace(/^Quesillo extra: Sí \(\+\$15\)$/,"+ Quesillo");
   t=t.replace(/^Proteína extra: (.+) \(\+\$\d+\)$/,"+ $1");
   t=t.replace(/^Sin: (.+)$/,function(_,rest){ return "SIN "+rest.toUpperCase(); });
   return t;
