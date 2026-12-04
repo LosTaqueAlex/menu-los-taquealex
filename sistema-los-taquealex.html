@@ -114,6 +114,10 @@ input.invalid{border-color:var(--red)}
 .rsum{margin-top:8px;font-weight:800;font-size:14.5px;background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
 .rsum.ok{border-color:var(--green);color:var(--green)}
 .rerr{margin-top:6px}
+.ordenes .oblock{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--card)}
+.ordenes .oblock .otitle{font-weight:800;font-size:15px;margin:0 0 2px}
+.ordenes .oblock .osub{font-weight:800;font-size:13px;margin:8px 0 0;color:var(--mut)}
+#tcDlg h5{font-family:Fraunces,serif;margin:18px 0 6px;font-size:17px;color:var(--ink);border-bottom:1.5px solid var(--line);padding-bottom:4px}
 </style>
 </head>
 <body>
@@ -243,26 +247,95 @@ input.invalid{border-color:var(--red)}
 <dialog id="okDlg"><form method="dialog"><h3 style="margin:0" id="okTitle">🍳 ¡Pedido enviado! Ya entró a cocina</h3><p id="okTxt"></p><button type="button" id="okSendBtn" class="adv hidden" style="background:var(--green);color:#fff;margin:0 0 8px">Enviar mi pedido</button><button type="button" class="adv" data-close>Entendido</button></form></dialog>
 
 <dialog id="tcDlg"><form method="dialog"><h3 style="margin:0">📋 Términos y Condiciones — Los Taquealex</h3>
-<h4>Información general</h4>
-<p>Los Taquealex · Calle Francisco Márquez, Col. Alfredo del Mazo, 56577 Ixtapaluca, Méx. Abrimos de lunes a sábado de 8:00 AM a 2:30 PM. Contacto y pedidos: WhatsApp (56) 6269-5324. Al hacer un pedido por este menú, aceptas estos términos y condiciones.</p>
-<h4>Productos y precios</h4>
-<p>Todo se prepara al momento de tu pedido. Los precios están en pesos mexicanos y son los precios del local; en DiDi, Uber Eats y Rappi los precios pueden variar. Los ingredientes están sujetos a disponibilidad del día: si algo se agota, esa opción se apaga en el menú. En los tacos, la cebolla y el cilantro son extras que agregas a tu gusto. Las fotografías son de nuestros productos; la presentación final puede variar un poco.</p>
-<h4>Pedidos y tiempos</h4>
-<p>Puedes pedir para recoger en el local o a domicilio, y programar tu pedido en horarios cada 30 minutos desde las 8:30 AM: el último envío a domicilio es para las 2:30 PM y el último pedido para recoger, a las 3:00 PM. Los tiempos mostrados son estimados y pueden variar según la carga de la cocina. Tu pedido entra a cocina en cuanto lo envías; el mensaje de WhatsApp es la copia de tu comanda.</p>
-<h4>Envíos a domicilio</h4>
-<p>Repartimos hasta 10 km de ruta desde el local. El costo del envío depende de la distancia y del monto de tu compra: cada zona tiene su tarifa y su compra mínima para envío gratis. En nuestras colonias cercanas (Alfredo del Mazo, Geovillas de Santa Bárbara y Tlapacoya) el envío cuesta $15 y es GRATIS en compras de $100 o más. En las demás zonas, entre más compres, menos pagas de envío, hasta llegar a gratis en la compra mínima de tu zona; el menú te muestra tu costo exacto antes de confirmar. Si tu ubicación queda fuera de la zona de reparto, puedes recoger en el local o pedir por DiDi, Uber Eats o Rappi. El servicio a domicilio está sujeto a la disponibilidad del repartidor.</p>
-<h4>Pagos</h4>
-<p>En pedidos a domicilio y en el local, el pago es al entregar: en efectivo o por transferencia (la transferencia también puede hacerse antes, si lo prefieres). Si pagas en efectivo, en el menú puedes indicar con cuánto vas a pagar para llevarte tu cambio listo. La propina es voluntaria y no está incluida en los precios.</p>
-<h4>Promociones</h4>
-<p>Las promociones NO se acumulan ni se combinan entre sí: se aplica una sola promoción por pedido. Promoción de lanzamiento: 10% de descuento en los primeros 20 pedidos hechos por este menú digital, hasta agotar la promoción, y no se combina con ninguna otra. Las promociones de DiDi, Uber Eats y Rappi son de cada plataforma y se rigen por sus propios términos.</p>
-<h4>Promociones futuras</h4>
-<p>Las promociones vigentes se anuncian en este menú y en nuestras redes sociales. Cada promoción tiene sus propias condiciones y su vigencia, ninguna se combina con otra y todas están sujetas a disponibilidad.</p>
-<h4>Cuponera — Tarjeta de Lealtad</h4>
-<p>Nuestra tarjeta de lealtad es un boleto con 5 círculos para sellar. Ganas 1 sello por cada $85 de compra, o 1 sello al pedir un Desayuno Completo. Los sellos se ponen en cualquiera de nuestras formas de compra: si compras en el local, te sellamos al final de tu compra; si tu pedido es a domicilio, entregas tu boleto a nuestro repartidor y él te pone los sellos que correspondan según el monto de tu compra. Al juntar los 5 sellos, canjeas 1 Desayuno Completo gratis: chilaquiles o huevos al gusto (proteína a elegir: huevo, jamón, salchicha, pollo, longaniza o chuleta). Un desayuno por tarjeta. El canje es válido hasta el 24 de diciembre de 2026. La tarjeta de lealtad NO se combina con productos con descuento ni con otras promociones.</p>
-<h4>Cambios y cancelaciones</h4>
-<p>Si necesitas cambiar o cancelar tu pedido, escríbenos cuanto antes por WhatsApp al (56) 6269-5324. Si tu pedido ya entró a preparación, el cambio o la cancelación quedan sujetos a confirmación del local. Si es un asunto urgente, comunícate directamente con nuestro personal.</p>
-<h4>Tus datos</h4>
-<p>Los datos que guardas en este menú (nombre, teléfono, direcciones) se quedan en tu propio celular; nosotros solo recibimos los datos de tu pedido para prepararlo y entregarlo. No vendemos tus datos.</p>
+<p>El presente documento establece las condiciones que rigen el uso de este menú digital y la realización de pedidos en Los Taquealex. Se redacta en un lenguaje formal y claro, con la finalidad de que cada cliente conozca, antes de pedir, las reglas aplicables a los productos, los pedidos, los envíos, los pagos, las promociones y la tarjeta de lealtad.</p>
+<h4>Capítulo I. Disposiciones generales y aceptación</h4>
+<p><b>1.1. Identidad del negocio.</b> Los Taquealex es un establecimiento dedicado a la preparación y venta de alimentos, ubicado en Francisco Márquez, Alfredo del Mazo, 56577 Ixtapaluca, Méx.</p>
+<p><b>1.2. Horario de atención.</b> El horario de atención al público es de lunes a sábado, de 8:00 AM a 2:30 PM. Fuera de ese horario no se reciben pedidos por este medio.</p>
+<p><b>1.3. Medio de contacto.</b> El medio de contacto indicado en este menú es WhatsApp, en el número (56) 6269-5324, para atender dudas, cambios y asuntos relacionados con un pedido.</p>
+<p><b>1.4. Aceptación.</b> Al realizar un pedido por este menú digital, el cliente manifiesta que ha leído el presente documento y que acepta su contenido en su totalidad. La frase de aceptación que se muestra junto al botón de confirmar el pedido forma parte de esa manifestación.</p>
+<p><b>1.5. Ámbito de aplicación.</b> Estas condiciones se aplican a los pedidos que el cliente realiza por este menú digital, ya sea para recoger en el local o para recibir a domicilio, según la opción que el propio cliente elija al pedir.</p>
+<p><b>1.6. Interpretación.</b> Los títulos de los capítulos tienen únicamente una finalidad de orden y lectura. En caso de duda sobre el alcance de una cláusula, prevalecerá el sentido que resulte más claro del texto completo de este documento.</p>
+<h4>Capítulo II. Productos, precios y disponibilidad</h4>
+<p><b>2.1. Productos ofrecidos.</b> Este menú muestra los productos que Los Taquealex ofrece al público, con su nombre, su descripción y su precio. La descripción de cada producto indica lo que incluye, así como las opciones que el cliente puede elegir cuando el producto las admite.</p>
+<p><b>2.2. Precios.</b> Todos los precios se expresan en pesos mexicanos (MXN) y corresponden al precio de venta al público en el local. El total de cada pedido se muestra al cliente antes de que lo confirme, integrado por el importe de los productos y, en su caso, el costo de envío y el descuento que resulte aplicable.</p>
+<p><b>2.3. Preparación al momento.</b> Los alimentos se preparan al momento de recibir el pedido, de acuerdo con las elecciones que el cliente haya indicado en este menú.</p>
+<p><b>2.4. Disponibilidad de ingredientes.</b> Los ingredientes están sujetos a existencia. Cuando un ingrediente se agota durante el día, la opción correspondiente deja de mostrarse como disponible en este menú, de modo que el cliente no pueda elegirla mientras no haya existencia.</p>
+<p><b>2.5. Productos agotados.</b> Cuando un producto completo se agota, este menú lo refleja como agotado y no permite agregarlo al pedido. La disponibilidad que se muestra busca corresponder con la existencia real del día, sin perjuicio de que un ingrediente pueda terminarse entre el momento en que el cliente arma su pedido y el momento en que lo confirma, supuesto que se regula en la cláusula 3.5.</p>
+<p><b>2.6. Fotografías.</b> Las fotografías que acompañan a los productos son ilustrativas y buscan mostrar su apariencia general. La presentación final de cada platillo puede presentar variaciones propias de su preparación al momento.</p>
+<p><b>2.7. Extras en tacos.</b> En los tacos, la cebolla y el cilantro son extras opcionales que el cliente agrega a su gusto cuando así lo indica en su pedido.</p>
+<h4>Capítulo III. Pedidos</h4>
+<p><b>3.1. Forma de pedir.</b> Para realizar un pedido, el cliente elige los productos y las opciones que desee, revisa el resumen completo de su pedido y, solo después de esa revisión, lo confirma. El resumen muestra los productos, las cantidades, las especificaciones elegidas, el importe, el envío cuando aplique, la forma de entrega, el horario y la forma de pago.</p>
+<p><b>3.2. Datos que se solicitan.</b> Al pedir se solicitan el nombre del cliente y su número de WhatsApp. Cuando el pedido es a domicilio, se solicitan además la dirección de entrega, las referencias que ayuden a localizarla y, si el cliente así lo decide, su ubicación compartida.</p>
+<p><b>3.3. Finalidad de los datos del pedido.</b> El nombre y el número de WhatsApp se utilizan únicamente para identificar el pedido, confirmarlo y comunicarse con el cliente en relación con ese pedido. La dirección y las referencias se utilizan únicamente para preparar la entrega a domicilio.</p>
+<p><b>3.4. Confirmación del pedido.</b> El pedido se entiende realizado cuando el cliente lo confirma en la pantalla de revisión de este menú. A partir de ese momento, el pedido pasa a preparación conforme al horario elegido y a la carga de trabajo de la cocina.</p>
+<p><b>3.5. Verificación de disponibilidad al confirmar.</b> Al momento de confirmar, la disponibilidad se verifica de nuevo. Si una opción elegida se hubiera agotado en el ínterin, este menú lo avisará al cliente para que ajuste su pedido antes de enviarlo.</p>
+<p><b>3.6. Tiempo estándar de preparación.</b> Existe un tiempo estándar de preparación que sirve como referencia para estimar la entrega o la recolección. El tiempo estimado que se muestra en este menú es una aproximación y no constituye una hora exacta garantizada.</p>
+<p><b>3.7. Factores que pueden modificar el tiempo.</b> El tiempo de preparación puede variar por la cantidad de pedidos en espera, por el tamaño y la composición del pedido, por la disponibilidad de ingredientes y por las condiciones del reparto cuando el pedido es a domicilio.</p>
+<p><b>3.8. Pedidos programados.</b> El cliente puede programar su pedido en horarios cada 30 minutos. El primer horario disponible es a las 8:30 AM, tanto para pedidos a domicilio como para pedidos para recoger en el local.</p>
+<p><b>3.9. Últimos horarios programados.</b> El último horario programado para envío a domicilio es a las 2:30 PM. El último horario programado para recoger en el local es a las 3:00 PM.</p>
+<p><b>3.10. Límites por horario.</b> Cada horario programado admite un número máximo de pedidos. Cuando un horario alcanza su límite, este menú lo muestra como lleno y el cliente puede elegir otro horario, pedir para lo antes que se pueda o, en el caso de envío a domicilio, solicitar la revisión prevista en la cláusula 4.7.</p>
+<p><b>3.11. Pausa temporal de pedidos en línea.</b> Cuando la cocina se encuentra saturada, el local puede pausar de manera temporal la recepción de pedidos en línea. Durante esa pausa, el cliente puede seguir consultando el menú y armando su pedido, y podrá enviarlo cuando la recepción se reanude o acudir directamente al local.</p>
+<h4>Capítulo IV. Envíos a domicilio</h4>
+<p><b>4.1. Cobertura.</b> El servicio de envío a domicilio cubre hasta 10 km por ruta, medidos desde el local. Cuando la dirección de entrega se encuentra fuera de esa cobertura, este menú lo indica y el cliente puede optar por recoger su pedido en el local.</p>
+<p><b>4.2. Tarifa según la zona.</b> La tarifa de envío depende de la distancia de la zona en la que se encuentra la dirección de entrega. Cada zona tiene su propia tarifa y su propio monto de compra a partir del cual el envío es gratis. En las zonas cercanas al local, la tarifa de envío es de $15.</p>
+<p><b>4.3. Reducción proporcional de la tarifa.</b> Conforme el monto del pedido se acerca al monto de envío gratis de su zona, la tarifa baja de forma proporcional, hasta llegar a $0 cuando el pedido alcanza dicho monto.</p>
+<p><b>4.4. Información del envío antes de confirmar.</b> Este menú muestra en todo momento el costo de envío aplicable y cuánto le falta al cliente para que su envío sea gratis, de manera que esa información sea visible antes de confirmar el pedido.</p>
+<p><b>4.5. Disponibilidad del repartidor.</b> El servicio a domicilio está sujeto a la disponibilidad del repartidor. Cuando no haya repartidor disponible, este menú puede limitar el servicio únicamente a pedidos para recoger en el local, y así lo indicará al cliente.</p>
+<p><b>4.6. Repartidor en ruta.</b> Cuando el repartidor se encuentra en ruta con otros pedidos, la entrega puede tardar un poco más. Este menú puede reflejar ese tiempo adicional en el tiempo estimado que se muestra al cliente.</p>
+<p><b>4.7. Revisión de horarios llenos.</b> Cuando un horario de envío a domicilio se encuentra lleno, el cliente puede solicitar una revisión de su caso. El local revisará la ubicación y la cercanía de la entrega y confirmará al cliente, por WhatsApp, si puede atenderla. La solicitud de revisión no garantiza un horario determinado.</p>
+<p><b>4.8. Dirección, referencias y ubicación.</b> El cliente debe proporcionar una dirección completa y referencias claras que permitan localizar el lugar de entrega. Si el cliente comparte su ubicación, esta se utiliza para calcular la distancia, la tarifa de envío y la ruta de entrega de ese pedido.</p>
+<p><b>4.9. Libreta de direcciones del cliente.</b> El cliente puede guardar direcciones con una etiqueta, por ejemplo Casa o Trabajo, para elegir en cada pedido cuál de ellas corresponde a esa entrega. La dirección elegida se muestra completa antes de confirmar, a fin de que el cliente verifique que es la correcta para ese pedido.</p>
+<p><b>4.10. Entrega y pago al recibir.</b> La entrega se realiza en la dirección indicada por el cliente. El pago del pedido a domicilio se realiza al recibir los alimentos, en la forma de pago que el cliente haya elegido conforme al Capítulo V.</p>
+<p><b>4.11. Presencia del cliente al momento de la entrega.</b> El cliente debe encontrarse en la dirección indicada, o designar a una persona que reciba el pedido, al momento de la entrega. Si al llegar el repartidor no se encuentra a nadie que pueda recibir el pedido, el repartidor intentará comunicarse con el cliente por WhatsApp o por llamada al número proporcionado. Si no fuera atendido, el pedido regresará al local y cualquier nueva entrega quedará sujeta a la disponibilidad del momento y, en su caso, a un nuevo costo de envío.</p>
+<h4>Capítulo V. Pagos</h4>
+<p><b>5.1. Formas de pago aceptadas.</b> El pago puede realizarse en efectivo o por transferencia, según la opción que el cliente elija al realizar su pedido.</p>
+<p><b>5.2. Pago en efectivo y cambio.</b> Cuando el pago es en efectivo, el cliente puede indicar con cuánto va a pagar, a fin de que el local prepare su cambio y la entrega sea más ágil.</p>
+<p><b>5.3. Pago por transferencia.</b> Cuando el pago es por transferencia, el pedido se entiende pagado cuando el local confirma que la transferencia fue recibida.</p>
+<p><b>5.4. Momento del pago en el local.</b> En los pedidos para consumir o recoger en el local, el pago se realiza al final, al recibir los alimentos.</p>
+<p><b>5.5. Momento del pago a domicilio.</b> En los pedidos a domicilio, el pago se realiza al recibir los alimentos en la dirección de entrega, sin perjuicio de que el cliente decida pagar por transferencia antes de la entrega y dicha transferencia quede confirmada como recibida.</p>
+<p><b>5.6. Propina.</b> La propina es voluntaria y no forma parte de los precios mostrados en este menú.</p>
+<h4>Capítulo VI. Promociones</h4>
+<p><b>6.1. Regla general.</b> Ninguna promoción se combina con otra. Cuando en un mismo pedido pudiera resultar aplicable más de una promoción, se aplicará únicamente una de ellas.</p>
+<p><b>6.2. Promoción de lanzamiento.</b> Como promoción de lanzamiento de este menú digital, se otorga un descuento del 10% a los primeros 20 pedidos realizados por este medio, contados a partir de su inicio y hasta agotar ese número de pedidos.</p>
+<p><b>6.3. Redondeo del descuento de lanzamiento.</b> El descuento de la promoción de lanzamiento se redondea a pesos enteros, de manera que el importe del descuento sea siempre una cantidad cerrada en pesos.</p>
+<p><b>6.4. Aviso de la promoción de lanzamiento.</b> Mientras la promoción de lanzamiento se encuentre vigente, este menú muestra un aviso general sobre su existencia. Al agotarse el número de pedidos de la promoción, el aviso deja de mostrarse y el descuento deja de aplicarse.</p>
+<p><b>6.5. Promociones futuras.</b> Las promociones futuras se anunciarán en este menú y en las redes sociales del local. Cada promoción tendrá sus propias condiciones, su vigencia y su alcance, estará sujeta a disponibilidad y se regirá además por la regla general de la cláusula 6.1.</p>
+<h4>Capítulo VII. Cuponera — Tarjeta de Lealtad</h4>
+<p><b>7.1. Descripción de la tarjeta.</b> La Cuponera o Tarjeta de Lealtad es una tarjeta física que contiene 5 círculos destinados a recibir sellos conforme a las reglas de este capítulo.</p>
+<p><b>7.2. Obtención de sellos por monto de compra.</b> El cliente obtiene 1 sello por cada $85 de compra. Cuando el monto de una compra sea múltiplo de $85, el cliente obtiene el número de sellos que corresponda a ese múltiplo.</p>
+<p><b>7.3. Obtención de sellos por Desayuno Completo.</b> El cliente obtiene también 1 sello por pedir un Desayuno Completo.</p>
+<p><b>7.4. Sellos en cualquier forma de compra.</b> Los sellos se otorgan en cualquier forma de compra del local, ya sea en el propio local o en pedidos a domicilio, conforme a las cláusulas siguientes.</p>
+<p><b>7.5. Sellos en compras en el local.</b> Cuando la compra se realiza en el local, la tarjeta se sella al final de la compra, previa presentación de la tarjeta física.</p>
+<p><b>7.6. Sellos en pedidos a domicilio.</b> Cuando el pedido es a domicilio, el cliente entrega su tarjeta física al repartidor al momento de la entrega, para que la selle según el monto de la compra que corresponda.</p>
+<p><b>7.7. Canje.</b> Al reunir los 5 sellos de una tarjeta, el cliente puede canjearla por 1 Desayuno Completo gratis, a elegir entre chilaquiles o huevos al gusto.</p>
+<p><b>7.8. Proteína del desayuno de canje.</b> En el desayuno de canje, la proteína se elige entre las siguientes opciones: huevo, jamón, salchicha, pollo, longaniza o chuleta.</p>
+<p><b>7.9. Un desayuno por tarjeta.</b> Cada tarjeta da derecho al canje de un solo Desayuno Completo, una vez reunidos sus 5 sellos.</p>
+<p><b>7.10. Vigencia del canje.</b> El canje de la tarjeta es válido hasta el 24 de diciembre de 2026.</p>
+<p><b>7.11. Incompatibilidad.</b> La Cuponera no se combina con productos con descuento ni con otras promociones, de conformidad con la regla general establecida en la cláusula 6.1.</p>
+<p><b>7.12. Presentación de la tarjeta física.</b> Es necesario presentar la tarjeta física tanto para recibir sellos como para realizar el canje. Sin la presentación de la tarjeta física no podrán agregarse sellos ni efectuarse el canje.</p>
+<h4>Capítulo VIII. Cambios y cancelaciones</h4>
+<p><b>8.1. Aviso oportuno.</b> Si el cliente necesita cambiar o cancelar su pedido, debe avisarlo lo antes posible por WhatsApp, al número (56) 6269-5324.</p>
+<p><b>8.2. Pedido en preparación.</b> Si el pedido ya se encuentra en preparación, el cambio o la cancelación quedará sujeto a la confirmación del local, en atención al avance de su preparación al momento del aviso.</p>
+<p><b>8.3. Asuntos urgentes.</b> Para asuntos urgentes relacionados con un pedido, el cliente debe comunicarse directamente con el personal del local, por WhatsApp o acudiendo al establecimiento.</p>
+<h4>Capítulo IX. Tus datos</h4>
+<p><b>9.1. Datos guardados en el celular del cliente.</b> El nombre, el número de WhatsApp y las direcciones que el cliente guarda en este menú se conservan únicamente en el propio celular del cliente, para facilitarle realizar pedidos en ocasiones siguientes.</p>
+<p><b>9.2. Uso de los datos.</b> Los datos del cliente se utilizan únicamente para confirmar, preparar y entregar su pedido.</p>
+<p><b>9.3. No venta ni uso con fines publicitarios.</b> Los datos del cliente no se venden ni se comparten con fines publicitarios.</p>
+<p><b>9.4. Datos que acompañan a cada pedido.</b> En cada pedido, el local recibe solamente los datos necesarios de ese pedido: el nombre, el número de WhatsApp y, cuando es a domicilio, la dirección, las referencias y, en su caso, la ubicación que el cliente haya compartido para esa entrega.</p>
+<h4>Capítulo X. Responsabilidad y causas ajenas al local</h4>
+<p><b>10.1. Causas ajenas.</b> Existen circunstancias ajenas al local que pueden afectar los tiempos de preparación, los tiempos de entrega y la disponibilidad mostrada en este menú.</p>
+<p><b>10.2. Fallas de conexión.</b> Las fallas de internet, ya sea en el lugar desde donde pide el cliente o en el local, pueden retrasar el envío, la confirmación o la recepción de un pedido.</p>
+<p><b>10.3. Plataformas de terceros.</b> Las fallas en plataformas de terceros que intervienen en la comunicación o en la localización pueden afectar de manera temporal la confirmación de un pedido o el cálculo de una entrega.</p>
+<p><b>10.4. Fuerza mayor.</b> Los eventos de fuerza mayor, entendidos como hechos fuera del control razonable del local, pueden afectar la atención, los tiempos y la disponibilidad del servicio. En esos casos, el local informará al cliente por WhatsApp sobre la situación de su pedido.</p>
+<p><b>10.5. Alcance.</b> Cuando ocurra alguna de las causas previstas en este capítulo, el local realizará los esfuerzos razonables para atender el pedido o para informar al cliente de la situación y de las alternativas disponibles en ese momento.</p>
+<h4>Capítulo XI. Vigencia y modificaciones</h4>
+<p><b>11.1. Versión vigente.</b> La versión vigente de este documento es la que se encuentra publicada en este menú digital al momento de realizar el pedido.</p>
+<p><b>11.2. Facultad de actualización.</b> El local puede actualizar el contenido de este documento cuando lo considere necesario, publicando la nueva versión en este mismo menú.</p>
+<p><b>11.3. Aplicación de los cambios.</b> Los cambios que se publiquen aplicarán a los pedidos que el cliente realice después de su publicación. Los pedidos confirmados antes de la publicación de un cambio se regirán por la versión que estaba vigente al momento de su confirmación.</p>
+<h4>Capítulo XII. Contacto y legislación aplicable</h4>
+<p><b>12.1. Contacto.</b> Para cualquier duda, aclaración o asunto relacionado con este documento o con un pedido, el cliente puede comunicarse por WhatsApp al número (56) 6269-5324, o acudir a Francisco Márquez, Alfredo del Mazo, 56577 Ixtapaluca, Méx., dentro del horario de atención señalado en la cláusula 1.2.</p>
+<p><b>12.2. Legislación aplicable.</b> Este documento y los pedidos que se realicen por este menú digital se rigen por las leyes de México que resulten aplicables.</p>
+<p><b>12.3. Buena fe.</b> El local y el cliente procurarán resolver cualquier diferencia relacionada con un pedido de manera directa y de buena fe, mediante la comunicación prevista en la cláusula 12.1.</p>
 <div class="dlgfoot"><button type="button" class="adv" data-close>Entendido</button></div></form></dialog>
 
 <script>
@@ -297,7 +370,7 @@ var CAT=[
 {n:"Chilaquiles Solos",p:null,d:"Totopos con salsa a elegir, crema, queso, cebolla y bolillo.",vars:[["Chicos",25],["Grandes",45]],salsa:1,consin:["Crema","Cebolla","Queso"],extra:[["Huevo",20],["Pollo",20],["Longaniza",20],["Chuleta",20],["Suadero",25],["Bistec",25],["Campechano",25],["Pastor",25]]},
 {n:"Paquete Chilaquiles",p:85,d:"Chilaquiles con proteína, fruta y bebida.",opts:["Huevo","Pollo / Pechuga","Longaniza","Chuleta","Suadero","Bistec","Campechano","Pastor"],ol:"Proteína",salsa:1,consin:["Crema","Cebolla","Queso"]},
 {n:"Paquete Chilaquilero Express",p:65,d:"Chilaquiles chicos con carne a elegir + agua fresca 1/2 L.",opts:CARNES,ol:"Carne",salsa:1,consin:["Crema","Cebolla","Queso"]},
-{n:"Familiar Chilaquilero",p:329,d:"4 órdenes grandes a repartir + 2 L de agua fresca.",opts:["Huevo","Pollo / Pechuga","Longaniza","Chuleta","Suadero","Bistec","Campechano","Pastor"],ol:"Proteína principal",salsa:1,consin:["Crema","Cebolla","Queso"],reparto:4,rlabel:"órdenes",rsing:"orden"}]},
+{n:"Familiar Chilaquilero",p:329,d:"4 órdenes grandes, cada una con su proteína y su salsa + 2 L de agua fresca.",opts:["Huevo","Pollo / Pechuga","Longaniza","Chuleta","Suadero","Bistec","Campechano","Pastor"],ol:"Proteína principal",salsa:1,consin:["Crema","Cebolla","Queso"],ordenes:4}]},
 {id:"almuerzos",name:"Desayunos y Casi Almuerzos",eta:12,items:[
 {n:"Hotcakes (3 Piezas)",p:65,d:"Con miel y mantequilla."},
 {n:"Tortas Sencillas",p:35,d:"Bolillo con jamón, salchicha o huevo, mayonesa, lechuga, jitomate, cebolla, aguacate y rajas.",opts:["Jamón","Salchicha","Huevo"],ol:"Relleno",consin:["Mayonesa","Lechuga","Jitomate","Cebolla","Aguacate","Rajas"]},
@@ -310,14 +383,14 @@ var CAT=[
 {n:"Molletes Especiales",p:75,d:"3 mitades con longaniza, frijoles, costra de mozzarella y pico de gallo.",consin:["Pico de gallo"]},
 {n:"Milanesa de Pollo",p:90,d:"2 milanesas empanizadas con ensalada y papas."},
 {n:"Club Sándwich",p:95,d:"2 sándwiches de tres pisos con papas y aderezos.",consin:["Lechuga","Jitomate","Cebolla","Rajas"]},
-{n:"Cereal Preparado",p:35,d:"Vaso 16 oz con fruta, cereal y yogurt."},
+{n:"Cereal Preparado",p:35,d:"Vaso 16 oz con fruta, cereal y yogurt.",cereal:["Froot Loops","Zucaritas","Choco Krispis","Pop Corns"]},
 {n:"Coctel de Fruta",p:45,d:"Fruta de temporada, dulce o salada.",opts:["Dulce (con chantilly)","Salado (con limón y Tajín)"],ol:"Sabor"}]},
 {id:"tacos-tortas",name:"Tacos y Tortas",eta:10,items:[
-{n:"Tacos",p:null,d:"Pide los tacos que quieras, mezclando carnes: cada una a su precio. Cebolla y cilantro son extras SIN costo: agrégalos si los quieres. Quesillo extra +$8.",vars:[["Pechuga",30],["Longaniza",30],["Chuleta",30],["Pastor",30],["Campechanos",32],["Suadero",32],["Bistec",32]],free:["Cebolla","Cilantro"],quesillo:1,repartoLibre:1},
-{n:"Torta Básica",p:50,d:"Con chiles toreados. Quesillo extra +$8.",opts:["Pechuga","Chuleta","Longaniza","Bistec","Suadero","Pastor"],ol:"Carne",quesillo:1},
-{n:"Torta Especial",p:58,d:"La especial de la casa, con chiles toreados. Quesillo extra +$8.",opts:["Campechana","Arrachera"],ol:"A elegir",quesillo:1},
-{n:"Quesillo Extra (Tacos)",p:8,d:"Quesillo extra para tus tacos."},
-{n:"Agrega Quesillo Extra (Tortas)",p:8,d:"Quesillo extra para tu torta."},
+{n:"Tacos",p:null,d:"Pide los tacos que quieras, mezclando carnes: cada una a su precio. Cebolla y cilantro son extras SIN costo: agrégalos si los quieres. Quesillo extra +$15.",vars:[["Pechuga",30],["Longaniza",30],["Chuleta",30],["Pastor",30],["Campechanos",32],["Suadero",32],["Bistec",32]],free:["Cebolla","Cilantro"],quesillo:1,repartoLibre:1},
+{n:"Torta Básica",p:50,d:"Con chiles toreados. Quesillo extra +$15.",opts:["Pechuga","Chuleta","Longaniza","Bistec","Suadero","Pastor"],ol:"Carne",quesillo:1},
+{n:"Torta Especial",p:58,d:"La especial de la casa, con chiles toreados. Quesillo extra +$15.",opts:["Campechana","Arrachera"],ol:"A elegir",quesillo:1},
+{n:"Quesillo Extra (Tacos)",p:15,d:"Quesillo extra para tus tacos."},
+{n:"Agrega Quesillo Extra (Tortas)",p:15,d:"Quesillo extra para tu torta."},
 {n:"Orden de Cebollitas",p:55,d:"Para acompañar tus tacos."},
 {n:"Orden de Guacamole",p:60,d:"Recién hecho."},
 {n:"Orden de Papas a la Francesa",p:70,d:"Crujientes y doradas."}]},
@@ -661,14 +734,16 @@ function renderPromo(){renderNotice();renderCart();updTotals()}
    si falta bistec o longaniza (campechano = bistec + longaniza).
    Si la tabla no existe o la lectura falla, todo queda disponible. */
 function normTxt(s){var t=String(s==null?"":s).toLowerCase();try{t=t.normalize("NFD").replace(/[̀-ͯ]/g,"")}catch(e){}return t}
-function keysFor(s){var t=normTxt(s),ks=[];if(t.indexOf("quesillo")>=0)ks.push("quesillo");if(t.indexOf("campechan")>=0){ks.push("campechano");ks.push("bistec");ks.push("longaniza")}if(t.indexOf("divorciados")>=0){ks.push("salsa_roja");ks.push("salsa_verde")}else{if(t.indexOf("rojos")>=0||t.indexOf("roja")>=0)ks.push("salsa_roja");if(t.indexOf("verdes")>=0||t.indexOf("verde")>=0)ks.push("salsa_verde")}if(t.indexOf("longaniza")>=0||t.indexOf("chorizo")>=0)ks.push("longaniza");if(t.indexOf("pastor")>=0)ks.push("pastor");if(t.indexOf("chuleta")>=0)ks.push("chuleta");if(t.indexOf("suadero")>=0)ks.push("suadero");if(t.indexOf("bistec")>=0)ks.push("bistec");if(t.indexOf("huevo")>=0)ks.push("huevo");if(t.indexOf("pollo")>=0)ks.push("pollo");if(t.indexOf("pechuga")>=0)ks.push("pechuga");return ks}
+function keysFor(s){var t=normTxt(s),ks=[];if(t.indexOf("froot")>=0)ks.push("cereal_froot_loops");if(t.indexOf("zucaritas")>=0)ks.push("cereal_zucaritas");if(t.indexOf("choco")>=0)ks.push("cereal_choco_krispis");if(t.indexOf("pop corn")>=0||t.indexOf("pop_corn")>=0||t.indexOf("popcorn")>=0)ks.push("cereal_pop_corns");if(t.indexOf("quesillo")>=0)ks.push("quesillo");if(t.indexOf("campechan")>=0){ks.push("campechano");ks.push("bistec");ks.push("longaniza")}if(t.indexOf("divorciados")>=0){ks.push("salsa_roja");ks.push("salsa_verde")}else{if(t.indexOf("rojos")>=0||t.indexOf("roja")>=0)ks.push("salsa_roja");if(t.indexOf("verdes")>=0||t.indexOf("verde")>=0)ks.push("salsa_verde")}if(t.indexOf("longaniza")>=0||t.indexOf("chorizo")>=0)ks.push("longaniza");if(t.indexOf("pastor")>=0)ks.push("pastor");if(t.indexOf("chuleta")>=0)ks.push("chuleta");if(t.indexOf("suadero")>=0)ks.push("suadero");if(t.indexOf("bistec")>=0)ks.push("bistec");if(t.indexOf("huevo")>=0)ks.push("huevo");if(t.indexOf("pollo")>=0)ks.push("pollo");if(t.indexOf("pechuga")>=0)ks.push("pechuga");return ks}
 function bothSalsasOff(){return !!(state.off&&state.off.indexOf("salsa_roja")>=0&&state.off.indexOf("salsa_verde")>=0)}
 function isOptOff(s){if(!state.off||!state.off.length)return false;if(normTxt(s).indexOf("chilaquil")>=0&&bothSalsasOff())return true;var ks=keysFor(s);for(var i=0;i<ks.length;i++){if(state.off.indexOf(ks[i])>=0)return true}return false}
 function isQuesilloProduct(name){return normTxt(name).indexOf("quesillo extra")>=0}
 function isSalsaProduct(name){for(var i=0;i<ALL.length;i++){if(ALL[i].n===name)return !!ALL[i].salsa}var t=normTxt(name);return t==="chilaquiles solos"||t==="paquete chilaquiles"||t==="paquete chilaquilero express"||t==="familiar chilaquilero"}
-function isProductBlocked(name){if(isQuesilloProduct(name)&&isOptOff(name))return true;if(isSalsaProduct(name)&&bothSalsasOff())return true;return false}
+function allCerealsOff(){return !!(state.off&&state.off.indexOf("cereal_froot_loops")>=0&&state.off.indexOf("cereal_zucaritas")>=0&&state.off.indexOf("cereal_choco_krispis")>=0&&state.off.indexOf("cereal_pop_corns")>=0)}
+function isCerealProduct(name){return normTxt(name)==="cereal preparado"}
+function isProductBlocked(name){if(isQuesilloProduct(name)&&isOptOff(name))return true;if(isSalsaProduct(name)&&bothSalsasOff())return true;if(isCerealProduct(name)&&allCerealsOff())return true;return false}
 function refreshCardAvailability(){document.querySelectorAll(".card .add").forEach(function(btn){var pn=btn.getAttribute("data-product")||"";if(isProductBlocked(pn)){btn.disabled=true;btn.textContent="✕";btn.title="Agotado por hoy"}else if(btn.disabled){btn.disabled=false;btn.textContent="+";btn.title=""}})}
-function refreshOpenDialogAvailability(){if(typeof cur==="undefined"||!cur)return;document.querySelectorAll("#pDlg .chip").forEach(function(ch){var v=ch.getAttribute("data-v");if(v==null)return;var off=isOptOff(v);var selected=ch.classList.contains("on");if(off&&!selected){ch.classList.add("off");ch.disabled=true;if(!ch.querySelector("small")){var sm=document.createElement("small");sm.textContent="Agotado";ch.appendChild(sm)}}else if(!off&&ch.classList.contains("off")){ch.classList.remove("off");ch.disabled=false;var sm2=ch.querySelector("small");if(sm2)sm2.remove()}});if(cur.groups)cur.groups.forEach(function(g){if((g.k==="reparto"||g.k==="repartoLibre")&&g.el.refreshAvail)g.el.refreshAvail()});var pa=document.getElementById("pAdd");if(pa&&cur.it){if(isProductBlocked(cur.it.n)){pa.disabled=true;pa.textContent="Agotado por hoy"}else if(pa.disabled){pa.disabled=false;if(typeof updPrice==="function")updPrice()}}}
+function refreshOpenDialogAvailability(){if(typeof cur==="undefined"||!cur)return;document.querySelectorAll("#pDlg .chip").forEach(function(ch){var v=ch.getAttribute("data-v");if(v==null)return;var off=isOptOff(v);var selected=ch.classList.contains("on");if(off&&!selected){ch.classList.add("off");ch.disabled=true;if(!ch.querySelector("small")){var sm=document.createElement("small");sm.textContent="Agotado";ch.appendChild(sm)}}else if(!off&&ch.classList.contains("off")){ch.classList.remove("off");ch.disabled=false;var sm2=ch.querySelector("small");if(sm2)sm2.remove()}});if(cur.groups)cur.groups.forEach(function(g){if((g.k==="reparto"||g.k==="repartoLibre"||g.k==="ordenes")&&g.el.refreshAvail)g.el.refreshAvail()});var pa=document.getElementById("pAdd");if(pa&&cur.it){if(isProductBlocked(cur.it.n)){pa.disabled=true;pa.textContent="Agotado por hoy"}else if(pa.disabled){pa.disabled=false;if(typeof updPrice==="function")updPrice()}}}
 function loadAvail(){return sb("availability?key=eq.ingredientes&select=off_options").then(function(r){var row=(Array.isArray(r)&&r.length)?r[0]:(r&&!Array.isArray(r)?r:null);var arr=[];if(row){if(Array.isArray(row.off_options))arr=row.off_options;else if(typeof row.off_options==="string"){try{var p=JSON.parse(row.off_options);arr=Array.isArray(p)?p:row.off_options.split(",")}catch(e){arr=row.off_options.split(",")}}else if(Array.isArray(row.value))arr=row.value;else if(typeof row.value==="string"){try{var p2=JSON.parse(row.value);if(Array.isArray(p2))arr=p2}catch(e2){}}}state.off=arr.map(function(x){return normTxt(x).trim()}).filter(function(x){return !!x});state.availFresh=true;refreshCardAvailability();refreshOpenDialogAvailability();return state.off}).catch(function(){state.availFresh=false;return state.off})}
 /* Opciones ya elegidas en el carrito que estén apagadas ahorita (para la
    validación al confirmar: si el equipo apagó un insumo mientras el cliente
@@ -743,7 +818,7 @@ var PRODIMG={
    salsa roja en chilaquiles, sin quitar nada y sin extras. El detalle de
    opciones solo se abre si el cliente toca el platillo (o si una opción
    obligatoria está agotada y hay que elegir otra). */
-function quickAdd(it,btn){if(isProductBlocked(it.n))return;if(it.reparto){openProductFresh(it,state.cart,renderCart);return}var specs=[],price=it.p;
+function quickAdd(it,btn){if(isProductBlocked(it.n))return;if(it.reparto||it.ordenes||it.cereal){openProductFresh(it,state.cart,renderCart);return}var specs=[],price=it.p;
 if(it.vars){var v=null;for(var i=0;i<it.vars.length;i++){if(!isOptOff(it.vars[i][0])){v=it.vars[i];break}}if(!v){openProductFresh(it,state.cart,renderCart);return}price=v[1];specs.push(v[0])}
 if(it.opts){var o=null;for(var j=0;j<it.opts.length;j++){if(!isOptOff(it.opts[j])){o=it.opts[j];break}}if(!o){openProductFresh(it,state.cart,renderCart);return}specs.push(o)}
 if(it.salsa){var sa=null;var salsas=["Rojos","Verdes","Divorciados"];for(var si=0;si<salsas.length;si++){if(!isOptOff(salsas[si])){sa=salsas[si];break}}if(!sa)return;specs.push("Salsa: "+sa)}
@@ -783,6 +858,30 @@ w.sync=function(){var tot=w.getTotal(),tgt=w.getTarget();sum.textContent="Repart
 w.showErr=function(){var diff=w.getTarget()-w.getTotal();var txt=repartoErrTxt(it,diff);if(txt){err.textContent=txt;err.classList.remove("hidden")}else{err.classList.add("hidden");err.textContent=""}return txt};
 w.refreshAvail=function(){rowRefs.forEach(function(r){var off=isOptOff(r.v);r.row.classList.toggle("off",off);if(off){r.minus.disabled=true;r.plus.disabled=true;if(!r.badge){r.badge=document.createElement("small");r.badge.className="rbadge";r.badge.textContent="Agotado";r.row.insertBefore(r.badge,r.row.querySelector(".rctl"))}}else{r.minus.disabled=false;r.plus.disabled=false;if(r.badge){r.badge.remove();r.badge=null}}})};
 return w}
+/* ===== Configuradores individuales del Familiar Chilaquilero =====
+   Cada órden (1 a 4) con SU proteína y SU salsa, como el Desayuno en
+   Pareja: sin reparto y sin salsa única para todo el paquete. Los
+   «Quitar (SIN…)» se quedan a nivel paquete en su grupo de siempre.
+   Disponibilidad por órden vía isOptOff: salsa roja apagada deja fuera
+   Rojos y Divorciados en todas las órdenes; proteína apagada no se
+   puede elegir (campechano depende de bistec y longaniza); si ambas
+   salsas están apagadas el paquete entero ya viene bloqueado por
+   isProductBlocked. Para agregar, las 4 órdenes deben estar completas
+   (proteína y salsa en cada una); si falta alguna, se avisa cuál. */
+function ordenesGroup(it){var w=document.createElement("div");w.className="opt ordenes";var title=document.createElement("span");title.textContent="Configura cada órden con su proteína y su salsa";w.appendChild(title);var salsas=["Rojos","Verdes","Divorciados"];var orderRefs=[];var allChips=[];
+function makeChips(vals,container){vals.forEach(function(v){var off=isOptOff(v);var b=document.createElement("button");b.type="button";b.setAttribute("data-v",v);b.className="chip"+(off?" off":"");if(off){b.disabled=true;b.appendChild(document.createTextNode(v+" "));var sm=document.createElement("small");sm.textContent="Agotado";b.appendChild(sm)}else{b.textContent=v}b.addEventListener("click",function(){if(isOptOff(v))return;Array.prototype.forEach.call(container.querySelectorAll(".chip"),function(x){x.classList.remove("on")});b.classList.add("on");w.sync()});container.appendChild(b);allChips.push(b)})}
+for(var oi=0;oi<(it.ordenes||4);oi++){(function(idx){var block=document.createElement("div");block.className="oblock";var ot=document.createElement("p");ot.className="otitle";ot.textContent="Órden "+(idx+1);block.appendChild(ot);var pl=document.createElement("p");pl.className="osub";pl.textContent="Proteína";block.appendChild(pl);var pc=document.createElement("div");pc.className="chips";block.appendChild(pc);makeChips(it.opts,pc);var sl=document.createElement("p");sl.className="osub";sl.textContent="Salsa";block.appendChild(sl);var sc=document.createElement("div");sc.className="chips";block.appendChild(sc);makeChips(salsas,sc);w.appendChild(block);orderRefs.push({num:idx+1,prot:pc,salsa:sc})})(oi)}
+var sum=document.createElement("div");sum.className="rsum";w.appendChild(sum);var err=document.createElement("p");err.className="field-err hidden rerr";err.setAttribute("role","alert");w.appendChild(err);w._sum=sum;w._err=err;
+function selOf(cont){var on=cont.querySelector(".chip.on");return on?(on.getAttribute("data-v")||on.textContent):null}
+w.getOrders=function(){return orderRefs.map(function(r){return{num:r.num,protein:selOf(r.prot),salsa:selOf(r.salsa)}})};
+w.getMissing=function(){var os=w.getOrders();for(var i=0;i<os.length;i++){if(!os[i].protein||!os[i].salsa)return os[i]}return null};
+w.isComplete=function(){return !w.getMissing()};
+w.getOrdenesTxt=function(){var os=w.getOrders();var parts=[];os.forEach(function(o){if(o.protein&&o.salsa)parts.push("Órden "+o.num+": "+o.protein+" · "+o.salsa)});return parts.join(" · ")};
+w.getSel=function(){return w.isComplete()?[w.getOrdenesTxt()]:[]};
+w.sync=function(){var os=w.getOrders();var done=os.filter(function(o){return o.protein&&o.salsa}).length;sum.textContent="Órdenes configuradas: "+done+" de "+os.length;sum.classList.toggle("ok",done===os.length);if(done===os.length){err.classList.add("hidden");err.textContent=""}};
+w.showErr=function(){var m=w.getMissing();if(!m){err.classList.add("hidden");err.textContent="";return ""}var falta=[];if(!m.protein)falta.push("proteína");if(!m.salsa)falta.push("salsa");var txt="Falta configurar la Órden "+m.num+": elige su "+falta.join(" y ")+".";err.textContent=txt;err.classList.remove("hidden");return txt};
+w.refreshAvail=function(){allChips.forEach(function(ch){var v=ch.getAttribute("data-v");if(v==null)return;var off=isOptOff(v);var selected=ch.classList.contains("on");if(off&&!selected){ch.classList.add("off");ch.disabled=true;if(!ch.querySelector("small")){var sm=document.createElement("small");sm.textContent="Agotado";ch.appendChild(sm)}}else if(!off&&ch.classList.contains("off")){ch.classList.remove("off");ch.disabled=false;var sm2=ch.querySelector("small");if(sm2)sm2.remove()}});w.sync()};
+w.sync();return w}
 /* ===== Panel de mezcla LIBRE de proteínas (tacos sueltos) =====
    Para el producto «Tacos» (campo repartoLibre): el mismo panel − / +
    por proteína de los paquetes, pero SIN cantidad objetivo: el cliente
@@ -793,7 +892,7 @@ return w}
    renglón mezclado con precio promediado — porque la validación del
    servidor (lt_check_order) revisa el precio de CADA renglón contra el
    catálogo. Los extras de siempre (cebolla/cilantro SIN costo y quesillo
-   +$8) se aplican por renglón igual que hoy. Una proteína apagada
+   +$15) se aplican por renglón igual que hoy. Una proteína apagada
    (isOptOff, con dependencias: campechanos depende de bistec y
    longaniza) aparece bloqueada como «Agotado» y no se puede sumar. */
 function libreGroup(it){var w=document.createElement("div");w.className="opt reparto";var title=document.createElement("span");title.textContent="¿Cuántos tacos de cada carne?";w.appendChild(title);var list=document.createElement("div");list.className="rlist";w.appendChild(list);var counts={};var rowRefs=[];
@@ -811,8 +910,8 @@ w.showErr=function(){if(w.getTotalQty()===0){err.textContent="Elige al menos 1 t
 w.refreshAvail=function(){rowRefs.forEach(function(r){var off=isOptOff(r.v);r.row.classList.toggle("off",off);if(off){r.minus.disabled=true;r.plus.disabled=true;if(!r.badge){r.badge=document.createElement("small");r.badge.className="rbadge";r.badge.textContent="Agotado";r.row.insertBefore(r.badge,r.row.querySelector(".rctl"))}}else{r.minus.disabled=false;r.plus.disabled=false;if(r.badge){r.badge.remove();r.badge=null}}})};
 return w}
 /* Precio por taco de los extras elegidos en el diálogo (hoy: quesillo
-   +$8 por taco), leído de los grupos abiertos, igual que curPrice(). */
-function libreUnitExtra(){var ex=0;if(typeof cur==="undefined"||!cur)return 0;cur.groups.forEach(function(g){if(g.k==="quesillo"&&g.el.getSel().length)ex+=8});return ex}
+   +$15 por taco), leído de los grupos abiertos, igual que curPrice(). */
+function libreUnitExtra(){var ex=0;if(typeof cur==="undefined"||!cur)return 0;cur.groups.forEach(function(g){if(g.k==="quesillo"&&g.el.getSel().length)ex+=15});return ex}
 function libreGroupEl(){var lg=null;if(typeof cur==="undefined"||!cur)return null;cur.groups.forEach(function(g){if(g.k==="repartoLibre")lg=g});return lg?lg.el:null}
 function libreCounts(){var el=libreGroupEl();return el?el.getCounts():{}}
 function libreTotalQty(){var el=libreGroupEl();return el?el.getTotalQty():0}
@@ -837,21 +936,24 @@ document.getElementById("pNotes").addEventListener("input",function(){syncMoreBt
 function openProduct(it,target,after){if(isProductBlocked(it.n))return;cur={it:it,target:target,after:after,groups:[]};document.getElementById("pName").textContent=it.n;document.getElementById("pDesc").textContent=it.d;document.getElementById("pNotes").value="";document.getElementById("pQty").value=1;document.getElementById("pAdd").disabled=false;var qEl=document.querySelector("#pDlg .qty");if(qEl)qEl.style.display=it.repartoLibre?"none":"";var box=document.getElementById("pOpts");box.innerHTML="";var mbox=document.getElementById("pMoreOpts");mbox.innerHTML="";cur.groups=[];
 if(it.vars&&it.repartoLibre){var gl={k:"repartoLibre",el:libreGroup(it)};cur.groups.push(gl);box.appendChild(gl.el);gl.el.sync()}
 else if(it.vars){var gv={k:"var",el:chipGroup("Tamaño / carne a elegir",it.vars.map(function(v){return v[0]}),true,[it.vars[0][0]])};cur.groups.push(gv);box.appendChild(gv.el)}
-if(it.opts&&it.reparto){var gr={k:"reparto",el:repartoGroup(it)};cur.groups.push(gr);box.appendChild(gr.el);gr.el.sync()}
+if(it.ordenes){var gord={k:"ordenes",el:ordenesGroup(it)};cur.groups.push(gord);box.appendChild(gord.el);gord.el.sync()}
+else if(it.opts&&it.reparto){var gr={k:"reparto",el:repartoGroup(it)};cur.groups.push(gr);box.appendChild(gr.el);gr.el.sync()}
 else if(it.opts){var go={k:"opt",el:chipGroup(it.ol||"A elegir",it.opts,true,[it.opts[0]])};cur.groups.push(go);box.appendChild(go.el)}
-if(it.salsa){var gs={k:"salsa",el:chipGroup("Salsa",["Rojos","Verdes","Divorciados"],true,["Rojos"])};cur.groups.push(gs);box.appendChild(gs.el)}
+if(it.cereal){var gc={k:"cereal",el:chipGroup("Cereal",it.cereal,true,[])};cur.groups.push(gc);box.appendChild(gc.el)}
+if(it.salsa&&!it.ordenes){var gs={k:"salsa",el:chipGroup("Salsa",["Rojos","Verdes","Divorciados"],true,["Rojos"])};cur.groups.push(gs);box.appendChild(gs.el)}
 if(it.consin){var g1={k:"sin",el:chipGroup("Quitar (SIN…)",it.consin,false,[])};cur.groups.push(g1);mbox.appendChild(g1.el)}
 if(it.free){var g2={k:"free",el:chipGroup("Extras SIN costo (agregar)",it.free,false,[])};cur.groups.push(g2);mbox.appendChild(g2.el)}
 if(it.extra){var g3={k:"extra",el:chipGroup("Proteína extra (+$)",it.extra.map(function(e){return e[0]+" +$"+e[1]}),false,[])};cur.groups.push(g3);mbox.appendChild(g3.el)}
-if(it.quesillo){var g4={k:"quesillo",el:chipGroup("Quesillo extra +$8",["Sí, agregar quesillo"],false,[])};cur.groups.push(g4);mbox.appendChild(g4.el)}
+if(it.quesillo){var g4={k:"quesillo",el:chipGroup("Quesillo extra +$15",["Sí, agregar quesillo"],false,[])};cur.groups.push(g4);mbox.appendChild(g4.el)}
 setMore(moreSelCount()>0);
 updPrice();document.getElementById("pDlg").showModal()}
-function curPrice(){var it=cur.it,base=it.p;if(it.vars){var vg=cur.groups.filter(function(g){return g.k==="var"})[0];var s=vg?vg.el.getSel()[0]:null;if(s==null){for(var vi=0;vi<it.vars.length;vi++){if(!isOptOff(it.vars[vi][0])){s=it.vars[vi][0];break}}if(s==null)s=it.vars[0][0]}it.vars.forEach(function(v){if(v[0]===s)base=v[1]})}var ex=0;cur.groups.forEach(function(g){if(g.k==="extra")g.el.getSel().forEach(function(s){it.extra.forEach(function(e){if(s.indexOf(e[0])===0)ex+=e[1]})});if(g.k==="quesillo"&&g.el.getSel().length)ex+=8});return((base||0)+ex)}
+function curPrice(){var it=cur.it,base=it.p;if(it.vars){var vg=cur.groups.filter(function(g){return g.k==="var"})[0];var s=vg?vg.el.getSel()[0]:null;if(s==null){for(var vi=0;vi<it.vars.length;vi++){if(!isOptOff(it.vars[vi][0])){s=it.vars[vi][0];break}}if(s==null)s=it.vars[0][0]}it.vars.forEach(function(v){if(v[0]===s)base=v[1]})}var ex=0;cur.groups.forEach(function(g){if(g.k==="extra")g.el.getSel().forEach(function(s){it.extra.forEach(function(e){if(s.indexOf(e[0])===0)ex+=e[1]})});if(g.k==="quesillo"&&g.el.getSel().length)ex+=15});return((base||0)+ex)}
 function updPrice(){if(!cur)return;if(libreGroupEl()){document.getElementById("pAdd").textContent="Agregar · "+money(pc(libreTotal()))}else{document.getElementById("pAdd").textContent="Agregar · "+money(pc(curPrice()*(+document.getElementById("pQty").value||1)))}cur.groups.forEach(function(g){if(g.k==="reparto"&&g.el.sync)g.el.sync()})}
 document.getElementById("pQty").addEventListener("input",updPrice);
 document.getElementById("qMinus").addEventListener("click",function(){var q=document.getElementById("pQty");q.value=Math.max(1,(+q.value||1)-1);updPrice()});
 document.getElementById("qPlus").addEventListener("click",function(){var q=document.getElementById("pQty");q.value=Math.min(30,(+q.value||1)+1);updPrice()});
 document.getElementById("pAdd").addEventListener("click",function(ev){ev.preventDefault();if(!cur)return;if(isProductBlocked(cur.it.n))return;var repartoG=null;cur.groups.forEach(function(g){if(g.k==="reparto")repartoG=g});if(repartoG){if(repartoG.el.getTotal()!==repartoG.el.getTarget()){repartoG.el.showErr();repartoG.el.scrollIntoView({block:"center",behavior:"smooth"});return}}
+var ordenesG=null;cur.groups.forEach(function(g){if(g.k==="ordenes")ordenesG=g});if(ordenesG){if(!ordenesG.el.isComplete()){ordenesG.el.showErr();ordenesG.el.scrollIntoView({block:"center",behavior:"smooth"});return}}
 /* Mezcla libre de tacos: sin objetivo fijo; si no eligió ningún taco no
    se agrega nada. Se guarda UN RENGLÓN POR PROTEÍNA, cada uno con el
    precio unitario de ESA proteína en el catálogo (+ extras por taco),
@@ -860,12 +962,12 @@ document.getElementById("pAdd").addEventListener("click",function(ev){ev.prevent
    en cada renglón, igual que hoy van en el renglón único. */
 var libreG=libreGroupEl()?{el:libreGroupEl()}:null;
 if(libreG){if(libreG.el.getTotalQty()===0){libreG.el.showErr();libreG.el.scrollIntoView({block:"center",behavior:"smooth"});return}
-var itL=cur.it,specsL=[];cur.groups.forEach(function(g){if(g.k==="free"){var sf=g.el.getSel();if(sf.length)specsL.push("Con: "+sf.join(", "))}if(g.k==="quesillo"&&g.el.getSel().length)specsL.push("Quesillo extra +$8")});
+var itL=cur.it,specsL=[];cur.groups.forEach(function(g){if(g.k==="free"){var sf=g.el.getSel();if(sf.length)specsL.push("Con: "+sf.join(", "))}if(g.k==="quesillo"&&g.el.getSel().length)specsL.push("Quesillo extra +$15")});
 var notesL=document.getElementById("pNotes").value.trim();if(notesL)specsL.push("Nota: "+notesL);
 var countsL=libreG.el.getCounts(),exL=libreUnitExtra(),targetL=cur.target,afterL=cur.after;
 itL.vars.forEach(function(v){var c=countsL[v[0]]||0;if(c>0)targetL.push({name:itL.n,qty:c,unit_price_cents:pc(v[1]+exL),specs:[v[0]].concat(specsL).join(" · "),eta:itL.eta})});
 document.getElementById("pDlg").close();afterL();return}
-var blocked=false;cur.groups.forEach(function(g){if((g.k==="var"||g.k==="opt"||g.k==="salsa")&&!g.el.getSel().length)blocked=true});if(blocked)return;var it=cur.it,specs=[];cur.groups.forEach(function(g){if(g.k==="reparto"){var rt=g.el.getRepartoTxt();if(rt)specs.push(rt);return}var s=g.el.getSel();if(!s.length)return;if(g.k==="var"||g.k==="opt")specs.push(s[0]);if(g.k==="salsa")specs.push("Salsa: "+s[0]);if(g.k==="sin")specs.push("SIN: "+s.join(", "));if(g.k==="free")specs.push("Con: "+s.join(", "));if(g.k==="extra")specs.push("Extra: "+s.join(", "));if(g.k==="quesillo")specs.push("Quesillo extra +$8")});
+var blocked=false;cur.groups.forEach(function(g){if((g.k==="var"||g.k==="opt"||g.k==="salsa"||g.k==="cereal")&&!g.el.getSel().length)blocked=true});if(blocked)return;var it=cur.it,specs=[];cur.groups.forEach(function(g){if(g.k==="reparto"){var rt=g.el.getRepartoTxt();if(rt)specs.push(rt);return}if(g.k==="ordenes"){var ot=g.el.getOrdenesTxt();if(ot){ot.split(" · Órden ").forEach(function(part,ix){specs.push(ix===0?part:("Órden "+part))});}return}var s=g.el.getSel();if(!s.length)return;if(g.k==="var"||g.k==="opt")specs.push(s[0]);if(g.k==="cereal")specs.push("Cereal: "+s[0]);if(g.k==="salsa")specs.push("Salsa: "+s[0]);if(g.k==="sin")specs.push("SIN: "+s.join(", "));if(g.k==="free")specs.push("Con: "+s.join(", "));if(g.k==="extra")specs.push("Extra: "+s.join(", "));if(g.k==="quesillo")specs.push("Quesillo extra +$15")});
 var notes=document.getElementById("pNotes").value.trim();if(notes)specs.push("Nota: "+notes);
 cur.target.push({name:it.n,qty:+document.getElementById("pQty").value||1,unit_price_cents:pc(curPrice()),specs:specs.join(" · "),eta:it.eta});document.getElementById("pDlg").close();cur.after()});
 
