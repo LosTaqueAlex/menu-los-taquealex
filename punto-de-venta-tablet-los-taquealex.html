@@ -616,6 +616,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <div class="dw-group open" id="dwg-gOps">
       <button type="button" id="dwRuta">🗺️ Ruta de reparto <span class="dw-pill hidden" id="dwRutaPill">0</span></button>
       <button type="button" id="dwConsumo">🍽️ Consumo del equipo</button>
+      <button type="button" id="dwHistorial">🧾 Comandas (historial)</button>
       </div>
       <button type="button" class="dw-group-h" data-dwg="gAlm">🌽 Almacén <span class="dw-ar">▸</span></button>
       <div class="dw-group" id="dwg-gAlm">
@@ -1128,7 +1129,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="aceptar pedido sumar tiempo minutos estimado carga trabajo confirmar nuevo menu digital aceptar mas 5 10 15"><button class="acc-h" type="button">✅ Aceptar un pedido y ajustar su tiempo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Los pedidos del <b>menú digital</b> llegan a Cocina como <b>Nuevos</b> y se aceptan con el botón <b>«✅ Aceptar»</b> de su tarjeta (ya no se confirman de un solo toque).</p><p>Al tocarlo se abre un panel breve con el <b>tiempo estimado calculado</b> y las opciones para sumarle <b>+5, +10 o +15 minutos</b> según la carga de trabajo, o <b>dejarlo igual</b>. El panel muestra el <b>tiempo final</b> antes de confirmar.</p><p>Al aceptar, el pedido pasa a <b>Confirmado</b> y el tiempo ajustado queda <b>guardado</b>: la cuenta regresiva de Cocina corre contra ese tiempo, y la tarjeta muestra la marca <b>«+10 min extra»</b> con el total de minutos sumados cuando se agregó tiempo. Sin internet también funciona: el ajuste se sincroniza solo al volver la conexión.</p><p>Las <b>solicitudes de revisión de envío</b> se resuelven en este mismo panel: <b>Aceptar</b> confirma con el tiempo elegido y <b>Rechazar</b> abre el cancelar pedido de siempre (PIN del dueño y motivo).</p><p>Al aceptar <b>no se envía ningún aviso automático al cliente</b>: el tiempo ajustado es el que ve el equipo en Cocina.</p></div></div>
 <div class="acc info-topic" data-k="tiempo estandar preparacion 15 minutos todos pedidos configuracion pedidos tiempos base"><button class="acc-h" type="button">⏱️ Tiempo estándar de preparación <span class="acc-ar">▾</span></button><div class="acc-b"><p><b>Todos</b> los pedidos — <b>Mostrador, Apps y los del menú digital</b> — trabajan con un <b>tiempo estándar de preparación</b>: por defecto <b>15 minutos</b>. Ya no hay tiempos distintos por producto ni minutos extra por la fila: cada pedido nuevo nace con el estándar y la <b>cuenta regresiva de Cocina</b> corre contra él.</p><p>El valor se cambia en <b>⚙️ Configuración → Pedidos y tiempos → «Tiempo estándar de preparación (min)»</b>: se guarda en esta tablet y aplica a los pedidos nuevos desde que lo cambias.</p><p>Si un pedido del <b>menú digital</b> ya trae un tiempo <b>mayor</b> guardado (por ejemplo, porque hubo saturación), <b>no se acorta</b>: manda el mayor entre el estándar y el tiempo ya prometido. Los extras de <b>aceptación</b> (+5/+10/+15) y los del <b>cocinero al empezar a preparar</b> se siguen sumando encima.</p></div></div>
 <div class="acc info-topic" data-k="tiempo extra cocinero empezar preparar confirmado preparando mucha gente sumar minutos limite"><button class="acc-h" type="button">👨‍🍳 Dar tiempo extra al empezar a preparar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al tocar <b>«Preparar →»</b> en un pedido <b>Confirmado</b>, ya no pasa directo: se abre un panel breve para el cocinero con el <b>tiempo restante</b> del pedido.</p><p>Ahí elige <b>«Empezar así»</b> (sin cambios) o sumar tiempo extra: <b>+5, +10 o +15 min</b>, por si hay mucha gente. Al confirmar, el pedido pasa a <b>Preparando</b> y el extra se <b>suma a su fecha límite</b>.</p><p>El extra se <b>acumula</b> con el que se haya sumado al <b>aceptar</b> el pedido: la tarjeta muestra el total con la marca discreta <b>«+N min extra»</b>. El ajuste queda guardado igual que los demás (con internet va a la base; sin internet se sincroniza al volver).</p></div></div>
-<div class="acc info-topic" data-k="editar comanda modificar pedido agregar quitar productos cambiar especificaciones pin cobrado total diferencia promo recalcular"><button class="acc-h" type="button">✏️ Editar una comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si el cliente cambia de opinión, en la tarjeta del pedido en <b>Cocina</b> (o en <b>Por cobrar</b> de Corte) toca <b>«✏️ Editar»</b>: puedes cambiar <b>cantidades con − / +</b>, <b>quitar renglones</b> y <b>agregar productos</b> con el botón «➕ Agregar producto», que abre el mismo catálogo y diálogo de opciones de Venta (tacos de varias proteínas y paquetes con selección exacta incluidos).</p><p>Para <b>cambiar las especificaciones</b> de un renglón (otra salsa, sin cebolla, otra proteína…): <b>quítalo y vuelve a agregarlo</b> con las opciones correctas. No se editan las especificaciones renglón por renglón.</p><p>Al guardar se <b>recalculan subtotal y total</b> solos. Si el pedido traía la <b>promo del menú digital</b>, el descuento se recalcula con el <b>mismo nivel de su promo original (10% o 5%)</b> sobre el nuevo subtotal, redondeado hacia abajo a pesos cerrados; el costo de envío a domicilio no cambia. En pedidos de <b>apps</b> solo cambian los productos: el total se queda como lo marcó la app. El pedido actualizado se refleja en Cocina, en Corte y en «Por cobrar», y el almacén se descuenta al <b>entregar</b>, con los productos finales.</p><p>Si el pedido <b>ya está cobrado</b>, editar pide el <b>PIN del dueño</b> antes de abrir el editor y avisa que el total cambiará: habrá que <b>ajustar la diferencia con el cliente</b>. Los pedidos <b>entregados o cancelados ya no se pueden editar</b> (no traen el botón). Sin internet también funciona: la edición se sincroniza al volver la conexión.</p></div></div>
+<div class="acc info-topic" data-k="editar comanda modificar pedido agregar quitar productos cambiar especificaciones pin cobrado total diferencia promo recalcular"><button class="acc-h" type="button">✏️ Editar una comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si el cliente cambia de opinión, en la tarjeta del pedido en <b>Cocina</b> (o en <b>Por cobrar</b> de Corte) toca <b>«✏️ Editar»</b>: puedes cambiar <b>cantidades con − / +</b>, <b>quitar renglones</b> y <b>agregar productos</b> con el botón «➕ Agregar producto», que abre el mismo catálogo y diálogo de opciones de Venta (tacos de varias proteínas y paquetes con selección exacta incluidos).</p><p>Para <b>cambiar las especificaciones</b> de un renglón (otra salsa, sin cebolla, otra proteína…): <b>quítalo y vuelve a agregarlo</b> con las opciones correctas. No se editan las especificaciones renglón por renglón.</p><p>Al guardar se <b>recalculan subtotal y total</b> solos. Si el pedido traía la <b>promo del menú digital</b>, el descuento se recalcula con el <b>mismo nivel de su promo original (10% o 5%)</b> sobre el nuevo subtotal, redondeado hacia abajo a pesos cerrados; el costo de envío a domicilio no cambia. En pedidos de <b>apps</b> solo cambian los productos: el total se queda como lo marcó la app. El pedido actualizado se refleja en Cocina, en Corte y en «Por cobrar», y el almacén se descuenta al <b>entregar</b>, con los productos finales.</p><p>Si el pedido <b>ya está cobrado</b>, editar pide el <b>PIN del dueño</b> antes de abrir el editor y avisa que el total cambiará: habrá que <b>ajustar la diferencia con el cliente</b>. Los pedidos <b>cancelados no se pueden editar</b>; los <b>entregados tampoco, EXCEPTO las mesas (comer aquí) que aún no pagan</b>: desde «Por cobrar» en Corte, el botón «➕ Anexar / Editar» agrega lo nuevo a la misma comanda y esta regresa a Cocina marcada como <b>2ª ronda</b> (lo ya servido se ve atenuado con «✓ ya entregado») (no traen el botón). Sin internet también funciona: la edición se sincroniza al volver la conexión.</p></div></div>
 <div class="acc info-topic" data-k="ticket camara nota insumos costos excel gramaje existencia leer foto ocr"><button class="acc-h" type="button">🎫 Leer ticket con la cámara e Insumos y costos <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Leer ticket</b>: foto del ticket o la nota. El sistema propone los renglones y ustedes los <b>revisan y corrigen</b> antes de guardar; nada se guarda solo desde la foto.</p><p>Al confirmar se registra <b>un gasto del día</b> por el total y cada renglón <b>actualiza costo y existencia</b> de su insumo, o lo crea si no existía.</p><p>En <b>☰ → 🌽 Almacén → Insumos y costos</b> se registra cada insumo en simple: <b>cómo lo compras</b> (kg, litro, pieza, paquete o caja), <b>cuánto trae</b> y <b>cuánto costó en total</b>. La pantalla calcula sola el <b>costo por kg y por gramo</b>.</p><p>Si un insumo se usa <b>por piezas</b> (ej. la tortilla), anota su <b>peso por pieza en gramos</b>: con eso las recetas por piezas sí descuentan almacén. Ahí mismo está la tabla completa y el botón del <b>Excel (CSV)</b>.</p></div></div>
 <div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90 tortilla piezas"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto, renglón por renglón: insumo, cantidad y unidad (<b>g, ml o piezas</b>). <b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g.</b> Editar pide el PIN.</p><p>Cada renglón muestra su <b>costo en vivo</b> y el producto su <b>costo estimado por porción</b>; si un insumo no tiene costo, el renglón se marca <b>«sin costo registrado»</b>.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta la receta, <b>una sola vez</b> por pedido. Lo capturado <b>por piezas</b> se convierte con el peso por pieza del insumo; si falta ese peso, el renglón queda <b>pendiente</b> y no descuenta. Los pedidos de <b>apps también descuentan</b> su receta al entregarse, porque ya traen sus productos marcados desde el catálogo sin precios.</p></div></div>
 <div class="acc info-topic" data-k="historial precios ganancias dia margen costo insumo compra subio bajo paso 11"><button class="acc-h" type="button">📈 Historial de precios y ganancias por día <span class="acc-ar">▾</span></button><div class="acc-b"><p>Está en <b>☰ → 🌽 Insumos y costos → 📈 Precios y ganancias por día</b>. Cada vez que se confirma una compra — con <b>🎫 Leer ticket</b> o registrando la compra a mano en Insumos — el sistema guarda en el historial la <b>fecha, la cantidad comprada y el costo</b> de cada insumo. Editar el costo de un insumo a mano en su botón ✏️ <b>no</b> es una compra y no genera registro.</p><p>El <b>margen del día</b> se calcula costeando cada producto vendido con su <b>receta</b> y con el <b>precio de cada insumo vigente ese día</b> (el de su última compra en o antes de ese día): si el queso subió el jueves, las ventas del lunes se costean al precio del lunes y las del jueves al nuevo. <b>Ganancia bruta = venta del día − costo de insumos de lo vendido</b>, y el margen es esa ganancia como porcentaje de la venta. Si un insumo no tenía compra registrada en o antes de ese día, se usa su primer costo conocido o el actual y la pantalla lo marca como <b>estimado</b>.</p><p>Los productos <b>sin receta</b> no se pueden costear: quedan fuera del costo y la pantalla lo dice («N productos sin receta no están costeados»), para que la ganancia no parezca mayor de lo real. Para costearlos, captura su receta en <b>📏 Recetas y gramajes por producto</b>.</p><p>La lista de <b>movimiento de precios</b> compara el costo actual de cada insumo contra su compra anterior: <b>rojo ▲ si subió, verde ▼ si bajó</b>. Tocando un insumo se ven sus compras recientes con fecha, cantidad, total y costo unitario.</p><p>Si el historial se está guardando <b>solo en esta tablet</b>, la vista muestra el aviso de que falta correr el <b>SQL paso 11</b> en Supabase; nada se pierde: los registros se quedan en la tablet y se suben cuando la tabla exista.</p></div></div>
@@ -1304,6 +1305,21 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <div id="rutaList" style="margin-top:6px"><p class="small">Calculando la ruta…</p></div>
     <a id="rutaMaps" class="adv green hidden" href="#" target="_blank" rel="noopener" style="margin-top:14px">🗺️ Abrir ruta en Google Maps</a>
     <p class="small" id="rutaMsg" style="margin:8px 0 0"></p>
+  </section>
+  <section id="t-historial" class="hidden">
+    <div class="seg" style="margin-bottom:10px">
+      <button type="button" id="histDia" class="on">📅 Día</button>
+      <button type="button" id="histSemana">🗓️ Semana</button>
+      <button type="button" id="histMes">📆 Mes</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <button type="button" class="btn-ghost" id="histPrev">◀ Anterior</button>
+      <b id="histLabel"></b>
+      <button type="button" class="btn-ghost" id="histNext">Siguiente ▶</button>
+      <button type="button" class="btn-ghost" id="histHoy">Ir a hoy</button>
+    </div>
+    <div id="histSummary" style="margin-bottom:10px"></div>
+    <div id="histList"><p class="small">Cargando comandas…</p></div>
   </section>
   <footer>Los Taquealex · Punto de venta exclusivo del equipo · Calle Francisco Marquez, Alfredo del Mazo · (56) 6269-5324</footer>
   </div>
@@ -1936,7 +1952,7 @@ function tipoBadge(o){
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado",cancelado:"Cancelado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],appCart:[],orders:[],menuTestOrders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cajaApertura:null,_cierreConPin:false,cierreLocal:null,cierreAnterior:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},pendingDeduct:{},spHist:[],spHistLocal:false,spHistDay:null,spHistOpenKey:null,spRenderSeq:0};
+var state={vcart:[],appCart:[],orders:[],menuTestOrders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cajaApertura:null,_cierreConPin:false,cierreLocal:null,cierreAnterior:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},r2Busy:{},pendingDeduct:{},spHist:[],spHistLocal:false,spHistDay:null,spHistOpenKey:null,spRenderSeq:0};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== AJUSTES DEL SISTEMA (⚙️ Configuración) =====
@@ -3444,9 +3460,9 @@ function loadPromo(){
    opción y un botón "← Regresar" que vuelve a la última vista
    operativa (lastMainView). Así nadie se confunde pensando que sigue
    en Venta o Corte. Análisis conserva su candado con PIN. */
-var VIEWS=["venta","cocina","corte","catalogo","analisis","config","ticket","insumos","consumo","compras","ruta","info"];
+var VIEWS=["venta","cocina","corte","catalogo","analisis","config","ticket","insumos","consumo","compras","ruta","info","historial"];
 var MAIN_VIEWS=["venta","cocina","corte","catalogo"];
-var SUB_TITLES={analisis:"📊 Análisis del mes",config:"⚙️ Configuración",compras:"🛒 Compras y gastos",ticket:"🎫 Leer ticket / nota",insumos:"🌽 Insumos y costos",consumo:"🍽️ Consumo del equipo",ruta:"🗺️ Ruta de reparto",info:"ℹ️ Información"};
+var SUB_TITLES={analisis:"📊 Análisis del mes",config:"⚙️ Configuración",compras:"🛒 Compras y gastos",ticket:"🎫 Leer ticket / nota",insumos:"🌽 Insumos y costos",consumo:"🍽️ Consumo del equipo",historial:"🧾 Comandas (historial)",ruta:"🗺️ Ruta de reparto",info:"ℹ️ Información"};
 var lastMainView="venta";
 function openViewReal(name){
   var isMain=MAIN_VIEWS.indexOf(name)>=0;
@@ -3468,6 +3484,7 @@ function openViewReal(name){
   if(name==="compras")loadExpenses();
   if(name==="config"){loadPromo();syncSecurityUI();syncConfigUI()}
   if(name==="ruta")calcRoute();
+  if(name==="historial")loadHistorial();
 }
 function openView(name){
   /* Candado del dueño: abrir 📊 Análisis pide el PIN (si ya existe). */
@@ -3510,6 +3527,7 @@ $("dwConsumo").addEventListener("click",function(){closeDrawer();openViewReal("c
 $("dwAnalisis").addEventListener("click",function(){closeDrawer();openView("analisis")});
 $("dwConfig").addEventListener("click",function(){closeDrawer();openView("config")});
 $("dwRuta").addEventListener("click",function(){closeDrawer();openViewReal("ruta")});
+$("dwHistorial").addEventListener("click",function(){closeDrawer();openViewReal("historial")});
 $("dwInfo").addEventListener("click",function(){closeDrawer();openViewReal("info")});
 /* ===== BUSCADOR DE INFORMACIÓN (filtra los temas en vivo) ===== */
 function infoNorm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
@@ -3874,6 +3892,15 @@ function curPrice(){
     var g=cur.groups.filter(function(x){return x.k==="var"})[0];
     var s=g?g.el.getSel()[0]:null;
     it.vars.forEach(function(v){if(v[0]===s)base=v[1]});
+    if(base==null){
+      /* Blindaje: si por lo que sea no quedó variante elegida (ej.
+         Chilaquiles Solos o Agua Fresca, cuyo precio vive en las
+         variantes), se cobra la PRIMERA variante disponible, nunca
+         solo los extras. */
+      var fb=firstAvail(it.vars.map(function(v){return v[0]}));
+      it.vars.forEach(function(v){if(v[0]===fb)base=v[1]});
+      if(base==null)base=it.vars[0][1];
+    }
   }
   var ex=0;
   cur.groups.forEach(function(g){
@@ -4523,6 +4550,73 @@ function syncAppPayUI(){
 /* ===== COCINA ===== */
 var FLOW=["nuevo","confirmado","preparando","listo","entregado"];
 var NEXT={nuevo:"Confirmar →",confirmado:"Preparar →",preparando:"Marcar listo →",listo:"Entregar ✓"};
+/* ===== HISTORIAL DE COMANDAS (día / semana / mes) =====
+   Vista de consulta: trae las comandas del periodo elegido directo
+   de la base (no solo las de hoy, que son las que carga el POS).
+   Semana = lunes a domingo; mes = mes calendario. Tocar una comanda
+   despliega sus productos. Las canceladas se muestran marcadas y
+   NO suman a la venta del periodo. */
+var histState={range:"dia",anchor:new Date()};
+function histBounds(){
+  var a=histState.anchor,s,e;
+  if(histState.range==="dia"){s=new Date(a.getFullYear(),a.getMonth(),a.getDate());e=new Date(s);e.setDate(e.getDate()+1)}
+  else if(histState.range==="semana"){s=new Date(a.getFullYear(),a.getMonth(),a.getDate());s.setDate(s.getDate()-((s.getDay()+6)%7));e=new Date(s);e.setDate(e.getDate()+7)}
+  else{s=new Date(a.getFullYear(),a.getMonth(),1);e=new Date(a.getFullYear(),a.getMonth()+1,1)}
+  return{start:s,end:e};
+}
+function histLabel(){
+  var b=histBounds(),f={weekday:"long",day:"numeric",month:"long",year:"numeric"};
+  if(histState.range==="dia")return b.start.toLocaleDateString("es-MX",f);
+  if(histState.range==="semana"){var e2=new Date(b.end);e2.setDate(e2.getDate()-1);return "Semana del "+b.start.toLocaleDateString("es-MX",{day:"numeric",month:"long"})+" al "+e2.toLocaleDateString("es-MX",f)}
+  return b.start.toLocaleDateString("es-MX",{month:"long",year:"numeric"});
+}
+function loadHistorial(){
+  ["histDia","histSemana","histMes"].forEach(function(id){var b=$(id);if(b)b.classList.toggle("on",(id==="histDia"&&histState.range==="dia")||(id==="histSemana"&&histState.range==="semana")||(id==="histMes"&&histState.range==="mes"))});
+  var lb=$("histLabel");if(lb)lb.textContent=histLabel();
+  var list=$("histList");if(list)list.innerHTML="<p class='small'>Cargando comandas…</p>";
+  var b=histBounds();
+  var q="orders?created_at=gte."+encodeURIComponent(b.start.toISOString())+"&created_at=lt."+encodeURIComponent(b.end.toISOString())+"&order=created_at.desc&select=*&limit=1000"+(ISTEST_OK?istestFilter():"");
+  sb(q).then(function(r){
+    var rows=(r||[]).filter(notTestOrder);
+    var venta=0,nCob=0,nPor=0,nCan=0;
+    rows.forEach(function(o){
+      if(o.status==="cancelado"){nCan++;return}
+      venta+=(+o.total_cents||0);
+      if(isUnpaid(o))nPor++;else nCob++;
+    });
+    var sm=$("histSummary");
+    if(sm)sm.innerHTML="<b>"+rows.length+" comandas</b> · Venta del periodo: <b>"+money(venta)+"</b> · Cobradas: "+nCob+" · Por cobrar: "+nPor+" · Canceladas: "+nCan;
+    if(!list)return;
+    if(!rows.length){list.innerHTML="<p class='small'>Sin comandas en este periodo.</p>";return}
+    list.innerHTML="";
+    rows.forEach(function(o){
+      var det=document.createElement("details");det.style.cssText="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px";
+      var hora=new Date(o.created_at).toLocaleString("es-MX",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+      var sum=document.createElement("summary");sum.style.cssText="cursor:pointer;min-height:36px";
+      sum.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(hora)+" · "+esc(CH_LABEL[o.channel]||o.channel||"")+" · "+esc(o.customer_name||"")+" · "+esc(ST_LABEL[o.status]||o.status||"")+" · <b>"+money(o.total_cents||0)+"</b>"+(o.status==="cancelado"?" · 🚫 cancelada":(isUnpaid(o)?" · ⏳ Por cobrar":" · 💵 Cobrada"));
+      det.appendChild(sum);
+      var ul=document.createElement("ul");ul.style.cssText="margin:8px 0 4px";
+      (o.items||[]).forEach(function(i){
+        var li=document.createElement("li");
+        li.innerHTML="<b>"+(+i.qty||1)+" × "+esc(i.name)+"</b> — "+money((+i.unit_price_cents||0)*(+i.qty||1))+(i.specs?"<br><span class='small'>"+esc(i.specs)+"</span>":"");
+        ul.appendChild(li);
+      });
+      det.appendChild(ul);
+      if(o.notes){var nt=document.createElement("p");nt.className="small";nt.textContent="📝 "+o.notes;det.appendChild(nt)}
+      if(o.payment_method){var pm=document.createElement("p");pm.className="small";pm.textContent="Pago: "+o.payment_method+(o.payment_detail?" · "+o.payment_detail:"");det.appendChild(pm)}
+      list.appendChild(det);
+    });
+  }).catch(function(){
+    if(list)list.innerHTML="<p class='small'>No se pudieron cargar las comandas (sin conexión o falta un paso de SQL). Reintenta con el botón del periodo.</p>";
+  });
+}
+$("histDia").addEventListener("click",function(){histState.range="dia";loadHistorial()});
+$("histSemana").addEventListener("click",function(){histState.range="semana";loadHistorial()});
+$("histMes").addEventListener("click",function(){histState.range="mes";loadHistorial()});
+$("histPrev").addEventListener("click",function(){var b=histBounds();var days=Math.max(1,Math.round((b.end-b.start)/86400000));var a=new Date(histState.anchor);a.setDate(a.getDate()-days);histState.anchor=a;loadHistorial()});
+$("histNext").addEventListener("click",function(){var b=histBounds();var days=Math.max(1,Math.round((b.end-b.start)/86400000));var a=new Date(histState.anchor);a.setDate(a.getDate()+days);histState.anchor=a;loadHistorial()});
+$("histHoy").addEventListener("click",function(){histState.anchor=new Date();loadHistorial()});
+
 function loadOrders(){
   if(!session.token)return;
   /* Blindaje is_test: la consulta pide los pedidos reales con el
@@ -4667,7 +4761,7 @@ function renderKitchen(){
     var t=orderTiming(o);
     var d=document.createElement("div");d.className="order st-"+o.status+((o.channel==="menu"&&o.status==="nuevo")?" is-new":"")+(t.late?" late-card":t.soon?" warn-soon":"");
     var items=(o.items||[]).map(function(i){
-      return "<li><b>"+(+i.qty||1)+" × "+esc(i.name)+"</b>"+(i.specs?"<br><span class='small'>"+esc(i.specs)+"</span>":"")+"</li>";
+      return "<li"+(i.ya?" style='opacity:.55'":"")+"><b>"+(+i.qty||1)+" × "+esc(i.name)+"</b>"+(i.r2?" <span class='badge'>🆕 2ª ronda</span>":"")+(i.ya?" <span class='small'>✓ ya entregado</span>":"")+(i.specs?"<br><span class='small'>"+esc(i.specs)+"</span>":"")+"</li>";
     }).join("");
     var mins=t.elapsed;
     var si=FLOW.indexOf(o.status);
@@ -5032,8 +5126,8 @@ function renderEditItems(){
   }
 }
 function openEdit(o){
-  editCtx={o:o,appMode:isAppChannel(o.channel),savedCart:null,
-    items:(o.items||[]).map(function(i){var x={};Object.keys(i).forEach(function(k){x[k]=i[k]});return x})};
+  editCtx={o:o,appMode:isAppChannel(o.channel),savedCart:null,reopen:o.status==="entregado",
+    items:(o.items||[]).map(function(i){var x={};Object.keys(i).forEach(function(k){x[k]=i[k]});x._orig=true;return x})};
   $("editTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · "+esc(ST_LABEL[o.status]||o.status);
   $("editPaidNote").classList.toggle("hidden",!(hasPaid(o)&&isPaid(o)));
   $("editAppNote").classList.toggle("hidden",!editCtx.appMode);
@@ -5042,7 +5136,11 @@ function openEdit(o){
   if(!$("editDlg").open)$("editDlg").showModal();
 }
 function requestEditOrder(o){
-  if(!o||o.status==="entregado"||o.status==="cancelado")return;
+  if(!o||o.status==="cancelado")return;
+  /* Mesa (comer aquí) YA entregada pero SIN cobrar: sí se puede
+     anexar/editar; al guardar, la comanda regresa a Cocina como
+     segunda ronda (ver editSave). Cualquier otro entregado no. */
+  if(o.status==="entregado"&&!(isUnpaid(o)&&o.delivery_type==="local"))return;
   if(hasPaid(o)&&isPaid(o)){
     /* Ya cobrado: PIN del dueño ANTES de abrir el editor, y aviso de
        que el total cambiará y habrá que ajustar con el cliente. */
@@ -5067,11 +5165,21 @@ $("editSave").addEventListener("click",function(){
   var clean=editCtx.items.map(function(i){
     var x={name:i.name,qty:+i.qty||1,unit_price_cents:+i.unit_price_cents||0,specs:i.specs||""};
     if(i.free)x.free=true;
+    if(i.r2)x.r2=true;
+    if(i.ya||(editCtx.reopen&&i._orig&&!i.r2))x.ya=true;
+    if(editCtx.reopen&&!i._orig)x.r2=true;
     return x;
   });
   var body;
   if(editCtx.appMode){body={items:clean}}
   else{var c=editTotalsCalc();body={items:clean,subtotal_cents:c.sub,discount_cents:c.disc,total_cents:c.total}}
+  if(editCtx.reopen){
+    /* Segunda ronda de la mesa: la comanda vuelve a Cocina (los
+       renglones nuevos van marcados r2 y los ya servidos ya=) y su
+       reloj se reinicia sumando lo ya transcurrido + el estándar. */
+    body.status="preparando";
+    body.eta_minutes=elapsedMin(o.created_at)+prepStandard();
+  }
   btn.disabled=true;btn.textContent="Guardando…";
   patchOrder(o,body)
     .then(function(){
@@ -5510,10 +5618,11 @@ function renderCorte(){
         var xb=document.createElement("button");xb.type="button";xb.className="btn-ghost";xb.style.cssText="padding:9px 14px;min-height:44px;flex:0 0 auto";xb.textContent="➕ Agregar extra";
         xb.addEventListener("click",function(){openAddExtra(o)});
         acts.appendChild(xb);
-        /* Editar comanda también desde «Por cobrar», pero SOLO si el
-           pedido aún no se entrega (los entregados no se editan). */
-        if(o.status!=="entregado"){
-          var eb2=document.createElement("button");eb2.type="button";eb2.className="btn-ghost";eb2.style.cssText="padding:9px 14px;min-height:44px;flex:0 0 auto";eb2.textContent="✏️ Editar";
+        /* Editar comanda también desde «Por cobrar». Los entregados
+           no se editan, EXCEPTO las mesas (comer aquí) sin cobrar:
+           ahí el botón anexa la segunda ronda a la misma comanda. */
+        if(o.status!=="entregado"||o.delivery_type==="local"){
+          var eb2=document.createElement("button");eb2.type="button";eb2.className="btn-ghost";eb2.style.cssText="padding:9px 14px;min-height:44px;flex:0 0 auto";eb2.textContent=o.status==="entregado"?"➕ Anexar / Editar":"✏️ Editar";
           eb2.addEventListener("click",function(){requestEditOrder(o)});
           acts.appendChild(eb2);
         }
@@ -7797,6 +7906,21 @@ function recipeGramsForItems(items){
 }
 function queueStockDeduction(o){
   if(!o||!o.id)return;
+  if(state.deductedIds[o.id]){
+    /* Segunda ronda de una mesa: el pedido ya descontó su primera
+       entrega; solo se descuentan los renglones NUEVOS (r2) y al
+       terminar se limpian las marcas r2/ya en el servidor. */
+    var r2items=(o.items||[]).filter(function(i){return i.r2});
+    if(r2items.length&&!state.r2Busy[o.id]){
+      state.r2Busy[o.id]=1;
+      applyRecipeDeduction(recipeGramsForItems(r2items)).then(function(){
+        var stripped=(o.items||[]).map(function(i){var x={};Object.keys(i).forEach(function(k){if(k!=="r2"&&k!=="ya")x[k]=i[k]});return x});
+        patchOrder(o,{items:stripped}).catch(function(){});
+        delete state.r2Busy[o.id];
+      });
+    }
+    return;
+  }
   /* Apps: ya traen productos reales (catálogo sin precios), así que
      descuentan su receta al entregarse, igual que los demás canales. */
   if(state.deductedIds[o.id])return;
