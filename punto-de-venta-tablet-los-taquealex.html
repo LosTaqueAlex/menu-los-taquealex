@@ -36,8 +36,8 @@ h1,h2,h3{font-family:Fraunces,serif}
 .err{color:var(--red);font-weight:700}
 
 /* ===== Login ===== */
-.login-wrap{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;padding:20px}
-.login-card{background:var(--card);border:1.5px solid var(--gold);border-radius:22px;padding:28px 24px;max-width:430px;width:100%;margin:auto;box-shadow:0 18px 50px rgba(28,23,16,.16)}
+.login-wrap{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;padding:20px;align-items:flex-start;justify-content:center}
+.login-card{background:var(--card);border:1.5px solid var(--gold);border-radius:22px;padding:28px 24px;max-width:430px;width:100%;margin:8px auto 24px;box-shadow:0 18px 50px rgba(28,23,16,.16)}
 .login-card img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 6px;border-radius:12px}
 .login-card h1{margin:10px 0 4px;font-size:26px;text-align:center}
 .login-card .sub{text-align:center;color:var(--mut);font-size:14px;margin:0 0 18px}
@@ -146,6 +146,7 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .comanda-bar .adv{width:auto;flex:0 0 auto;padding:12px 18px}
 .comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
 .comanda-panel.open .comanda-body{display:block}
+.comanda-panel.review .comanda-body{max-height:78vh;max-height:78dvh}
 /* ===== Revisión de la comanda antes de registrar (Mostrador) =====
    La barra compacta ya NO registra directo: expande la comanda en modo
    revisión (.review). El selector de tipo de pedido (tipoBox) solo se
@@ -672,7 +673,8 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
         <option value="mostrador">Mostrador</option>
         <option value="apps">Apps</option>
       </select>
-      <button type="button" class="chip" id="voiceBtnVenta" style="flex:0 0 auto;min-height:48px;font-weight:800">🎤 Buscar o dar un comando</button>
+      <button type="button" class="chip" id="voiceBtnVenta" style="flex:0 0 auto;min-height:48px;font-weight:800">🔎 Buscar</button>
+      <button type="button" class="chip" id="extrasOpenBtn" style="flex:0 0 auto;min-height:48px;font-weight:800">🧮 Venta rápida</button>
     </div>
     <div class="venta-scroll">
         <div class="note hidden" id="vBusy"></div>
@@ -741,7 +743,6 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
         <div class="comanda-sec-row">
           <div id="ctrlName"><label for="vName">Nombre (opcional)</label>
             <input id="vName" placeholder="Ej. Juan, familia Pérez…"></div>
-          <button class="btn-ghost" id="extrasOpenBtn" type="button">🧮 Extras sueltos — venta rápida</button>
           <button class="btn-ghost" id="freeExtraOpenBtn" type="button">➕ Extra libre (a esta comanda)</button>
         </div>
         <div id="tipoBox" style="border:1.5px solid var(--gold);border-radius:12px;padding:12px;margin-top:10px">
@@ -893,7 +894,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <p class="small">Apaga el ingrediente agotado: se quita solo esa opción en el menú digital. Las salsas roja y verde tienen su propio interruptor. El campechano se apaga solo si se acaba el bistec o la longaniza, y los divorciados si se acaba cualquiera de las dos salsas; si se acaban las dos salsas, los chilaquiles dejan de venderse. 🔒 Pide el PIN del dueño.</p>
     <div id="ingList"></div>
     <p class="small" id="ingMsg"></p>
-    <button class="add" id="voiceBtnCat" type="button" style="width:100%">🎤 Buscar o dar un comando</button>
+    <button class="add" id="voiceBtnCat" type="button" style="width:100%">🔎 Buscar</button>
     <h3>Productos</h3>
     <p class="small">40 productos. Marca <b>Agotado</b> lo que se terminó. 🔒 Pide el PIN del dueño.</p>
     <div id="catList"></div>
@@ -1123,7 +1124,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada por fecha en esta tablet, con su hora de apertura.</p><p><b>Efectivo esperado</b> = caja inicial + efectivo cobrado del día (solo pedidos <b>cobrados</b> en efectivo, con el 33% de apps en efectivo apartado) − gastos del día. Tarjeta y transferencia no entran al efectivo; las propinas van apartadas y lo por cobrar queda fuera.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin salsa roja verde divorciados campechano bistec dependencias"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>Las <b>salsas también tienen su interruptor</b>: <b>Salsa Roja</b> y <b>Salsa Verde</b>. Si se acaba la roja, se apagan los chilaquiles <b>Rojos</b>; si se acaba la verde, se apagan los <b>Verdes</b>. Los <b>Divorciados se apagan solos si se acaba cualquiera de las dos salsas</b>, porque llevan las dos. Y si se acaban <b>las dos salsas</b>, los <b>chilaquiles dejan de venderse por completo</b> (salen como agotados en la venta).</p><p>El <b>campechano se apaga solo si se acaba el bistec o la longaniza</b>, porque el campechano lleva los dos: no hace falta apagarlo a mano, se bloquea en tacos, tortas, huevos, paquetes y extras.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p><p>Los <b>cereales</b> también tienen su interruptor, en su propio grupo <b>«Cereales»</b>: <b>Froot Loops</b>, <b>Zucaritas</b>, <b>Choco Krispis</b> y <b>Pop Corns</b>. Si se acaba uno, el <b>Cereal Preparado</b> ya no lo ofrece al elegir; si se acaban <b>los cuatro</b>, el Cereal Preparado deja de venderse por completo.</p></div></div>
-<div class="acc info-topic" data-k="voz asistente microfono permiso candado bloqueado permitir comandos apaga prende busca aprende reconocimiento chrome internet hablar dictar salsa longaniza bistec chilaquiles pausa pausar pedidos reanuda saturado cocina sugerencia quisiste decir"><button class="acc-h" type="button">🎤 Asistente por voz y comandos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Hay <b>UN solo botón: «🎤 Buscar o dar un comando»</b>, en <b>Venta</b> (arriba, junto a los canales) y en <b>Catálogo → Disponibilidad de ingredientes</b>. Sirve <b>por voz o por teclado</b>: el diálogo tiene <b>una sola fila</b> — el campo de texto ocupando el ancho y, pegados a su derecha, el botón del <b>micrófono 🎤</b> y el botón <b>«Ir»</b>. Tocas el <b>micrófono 🎤</b> y dices el comando, o lo <b>escribes</b> en el campo y tocas <b>«Ir»</b> (o Enter) — las dos formas hacen exactamente lo mismo. El diálogo abre <b>sin enfocar nada</b>: como en todo el sistema, el teclado <b>no se abre solo</b>; aparece solo cuando tocas directamente el campo para escribir.</p><p><b>🔒 Permiso del micrófono (como en las apps):</b> la <b>primera vez</b> que tocas el micrófono 🎤, el sistema te <b>pregunta si permites usar el micrófono</b>: toca <b>«Permitir»</b> y di tu comando. Si el micrófono quedó <b>bloqueado</b>, actívalo así: toca el <b>candado 🔒</b> en la <b>barra de dirección</b> → <b>Configuración del sitio</b> → <b>Micrófono</b> → <b>Permitir</b>, y vuelve a intentarlo. La voz trabaja sobre la <b>página publicada en Chrome</b> (la dirección de internet del punto de venta); en un archivo suelto sin publicar ni dentro de otra ventana, el micrófono no puede pedir permiso ni escuchar. Si la voz falla, el diálogo muestra abajo, en texto chico y gris, el <b>código del último intento</b>: mándale una captura a Ivan para diagnosticarlo.</p><p><b>⛔ APAGAR un ingrediente</b> (cuando se acaba). Formas aceptadas: <b>«apaga X»</b>, <b>«apagar X»</b>, <b>«apaguen X»</b>, <b>«se acabó X»</b>, <b>«se terminó X»</b>, <b>«ya no hay X»</b>, <b>«no hay X»</b>, <b>«no queda X»</b>, <b>«ya no queda X»</b>, <b>«agota X»</b>, <b>«quita X»</b>, <b>«desactiva X»</b>, <b>«suspende X»</b>, <b>«marca agotado X»</b>, <b>«pon agotado X»</b>. Ejemplos reales: <b>«apaga salsa roja»</b> · <b>«apaga la salsa verde»</b> · <b>«se acabó el bistec»</b> · <b>«apaga la longaniza»</b> (también entiende <b>«apaga el chorizo»</b>) · <b>«ya no hay huevo»</b> · <b>«apaga el quesillo»</b> · <b>«apaga el pastor»</b> · <b>«se terminó el suadero»</b> · <b>«quita la chuleta»</b> · <b>«desactiva la pechuga»</b> · <b>«apaga el pollo»</b> · <b>«apaga el campechano»</b>.</p><p><b>✅ PRENDER un ingrediente</b> (cuando vuelve a haber). Formas aceptadas: <b>«prende X»</b>, <b>«prender X»</b>, <b>«prenden X»</b>, <b>«enciende X»</b>, <b>«activa X»</b>, <b>«reactiva X»</b>, <b>«habilita X»</b>, <b>«ya hay X»</b>, <b>«hay X»</b>, <b>«ya llegó X»</b>, <b>«llegó X»</b>, <b>«volvió X»</b>, <b>«tenemos X»</b>, <b>«pon disponible X»</b>, <b>«marca disponible X»</b>. Ejemplos reales: <b>«prende la longaniza»</b> · <b>«enciende la salsa roja»</b> · <b>«ya hay bistec»</b> · <b>«prende la salsa verde»</b> · <b>«activa el quesillo»</b> · <b>«ya llegó el pollo»</b>.</p><p>Apagar o prender por comando es <b>el mismo camino que el interruptor manual</b>: pide el <b>PIN del dueño</b> igual (si el desbloqueo de 10 minutos sigue activo, aplica directo) y se refleja en seguida en el menú digital. Al aplicar, el asistente <b>confirma en pantalla Y TAMBIÉN POR VOZ</b> lo que hizo, incluidos los efectos automáticos: ej. al apagar la salsa roja anuncia <i>«Se apagó la Salsa Roja. También se apagaron los chilaquiles rojos y los divorciados»</i>; al acabarse el bistec avisa que también se apagó el <b>Campechano</b>; y si se acaban las dos salsas, avisa que los <b>chilaquiles dejan de venderse</b>. La voz <b>nunca anuncia dinero</b>: estas confirmaciones no llevan montos. Si la voz está apagada en Configuración, queda solo la confirmación escrita. Los ingredientes que entiende son solo los 16 de la lista de disponibilidad: pastor, bistec, suadero, chuleta, pechuga, pollo, longaniza (o chorizo), huevo, quesillo, campechano, salsa roja, salsa verde y los cereales <b>froot loops</b>, <b>zucaritas</b>, <b>choco krispis</b> y <b>pop corns</b> (ej. <b>«apaga el zucaritas»</b> · <b>«prende el froot loops»</b>).</p><p><b>⏸️ PAUSAR PEDIDOS del menú digital</b> (cuando la cocina está saturada). Formas aceptadas: <b>«pausa pedidos»</b>, <b>«pausar pedidos»</b>, <b>«pausa los pedidos»</b>, <b>«pausa el menú»</b>, <b>«pausar el menú»</b>, <b>«pausa el menú digital»</b>, <b>«deja de recibir pedidos»</b>, <b>«dejar de recibir pedidos»</b>, <b>«cierra pedidos»</b>, <b>«cerrar pedidos»</b>, <b>«cierra el menú»</b>, <b>«detén pedidos»</b>. El menú digital deja de recibir pedidos y el asistente lo confirma por voz: <i>«Pedidos pausados. El menú ya no recibe pedidos»</i>. En <b>Cocina</b> queda visible la franja <b>«⏸️ Pedidos del menú PAUSADOS»</b> y ahí mismo está el interruptor manual <b>«⏸️ Pausar pedidos del menú»</b>, que hace exactamente lo mismo sin hablar.</p><p><b>▶️ REANUDAR PEDIDOS</b>. Formas aceptadas: <b>«reanuda pedidos»</b>, <b>«reanudar pedidos»</b>, <b>«reanuda el menú»</b>, <b>«activa pedidos»</b>, <b>«activar pedidos»</b>, <b>«abre pedidos»</b>, <b>«abrir pedidos»</b>, <b>«seguir recibiendo pedidos»</b>, <b>«sigue recibiendo pedidos»</b>, <b>«vuelve a recibir pedidos»</b>. Confirmación hablada: <i>«Pedidos reanudados»</i>. También con el botón <b>«▶️ Reanudar pedidos del menú»</b> en Cocina.</p><p><b>🔎 BUSCAR un producto</b>: <b>«busca X»</b>, <b>«buscar X»</b>, <b>«busco X»</b>, <b>«búscame X»</b>, <b>«encuentra X»</b>, <b>«encuéntrame X»</b>, <b>«muestra X»</b>, <b>«muéstrame X»</b>, <b>«quiero X»</b>, <b>«quiero ver X»</b>. Busca en el catálogo real por <b>nombre, categoría, opciones, proteínas y tamaños</b>, entendiendo por palabras aunque el orden cambie o falte alguna: <b>«busca chilaquiles grandes»</b> encuentra los Chilaquiles y al abrirlos deja elegido el tamaño <b>Grande</b>; <b>«busca cuernito con pollo»</b> encuentra el Cuernito de Pollo. Los resultados salen como <b>botones grandes dentro del asistente</b>: al tocar uno, el asistente se cierra y el producto se abre en <b>Venta</b>, listo para agregarlo, con la opción buscada <b>preseleccionada</b> cuando es válida. Si esa opción está <b>apagada por disponibilidad</b>, el sistema avisa y <b>no la preselecciona</b>. Nunca inventa productos: si no hay coincidencias, lo dice.</p><p><b>🧠 El asistente aprende (solo en esta tablet)</b>: todo se guarda en la propia tablet, con claves <b>lt_voice_</b>, y nada sale de ahí ni toca la base de datos. Aprende tres cosas: (a) la <b>frase que buscaste y el producto que elegiste</b>, (b) el <b>conteo de uso</b> de cada producto elegido desde la búsqueda — con eso ordena los resultados: primero la <b>coincidencia exacta</b>, después lo <b>aprendido</b>, después los productos <b>más usados</b> y al final la coincidencia por palabras — y (c) <b>frases nuevas completas</b>: si un comando no se entiende pero se parece a uno conocido, el asistente pregunta <b>«¿Quisiste decir: apagar Salsa Roja?»</b> con botones <b>Sí / No</b>; si tocas <b>Sí</b>, la acción se ejecuta y <b>esa frase queda aprendida</b>: la próxima vez que la digas o escribas tal cual, se ejecuta <b>directo, sin preguntar</b>. Si tocas <b>No</b>, no se aplica nada. En <b>Modo Pruebas</b> el asistente funciona igual, operando sobre el almacén de pruebas (la pausa de pedidos también: solo mueve el estado de pruebas).</p><p><b>📴 Sin internet:</b> el intérprete de comandos <b>escritos</b>, el aprendizaje y la aplicación de cambios dentro del POS funcionan <b>sin internet</b>: todo es local. Los cambios de disponibilidad y la pausa de pedidos <b>rigen de inmediato en el POS</b> y se guardan en la base <b>cuando vuelve la conexión</b>, solos, con el mismo mecanismo de sincronización de siempre. Lo único que puede necesitar internet es el <b>reconocimiento de voz</b> del navegador (y el permiso de micrófono de Chrome): si la voz no responde, el asistente lo dice en palabras simples — <b>sin marcar error grave</b> — y sugiere <b>escribir el comando</b>: la función nunca se pierde. El asistente entiende los comandos de esta lista; no es un chat libre.</p></div></div>
+<div class="acc info-topic" data-k="buscar buscador lupa producto ingrediente salsa roja verde apaga prende agotado disponible longaniza bistec chilaquiles"><button class="acc-h" type="button">🔎 Buscar productos e ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>El botón <b>🔎 Buscar</b> (en Venta y en Catálogo) encuentra dos cosas escribiendo:</p><p><b>Productos:</b> escribe parte del nombre («chilaquiles», «torta», «cuernito») y toca el resultado para abrirlo en Venta y agregarlo.</p><p><b>Ingredientes:</b> escribe el ingrediente («salsa roja», «salsa verde», «longaniza», «bistec») y sale su tarjeta con su estado (<b>Disponible / Agotado</b>) y el botón para cambiarlo ahí mismo, con el PIN del dueño. Al apagarlo se apaga esa opción en el menú digital de los clientes al momento.</p><p>El dictado por voz se quitó: la tablet no tiene reconocimiento de voz para páginas web, así que todo se escribe (o se dicta con el micrófono del propio teclado).</p></div></div>
 <div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p></div></div>
 <div class="acc info-topic" data-k="horarios menu digital programar 8:30 domicilio recoger topes 30 minutos saturacion"><button class="acc-h" type="button">🕐 Horarios del menú digital <span class="acc-ar">▾</span></button><div class="acc-b"><p>El cliente programa cada <b>30 min</b>: primer horario <b>8:30 AM</b>; último a domicilio <b>2:30 PM</b> y último para recoger <b>3:00 PM</b>.</p><p>Máximo <b>3 pedidos por horario y por tipo</b>; al llenarse, el horario se marca «Horario lleno». Si el recorrido de un horario pasa de ~8 km con 2+ pedidos, se cierra solo.</p><p>Los pedidos <b>«lo antes posible»</b> cuentan en el siguiente horario: si se satura, el menú avisa de saturación y suma tiempo al estimado.</p></div></div>
 <div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>acepta</b> con el botón <b>«✅ Aceptar»</b> de su tarjeta, pudiendo sumar minutos al tiempo estimado; si no, se <b>rechaza</b> desde ese mismo panel o con el botón <b>«🚫 Cancelar pedido»</b>: pide el <b>PIN del dueño</b> y un motivo breve. El pedido cancelado no suma en el corte, no queda en «Por cobrar», no descuenta almacén y queda visible en el historial del día en Corte, con su motivo. Con «Sin repartidor» no hay revisión.</p></div></div>
@@ -1332,6 +1333,8 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <h3 id="pName" style="margin:0"></h3>
   <p class="small" id="pDesc"></p>
   <div id="pOpts"></div>
+  <div id="pUnits" class="hidden"></div>
+  <label id="pUnitRow" class="hidden" style="gap:8px;align-items:center;margin-top:10px;font-weight:700;cursor:pointer"><input type="checkbox" id="pUnitMode" style="width:22px;height:22px;vertical-align:middle"> Cada uno diferente <span class="small" style="font-weight:400">(elegir las opciones por unidad, sin agregar de uno en uno)</span></label>
   <label for="pNotes">Notas / especificaciones</label>
   <textarea id="pNotes" rows="2" placeholder="Ej. bien dorados, poca salsa…" readonly data-guard></textarea>
   <div id="pQtyRow">
@@ -1701,14 +1704,13 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
      texto ocupando el ancho, micrófono pegado a su derecha y botón
      «Ir» compacto. Debajo, una sola línea de estado y el resultado. -->
 <dialog id="voiceDlg">
-  <h3 style="margin:0">🎤 Buscar o dar un comando</h3>
-  <p class="small" style="margin:6px 0 0">Di o escribe un comando: <b>«apaga salsa roja»</b> · <b>«busca chilaquiles grandes»</b> · <b>«pausa pedidos»</b>. La lista completa está en <b>ℹ️ Información</b>.</p>
+  <h3 style="margin:0">🔎 Buscar</h3>
+  <p class="small" style="margin:6px 0 0">Escribe qué buscas: un <b>producto</b> («chilaquiles grandes») o un <b>ingrediente</b> para prenderlo o apagarlo («salsa roja», «longaniza», «bistec»).</p>
   <div class="voice-row">
-    <input id="voiceInput" type="text" placeholder="Ej. apaga salsa roja · busca cuernito con pollo" autocomplete="off" enterkeyhint="go" readonly data-guard aria-label="Escribe el comando aquí">
-    <button id="voiceTalk" type="button" aria-label="Hablar por micrófono" title="Hablar por micrófono">🎤</button>
-    <button id="voiceRun" type="button">Ir</button>
+    <input id="voiceInput" type="text" placeholder="Ej. chilaquiles grandes · salsa roja · longaniza" autocomplete="off" enterkeyhint="search" readonly data-guard aria-label="Escribe qué buscas aquí">
+    <button id="voiceRun" type="button">Buscar</button>
   </div>
-  <p class="small" id="voiceHeard" style="min-height:20px;margin:8px 0 0" role="status">Toca el micrófono y di tu comando…</p>
+  <p class="small" id="voiceHeard" style="min-height:20px;margin:8px 0 0" role="status">Escribe qué buscas y toca «Buscar».</p>
   <p id="voiceDiag" style="margin:2px 0 0;font-size:12px;color:var(--muted,#888)" aria-hidden="true"></p>
   <p id="voiceResult" style="margin:12px 0 0;font-size:16.5px" role="status"></p>
   <div id="voiceResults" style="margin-top:6px"></div>
@@ -2507,7 +2509,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-05-v25";
+var POS_VERSION="2026-12-05-v26";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -3284,7 +3286,11 @@ function wakeVoice(){
   }catch(e){}
 }
 function say(text){
-  if(!voiceOn||!("speechSynthesis" in window)||!text)return;
+  if(!voiceOn||!text)return;
+  /* Dentro de la app Android (APK) la voz sale por el puente nativo
+     LTNative (el WebView no trae speechSynthesis de Google). */
+  try{if(window.LTNative&&LTNative.speak){LTNative.speak(String(text));return}}catch(e){}
+  if(!("speechSynthesis" in window))return;
   voiceQueue.push(text);
   speakNext();
 }
@@ -3356,6 +3362,15 @@ function announceNewOrder(o){
   }
 }
 
+/* Notificación del sistema: en el navegador usa Notification; dentro
+   de la app Android usa el puente nativo LTNative.notify. */
+function notifySys(title,body,tag){
+  try{if(window.LTNative&&LTNative.notify){if(state.notif)LTNative.notify(String(title),String(body));return}}catch(e){}
+  if(state.notif&&"Notification"in window&&Notification.permission==="granted"){
+    try{new Notification(title,{body:body,tag:tag||undefined})}catch(e){}
+  }
+}
+
 /* ===== AVISO DE PEDIDO NUEVO: letrero en pantalla + notificación del sistema ===== */
 function showNewAlert(list){
   if(!list.length)return;
@@ -3367,17 +3382,58 @@ function showNewAlert(list){
     clearTimeout(state.alertTimer);
     state.alertTimer=setTimeout(function(){$("newAlert").classList.add("hidden")},30000);
   }
-  if(state.notif&&"Notification"in window&&Notification.permission==="granted"){
-    list.forEach(function(o){
-      try{new Notification("🔔 Pedido nuevo — Los Taquealex",{body:"Folio #"+(o.folio||o.id)+" · "+(CH_LABEL[o.channel]||o.channel)+" · "+money(o.total_cents||0),tag:"lt-order-"+o.id})}catch(e){}
-    });
-  }
+  list.forEach(function(o){
+    notifySys("🔔 Pedido nuevo — Los Taquealex","Folio #"+(o.folio||o.id)+" · "+(CH_LABEL[o.channel]||o.channel)+" · "+money(o.total_cents||0),"lt-order-"+o.id);
+  });
 }
 $("naClose").addEventListener("click",function(){$("newAlert").classList.add("hidden")});
 $("naGo").addEventListener("click",function(){
   $("newAlert").classList.add("hidden");
   document.querySelector('.tab[data-t="cocina"]').click();
 });
+
+/* ===== PEDIDOS PROGRAMADOS: resumen al entrar y recordatorio 20 min antes =====
+   Los pedidos del menú digital pueden programarse para hoy o para
+   días siguientes. Al entrar a la app se avisa cuántos programados
+   hay para hoy y a qué horas (voz + letrero). Y 20 minutos antes de
+   cada hora programada suena el recordatorio para empezar a
+   prepararlo, una sola vez por pedido (marca local por dispositivo). */
+var SCHED_ALERT_KEY="lt_sched_alerted_v1",schedSummaryDone=false;
+function schedAlertMap(){try{var m=JSON.parse(localStorage.getItem(SCHED_ALERT_KEY)||"{}");return m&&typeof m==="object"?m:{}}catch(e){return{}}}
+function schedMark(id,kind){var m=schedAlertMap();m[id+":"+kind]=Date.now();try{localStorage.setItem(SCHED_ALERT_KEY,JSON.stringify(m))}catch(e){}}
+function schedWhen(o){var t=new Date(o.scheduled_for||"").getTime();return isNaN(t)?null:t}
+function upcomingScheduled(){
+  var now=Date.now();
+  return state.orders.filter(function(o){
+    if(!o.scheduled_for||o.status==="entregado"||o.status==="cancelado"||!notTestOrder(o))return false;
+    var t=schedWhen(o);return t!==null&&t>now-30*60000;
+  }).sort(function(a,b){return schedWhen(a)-schedWhen(b)});
+}
+function schedSummaryMaybe(){
+  if(schedSummaryDone||TEST_MODE)return;
+  var list=upcomingScheduled().filter(function(o){return new Date(o.scheduled_for).toDateString()===new Date().toDateString()});
+  if(!list.length)return;
+  schedSummaryDone=true;
+  var parts=list.map(function(o){return "#"+(o.folio||o.id)+" a las "+fmtTime(o.scheduled_for)});
+  var msg="Tienen "+list.length+" pedido"+(list.length===1?"":"s")+" programado"+(list.length===1?"":"s")+" para hoy: "+parts.join(" · ")+".";
+  say("Atención. "+msg);
+  notifySys("📅 Pedidos programados — Los Taquealex",msg);
+  showSyncToast("📅 "+msg);
+}
+function checkScheduledAlerts(){
+  if(TEST_MODE||!session.token)return;
+  var now=Date.now(),m=schedAlertMap();
+  upcomingScheduled().forEach(function(o){
+    var t=schedWhen(o),mins=(t-now)/60000;
+    if(mins<=20&&mins>-30&&!m[o.id+":20"]){
+      schedMark(o.id,"20");
+      var msg="Pedido programado, folio "+(o.folio||o.id)+", para las "+fmtTime(o.scheduled_for)+": faltan "+Math.max(1,Math.round(mins))+" minutos. Empiecen a prepararlo.";
+      say(msg);
+      notifySys("⏰ Pedido programado — Los Taquealex",msg);
+      showSyncToast("⏰ "+msg);
+    }
+  });
+}
 
 /* ===== TIEMPO ESTIMADO =====
    TODOS los pedidos (Mostrador, Apps y los que llegan del menú
@@ -3910,12 +3966,75 @@ function openProduct(it,appMode){
   if(it.free)push("free",chipGroup("Extras SIN costo (agregar)",it.free,false,[]));
   if(it.extra)push("extra",chipGroup(cur.appMode?"Proteína extra":"Proteína extra (+$)",it.extra.map(function(e){return cur.appMode?e[0]:(e[0]+" +$"+e[1])}),false,[]));
   if(it.quesillo)push("quesillo",chipGroup(cur.appMode?"Quesillo extra":"Quesillo extra +$15",["Sí, agregar quesillo"],false,[]));
+  /* Modo «cada uno diferente»: para productos con opciones cuando
+     son 2 o más iguales pero cada uno con lo suyo (ej. 2 chilaquiles
+     sencillos, uno con bistec y otro con pollo). Arranca apagado. */
+  cur.ublocks=null;
+  var uOk=!cur.multi&&!cur.packPer&&!cur.dblocks&&(it.vars||it.opts||it.salsa||it.consin||it.free||it.extra||it.quesillo||it.bebida);
+  var uRow=$("pUnitRow");if(uRow)uRow.classList.toggle("hidden",!uOk);
+  var uChk=$("pUnitMode");if(uChk)uChk.checked=false;
+  var uBox=$("pUnits");if(uBox){uBox.innerHTML="";uBox.classList.add("hidden")}
+  $("pOpts").classList.remove("hidden");
   updPrice();$("pDlg").showModal();
 }
-function curPrice(){
-  var it=cur.it,base=it.p;
+/* ===== MODO POR UNIDAD («cada uno diferente») =====
+   Con la cantidad en 2 o más y el modo encendido, el diálogo muestra
+   un bloque por unidad con SUS propias opciones (salsa, proteína
+   extra, SIN, quesillo…), al estilo de los bloques del Desayuno en
+   Pareja. Al confirmar entra UN renglón por unidad (cantidad 1) con
+   sus especificaciones y su precio: ya no hay que agregar de uno en
+   uno ni quedan todos con la misma configuración. */
+function buildUnitGroups(it,appMode,container){
+  var groups=[];
+  function push(k,el){groups.push({k:k,el:el});container.appendChild(el)}
+  if(it.vars)push("var",chipGroup("Tamaño / carne a elegir",it.vars.map(function(v){return v[0]}),true,[firstAvail(it.vars.map(function(v){return v[0]}))]));
+  if(it.opts)push("opt",chipGroup(it.ol||"A elegir",it.opts,true,[firstAvail(it.opts)]));
+  if(it.salsa)push("salsa",chipGroup("Salsa",["Rojos","Verdes","Divorciados"],true,[firstAvail(["Rojos","Verdes","Divorciados"])]));
+  if(it.bebida)push("bebida",chipGroup("Bebida incluida",DESAYUNO_BEBIDAS,true,[firstAvail(DESAYUNO_BEBIDAS)]));
+  if(it.consin)push("sin",chipGroup("Quitar (SIN…)",it.consin,false,[]));
+  if(it.free)push("free",chipGroup("Extras SIN costo (agregar)",it.free,false,[]));
+  if(it.extra)push("extra",chipGroup(appMode?"Proteína extra":"Proteína extra (+$)",it.extra.map(function(e){return appMode?e[0]:(e[0]+" +$"+e[1])}),false,[]));
+  if(it.quesillo)push("quesillo",chipGroup(appMode?"Quesillo extra":"Quesillo extra +$15",["Sí, agregar quesillo"],false,[]));
+  return groups;
+}
+function renderUnitBlocks(){
+  var box=$("pUnits");if(!box||!cur||!cur.ublocks)return;
+  box.innerHTML="";
+  cur.ublocks.forEach(function(b,i){
+    var d=document.createElement("div");d.className="dblock";
+    var h=document.createElement("h4");h.textContent="Unidad "+(i+1);d.appendChild(h);
+    var holder=document.createElement("div");d.appendChild(holder);
+    if(!b.groups)b.groups=buildUnitGroups(cur.it,cur.appMode,holder);
+    else b.groups.forEach(function(g){holder.appendChild(g.el)});
+    box.appendChild(d);
+  });
+}
+function syncUnitCount(){
+  if(!cur||!cur.ublocks)return;
+  var target=Math.max(1,Math.min(30,(+($("pQty").value)||1))),changed=false;
+  while(cur.ublocks.length<target){cur.ublocks.push({groups:null});changed=true}
+  if(cur.ublocks.length>target){cur.ublocks.length=target;changed=true}
+  if(changed)renderUnitBlocks();
+}
+$("pUnitMode").addEventListener("change",function(){
+  if(!cur)return;
+  var uBox=$("pUnits");
+  if(this.checked){
+    cur.ublocks=[];
+    $("pOpts").classList.add("hidden");
+    if(uBox)uBox.classList.remove("hidden");
+    syncUnitCount();renderUnitBlocks();
+  }else{
+    cur.ublocks=null;
+    $("pOpts").classList.remove("hidden");
+    if(uBox){uBox.innerHTML="";uBox.classList.add("hidden")}
+  }
+  updPrice();
+});
+function priceForGroups(it,groups){
+  var base=it.p;
   if(it.vars){
-    var g=cur.groups.filter(function(x){return x.k==="var"})[0];
+    var g=groups.filter(function(x){return x.k==="var"})[0];
     var s=g?g.el.getSel()[0]:null;
     it.vars.forEach(function(v){if(v[0]===s)base=v[1]});
     if(base==null){
@@ -3929,11 +4048,26 @@ function curPrice(){
     }
   }
   var ex=0;
-  cur.groups.forEach(function(g){
+  groups.forEach(function(g){
     if(g.k==="extra")g.el.getSel().forEach(function(s){it.extra.forEach(function(e){if(s.indexOf(e[0])===0)ex+=e[1]})});
     if(g.k==="quesillo"&&g.el.getSel().length)ex+=15;
   });
   return base+ex;
+}
+function curPrice(){return priceForGroups(cur.it,cur.groups)}
+function specsForGroups(groups){
+  var specs=[];
+  groups.forEach(function(g){
+    var s=g.el.getSel();if(!s.length)return;
+    if(g.k==="var"||g.k==="opt")specs.push(s[0]);
+    if(g.k==="salsa")specs.push("Salsa: "+s[0]);
+    if(g.k==="bebida")specs.push("Bebida: "+s[0]);
+    if(g.k==="sin")specs.push("SIN: "+s.join(", "));
+    if(g.k==="free")specs.push("Con: "+s.join(", "));
+    if(g.k==="extra")specs.push("Extra: "+s.join(", "));
+    if(g.k==="quesillo")specs.push("Quesillo extra +$15");
+  });
+  return specs;
 }
 function updPrice(){
   if(!cur)return;
@@ -3957,6 +4091,13 @@ function updPrice(){
   if(cur.dblocks){
     syncDesayunoCount();
     $("pPrice").textContent=money(pc(curPrice()*(+($("pQty").value)||1)));
+    return;
+  }
+  if(cur.ublocks){
+    syncUnitCount();
+    var totU=0;
+    cur.ublocks.forEach(function(b){if(b.groups)totU+=priceForGroups(cur.it,b.groups)});
+    $("pPrice").textContent=money(pc(totU));
     return;
   }
   $("pPrice").textContent=money(pc(curPrice()*(+($("pQty").value)||1)));
@@ -4062,6 +4203,20 @@ function confirmProductAdd(){
     else{state.vcart.push({name:itD.n,qty:qtyD,unit_price_cents:pc(curPrice()),specs:specsD.join(" · "),eta:itD.eta,prepKey:prepKeyOf(itD)})}
     $("pDlg").close();
     if(appD)drawAppGrid();else renderVCart();
+    return;
+  }
+  if(cur.ublocks){
+    syncUnitCount();
+    var itU=cur.it,appU=cur.appMode,notesU=$("pNotes").value.trim();
+    cur.ublocks.forEach(function(b,bi){
+      if(!b.groups)return;
+      var specsU=specsForGroups(b.groups);
+      if(notesU&&bi===0)specsU.push("Nota: "+notesU);
+      if(appU){addAppItem(itU.n,specsU.join(" · "),1)}
+      else{state.vcart.push({name:itU.n,qty:1,unit_price_cents:pc(priceForGroups(itU,b.groups)),specs:specsU.join(" · "),eta:itU.eta,prepKey:prepKeyOf(itU)})}
+    });
+    $("pDlg").close();
+    if(appU)drawAppGrid();else renderVCart();
     return;
   }
   /* Bebida incluida: sin bebida elegida NO se agrega (es obligatoria);
@@ -4652,7 +4807,7 @@ function loadOrders(){
      queda apagado para la sesión; el filtro en cliente de
      mergeServerOrders sigue activo en cualquier caso. */
   var qOrders=function(useFilter){
-    return sb("orders?created_at=gte."+encodeURIComponent(todayISO())+(useFilter?istestFilter():"")+"&order=created_at.asc&select=*");
+    return sb("orders?or=(created_at.gte."+encodeURIComponent(todayISO())+",scheduled_for.gte."+encodeURIComponent(todayISO())+")"+(useFilter?istestFilter():"")+"&order=created_at.asc&select=*");
   };
   qOrders(ISTEST_OK)
     .catch(function(err){
@@ -4681,6 +4836,7 @@ function loadOrders(){
         });
       }
       if(arrivals.length){beep();showNewAlert(arrivals)}
+      schedSummaryMaybe();
       /* Avisos de voz: pedidos nuevos (menú digital completo, apps corto)
          y pedidos que pasan a Listo. Nunca se anuncia dinero. */
       if(hadPrev){
@@ -11059,22 +11215,61 @@ function voiceTalkToggle(){
   }else ask();
 }
 function openVoiceAssistant(){
-  voiceStopRec();
-  var h=$("voiceHeard");if(h)h.textContent=voiceSupported()?"Toca el micrófono y di tu comando…":"Este navegador no tiene reconocimiento de voz: escribe el comando y toca «Ir».";
+  var h=$("voiceHeard");if(h)h.textContent="Escribe qué buscas y toca «Buscar».";
   var r=$("voiceResult");if(r)r.textContent="";
   var box=$("voiceResults");if(box)box.innerHTML="";
   var inp=$("voiceInput");if(inp)inp.value="";
   if(!$("voiceDlg").open)$("voiceDlg").showModal();
 }
+/* ===== BUSCAR (sustituye al asistente de voz/comandos) =====
+   Una sola caja de búsqueda escrita: encuentra PRODUCTOS del
+   catálogo (tocar uno lo abre en Venta, como antes) e INGREDIENTES
+   con su interruptor — incluidas las salsas, que ahora SÍ salen
+   apartadas: «salsa roja» muestra su tarjeta con Disponible/
+   Agotado y el botón para cambiarlo ahí mismo (con el PIN del
+   dueño, la misma regla de siempre). El dictado por voz se quitó:
+   en la tablet (Firefox/WebView) no existe reconocimiento de voz
+   web y el botón solo confundía. */
+function searchRun(raw){
+  raw=String(raw||"").trim();
+  if(!raw){voiceShowMsg("Escribe qué buscas primero: un producto o un ingrediente.");return}
+  var key=voiceFindIngredient(normName(raw));
+  var res=voiceSearchCatalog(raw);
+  var box=$("voiceResults");if(!box)return;
+  box.innerHTML="";
+  var r=$("voiceResult");
+  if(key){
+    var off=!!state.ingOff[key],nm=voiceIngName(key);
+    if(r)r.textContent="🔎 Esto encontré para «"+raw+"»:";
+    var card=document.createElement("div");card.className="voice-res";card.style.cursor="default";
+    card.innerHTML="<b>"+esc(nm)+"</b> · "+(off?"🔴 Agotado":"🟢 Disponible")+"<small>Ingrediente — se prende y apaga aquí mismo</small>";
+    var tb=document.createElement("button");tb.type="button";tb.className="adv";tb.style.cssText="margin-top:8px;padding:10px 16px;min-height:44px";
+    tb.textContent=off?"✅ Marcar disponible":"🚫 Marcar agotado";
+    tb.addEventListener("click",function(){voiceApplyToggle(key,!off)});
+    card.appendChild(tb);box.appendChild(card);
+  }
+  if(res.length){
+    if(r&&!key)r.textContent="🔎 Encontré esto para «"+raw+"»: toca uno para abrirlo en Venta.";
+    res.forEach(function(entry){
+      var it=entry.it;
+      var b=document.createElement("button");b.type="button";b.className="voice-res";
+      var price=it.p?money(pc(it.p)):(it.vars?("desde "+money(pc(it.vars[0][1]))):"");
+      b.innerHTML="<b>"+esc(it.n)+"</b>"+(price?" · "+esc(price):"")+"<small>"+esc(voiceCatName(it))+"</small>";
+      b.addEventListener("click",function(){voicePickResult(entry,normName(raw))});
+      box.appendChild(b);
+    });
+  }
+  if(!key&&!res.length){
+    if(r)r.textContent="🔎 No encontré nada para «"+raw+"». Prueba con «chilaquiles», «torta», «salsa roja» o «longaniza».";
+  }
+}
 $("voiceBtnVenta").addEventListener("click",openVoiceAssistant);
 $("voiceBtnCat").addEventListener("click",openVoiceAssistant);
-$("voiceTalk").addEventListener("click",voiceTalkToggle);
-$("voiceRun").addEventListener("click",function(){voiceRunCommand($("voiceInput").value)});
+$("voiceRun").addEventListener("click",function(){searchRun($("voiceInput").value)});
 $("voiceInput").addEventListener("keydown",function(ev){
-  if(ev.key==="Enter"){ev.preventDefault();voiceRunCommand($("voiceInput").value)}
+  if(ev.key==="Enter"){ev.preventDefault();searchRun($("voiceInput").value)}
 });
-$("voiceClose").addEventListener("click",function(){voiceStopRec();if($("voiceDlg").open)$("voiceDlg").close()});
-$("voiceDlg").addEventListener("close",function(){voiceStopRec()});
+$("voiceClose").addEventListener("click",function(){if($("voiceDlg").open)$("voiceDlg").close()});
 
 /* ===== ARRANQUE ===== */
 function enterApp(){
@@ -11103,7 +11298,7 @@ function enterApp(){
   startHeartbeat(); /* señal de vida cada 2 min mientras haya internet */
   syncOutbox(); /* si quedó algo en la bandeja de una sesión anterior, se sube ahora */
   clearInterval(window._ltPoll);
-  window._ltPoll=setInterval(function(){loadOrders();checkClose();refreshLowStock()},10000);
+  window._ltPoll=setInterval(function(){loadOrders();checkClose();refreshLowStock();checkScheduledAlerts()},10000);
   clearInterval(window._ltExpPoll);
   window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability();loadSupplies();loadStaffCons();retryDeliverySync();retryPausedSync();loadSupplyPurchases()},60000);
   /* Canal angosto de pruebas: SOLO con el modo activo se sondean
