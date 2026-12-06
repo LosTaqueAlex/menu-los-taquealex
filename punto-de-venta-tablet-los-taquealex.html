@@ -147,7 +147,8 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48vh;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
 .comanda-panel.open .comanda-body{display:block}
 .comanda-panel.review .comanda-body{max-height:78vh;max-height:78dvh}
-.review-actions{display:flex;gap:8px;align-items:stretch;padding:10px;border-top:1.5px solid var(--gold);background:var(--card)}
+.review-actions{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:8px;align-items:stretch;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--gold);background:var(--card);box-shadow:0 -4px 18px rgba(0,0,0,.14)}
+body.reviewing #viewScroll{padding-bottom:92px}
 .review-actions #vSendFinal{flex:1;font-size:17.5px;padding:14px 10px}
 .review-actions #reviewBack{flex:0 0 auto}
 /* ===== Revisión de la comanda antes de registrar (Mostrador) =====
@@ -2534,7 +2535,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-05-v31";
+var POS_VERSION="2026-12-05-v32";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -4463,6 +4464,7 @@ function setReviewMode(on){
   var t=$("comandaToggle");if(t)t.setAttribute("aria-expanded",p.classList.contains("open")?"true":"false");
   var rh=$("reviewHead");if(rh)rh.classList.toggle("hidden",!on);
   var ra=$("reviewActions");if(ra)ra.classList.toggle("hidden",!on);
+  document.body.classList.toggle("reviewing",!!on);
 }
 $("vSend").addEventListener("click",function(){
   if($("vChannel").value==="apps")return; /* las apps se registran con su propio botón (appSend) */
