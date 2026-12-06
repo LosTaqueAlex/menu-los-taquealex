@@ -559,20 +559,6 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <button class="btn-main" id="liBtn" type="submit">Entrar al punto de venta</button>
     </form>
     <div class="login-note">🔒 <b>Solo para el equipo.</b> Los pedidos del menú QR llegan solos a Cocina de esta tablet.</div>
-    <div class="login-note hidden" id="loginOffline">📴 <b>¿Sin internet?</b> Si esta tablet ya entró antes, puedes trabajar sin conexión con la sesión guardada: todo se guarda local y se sincroniza al volver.<br><button class="btn-main" id="liOfflineBtn" type="button" style="margin-top:10px">Entrar sin internet (sesión guardada)</button></div>
-    <details style="margin-top:14px">
-      <summary style="font-weight:700;cursor:pointer;min-height:36px;padding:6px 0">¿Todavía no tienes usuario del equipo?</summary>
-      <div class="small" style="text-align:left;line-height:1.55">
-        Los usuarios los crea <b>solo Ivan</b> (el dueño), así, en el panel de Supabase del negocio:
-        <ol style="margin:8px 0;padding-left:20px">
-          <li>Entra a <b>supabase.com</b> con la cuenta del negocio y abre el proyecto <b>los-taquealex</b>.</li>
-          <li>En el menú de la izquierda: <b>Authentication → Users → Add user</b>.</li>
-          <li>Escribe el correo del equipo y una contraseña, y marca que el correo ya está confirmado.</li>
-          <li>Entrégale ese correo y contraseña al colaborador: son los que se escriben aquí, en esta pantalla.</li>
-        </ol>
-        Si ya tienes usuario y no puedes entrar, revisa que el correo y la contraseña estén bien escritos.
-      </div>
-    </details>
   </div>
 </div>
 
@@ -2520,7 +2506,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-05-v27";
+var POS_VERSION="2026-12-05-v28";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
