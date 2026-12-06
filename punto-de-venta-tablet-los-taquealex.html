@@ -147,7 +147,9 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48vh;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
 .comanda-panel.open .comanda-body{display:block}
 .comanda-panel.review .comanda-body{max-height:78vh;max-height:78dvh}
-.review-actions{position:sticky;bottom:0;background:var(--card);padding:10px 0 4px;margin-top:10px}
+.review-actions{display:flex;gap:8px;align-items:stretch;padding:10px;border-top:1.5px solid var(--gold);background:var(--card)}
+.review-actions #vSendFinal{flex:1;font-size:17.5px;padding:14px 10px}
+.review-actions #reviewBack{flex:0 0 auto}
 /* ===== Revisión de la comanda antes de registrar (Mostrador) =====
    La barra compacta ya NO registra directo: expande la comanda en modo
    revisión (.review). El selector de tipo de pedido (tipoBox) solo se
@@ -726,7 +728,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <div class="comanda-body">
         <div class="review-head hidden" id="reviewHead">
           <b>🔎 Revisa la comanda antes de registrar</b>
-          <p class="small" style="margin:2px 0 0">Checa los productos, el nombre y el <b>tipo de pedido</b>. Todavía <b>NO</b> se envió a cocina: se registra con el botón verde de abajo.</p>
+          <p class="small" style="margin:2px 0 0">Checa los productos, el nombre y el <b>tipo de pedido</b>. Todavía <b>NO</b> se envió a cocina: se confirma con el botón verde <b>«✅ Confirmar comanda»</b> de abajo.</p>
         </div>
         <div class="comanda-sec-row">
           <div id="ctrlName"><label for="vName">Nombre (opcional)</label>
@@ -772,10 +774,10 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
             <button type="button" class="cn" id="vClearNo">Cancelar</button>
           </span>
         </div>
-        <div class="review-actions hidden" id="reviewActions">
-          <button class="btn-ghost" id="reviewBack" type="button">← Seguir agregando</button>
-          <button class="adv green" id="vSendFinal" type="button">Registrar y enviar a cocina</button>
-        </div>
+      </div>
+      <div class="review-actions hidden" id="reviewActions">
+        <button class="btn-ghost" id="reviewBack" type="button">← Seguir agregando</button>
+        <button class="adv green" id="vSendFinal" type="button">✅ Confirmar comanda</button>
       </div>
     </aside>
   </section>
@@ -2532,7 +2534,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-05-v30";
+var POS_VERSION="2026-12-05-v31";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -4518,7 +4520,7 @@ $("vSendFinal").addEventListener("click",function(){
       loadOrders();
     })
     .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar la venta. Anótala y reintenta en unos segundos; no la registres dos veces.")})
-    .then(function(){btn.disabled=false;btn.textContent="Registrar y enviar a cocina"});
+    .then(function(){btn.disabled=false;btn.textContent="✅ Confirmar comanda"});
 });
 
 /* ===== PEDIDOS DE APPS (DiDi / Uber Eats / Rappi): productos SIN precios =====
