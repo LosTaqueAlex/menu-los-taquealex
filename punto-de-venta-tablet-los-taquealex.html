@@ -2532,7 +2532,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-05-v29";
+var POS_VERSION="2026-12-05-v30";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -4345,7 +4345,36 @@ function drawV(c){
   });
   if(!vg.children.length)vg.innerHTML="<p class='small'>Todos los productos de esta categoría están marcados como agotados.</p>";
 }
+/* ===== COMANDA EN CURSO QUE SOBREVIVE A ACTUALIZACIONES =====
+   Cada cambio del carrito se guarda en la tablet (solo la comanda
+   del día). Si la app se actualiza, se recarga o se cierra por
+   error a mitad de una comanda, al volver a entrar la comanda se
+   recupera tal cual: productos, cantidades, nombre y tipo. Al
+   registrar la comanda el carrito se vacía y el guardado queda
+   vacío también. En Modo de pruebas no se guarda ni se recupera. */
+function vcartDayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function saveVCart(){
+  if(TEST_MODE)return;
+  try{
+    localStorage.setItem("lt_pos_vcart_v1",JSON.stringify({day:vcartDayKey(),items:state.vcart,name:($("vName")?$("vName").value:""),tipo:pedTipo}));
+  }catch(e){}
+}
+function restoreVCart(){
+  if(TEST_MODE)return false;
+  try{
+    var s=JSON.parse(localStorage.getItem("lt_pos_vcart_v1")||"null");
+    if(!s||s.day!==vcartDayKey()||!s.items||!s.items.length)return false;
+    state.vcart=s.items;
+    if(s.name&&$("vName"))$("vName").value=s.name;
+    if(s.tipo&&s.tipo!==pedTipo){
+      var tb=document.querySelector('#tipoBtns [data-tipo="'+s.tipo+'"]');
+      if(tb)tb.click();
+    }
+    return true;
+  }catch(e){return false}
+}
 function renderVCart(){
+  saveVCart();
   var el=$("vCart");
   var crow=$("vClearRow");if(crow)crow.classList.toggle("hidden",!state.vcart.length);
   if(!state.vcart.length){
@@ -11374,7 +11403,9 @@ function enterApp(){
   $("appView").classList.remove("hidden");
   $("userEmail").textContent=session.email||"";
   setConn(false,"Conectando…");
+  var vcartBack=restoreVCart();
   drawV(CAT[0]);renderVCart();
+  if(vcartBack)setTimeout(function(){alert2("🧾 Comanda recuperada","La comanda que tenías en curso <b>se recuperó tal cual</b> después de la actualización: revisa la barra de la comanda abajo.")},600);
   hydrateFromCache(); /* datos locales del día al instante, sin esperar a la red */
   loadPropinas();loadCajaInicial();checkAnPending();
   if($("ownerWaInput")&&!$("ownerWaInput").value)$("ownerWaInput").value=ownerWa();
