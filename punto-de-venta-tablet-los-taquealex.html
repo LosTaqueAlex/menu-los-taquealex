@@ -742,6 +742,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
           <div id="ctrlName"><label for="vName">Nombre (opcional)</label>
             <input id="vName" placeholder="Ej. Juan, familia Pérez…"></div>
           <button class="btn-ghost" id="extrasOpenBtn" type="button">🧮 Extras sueltos — venta rápida</button>
+          <button class="btn-ghost" id="freeExtraOpenBtn" type="button">➕ Extra libre (a esta comanda)</button>
         </div>
         <div id="tipoBox" style="border:1.5px solid var(--gold);border-radius:12px;padding:12px;margin-top:10px">
           <label style="margin-top:0">Tipo de pedido (Mostrador): ¿cómo se entrega?</label>
@@ -1461,7 +1462,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <!-- Extras sueltos — VENTA RÁPIDA de productos fuera del catálogo (sí suma) -->
 <dialog id="extraDlg">
   <h3 style="margin:0">🧮 Extras sueltos — venta rápida</h3>
-  <p class="small" style="margin:8px 0 0">Fuera del catálogo (ej. un cigarro). Suma al día y al corte; no pasa por cocina.</p>
+  <p class="small" style="margin:8px 0 0">Fuera del catálogo (ej. un cigarro). Se registra <b>aparte, con su propio folio</b>; suma al día y al corte; no pasa por cocina. Para sumarlo a la comanda abierta usa <b>➕ Extra libre</b>.</p>
   <label for="extraConcept">Concepto corto (opcional)</label>
   <input id="extraConcept" placeholder="Ej. cigarro, chicle…" maxlength="60" readonly data-guard>
   <label>Monto ($)</label>
@@ -1488,6 +1489,31 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <p class="small" id="extraMsg" style="margin:8px 0 0"></p>
   <div class="dlg-actions">
     <button id="extraClose" type="button" style="background:var(--ink);color:var(--goldsoft);border:0">Cerrar</button>
+  </div>
+</dialog>
+
+<!-- Extra libre DENTRO de la comanda en curso (Venta): se suma al
+     total de la comanda y se registra con ella; NO crea folio aparte
+     ni cobra directo. Es el camino para anexar algo fuera de
+     catálogo a lo que el cliente ya está pidiendo. -->
+<dialog id="freeExtraDlg">
+  <h3 style="margin:0">➕ Extra libre — a esta comanda</h3>
+  <p class="small" style="margin:8px 0 0">Se suma al total de la comanda que estás armando y se registra junto con ella (sin folio aparte, sin cobrar directo).</p>
+  <label for="feConcept">Concepto corto (opcional)</label>
+  <input id="feConcept" placeholder="Ej. cigarro, chicle…" maxlength="60" readonly data-guard>
+  <label>Monto ($)</label>
+  <div class="extra-display" id="feDisplay">$0</div>
+  <div class="keypad" id="feKeypad" aria-label="Teclado numérico">
+    <button type="button" class="key-btn" data-k="1">1</button><button type="button" class="key-btn" data-k="2">2</button><button type="button" class="key-btn" data-k="3">3</button>
+    <button type="button" class="key-btn" data-k="4">4</button><button type="button" class="key-btn" data-k="5">5</button><button type="button" class="key-btn" data-k="6">6</button>
+    <button type="button" class="key-btn" data-k="7">7</button><button type="button" class="key-btn" data-k="8">8</button><button type="button" class="key-btn" data-k="9">9</button>
+    <button type="button" class="key-btn util" data-k="C">C</button><button type="button" class="key-btn" data-k="0">0</button><button type="button" class="key-btn util" data-k="back">⌫</button>
+    <button type="button" class="key-btn" data-k="00">00</button><button type="button" class="key-btn" data-k=".">.</button><button type="button" class="key-btn" data-k="50">+50</button>
+  </div>
+  <button class="adv green" id="feAdd" type="button">Agregar a la comanda</button>
+  <p class="small" id="feMsg" style="margin:8px 0 0"></p>
+  <div class="dlg-actions">
+    <button id="feClose" type="button" style="background:var(--ink);color:var(--goldsoft);border:0">Cerrar</button>
   </div>
 </dialog>
 
@@ -2481,7 +2507,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-05-v24";
+var POS_VERSION="2026-12-05-v25";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -5801,6 +5827,52 @@ $("extraAdd").addEventListener("click",function(){
     .catch(function(){$("extraMsg").innerHTML="<span class='err'>Sin conexión con la base: no se registró la venta. Reintenta.</span>"})
     .then(function(){btn.disabled=false;btn.textContent="Registrar venta"});
 });
+/* ===== EXTRA LIBRE DENTRO DE LA COMANDA (Venta) =====
+   El botón «🧮 Extras sueltos» registra una venta APARTE con su
+   propio folio y cobro directo: así se diseñó para la venta
+   suelta. Pero cuando el equipo está armando una comanda y quiere
+   ANEXAR algo fuera de catálogo (ej. $5 de algo más junto a unos
+   chilaquiles), ese camino «manda directo» y no suma a la comanda.
+   Este es el camino correcto para eso: el renglón libre entra al
+   carrito de Venta (state.vcart, con free:true) y se registra
+   JUNTO con la comanda al revisarla, sumando a su total. */
+var feBuf="";
+function feDisplaySync(){
+  var el=$("feDisplay");if(!el)return;
+  if(!feBuf){el.textContent="$0";return}
+  var n=parseFloat(feBuf);el.textContent=isNaN(n)?"$0":"$"+feBuf;
+}
+function openFreeExtra(){
+  feBuf="";
+  $("feConcept").value="";$("feMsg").textContent="";feDisplaySync();
+  if(!$("freeExtraDlg").open)$("freeExtraDlg").showModal();
+}
+$("freeExtraOpenBtn").addEventListener("click",openFreeExtra);
+$("feClose").addEventListener("click",function(){$("freeExtraDlg").close()});
+$("feKeypad").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-k]");if(!b)return;
+  var k=b.getAttribute("data-k");
+  if(k==="C"){feBuf=""}
+  else if(k==="back"){feBuf=feBuf.slice(0,-1)}
+  else if(k==="50"){var cur=parseFloat(feBuf)||0;feBuf=String(cur+50)}
+  else if(k==="."){if(feBuf.indexOf(".")<0)feBuf=(feBuf||"0")+"."}
+  else{
+    if(feBuf.replace(".","").length>=7)return;
+    if(feBuf==="0"&&k!=="00")feBuf=k;else feBuf+=k;
+  }
+  feDisplaySync();
+});
+$("feAdd").addEventListener("click",function(){
+  var amt=parseFloat(feBuf);
+  if(!amt||amt<=0){$("feMsg").innerHTML="<span class='err'>Captura el monto con el teclado numérico.</span>";return}
+  var concept=$("feConcept").value.trim();
+  state.vcart.push({name:"Extra: "+(concept||"Producto fuera de catálogo"),qty:1,unit_price_cents:pc(amt),specs:"Fuera de catálogo",free:true,eta:0,prepKey:null});
+  renderVCart();
+  $("freeExtraDlg").close();
+});
+(function(){var el=$("feConcept");if(!el)return;
+  el.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();$("feAdd").click()}});
+})();
 $("csvBtn").addEventListener("click",function(){
   var c=state._corte||{total:0,apart:0,expenses:0,expected:0,discount:0,byChannel:{}};
   var rows=[["Corte Los Taquealex",new Date().toLocaleDateString("es-MX")],["Concepto","Monto"]];
