@@ -25,8 +25,8 @@
   --ch-didi:#C13A1A; --ch-uber:#1C1710; --ch-rappi:#D96C1E;
 }
 *{box-sizing:border-box}
-html{height:100dvh;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{margin:0;height:100dvh;overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+html{height:100%;height:100dvh;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 button,[role="button"],select,input,textarea{min-height:48px}
 button{cursor:pointer;font:inherit}
 h1,h2,h3{font-family:Fraunces,serif}
@@ -144,7 +144,7 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .comanda-panel.open .comanda-toggle .cm-ar{transform:rotate(180deg)}
 .comanda-total-mini{font-weight:900;font-size:18px;white-space:nowrap}
 .comanda-bar .adv{width:auto;flex:0 0 auto;padding:12px 18px}
-.comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
+.comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48vh;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
 .comanda-panel.open .comanda-body{display:block}
 .comanda-panel.review .comanda-body{max-height:78vh;max-height:78dvh}
 /* ===== Revisión de la comanda antes de registrar (Mostrador) =====
@@ -224,7 +224,7 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .edit-row .rm.del{color:var(--red);border-color:var(--red)}
 .edit-tot{font-size:16px;margin-top:10px}
 .edit-tot .grand{font-size:21px;font-weight:900}
-.edit-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;max-height:46dvh;overflow-y:auto;overscroll-behavior:contain}
+.edit-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;max-height:46vh;max-height:46dvh;overflow-y:auto;overscroll-behavior:contain}
 .edit-cat-grid .card{padding:10px}
 .edit-cat-grid .card h3{font-size:15.5px;margin:0 0 2px}
 .edit-cat-grid .card .price{font-size:14px}
@@ -268,7 +268,7 @@ td.num,th.num{text-align:right}
 .chip.off{opacity:.55;background:#f1f1f1;color:#777;border-style:dashed;cursor:not-allowed}
 
 /* ===== Dialogs ===== */
-dialog{border:1.5px solid var(--gold);border-radius:18px;max-width:540px;width:94vw;background:var(--card);color:var(--ink);max-height:92dvh;overflow:auto;padding:20px}
+dialog{border:1.5px solid var(--gold);border-radius:18px;max-width:540px;width:94vw;background:var(--card);color:var(--ink);max-height:92vh;max-height:92dvh;overflow:auto;padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .opt{margin:12px 0}
 .opt>span{font-weight:800;font-size:14px}
@@ -554,6 +554,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
       <input id="liEmail" type="email" autocomplete="username" placeholder="equipo@lostaquealex.com" required>
       <label for="liPass">Contraseña</label>
       <input id="liPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      <label style="display:flex;gap:8px;align-items:center;margin:2px 0 10px;font-weight:600;cursor:pointer"><input type="checkbox" id="keepSession" checked style="width:21px;height:21px;flex:0 0 auto"> Mantener mi sesión iniciada en esta tablet</label>
       <p id="liMsg" class="small" style="min-height:18px"></p>
       <button class="btn-main" id="liBtn" type="submit">Entrar al punto de venta</button>
     </form>
@@ -2238,14 +2239,21 @@ document.addEventListener("pointerdown",function(ev){
 });
 
 /* ===== SESIÓN DEL EQUIPO (Supabase Auth por REST) ===== */
+function keepSessionWanted(){
+  try{return localStorage.getItem("lt_pos_keep")!=="0"}catch(e){return true}
+}
 function saveSession(){
   try{
     if(session.token){
       sessionStorage.setItem("lt_pos_session",JSON.stringify(session));
       /* Respaldo persistente SOLO en esta tablet: si se va la luz y la
          tablet se apaga, la sesión sobrevive y el POS puede ABRIR sin
-         internet en modo local (la sesión se revalida al reconectar). */
-      localStorage.setItem("lt_pos_session_persist",JSON.stringify(session));
+         internet en modo local (la sesión se revalida al reconectar).
+         Solo se guarda si la casilla «Mantener mi sesión iniciada»
+         está marcada; sin ella, la sesión vive solo mientras la app
+         está abierta. */
+      if(keepSessionWanted())localStorage.setItem("lt_pos_session_persist",JSON.stringify(session));
+      else localStorage.removeItem("lt_pos_session_persist");
     }
     else{sessionStorage.removeItem("lt_pos_session");localStorage.removeItem("lt_pos_session_persist");}
   }catch(e){}
@@ -2301,6 +2309,9 @@ function forceLogout(msg){
 }
 $("loginForm").addEventListener("submit",function(ev){
   ev.preventDefault();
+  /* La casilla «Mantener mi sesión iniciada» manda sobre el respaldo
+     persistente de la sesión (ver saveSession). */
+  try{var ks=$("keepSession");if(ks)localStorage.setItem("lt_pos_keep",ks.checked?"1":"0")}catch(e){}
   wakeVoice(); /* el toque en Entrar "despierta" la síntesis de voz (los navegadores exigen una interacción previa) */
   var btn=$("liBtn");btn.disabled=true;btn.textContent="Entrando…";
   $("liMsg").textContent="Verificando con el servidor del negocio…";
@@ -2509,7 +2520,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-05-v26";
+var POS_VERSION="2026-12-05-v27";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
