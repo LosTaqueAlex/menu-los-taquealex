@@ -25,8 +25,8 @@
   --ch-didi:#C13A1A; --ch-uber:#1C1710; --ch-rappi:#D96C1E;
 }
 *{box-sizing:border-box}
-html{height:100%;height:100dvh;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+html{height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 button,[role="button"],select,input,textarea{min-height:48px}
 button{cursor:pointer;font:inherit}
 h1,h2,h3{font-family:Fraunces,serif}
@@ -144,9 +144,12 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .comanda-panel.open .comanda-toggle .cm-ar{transform:rotate(180deg)}
 .comanda-total-mini{font-weight:900;font-size:18px;white-space:nowrap}
 .comanda-bar .adv{width:auto;flex:0 0 auto;padding:12px 18px}
-.comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48vh;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
+.comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .comanda-panel.open .comanda-body{display:block}
-.comanda-panel.review .comanda-body{max-height:78vh;max-height:78dvh}
+.comanda-panel.review .comanda-body{max-height:78vh}
+body.reviewing .venta-scroll{display:none}
+body.reviewing #t-venta{height:auto;min-height:100%}
+body.reviewing .comanda-panel.review .comanda-body{max-height:none;overflow:visible}
 .review-actions{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:8px;align-items:stretch;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--gold);background:var(--card);box-shadow:0 -4px 18px rgba(0,0,0,.14)}
 body.reviewing #viewScroll{padding-bottom:92px}
 .review-actions #vSendFinal{flex:1;font-size:17.5px;padding:14px 10px}
@@ -228,7 +231,7 @@ body.reviewing #viewScroll{padding-bottom:92px}
 .edit-row .rm.del{color:var(--red);border-color:var(--red)}
 .edit-tot{font-size:16px;margin-top:10px}
 .edit-tot .grand{font-size:21px;font-weight:900}
-.edit-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;max-height:46vh;max-height:46dvh;overflow-y:auto;overscroll-behavior:contain}
+.edit-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px;max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
 .edit-cat-grid .card{padding:10px}
 .edit-cat-grid .card h3{font-size:15.5px;margin:0 0 2px}
 .edit-cat-grid .card .price{font-size:14px}
@@ -272,7 +275,7 @@ td.num,th.num{text-align:right}
 .chip.off{opacity:.55;background:#f1f1f1;color:#777;border-style:dashed;cursor:not-allowed}
 
 /* ===== Dialogs ===== */
-dialog{border:1.5px solid var(--gold);border-radius:18px;max-width:540px;width:94vw;background:var(--card);color:var(--ink);max-height:92vh;max-height:92dvh;overflow:auto;padding:20px}
+dialog{border:1.5px solid var(--gold);border-radius:18px;max-width:540px;width:94vw;background:var(--card);color:var(--ink);max-height:92vh;overflow:auto;padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .opt{margin:12px 0}
 .opt>span{font-weight:800;font-size:14px}
@@ -2535,7 +2538,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-05-v32";
+var POS_VERSION="2026-12-06-v33";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
