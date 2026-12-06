@@ -147,6 +147,7 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .comanda-body{display:none;border-top:1px solid var(--line);padding:10px 14px 14px;max-height:48vh;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
 .comanda-panel.open .comanda-body{display:block}
 .comanda-panel.review .comanda-body{max-height:78vh;max-height:78dvh}
+.review-actions{position:sticky;bottom:0;background:var(--card);padding:10px 0 4px;margin-top:10px}
 /* ===== Revisión de la comanda antes de registrar (Mostrador) =====
    La barra compacta ya NO registra directo: expande la comanda en modo
    revisión (.review). El selector de tipo de pedido (tipoBox) solo se
@@ -1507,6 +1508,19 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   </div>
 </dialog>
 
+<!-- Editar un renglón de la comanda en curso: tocar un producto de
+     la comanda abre esta ventana para volver a elegir sus opciones
+     o quitarlo, sin vaciar la comanda entera. -->
+<dialog id="editLineDlg">
+  <h3 style="margin:0">✏️ Editar renglón</h3>
+  <p id="editLineTxt" style="margin:8px 0 0"></p>
+  <div class="dlg-actions" style="flex-direction:column;align-items:stretch;gap:8px;margin-top:14px">
+    <button id="editLineChange" type="button" class="adv">🔁 Cambiar opciones (volver a elegir)</button>
+    <button id="editLineRemove" type="button" class="adv" style="background:var(--red);color:#fff;border:0">🗑 Quitar de la comanda</button>
+    <button id="editLineClose" type="button">Cerrar</button>
+  </div>
+</dialog>
+
 <!-- Agregar extra a un pedido ya registrado (por cobrar) -->
 <dialog id="addExtraDlg">
   <h3 style="margin:0">➕ Agregar extra al pedido</h3>
@@ -2302,7 +2316,18 @@ $("loginForm").addEventListener("submit",function(ev){
   var btn=$("liBtn");btn.disabled=true;btn.textContent="Entrando…";
   $("liMsg").textContent="Verificando con el servidor del negocio…";
   authFetch("token?grant_type=password",{email:$("liEmail").value.trim(),password:$("liPass").value})
-    .then(function(d){setSession(d);enterApp();showWelcome()})
+    .then(function(d){
+      setSession(d);
+      /* Correo y contraseña guardados SOLO en esta tablet (con la
+         casilla «Mantener mi sesión iniciada» marcada): la próxima
+         vez el acceso entra solo, sin teclear la contraseña. */
+      try{
+        if(keepSessionWanted())localStorage.setItem("lt_pos_autofill",JSON.stringify({e:$("liEmail").value.trim(),p:$("liPass").value}));
+        else localStorage.removeItem("lt_pos_autofill");
+        sessionStorage.removeItem("lt_pos_noauto");
+      }catch(e){}
+      enterApp();showWelcome();
+    })
     .catch(function(err){
       var m="No se pudo entrar. Revisa el correo y la contraseña del equipo.";
       if(err&&err.status===400)m="Correo o contraseña incorrectos — o ese usuario del equipo todavía no existe en Supabase (créalo en Authentication → Users).";
@@ -2387,6 +2412,7 @@ $("insDlg").addEventListener("close",function(){
 });
 $("logoutBtn").addEventListener("click",function(){
   if(TEST_MODE){openTestExit();return} /* en pruebas no hay cierre de sesión: la única salida es Terminar pruebas */
+  try{sessionStorage.setItem("lt_pos_noauto",String(Date.now()))}catch(e){} /* pausa breve de la entrada automática */
   var t=session.token;
   if(t){fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+t}}).catch(function(){})}
   forceLogout("");
@@ -2506,7 +2532,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-05-v28";
+var POS_VERSION="2026-12-05-v29";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -2698,6 +2724,46 @@ function syncLoginOfflineBox(){
   var has=false;
   try{has=!!localStorage.getItem("lt_pos_session_persist")}catch(e){}
   b.classList.toggle("hidden",!has);
+}
+/* ===== CORREO Y CONTRASEÑA GUARDADOS: ENTRAR LUEGO LUEGO =====
+   La sesión se cierra sola cada día al cerrar caja (así está
+   diseñado) y la tablet quedaba pidiendo la contraseña cada
+   mañana. Con la casilla marcada, al entrar bien se guardan el
+   correo y la contraseña EN ESTA TABLET y al volver a la pantalla
+   de acceso el sistema entra solo con ellos. Si el equipo toca
+   «Cerrar sesión» a mano, la entrada automática se pausa unos
+   minutos para no pelear con quien está viendo la pantalla; al
+   rato o al reabrir la app vuelve a entrar sola. Si la contraseña
+   guardada ya no sirve (se cambió), se borra y se pide teclearla. */
+function savedCreds(){
+  try{var c=JSON.parse(localStorage.getItem("lt_pos_autofill")||"null");return c&&c.e&&c.p?c:null}catch(e){return null}
+}
+function prefillLogin(){
+  var c=savedCreds();if(!c)return;
+  var e=$("liEmail"),pw=$("liPass");
+  if(e&&!e.value)e.value=c.e;
+  if(pw&&!pw.value)pw.value=c.p;
+}
+var ltAutoTried=false;
+function autoLoginSaved(){
+  if(ltAutoTried)return;
+  var c=savedCreds();if(!c)return;
+  try{
+    var na=+sessionStorage.getItem("lt_pos_noauto")||0;
+    if(na&&Date.now()-na<600000){prefillLogin();return}
+  }catch(e){}
+  if(typeof navigator!=="undefined"&&navigator.onLine===false){prefillLogin();return}
+  ltAutoTried=true;
+  prefillLogin();
+  var m=$("liMsg");if(m)m.textContent="Entrando con tu sesión guardada…";
+  authFetch("token?grant_type=password",{email:c.e,password:c.p})
+    .then(function(d){setSession(d);enterApp();showWelcome()})
+    .catch(function(err){
+      if(err&&err.status===400){
+        try{localStorage.removeItem("lt_pos_autofill")}catch(e){}
+        if(m)m.innerHTML="<span class='err'>La contraseña guardada ya no sirve. Teclea la actual para entrar.</span>";
+      }else if(m)m.textContent="";
+    });
 }
 function tryOfflineEntry(email){
   if(!loadPersistedSession()){syncLoginOfflineBox();return false}
@@ -4302,6 +4368,11 @@ function renderVCart(){
     d.appendChild(minus);
     var b=document.createElement("b");b.textContent=i.qty+" × "+i.name+" — "+money(i.unit_price_cents*i.qty);
     d.appendChild(b);
+    /* Tocar el renglón (fuera de sus botones − / + / Quitar) abre la
+       ventana de edición: cambiar opciones o quitar solo ese renglón. */
+    d.style.cursor="pointer";
+    d.title="Toca para editar este renglón";
+    d.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("button"))return;openEditLine(ix)});
     if(i.specs){var s=document.createElement("div");s.className="small";s.textContent=i.specs;d.appendChild(s)}
     el.appendChild(d);
   });
@@ -6026,6 +6097,35 @@ $("feAdd").addEventListener("click",function(){
 (function(){var el=$("feConcept");if(!el)return;
   el.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();$("feAdd").click()}});
 })();
+/* ===== EDITAR UN RENGLÓN DE LA COMANDA EN CURSO =====
+   «Cambiar opciones» quita el renglón y reabre el producto para
+   elegir de nuevo (cantidad y opciones) y volver a agregarlo: las
+   especificaciones guardadas son texto y no se pueden re-editar
+   campo por campo sin riesgo de descuadrar el precio. */
+var editLineIx=-1;
+function openEditLine(ix){
+  var line=state.vcart[ix];if(!line)return;
+  editLineIx=ix;
+  $("editLineTxt").innerHTML="<b>"+esc(line.qty)+" × "+esc(line.name)+"</b> — "+money(line.unit_price_cents*line.qty)+(line.specs?"<br><span class='small'>"+esc(line.specs)+"</span>":"");
+  var it=ALL.filter(function(x){return x.n===line.name})[0];
+  $("editLineChange").classList.toggle("hidden",!it||!!line.free);
+  if(!$("editLineDlg").open)$("editLineDlg").showModal();
+}
+$("editLineClose").addEventListener("click",function(){$("editLineDlg").close()});
+$("editLineRemove").addEventListener("click",function(){
+  if(editLineIx<0)return;
+  state.vcart.splice(editLineIx,1);editLineIx=-1;
+  $("editLineDlg").close();renderVCart();
+});
+$("editLineChange").addEventListener("click",function(){
+  if(editLineIx<0)return;
+  var line=state.vcart[editLineIx];
+  var it=ALL.filter(function(x){return x.n===line.name})[0];
+  if(!it)return;
+  state.vcart.splice(editLineIx,1);editLineIx=-1;
+  $("editLineDlg").close();renderVCart();
+  openProduct(it);
+});
 $("csvBtn").addEventListener("click",function(){
   var c=state._corte||{total:0,apart:0,expenses:0,expected:0,discount:0,byChannel:{}};
   var rows=[["Corte Los Taquealex",new Date().toLocaleDateString("es-MX")],["Concepto","Monto"]];
@@ -11312,9 +11412,9 @@ if(loadSavedSession()||loadPersistedSession()){
     /* Tras un apagón sin internet, la sesión guardada entra en modo
        local; solo un rechazo real del servidor cierra la sesión. */
     if(isNetErr(err)){noteOffline();enterApp()}
-    else{forceLogout("Tu sesión venció. Vuelve a iniciar sesión.")}
+    else{forceLogout("Tu sesión venció. Vuelve a iniciar sesión.");autoLoginSaved()}
   })}
-}else{syncLoginOfflineBox()}
+}else{syncLoginOfflineBox();autoLoginSaved()}
 </script>
 <script>
 /* ===== Venta eficiente: canal segmentado + barra de comanda =====
