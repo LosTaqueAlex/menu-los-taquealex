@@ -516,6 +516,56 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 .tip-row .tip-quick{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .tip-row .tip-quick .chip{min-height:32px;padding:4px 10px;font-size:13.5px;border-radius:99px}
 .tip-row .tip-clear{min-height:32px;padding:4px 10px;font-size:13.5px}
+/* ===== Layout de CELULAR (v36) =====
+   SOLO dentro de este @media (max-width:600px): el POS está
+   diseñado para tablet y en celular debe adaptarse solo. NINGUNA
+   regla base se toca aquí: todo son sobrescrituras nuevas para
+   pantallas angostas (catálogo a 2 columnas, tarjetas y botones
+   a ancho completo, nada de desbordamiento horizontal, altura
+   cómoda para el dedo). En tablet no cambia absolutamente nada. */
+@media (max-width:600px){
+  .wrap{padding:8px}
+  .top{padding:6px 8px;gap:6px}
+  .top .who b{font-size:16px}
+  .top .btn-ghost{min-height:48px;padding:8px 10px;font-size:13.5px}
+  .top .conn{font-size:11px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .tab{flex:0 0 auto;min-height:48px;font-size:15px;padding:8px 13px}
+  .sub-head h2{font-size:21px}
+  .sub-head{flex-wrap:wrap;gap:8px}
+  .chan-seg button{min-height:48px;font-size:14px;padding:9px 4px}
+  .cats button{min-height:48px;padding:9px 13px;font-size:14.5px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card{padding:11px}
+  .card h3{font-size:15.5px}
+  .card .add.qa{min-height:52px;font-size:24px}
+  .card .add{min-height:48px}
+  .comanda-panel{margin-top:6px}
+  .comanda-bar{flex-wrap:wrap;gap:6px}
+  .comanda-toggle{font-size:15.5px;min-height:48px}
+  .comanda-total-mini{font-size:16px}
+  .citem{font-size:15px}
+  .ctotal{font-size:19px}
+  .kgrid{grid-template-columns:1fr;gap:10px}
+  .order{padding:12px}
+  .order .folio{font-size:20px}
+  .order ul{font-size:15px}
+  .order .btn-ghost,.order .add{min-height:48px;font-size:15px}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ins-row{flex-wrap:wrap;gap:6px}
+  .app-pick{min-height:52px;font-size:15.5px;padding:10px 6px}
+  .app-picks.c3{grid-template-columns:1fr}
+  input,select,textarea{min-height:48px}
+  dialog{width:96vw;max-width:96vw;max-height:94vh;padding:16px 14px}
+  .dlg-actions{flex-wrap:wrap}
+  .dlg-actions button{min-height:52px;font-size:16px}
+  .review-actions{padding:8px}
+  .review-actions #vSendFinal{font-size:15px}
+  .tip-row .tip-amt{width:76px}
+  #testBar{font-size:14px;padding:8px 10px}
+  img,canvas,video{max-width:100%}
+  .venta-top{flex-wrap:wrap}
+}
 /* ===== Borrar artículo / vaciar comanda (antes de registrar) ===== */
 .citem .rm.del{color:var(--red);border-color:var(--red);font-weight:800}
 .clear-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
@@ -2543,7 +2593,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-06-v35";
+var POS_VERSION="2026-12-06-v36";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -5827,9 +5877,17 @@ function openPay(o){
      «¿Este pedido ya fue pagado?» (#deliverDlg, openDeliverCheck);
      si YA está cobrado, se entrega directo (patchOrder a
      Entregado, una sola actualización, como la rama directa de
-     siempre). Todo pasa por patchOrder, así que funciona igual en
-     modo normal y en MODO PRUEBAS (en pruebas patchOrder opera
-     solo en el almacén local, sin tocar Supabase). */
+     siempre). EXCEPCIÓN COMER AQUÍ (v36, pedida por Ivan dos
+     veces): en el local se paga AL FINAL y el comensal puede
+     tardar 10 min o 3 horas, así que un pedido «local» sin
+     cobrar SALTA la barrera de pago: al confirmar que va
+     completo se entrega directo y pasa a la lista de espera
+     «🪑 En el local — esperando cobro» de Corte, donde se anexa
+     o se cobra después. La única confirmación para comer aquí
+     es «va completo». Todo pasa por patchOrder, así que
+     funciona igual en modo normal y en MODO PRUEBAS (en pruebas
+     patchOrder opera solo en el almacén local, sin tocar
+     Supabase). */
 var completeTarget=null;
 function openCompleteCheck(o){
   if(!o||o.status!=="listo")return;
@@ -5842,8 +5900,10 @@ $("completeDlg").addEventListener("close",function(){completeTarget=null});
 $("completeYes").addEventListener("click",function(){
   if(!completeTarget)return;
   var o=completeTarget;
-  if(isUnpaid(o)){
-    /* Va completo pero falta cobrar: sigue la barrera de pago. */
+  if(isUnpaid(o)&&o.delivery_type!=="local"){
+    /* Va completo pero falta cobrar: sigue la barrera de pago.
+       Los de COMER AQUÍ no pasan por aquí: pagan al final y se
+       entregan directo a la lista de espera de Corte. */
     completeTarget=null;
     $("completeDlg").close();
     openDeliverCheck(o);
@@ -6081,7 +6141,13 @@ function renderCorte(){
     else{
       mw.innerHTML="";
       mesaWait.forEach(function(o){
-        var row=document.createElement("div");row.className="ins-row";row.style.cssText="flex-direction:column;align-items:stretch;gap:6px";
+        var row=document.createElement("div");row.className="ins-row";row.style.cssText="flex-direction:column;align-items:stretch;gap:6px;cursor:pointer";
+        row.title="Toca para cobrar este ticket";
+        /* Tocar cualquier parte del ticket (fuera de sus botones)
+           abre el panel de cobro, igual que «Finalizar y cobrar»:
+           el comensal ya terminó y solo falta cobrar. El botón
+           «Anexar productos» queda aparte para agregar más. */
+        row.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("button"))return;openPay(o)});
         var head=document.createElement("span");
         var its=(o.items||[]).map(function(i){return i.qty+" × "+i.name}).join(", ");
         head.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(o.customer_name||"Mesa")+" — <b>"+money(o.total_cents||0)+"</b> · ya entregado"+(its?"<br><span class='small'>"+esc(its)+"</span>":"");
