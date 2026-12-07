@@ -151,9 +151,9 @@ body.reviewing .venta-scroll{display:none}
 body.reviewing #t-venta{height:auto;min-height:100%}
 body.reviewing .comanda-panel.review .comanda-body{max-height:none;overflow:visible}
 .review-actions{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:8px;align-items:stretch;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--gold);background:var(--card);box-shadow:0 -4px 18px rgba(0,0,0,.14)}
-body.reviewing #viewScroll{padding-bottom:92px}
-.review-actions #vSendFinal{flex:1;font-size:17.5px;padding:14px 10px}
-.review-actions #reviewBack{flex:0 0 auto}
+body.reviewing #viewScroll{padding-bottom:74px}
+.review-actions #vSendFinal{flex:1;font-size:15.5px;padding:10px}
+.review-actions #reviewBack{flex:0 0 auto;padding:10px 12px;font-size:14.5px}
 /* ===== Revisión de la comanda antes de registrar (Mostrador) =====
    La barra compacta ya NO registra directo: expande la comanda en modo
    revisión (.review). El selector de tipo de pedido (tipoBox) solo se
@@ -842,6 +842,8 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <div class="kpi" id="kpis"></div>
     <h3>Ventas por canal</h3>
     <div id="byChannel"></div>
+    <h3>🪑 En el local — esperando cobro</h3>
+    <div id="mesaWaitList"></div>
     <h3>⏳ Por cobrar</h3>
     <div id="unpaidList"></div>
     <h3>🚫 Pedidos cancelados hoy</h3>
@@ -2538,7 +2540,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-06-v33";
+var POS_VERSION="2026-12-06-v34";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -5102,7 +5104,7 @@ function renderKitchen(){
             /* Entregar NO se bloquea por falta de pago, pero se recuerda
                cobrar: el pedido queda en la sección Por cobrar de Corte. */
             if(ns==="entregado"&&isUnpaid(o)){
-              alert2("⏳ Recuerda cobrar este pedido","El pedido <b>#"+esc(o.folio||o.id)+"</b> ("+esc(CH_LABEL[o.channel]||o.channel)+") se entregó <b>sin cobrar</b>: total <b>"+money(o.total_cents||0)+"</b>.<br>Cuando el cliente pague, márcalo cobrado en la sección <b>Por cobrar</b> de la pestaña <b>Corte</b>.");
+              alert2("⏳ Recuerda cobrar este pedido","El pedido <b>#"+esc(o.folio||o.id)+"</b> ("+esc(CH_LABEL[o.channel]||o.channel)+") se entregó <b>sin cobrar</b>: total <b>"+money(o.total_cents||0)+"</b>.<br>Queda esperando en "+(o.delivery_type==="local"?"la lista <b>🪑 En el local</b> de <b>Corte</b>, con botones para anexar productos o cobrar al final":"la sección <b>Por cobrar</b> de <b>Corte</b>")+".");
             }
             loadOrders();
           })
@@ -5886,14 +5888,43 @@ function renderCorte(){
       ?state.expenses.map(function(e){return "<div class='ins-row'><span>• "+esc(e.concept)+"</span><b>"+money(e.amount_cents)+"</b></div>"}).join("")
       :"<p class='small'>Sin gastos registrados hoy.</p>";
   }
+  /* ===== LISTA DE ESPERA «EN EL LOCAL» =====
+     Los pedidos de COMER AQUÍ ya entregados y sin cobrar tienen su
+     propio apartado: en el local se paga AL FINAL y a veces piden
+     más, así que su ticket queda aquí, fuera de Cocina, con dos
+     botones: anexar productos (segunda ronda a la misma comanda)
+     o finalizar para cobrar. Salen de la lista genérica de abajo
+     para no duplicarse. */
+  var mesaWait=unpaidOrders.filter(function(o){return o.delivery_type==="local"&&o.status==="entregado"});
+  var restUnpaid=unpaidOrders.filter(function(o){return !(o.delivery_type==="local"&&o.status==="entregado")});
+  var mw=$("mesaWaitList");
+  if(mw){
+    if(!mesaWait.length){mw.innerHTML="<p class='small'>Sin mesas esperando cobro.</p>"}
+    else{
+      mw.innerHTML="";
+      mesaWait.forEach(function(o){
+        var row=document.createElement("div");row.className="ins-row";row.style.cssText="flex-direction:column;align-items:stretch;gap:6px";
+        var head=document.createElement("span");
+        var its=(o.items||[]).map(function(i){return i.qty+" × "+i.name}).join(", ");
+        head.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(o.customer_name||"Mesa")+" — <b>"+money(o.total_cents||0)+"</b> · ya entregado"+(its?"<br><span class='small'>"+esc(its)+"</span>":"");
+        var acts=document.createElement("div");acts.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
+        var ab=document.createElement("button");ab.type="button";ab.className="btn-ghost";ab.style.cssText="padding:9px 14px;min-height:44px;flex:1 1 auto";ab.textContent="➕ Anexar productos";
+        ab.addEventListener("click",function(){requestEditOrder(o)});
+        var fb=document.createElement("button");fb.type="button";fb.className="add";fb.style.cssText="padding:9px 16px;min-height:44px;flex:1 1 auto";fb.textContent="💰 Finalizar y cobrar";
+        fb.addEventListener("click",function(){openPay(o)});
+        acts.appendChild(ab);acts.appendChild(fb);
+        row.appendChild(head);row.appendChild(acts);mw.appendChild(row);
+      });
+    }
+  }
   /* Sección "Por cobrar": pedidos del día con paid=false, con su botón
      para marcarlos cobrados. El contador también va en la pestaña Corte. */
   var ul=$("unpaidList");
   if(ul){
-    if(!unpaidOrders.length){ul.innerHTML="<p class='small'>Nada pendiente: todos los pedidos de hoy están cobrados. 🎉</p>"}
+    if(!restUnpaid.length){ul.innerHTML="<p class='small'>Nada pendiente: todos los pedidos de hoy están cobrados. 🎉</p>"}
     else{
       ul.innerHTML="";
-      unpaidOrders.forEach(function(o){
+      restUnpaid.forEach(function(o){
         var row=document.createElement("div");row.className="ins-row";
         var s=document.createElement("span");
         s.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · pagará con "+esc(o.payment_method):"")+(o.status==="entregado"?" · ya entregado":"");
