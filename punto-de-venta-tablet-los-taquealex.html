@@ -136,6 +136,7 @@ html.fs-x .top .btn-ghost{font-size:15.5px}
 .price{color:var(--gold2);font-weight:800;font-size:17px}
 .desc{color:var(--mut);font-size:13px;flex:1}
 .add{background:var(--red);color:#fff;border:0;border-radius:12px;font-weight:800;padding:11px;min-height:48px}
+.card .add.qa{font-size:26px;line-height:1;min-height:56px;padding:8px 14px}
 .comanda-panel{flex:none;background:var(--card);border:1.5px solid var(--gold);border-radius:var(--radius);margin-top:8px;overflow:hidden}
 .comanda-bar{display:flex;gap:10px;align-items:center;padding:7px 10px}
 .comanda-toggle{flex:1 1 auto;min-width:0;text-align:left;border:0;background:transparent;color:var(--ink);font-weight:800;font-size:16.5px;padding:8px 6px;display:flex;gap:8px;align-items:center}
@@ -458,6 +459,7 @@ a.adv{display:block;text-align:center;text-decoration:none;line-height:1.3}
 .salida-head b{font-family:Fraunces,serif;font-size:19px}
 .salida-head.direct{border-style:dashed;background:#fff}
 .salida-maps{margin:10px 0 4px}
+.salida-wa{display:block;width:100%;margin:8px 0 4px}
 
 /* ===== Consumo del equipo + Recetas con gramajes (SQL paso 9) ===== */
 .rec-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -1696,6 +1698,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <dialog id="okDlg"><form method="dialog">
   <h3 style="margin:0" id="okTitle">Aviso</h3>
   <p id="okTxt"></p>
+  <button class="adv green hidden" id="okWaBtn" type="button" style="margin-bottom:8px">🛵 Enviar ruta a mi WhatsApp</button>
   <button class="adv" value="ok">Entendido</button>
 </form></dialog>
 
@@ -1989,7 +1992,7 @@ function tipoBadge(o){
 var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado",cancelado:"Cancelado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],appCart:[],orders:[],menuTestOrders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cajaApertura:null,_cierreConPin:false,cierreLocal:null,cierreAnterior:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},r2Busy:{},pendingDeduct:{},spHist:[],spHistLocal:false,spHistDay:null,spHistOpenKey:null,spRenderSeq:0};
+var state={vcart:[],appCart:[],orders:[],menuTestOrders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},deliveredHere:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cajaApertura:null,_cierreConPin:false,cierreLocal:null,cierreAnterior:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},r2Busy:{},pendingDeduct:{},spHist:[],spHistLocal:false,spHistDay:null,spHistOpenKey:null,spRenderSeq:0};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== AJUSTES DEL SISTEMA (⚙️ Configuración) =====
@@ -2540,7 +2543,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-06-v34";
+var POS_VERSION="2026-12-06-v35";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -2803,7 +2806,7 @@ function applyLocalPatch(o,body){
   state.orders.forEach(function(x){if(x.id===o.id&&x!==o)Object.keys(body).forEach(function(k){x[k]=body[k]})});
   if(body.status){
     state.active=state.orders.filter(function(x){return["nuevo","confirmado","preparando"].indexOf(x.status)>=0}).length;
-    if(body.status==="entregado")queueStockDeduction(o);
+    if(body.status==="entregado"){queueStockDeduction(o);state.deliveredHere[o.id]=1}
   }
   cacheSave();renderKitchen();renderCorte();
 }
@@ -2819,7 +2822,8 @@ function patchOrder(o,body){
     .catch(function(err){
       if(isNetErr(err)){noteOffline();applyLocalPatch(o,body);outboxAdd({type:"order_patch",order_id:o.id,body:body});return null}
       throw err;
-    });
+    })
+    .then(function(r){if(body.status==="entregado")state.deliveredHere[o.id]=1;return r});
 }
 function createLocalExpense(concept,cents,knownId){
   var e={id:knownId||genUuid(),concept:concept,amount_cents:cents,created_at:new Date().toISOString(),_local:true};
@@ -3313,7 +3317,35 @@ function beep(){
     });
   }catch(e){}
 }
-function alert2(title,txt){$("okTitle").textContent=title;$("okTxt").innerHTML=txt;if(!$("okDlg").open)$("okDlg").showModal()}
+function alert2(title,txt){var b=$("okWaBtn");if(b)b.classList.add("hidden");okWaMsg=null;$("okTitle").textContent=title;$("okTxt").innerHTML=txt;if(!$("okDlg").open)$("okDlg").showModal()}
+/* ===== WHATSAPP CON LA RUTA (v35) =====
+   wa.me solo ABRE el chat de Ivan con el mensaje ya escrito: el
+   equipo toca enviar. No hay envío automático. Si el número de
+   Ivan aún no está guardado en la tablet, ensureOwnerWa lo pide. */
+var okWaMsg=null;
+function alert2Wa(title,txt,waMsg,label){
+  $("okTitle").textContent=title;$("okTxt").innerHTML=txt;
+  okWaMsg=waMsg||null;
+  var b=$("okWaBtn");
+  if(b){b.classList.toggle("hidden",!waMsg);if(label)b.textContent=label}
+  if(!$("okDlg").open)$("okDlg").showModal();
+}
+$("okWaBtn").addEventListener("click",function(){
+  var msg=okWaMsg;okWaMsg=null;
+  $("okDlg").close();
+  if(!msg)return;
+  ensureOwnerWa(function(){window.open("https://wa.me/"+ownerWa()+"?text="+encodeURIComponent(msg),"_blank")});
+});
+function domWaMsg(folio,name,addr,link,coords,km,min){
+  var L=["🛵 *Pedido a domicilio — Los Taquealex*","Folio #"+folio,"Cliente: "+(name||"")];
+  if(addr)L.push("Dirección: "+addr);
+  if(link)L.push("Ubicación: "+link);
+  var dirUrl="https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+(coords?(coords.lat+","+coords.lng):encodeURIComponent(addr||""));
+  L.push("Ruta: "+dirUrl);
+  if(km!=null&&min!=null)L.push("Distancia: ~"+km.toFixed(1)+" km · Tiempo estimado: ~"+min+" min en moto");
+  else L.push("Tiempo estimado: estándar del local (15 min)");
+  return L.join("\n");
+}
 
 /* ===== NOTIFICACIONES DE VOZ (síntesis de voz del navegador) =====
    Voz femenina cálida en español (se elige sola la mejor disponible,
@@ -4201,6 +4233,31 @@ $("pQty").addEventListener("keydown",function(ev){
 (function(){var el=$("extraConcept");if(!el)return;
   el.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();$("extraAdd").click()}});
 })();
+/* ===== AGREGAR RÁPIDO CON UN TOQUE (v35) =====
+   quickAdd = abrir el diálogo y confirmar de inmediato con los
+   valores por defecto que el diálogo ya preselecciona (primera
+   opción disponible de cada grupo: salsa, cereal, bebida...).
+   Solo para productos de precio fijo sin elecciones obligatorias:
+   con variantes (precio en variantes), multi-taco, paquetes con
+   conteo exacto o Desayuno en Pareja se abre el diálogo. */
+function quickAddable(it){
+  if(!it||!it.p)return false;      /* precio vive en variantes */
+  if(it.vars)return false;         /* variante a elegir */
+  if(isTacosMulti(it))return false;
+  if(packPerOf(it))return false;
+  if(it.desayunos)return false;
+  return true;
+}
+function quickAdd(it){
+  if(!quickAddable(it)){openProduct(it);return}
+  var groups=[];
+  function sel(k,v){groups.push({k:k,el:{getSel:function(){return v?[v]:[]}}})}
+  if(it.opts){var o=firstAvail(it.opts);if(o==null){openProduct(it);return}sel("opt",o)}
+  if(it.salsa){var s=firstAvail(["Rojos","Verdes","Divorciados"]);if(s==null){openProduct(it);return}sel("salsa",s)}
+  if(it.bebida){var b=firstAvail(DESAYUNO_BEBIDAS);if(b==null){openProduct(it);return}sel("bebida",b)}
+  state.vcart.push({name:it.n,qty:1,unit_price_cents:pc(priceForGroups(it,groups)),specs:specsForGroups(groups).join(" · "),eta:it.eta,prepKey:prepKeyOf(it)});
+  renderVCart();
+}
 function confirmProductAdd(){
   if(!cur)return;
   if(cur.multi){
@@ -4337,6 +4394,34 @@ CAT.forEach(function(c,i){
   });
   vc.appendChild(b);
 });
+/* ===== ⭐ FRECUENTES DEL DÍA (v35) =====
+   Categoría al inicio del catálogo con los productos más vendidos
+   DEL DÍA, contados desde los pedidos del día ya cargados en el
+   POS. Si aún no hay ventas, no se muestra. Se recalcula en cada
+   recarga de pedidos. Tocar ahí agrega igual que en el catálogo. */
+var freqCat={name:"⭐ Frecuentes",items:[]};
+var freqBtn=document.createElement("button");freqBtn.type="button";freqBtn.id="freqBtn";freqBtn.textContent="⭐ Frecuentes";freqBtn.className="hidden";
+freqBtn.addEventListener("click",function(){
+  vc.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+  freqBtn.classList.add("on");currentCat=freqCat;drawV(freqCat);
+});
+vc.insertBefore(freqBtn,vc.firstChild);
+function refreshFrecuentes(){
+  var counts={};
+  (state.orders||[]).forEach(function(o){
+    if(!notTestOrder(o)||o.status==="cancelado")return;
+    (o.items||[]).forEach(function(i){if(i.free)return;counts[i.name]=(counts[i.name]||0)+(+i.qty||1)});
+  });
+  var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).slice(0,8);
+  freqCat.items=top.map(function(n){return ALL.filter(function(x){return x.n===n})[0]}).filter(Boolean);
+  var b=$("freqBtn");if(!b)return;
+  b.classList.toggle("hidden",!freqCat.items.length);
+  if(!freqCat.items.length&&currentCat===freqCat){
+    currentCat=CAT[0];drawV(CAT[0]);
+    vc.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+    var f=vc.querySelectorAll("button")[1];if(f)f.classList.add("on");
+  }
+}
 function drawV(c){
   vg.innerHTML="";
   c.items.forEach(function(it){
@@ -4347,9 +4432,19 @@ function drawV(c){
     p.textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));
     d.appendChild(p);
     var ds=document.createElement("div");ds.className="desc";ds.textContent=it.d;d.appendChild(ds);
-    var btn=document.createElement("button");btn.type="button";btn.className="add";btn.textContent="+ Agregar";
-    btn.addEventListener("click",function(){openProduct(it)});
-    d.appendChild(btn);vg.appendChild(d);
+    /* Botón "+" grande: agrega directo con las opciones por defecto,
+       sin abrir el diálogo. Para productos con variantes obligatorias
+       (precio en variantes), multi-taco, paquetes con conteo exacto o
+       Desayuno en Pareja, quickAdd abre el diálogo como antes. */
+    var btn=document.createElement("button");btn.type="button";btn.className="add qa";btn.textContent="+";
+    btn.setAttribute("aria-label","Agregar rápido: "+it.n+" con opciones por defecto");
+    btn.title=quickAddable(it)?"Agregar rápido (opciones por defecto)":"Elegir opciones";
+    btn.addEventListener("click",function(ev){ev.stopPropagation();quickAdd(it)});
+    d.appendChild(btn);
+    /* Tocar la tarjeta (fuera del "+") abre el diálogo de opciones. */
+    d.style.cursor="pointer";d.title="Toca para elegir opciones";
+    d.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("button"))return;openProduct(it)});
+    vg.appendChild(d);
   });
   if(!vg.children.length)vg.innerHTML="<p class='small'>Todos los productos de esta categoría están marcados como agotados.</p>";
 }
@@ -4497,6 +4592,11 @@ $("vSendFinal").addEventListener("click",function(){
     var domAddr=$("vDomAddress").value.trim(),domLoc=$("vDomLoc").value.trim();
     if(!domAddr&&!domLoc){alert2("Falta la ubicación del envío","Este pedido es <b>a domicilio</b>: captura la <b>dirección y referencias</b> o <b>pega la ubicación</b> que mandó el cliente.");return}
     var rp=[];if(domAddr)rp.push(domAddr);if(domLoc)rp.push("Ubicación: "+domLoc);
+    /* Coords resueltas al pegar (o parseadas del texto tal cual): van
+       como "Coords: LAT, LNG" para que la Ruta de reparto las lea sin
+       geocodificar la dirección escrita. */
+    var dc=domLocCoords||parseCoordsTxt(domLoc);
+    if(dc)rp.push("Coords: "+dc.lat.toFixed(5)+", "+dc.lng.toFixed(5));
     domRefs=rp.join(" | ");
   }
   var order={
@@ -4514,8 +4614,10 @@ $("vSendFinal").addEventListener("click",function(){
   var btn=this;btn.disabled=true;btn.textContent="Registrando…";
   insertOrder(order)
     .then(function(r){
+      /* Captura de la ruta ANTES de limpiar los campos de domicilio. */
+      var dc0=domLocCoords,dk0=domLocKm,dm0=domLocMin;
       state.vcart=[];renderVCart();$("vName").value="";setReviewMode(false);
-      if(isDom){pedTipo="aqui";$("vDomAddress").value="";$("vDomLoc").value="";syncTipoUI()}
+      if(isDom){pedTipo="aqui";$("vDomAddress").value="";$("vDomLoc").value="";domLocCoords=null;domLocKm=null;domLocMin=null;syncTipoUI()}
       if(r&&r[0]&&r[0].id)state.ownIds[r[0].id]=1;
       var folio=r&&r[0]?(r[0].folio||r[0].id):"—";
       var localMsg=(r&&r[0]&&r[0]._local)?"<br>📴 <b>Sin internet:</b> se guardó <b>local</b> en esta tablet y se sincroniza solo al volver la conexión.":"";
@@ -4523,7 +4625,17 @@ $("vSendFinal").addEventListener("click",function(){
         ?"💵 <b>Ya pagó</b> ("+esc(order.payment_method)+")."
         :"⏳ <b>Paga al final:</b> la comanda queda marcada <b>Por cobrar</b> hasta que el cliente pague (se cobra en Cocina o en Corte).";
       var domMsg=isDom?"<br>🛵 <b>A domicilio:</b> quedó conectado a la <b>Ruta de reparto</b> y a los tiempos de Cocina, igual que los del menú digital.":"";
-      alert2("✅ Pedido registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(sub)+"</b>.<br>"+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> (el estándar) — díselo al cliente.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo."+domMsg+localMsg);
+      var okTxt="Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(sub)+"</b>.<br>"+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> (el estándar) — díselo al cliente.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo."+domMsg+localMsg+"<br><span class='small'>Se cierra solo en unos segundos; puedes seguir vendiendo.</span>";
+      if(isDom){
+        var dc0b=dc0||parseCoordsTxt(domLoc);
+        var waTxt=domWaMsg(folio,name,domAddr,domLoc,dc0b,dk0,dm0);
+        alert2Wa("✅ Pedido registrado",okTxt,waTxt);
+      }else{
+        alert2("✅ Pedido registrado",okTxt);
+      }
+      /* El aviso de éxito NO exige un toque extra para seguir
+         vendiendo: se cierra solo a los 8 segundos. */
+      setTimeout(function(){var d=$("okDlg");if(d&&d.open)d.close();},8000);
       loadOrders();
     })
     .catch(function(){alert2("⚠️ Sin conexión con la base","No se pudo guardar la venta. Anótala y reintenta en unos segundos; no la registres dos veces.")})
@@ -4569,13 +4681,13 @@ $("vChannel").addEventListener("change",syncChannelUI);
    mostrando y sumando con su etiqueta (CH_LABEL), como los de "mesa".
    A domicilio se captura la dirección/referencias y se PEGA la
    ubicación que el cliente mandó (enlace de Google Maps o
-   coordenadas): si el texto trae coordenadas (q=lat,lng, @lat,lng o
-   lat,lng suelto) la Ruta de reparto las extrae sola con
-   parseCoordsTxt — el mismo lector que usa para los pedidos del
-   menú digital —; si es un enlace corto sin coordenadas visibles
-   (maps.app.goo.gl), el enlace queda guardado como referencia en
-   address_refs y el pedido entra a la ruta como parada sin ubicación
-   precisa, sin romper nada. El pedido se guarda con el MISMO formato
+   coordenadas). Al pegar, la ubicación se RESUELVE sola (v35):
+   los enlaces cortos de Maps (maps.app.goo.gl) se siguen hasta su
+   URL final y se leen sus coordenadas; las coords resueltas se
+   guardan en address_refs como "Coords: LAT, LNG", así la Ruta
+   de reparto las encuentra sin geocodificar la dirección escrita.
+   Al registrar un pedido a domicilio, el aviso de éxito trae el
+   botón «Enviar ruta a mi WhatsApp» para Ivan, el repartidor. El pedido se guarda con el MISMO formato
    del menú digital: delivery_type "domicilio" + address_refs, así
    entra a la Ruta de reparto (salidas y enlace de Google Maps) y
    nace con su eta_minutes para los tiempos de Cocina. NO se calcula
@@ -4587,19 +4699,73 @@ function syncTipoUI(){
   var f=$("domFields");if(f)f.classList.toggle("hidden",pedTipo!=="domicilio");
   updDomLocMsg();
 }
-function updDomLocMsg(){
+/* ===== UBICACIÓN REAL AL PEGAR EN #vDomLoc (v35) =====
+   Los enlaces CORTOS de Maps (maps.app.goo.gl) no traen coordenadas
+   visibles: se sigue la redirección con fetch no-cors y se leen las
+   coordenadas de la URL final (response.url). Las coords resueltas
+   quedan en domLocCoords para guardarse en address_refs como
+   "Coords: LAT, LNG" al registrar, así la Ruta de reparto las
+   encuentra sin geocodificar la dirección escrita. */
+var domLocCoords=null,domLocKm=null,domLocMin=null,domLocTimer=null,domLocSeq=0;
+function osrmRouteKmMin(from,to){
+  return fetchT("https://router.project-osrm.org/route/v1/driving/"+from.lng+","+from.lat+";"+to.lng+","+to.lat+"?overview=false",9000)
+    .then(function(r){return r.json()})
+    .then(function(j){
+      if(j&&j.code==="Ok"&&j.routes&&j.routes[0])return{km:j.routes[0].distance/1000,min:Math.round(j.routes[0].duration/60),road:true};
+      throw new Error("osrm");
+    });
+}
+function showDomLocResolved(c){
+  domLocCoords=c;
   var m=$("vDomLocMsg");if(!m)return;
-  var inp=$("vDomLoc");var t=inp?inp.value.trim():"";
-  if(!t){m.textContent="Pega el enlace de Google Maps que mandó el cliente o escribe las coordenadas: la ubicación se detecta sola.";return}
-  var c=parseCoordsTxt(t);
-  if(c){m.innerHTML="<span class='ok'>✓ Ubicación detectada ("+c.lat.toFixed(5)+", "+c.lng.toFixed(5)+"): este pedido entra a la Ruta de reparto.</span>";return}
-  if(/https?:\/\//i.test(t)){m.textContent="Enlace guardado como referencia: no trae coordenadas visibles, así que el pedido entra a la ruta con su dirección escrita (captúrala arriba) y su enlace queda en la comanda.";return}
+  m.innerHTML="📍 Ubicación detectada ("+c.lat.toFixed(5)+", "+c.lng.toFixed(5)+") — calculando distancia…";
+  var kmH=havKm(LOCAL_PT,c)*1.35,minH=Math.max(1,Math.round(havKm(LOCAL_PT,c)*1.35*24/9.3));
+  osrmRouteKmMin(LOCAL_PT,c).then(function(r){
+    domLocKm=r.km;domLocMin=r.min;
+    if(m)m.innerHTML="<span class='ok'>📍 Ubicación detectada: "+c.lat.toFixed(5)+", "+c.lng.toFixed(5)+" — a ~"+r.km.toFixed(1)+" km del local, ~"+r.min+" min en moto.</span>";
+  }).catch(function(){
+    domLocKm=kmH;domLocMin=minH;
+    if(m)m.innerHTML="<span class='ok'>📍 Ubicación detectada: "+c.lat.toFixed(5)+", "+c.lng.toFixed(5)+" — a ~"+kmH.toFixed(1)+" km del local, ~"+minH+" min en moto (aprox.).</span>";
+  });
+}
+function resolveDomLoc(){
+  var m=$("vDomLocMsg");if(!m)return;
+  var inp=$("vDomLoc");var txt=inp?inp.value.trim():"";
+  if(!txt){domLocCoords=null;domLocKm=null;domLocMin=null;m.textContent="Pega el enlace de Google Maps que mandó el cliente o escribe las coordenadas: la ubicación se detecta sola.";return}
+  var c=parseCoordsTxt(txt);
+  if(c){showDomLocResolved(c);return}
+  if(/goo\.gl\/maps|maps\.app\.goo\.gl/i.test(txt)){
+    domLocCoords=null;domLocKm=null;domLocMin=null;
+    m.textContent="⏳ Leyendo el enlace corto de Maps…";
+    var seq=++domLocSeq;
+    var ctrl=null;
+    try{ctrl=new AbortController();setTimeout(function(){try{ctrl.abort()}catch(e){}},9000)}catch(e){}
+    var opts={mode:"no-cors",redirect:"follow"};
+    if(ctrl)opts.signal=ctrl.signal;
+    fetch(txt,opts).then(function(r){
+      if(seq!==domLocSeq)return;
+      var fin=parseCoordsTxt(r&&r.url?r.url:"");
+      if(fin)showDomLocResolved(fin);
+      else m.textContent="⚠️ No pude leer coordenadas de este enlace: pega el enlace completo de Google Maps o las coordenadas (19.29…, -98.90…).";
+    }).catch(function(){
+      if(seq!==domLocSeq)return;
+      m.textContent="⚠️ No pude leer coordenadas de este enlace: pega el enlace completo de Google Maps o las coordenadas (19.29…, -98.90…).";
+    });
+    return;
+  }
+  domLocCoords=null;domLocKm=null;domLocMin=null;
+  if(/https?:\/\//i.test(txt)){m.textContent="⚠️ No pude leer coordenadas de este enlace: pega el enlace completo de Google Maps o las coordenadas (19.29…, -98.90…).";return}
   m.textContent="Se guardará como referencia escrita, sin coordenadas.";
+}
+function updDomLocMsg(){
+  /* Debounce ~600 ms: el cliente pega y se resuelve sin bloquear. */
+  clearTimeout(domLocTimer);
+  domLocTimer=setTimeout(resolveDomLoc,600);
 }
 document.querySelectorAll("#tipoBtns .app-pick").forEach(function(b){
   b.addEventListener("click",function(){pedTipo=b.getAttribute("data-tipo");syncTipoUI()});
 });
-(function(){var el=$("vDomLoc");if(el)el.addEventListener("input",updDomLocMsg)})();
+(function(){var el=$("vDomLoc");if(el){el.addEventListener("input",updDomLocMsg);el.addEventListener("change",updDomLocMsg)}})();
 syncTipoUI();
 $("appSend").addEventListener("click",function(){
   var ch=appWhich; /* el channel guardado es la app específica elegida (didi/uber/rappi) */
@@ -4961,8 +5127,20 @@ function loadOrders(){
       state.orders.forEach(function(o){
         if(prevStatus[o.id]&&prevStatus[o.id]!=="entregado"&&o.status==="entregado")queueStockDeduction(o);
       });
+      /* Alerta cuando el REPARTIDOR entrega desde su página: el pedido
+         pasa a entregado sin que esta tablet lo haya marcado (no está
+         en deliveredHere) → voz + notificación del sistema. En la
+         primera carga del día no se anuncia nada (hadPrev). */
+      if(hadPrev){
+        state.orders.forEach(function(o){
+          if(prevStatus[o.id]&&prevStatus[o.id]!=="entregado"&&o.status==="entregado"&&!state.deliveredHere[o.id]){
+            say("Pedido número "+(o.folio||o.id)+" entregado.");
+            notifySys("✅ Pedido entregado — Los Taquealex","Folio #"+(o.folio||o.id)+" · "+(o.customer_name||"")+" · "+(CH_LABEL[o.channel]||o.channel),"lt-delivered-"+o.id);
+          }
+        });
+      }
       processPendingDeductions();
-      renderKitchen();renderCorte();refreshBusyNotes();renderVCart();
+      renderKitchen();renderCorte();refreshBusyNotes();renderVCart();refreshFrecuentes();
       state.voiceReady=true;
       $("kUpdated").textContent="Actualizado "+new Date().toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit",second:"2-digit"});
     })
@@ -9159,6 +9337,14 @@ function calcRoute(){
     });
 }
 $("rutaCalc").addEventListener("click",calcRoute);
+$("rutaList").addEventListener("click",function(ev){
+  var b=ev.target&&ev.target.closest?ev.target.closest(".salida-wa"):null;
+  if(!b)return;
+  var msg=b.getAttribute("data-wa")||"";
+  try{msg=decodeURIComponent(msg)}catch(e){}
+  if(!msg)return;
+  ensureOwnerWa(function(){window.open("https://wa.me/"+ownerWa()+"?text="+encodeURIComponent(msg),"_blank")});
+});
 function buildRoute(pend){
   var stops=pend.map(function(o){
     var refs=String(o.address_refs||"");
@@ -9271,6 +9457,26 @@ function routeStopHTML(s,num,noloc){
     "<div class='route-leg'>"+legHTML+"</div>"+
   "</div>";
 }
+/* ===== WHATSAPP POR SALIDA (v35) =====
+   Cada salida trae su botón «Enviar esta ruta por WhatsApp»: el
+   mensaje lleva la lista de paradas (folio, cliente, dirección, km)
+   y el enlace multi-parada de Google Maps ya calculado. wa.me solo
+   abre el chat de Ivan con el mensaje listo; el equipo toca enviar. */
+function salidaWaMsg(num,r){
+  var L=["🛵 *Ruta de reparto — Salida "+num+" — Los Taquealex*"];
+  var n=0;
+  r.ordered.forEach(function(s){n++;L.push(n+". #"+(s.o.folio||s.o.id)+" · "+(s.o.customer_name||"")+" · "+(s.addr||"Sin dirección")+(s.legKm!=null?" · "+s.legKm.toFixed(1)+" km":""))});
+  r.unlocated.forEach(function(s){n++;L.push(n+". #"+(s.o.folio||s.o.id)+" · "+(s.o.customer_name||"")+" · "+(s.addr||"Sin dirección")+" · sin ubicación precisa")});
+  var url=salidaMapsURL(r);if(url)L.push("Ruta completa: "+url);
+  if(r.totalKm)L.push("Distancia total estimada: "+r.totalKm.toFixed(1)+" km");
+  return L.join("\n");
+}
+function directWaMsg(num,s,kmTxt){
+  var L=["🛵 *Entrega directa — Los Taquealex*","#"+(s.o.folio||s.o.id)+" · "+(s.o.customer_name||"")+" · "+(s.addr||"Sin dirección")];
+  if(kmTxt&&kmTxt!=="—")L.push("Distancia: ~"+kmTxt+" km del local");
+  L.push("Ruta: "+salidaDirURL(s));
+  return L.join("\n");
+}
 function renderSalidas(results){
   var sumEl=$("rutaSummary"),listEl=$("rutaList"),mapsA=$("rutaMaps"),msgEl=$("rutaMsg");
   /* El botón global de Maps ya no se usa: cada salida con 2+ pedidos
@@ -9303,6 +9509,7 @@ function renderSalidas(results){
         "<div class='small' style='margin-top:2px'>Este pedido quedó solo en su horario (el siguiente está a más de 45 min): no necesita ruta, se entrega directo.</div></div>";
       html+=routeStopHTML(s,1,noloc);
       html+="<a class='adv salida-maps' href='"+esc(salidaDirURL(s))+"' target='_blank' rel='noopener'>🧭 Cómo llegar a este pedido</a>";
+      html+="<button type='button' class='adv green salida-wa' data-wa='"+encodeURIComponent(directWaMsg(num,s,kmTxt))+"'>📲 Enviar esta ruta por WhatsApp</button>";
     }else{
       html+="<div class='salida-head'><b>Salida "+num+" · ~"+hora+" · "+r.group.length+" pedidos</b>"+
         (r.ordered.length?(" · Distancia total estimada: <b>"+r.totalKm.toFixed(1)+" km</b> ("+(r.road?"por calle, OSRM":"estimada en línea recta ×1.35")+")"):"")+
@@ -9313,6 +9520,7 @@ function renderSalidas(results){
       r.unlocated.forEach(function(s){n++;html+=routeStopHTML(s,n,true)});
       var url=salidaMapsURL(r);
       if(url)html+="<a class='adv green salida-maps' href='"+esc(url)+"' target='_blank' rel='noopener'>🗺️ Abrir ruta en Google Maps — Salida "+num+"</a>";
+      html+="<button type='button' class='adv green salida-wa' data-wa='"+encodeURIComponent(salidaWaMsg(num,r))+"'>📲 Enviar esta ruta por WhatsApp</button>";
     }
   });
   if(listEl)listEl.innerHTML=html;
