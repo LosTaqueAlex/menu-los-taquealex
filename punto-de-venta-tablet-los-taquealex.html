@@ -1643,11 +1643,26 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <p class="small hidden" id="editAppNote" style="margin:8px 0 0">📱 Pedido de app: los productos no llevan precio en este sistema, así que aquí solo se ajusta <b>qué se prepara</b>; el total se queda <b>tal cual lo marcó la app</b>.</p>
   <div id="editItems" style="margin-top:6px"></div>
   <button class="btn-ghost" id="editAddBtn" type="button" style="margin-top:12px">➕ Agregar producto</button>
+  <button class="btn-ghost" id="editPayBtn" type="button" style="margin-top:10px;width:100%;padding:14px;font-size:17px;font-weight:800;text-align:center">💵 Efectivo</button>
   <div class="edit-tot" id="editTotals"></div>
   <p class="err" id="editMsg" style="margin:6px 0 0;min-height:18px"></p>
   <div class="dlg-actions">
     <button id="editCancel" type="button">Cancelar</button>
     <button id="editSave" type="button" style="background:var(--green);color:#fff;border:0">Guardar cambios</button>
+  </div>
+</dialog>
+
+<!-- Elegir forma de pago al editar: se abre solo al tocar el chip
+     de pago; el método solo cambia si se elige otra opción y se
+     guarda con "Guardar cambios". Sin guardar, no se cambia nada. -->
+<dialog id="editPayDlg">
+  <h3 style="margin:0">💵 Forma de pago</h3>
+  <p class="small" style="margin:6px 0 12px">Toca la forma correcta. Solo se guarda al dar «Guardar cambios» en la comanda.</p>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <button type="button" class="adv" data-pay="efectivo" style="padding:14px;font-size:17px">💵 Efectivo</button>
+    <button type="button" class="adv" data-pay="transferencia" style="padding:14px;font-size:17px">🔁 Transferencia</button>
+    <button type="button" class="adv" data-pay="tarjeta" style="padding:14px;font-size:17px">💳 Tarjeta</button>
+    <button type="button" id="editPayCancel" style="padding:12px;font-size:16px">Cancelar (sin cambiar)</button>
   </div>
 </dialog>
 
@@ -2593,7 +2608,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-06-v36";
+var POS_VERSION="2026-12-06-v37";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -5645,12 +5660,39 @@ function openEdit(o){
   editCtx={o:o,appMode:isAppChannel(o.channel),savedCart:null,reopen:o.status==="entregado",
     items:(o.items||[]).map(function(i){var x={};Object.keys(i).forEach(function(k){x[k]=i[k]});x._orig=true;return x})};
   $("editTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · "+esc(ST_LABEL[o.status]||o.status);
+  editCtx.pay=(o.payment_method&&PAY_LABEL[o.payment_method])?o.payment_method:"efectivo";
+  syncEditPayBtn();
   $("editPaidNote").classList.toggle("hidden",!(hasPaid(o)&&isPaid(o)));
   $("editAppNote").classList.toggle("hidden",!editCtx.appMode);
   $("editMsg").textContent="";
   renderEditItems();
   if(!$("editDlg").open)$("editDlg").showModal();
 }
+/* ===== FORMA DE PAGO AL EDITAR (chip visible, sin desplegable) =====
+   El chip muestra el método actual con su icono; solo al tocarlo se
+   abre el selector. El valor elegido vive en editCtx.pay y se guarda
+   con payment_method en el patchOrder de editSave (también en apps,
+   donde la forma de pago decide la regla del 33%). No toca paid ni
+   el total; si se cierra sin guardar, no cambia nada. */
+var PAY_ICON={efectivo:"💵",transferencia:"🔁",tarjeta:"💳"};
+function syncEditPayBtn(){
+  var b=$("editPayBtn");if(!b||!editCtx)return;
+  var m=(editCtx.pay&&PAY_LABEL[editCtx.pay])?editCtx.pay:"efectivo";
+  b.textContent=(PAY_ICON[m]||"💵")+" "+PAY_LABEL[m];
+}
+$("editPayBtn").addEventListener("click",function(){
+  if(!editCtx)return;
+  if(!$("editPayDlg").open)$("editPayDlg").showModal();
+});
+$("editPayDlg").querySelectorAll("[data-pay]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    if(!editCtx)return;
+    editCtx.pay=btn.getAttribute("data-pay");
+    syncEditPayBtn();
+    $("editPayDlg").close();
+  });
+});
+$("editPayCancel").addEventListener("click",function(){$("editPayDlg").close()});
 function requestEditOrder(o){
   if(!o||o.status==="cancelado")return;
   /* Mesa (comer aquí) YA entregada pero SIN cobrar: sí se puede
@@ -5689,6 +5731,7 @@ $("editSave").addEventListener("click",function(){
   var body;
   if(editCtx.appMode){body={items:clean}}
   else{var c=editTotalsCalc();body={items:clean,subtotal_cents:c.sub,discount_cents:c.disc,total_cents:c.total}}
+  body.payment_method=(editCtx.pay&&PAY_LABEL[editCtx.pay])?editCtx.pay:"efectivo";
   if(editCtx.reopen){
     /* Segunda ronda de la mesa: la comanda vuelve a Cocina (los
        renglones nuevos van marcados r2 y los ya servidos ya=) y su
