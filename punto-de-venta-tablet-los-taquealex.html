@@ -1138,7 +1138,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN del dueño, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>5 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>7 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -1421,11 +1421,13 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <p id="payTxt"></p>
   <label for="payMethod">¿Con qué pagó el cliente?</label>
   <select id="payMethod"></select>
+  <div id="payExtraBlock">
   <label for="payExtraConcept">Agregar extra fuera de catálogo (opcional, antes de cobrar)</label>
   <input id="payExtraConcept" placeholder="Concepto — ej. cigarro, chicle…" maxlength="60" readonly data-guard>
   <label for="payExtraAmount">Monto del extra ($)</label>
   <input id="payExtraAmount" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0" readonly data-guard>
   <p class="small" id="payExtraNote" style="margin:4px 0 0"></p>
+  </div>
   <div id="payCash" class="hidden" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px">
     <div class="small">Total a cobrar</div>
     <div class="extra-display" id="payDue">$0</div>
@@ -1450,6 +1452,29 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
   <div class="dlg-actions">
     <button id="payCancel" type="button">Cancelar</button>
     <button id="payYes" type="button" style="background:var(--green);color:#fff;border:0">Confirmar cobro</button>
+  </div>
+</dialog>
+<!-- ===== DIVIDIR CUENTA (ticket en espera, comer aquí) =====
+     Varias personas en una sola comanda pagan por separado al final.
+     Cada parte se cobra con el panel de pago existente y queda
+     registrada en payment_detail (formato DIVIDIDO). Si se cierra a
+     medias, lo pagado queda guardado y el ticket sigue en espera. -->
+<dialog id="splitDlg">
+  <h3 style="margin:0">✂️ Dividir cuenta</h3>
+  <p id="splitTxt"></p>
+  <p style="font-size:22px;font-weight:900;margin:6px 0" id="splitRemain"></p>
+  <div id="splitPartsList" style="margin:8px 0"></div>
+  <label for="splitAmount">Monto de esta parte ($)</label>
+  <input id="splitAmount" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0" readonly data-guard>
+  <label for="splitMethod">¿Con qué paga esta parte?</label>
+  <select id="splitMethod">
+    <option value="efectivo">Efectivo</option>
+    <option value="transferencia">Transferencia</option>
+    <option value="tarjeta">Tarjeta</option>
+  </select>
+  <div class="dlg-actions">
+    <button id="splitClose" type="button">Cerrar</button>
+    <button id="splitPayPart" type="button" style="background:var(--green);color:#fff;border:0">Cobrar esta parte</button>
   </div>
 </dialog>
 
@@ -2608,7 +2633,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-06-v37";
+var POS_VERSION="2026-12-06-v40";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -3405,7 +3430,11 @@ function domWaMsg(folio,name,addr,link,coords,km,min){
   var L=["🛵 *Pedido a domicilio — Los Taquealex*","Folio #"+folio,"Cliente: "+(name||"")];
   if(addr)L.push("Dirección: "+addr);
   if(link)L.push("Ubicación: "+link);
-  var dirUrl="https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+(coords?(coords.lat+","+coords.lng):encodeURIComponent(addr||""));
+  /* La ruta va en Apple Maps: quien lee este mensaje es Ivan en su
+     iPhone (el POS corre en la tablet Android, pero el destinatario
+     del WhatsApp es él). Para un destino único Apple Maps web sí
+     llega directo al pin. */
+  var dirUrl="https://maps.apple.com/?daddr="+(coords?(coords.lat+","+coords.lng):encodeURIComponent(addr||""));
   L.push("Ruta: "+dirUrl);
   if(km!=null&&min!=null)L.push("Distancia: ~"+km.toFixed(1)+" km · Tiempo estimado: ~"+min+" min en moto");
   else L.push("Tiempo estimado: estándar del local (15 min)");
@@ -4846,8 +4875,8 @@ $("appSend").addEventListener("click",function(){
   var recvC=null,changeC=null;
   if(cobro==="efectivo"&&appCalc.paid){
     if(appCalc.recv===""){alert2("Falta el recibido","Captura con cuánto pagó el cliente para calcular el cambio.");return}
-    recvC=pc(parseFloat(appCalc.recv)||0);changeC=recvC-cents;
-    if(changeC<0){alert2("Falta dinero","El recibido es menor que el total que marca la app.");return}
+    recvC=pc(parseFloat(appCalc.recv)||0);changeC=recvC-cents-tipC;
+    if(changeC<0){alert2("Falta dinero","El recibido es menor que el total a cobrar (pedido + propina).");return}
   }
   /* El detalle de pago arranca con el método ("efectivo"/"tarjeta"):
      de ahí depende la regla del 33% en el corte. Recibido, cambio y
@@ -5041,7 +5070,11 @@ function syncAppPayUI(){
     if(!appCalc.paid){ch.innerHTML=""}
     else if(appCalc.recv===""||totalC<=0){ch.innerHTML="<span class='small'>Captura el total de la app y la cantidad exacta recibida: el cambio sale solo.</span>"}
     else{
-      var diff=pc(parseFloat(appCalc.recv)||0)-totalC;
+      /* El cambio es sobre pedido + propina: la propina la paga el
+         cliente junto con el pedido (mismo arreglo que en «Marcar
+         cobrado»: antes salía de más cuando había propina). */
+      var tipC2=appCalc.tip?pc(parseFloat(appCalc.tip)||0):0;
+      var diff=pc(parseFloat(appCalc.recv)||0)-totalC-tipC2;
       ch.innerHTML=diff>=0?("Cambio: <span class='diff-ok'>"+money(diff)+"</span>"):("<span class='diff-bad'>Faltan "+money(-diff)+" para completar el total</span>");
     }
   }
@@ -5054,7 +5087,8 @@ function syncAppPayUI(){
   var atc=$("appTipClear");if(atc)atc.addEventListener("click",function(){appCalc.tip="";syncAppPayUI()});
   buildQuick($("appQuick"),[50,100,200,500],function(v){appCalc.recv=v;syncAppPayUI()},function(){
     var t=parseFloat(($("appTotal")||{}).value);
-    if(t>0){appCalc.recv=String(t);syncAppPayUI()}
+    /* «Exacto» = total de la app + propina, si la hay. */
+    if(t>0){var tipA=appCalc.tip?parseFloat(appCalc.tip)||0:0;appCalc.recv=String(Math.round((t+tipA)*100)/100);syncAppPayUI()}
   });
   buildQuick($("appTipQuick"),[10,20,50],function(v){appCalc.tip=v;syncAppPayUI()},null);
   var pt=$("appPaidToggle");if(pt)pt.addEventListener("click",function(){appCalc.paid=!appCalc.paid;syncAppPayUI()});
@@ -5111,7 +5145,7 @@ function loadHistorial(){
       var det=document.createElement("details");det.style.cssText="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px";
       var hora=new Date(o.created_at).toLocaleString("es-MX",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
       var sum=document.createElement("summary");sum.style.cssText="cursor:pointer;min-height:36px";
-      sum.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(hora)+" · "+esc(CH_LABEL[o.channel]||o.channel||"")+" · "+esc(o.customer_name||"")+" · "+esc(ST_LABEL[o.status]||o.status||"")+" · <b>"+money(o.total_cents||0)+"</b>"+(o.status==="cancelado"?" · 🚫 cancelada":(isUnpaid(o)?" · ⏳ Por cobrar":" · 💵 Cobrada"));
+      sum.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(hora)+" · "+esc(CH_LABEL[o.channel]||o.channel||"")+" · "+esc(o.customer_name||"")+" · "+esc(ST_LABEL[o.status]||o.status||"")+" · <b>"+money(o.total_cents||0)+"</b>"+(splitParts(o).length?(" · ✂️ "+(isUnpaid(o)?("Pagado "+money(splitPaidCents(o))+" de "+money(o.total_cents||0)):"Mixto")):"")+(o.status==="cancelado"?" · 🚫 cancelada":(isUnpaid(o)?" · ⏳ Por cobrar":" · 💵 Cobrada"));
       det.appendChild(sum);
       var ul=document.createElement("ul");ul.style.cssText="margin:8px 0 4px";
       (o.items||[]).forEach(function(i){
@@ -5121,7 +5155,7 @@ function loadHistorial(){
       });
       det.appendChild(ul);
       if(o.notes){var nt=document.createElement("p");nt.className="small";nt.textContent="📝 "+o.notes;det.appendChild(nt)}
-      if(o.payment_method){var pm=document.createElement("p");pm.className="small";pm.textContent="Pago: "+o.payment_method+(o.payment_detail?" · "+o.payment_detail:"");det.appendChild(pm)}
+      if(o.payment_method){var pm=document.createElement("p");pm.className="small";pm.textContent="Pago: "+(o.payment_method==="mixto"?"Mixto":o.payment_method)+(o.payment_detail?" · "+o.payment_detail:"");det.appendChild(pm)}
       list.appendChild(det);
     });
   }).catch(function(){
@@ -5816,13 +5850,27 @@ var payCalc={recv:"",tip:"",transOk:false};
 function orderTipCents(o){
   if(!o)return 0;
   if(typeof o.tip_cents==="number"&&o.tip_cents>0)return o.tip_cents;
-  var m=String(o.payment_detail||"").match(/propina \$([\d,]+(?:\.\d{1,2})?)/i);
-  return m?pc(parseFloat(m[1].replace(/,/g,""))||0):0;
+  /* Suma TODAS las propinas del detalle (una cuenta dividida puede
+     traer una por cada parte en efectivo); en el cobro normal hay una
+     sola, así que el resultado es el mismo de siempre. */
+  var d=String(o.payment_detail||""),t=0,m;
+  var re=/propina \$([\d,]+(?:\.\d{1,2})?)/gi;
+  while((m=re.exec(d))){t+=pc(parseFloat(m[1].replace(/,/g,""))||0)}
+  return t;
 }
+/* Total a cobrar en efectivo: total + extra + PROPINA. La propina
+   la paga el cliente junto con el pedido, así que el cambio se calcula
+   sobre total+extra+propina (antes la propina quedaba fuera y el cambio
+   salía de más: $160/$200/$20 daba $40 en vez de $20). La propina se
+   sigue guardando aparte en tip_cents y apartada en el corte. */
 function payDueCents(){
   if(!payTarget)return 0;
+  var tip=payCalc.tip?pc(parseFloat(payCalc.tip)||0):0;
+  /* DIVIDIR CUENTA: el total a cobrar es solo esta parte + propina,
+     no el total del pedido. */
+  if(splitCtx)return splitCtx.amountCents+tip;
   var ex=parseFloat(($("payExtraAmount")||{}).value);
-  return (payTarget.total_cents||0)+((ex&&ex>0)?pc(ex):0);
+  return (payTarget.total_cents||0)+((ex&&ex>0)?pc(ex):0)+tip;
 }
 function paySyncCalc(){
   var sel=$("payMethod");if(!sel)return;
@@ -5830,7 +5878,10 @@ function paySyncCalc(){
   $("payCash").classList.toggle("hidden",m!=="efectivo");
   $("payTrans").classList.toggle("hidden",m!=="transferencia");
   var due=payDueCents();
-  $("payDue").textContent=money(due);
+  var tipC=payCalc.tip?pc(parseFloat(payCalc.tip)||0):0;
+  /* «A pagar» muestra el total ya con propina, y el desglose aparte
+     para que el cajero vea claro cuánto es pedido y cuánto propina. */
+  $("payDue").innerHTML=tipC>0?(money(due)+" <span class='small' style='font-weight:400'>(total "+money(due-tipC)+" + propina "+money(tipC)+")</span>"):money(due);
   $("payRecvDisplay").textContent=payCalc.recv?("$"+payCalc.recv):"$0";
   var ch=$("payChange");
   if(m==="efectivo"){
@@ -5895,7 +5946,8 @@ function patchPayOrder(o,full,fb){
 function openPay(o){
   payTarget=o;
   $("payTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · Total <b>"+money(o.total_cents||0)+"</b>";
-  var sel=$("payMethod");sel.innerHTML="";
+  var sel=$("payMethod");sel.innerHTML="";sel.disabled=false;
+  var eb=$("payExtraBlock");if(eb)eb.classList.remove("hidden");
   var methods=isAppChannel(o.channel)?["efectivo","tarjeta"]:["efectivo","transferencia","tarjeta"];
   methods.forEach(function(m){
     var op=document.createElement("option");op.value=m;op.textContent=PAY_LABEL[m];sel.appendChild(op);
@@ -6006,14 +6058,24 @@ $("deliverPayNow").addEventListener("click",function(){
 function updPayExtraNote(){
   var el=$("payExtraNote");if(!el)return;
   var amt=parseFloat($("payExtraAmount").value);
-  if(payTarget&&amt&&amt>0){el.innerHTML="Nuevo total a cobrar: <b>"+money((payTarget.total_cents||0)+pc(amt))+"</b> (ya incluye el extra)."}
+  if(payTarget&&amt&&amt>0){
+    var tipC=payCalc.tip?pc(parseFloat(payCalc.tip)||0):0;
+    el.innerHTML="Nuevo total a cobrar: <b>"+money(payDueCents())+"</b> (ya incluye el extra"+(tipC>0?" y la propina":"")+").";
+  }
   else{el.textContent="Si al pagar el cliente anexa algo fuera del catálogo, escríbelo aquí: se suma al pedido antes de confirmar el cobro."}
 }
 $("payExtraAmount").addEventListener("input",function(){updPayExtraNote();paySyncCalc()});
 $("payCancel").addEventListener("click",function(){$("payDlg").close();pendingDeliverOrder=null;payTarget=null});
 /* Si el panel de cobro se cierra sin confirmar (Esc, etc.), no debe
-   quedar pendiente la entrega automática de la última barrera. */
-$("payDlg").addEventListener("close",function(){if(payTarget){payTarget=null;pendingDeliverOrder=null}});
+   quedar pendiente la entrega automática de la última barrera. En
+   modo DIVIDIR CUENTA, cancelar el cobro de una parte regresa al
+   diálogo de dividir (la parte no quedó registrada). */
+$("payDlg").addEventListener("close",function(){
+  var ret=splitCtx;
+  if(payTarget){payTarget=null;pendingDeliverOrder=null}
+  if(ret&&!splitPayConfirmed){splitCtx=null;openSplit(ret.order)}
+  else{splitCtx=null;splitPayConfirmed=false}
+});
 $("deliverDlg").addEventListener("close",function(){deliverTarget=null});
 $("payYes").addEventListener("click",function(){
   if(!payTarget)return;
@@ -6027,6 +6089,48 @@ $("payYes").addEventListener("click",function(){
       recvC=pc(parseFloat(payCalc.recv)||0);changeC=recvC-due;
       if(changeC<0){alert2("Falta dinero","El recibido ("+money(recvC)+") es menor que el total a cobrar ("+money(due)+"). Completa la cantidad exacta que entregó el cliente.");return}
     }
+  }
+  /* ===== DIVIDIR CUENTA: el cobro es solo UNA PARTE del ticket =====
+     Se registra la parte en payment_detail (formato DIVIDIDO) con sus
+     columnas acumuladas (recibido, cambio y propina solo suman lo de
+     las partes en efectivo) y NO se marca paid hasta que el restante
+     llega a $0; ahí el método queda "mixto" y el ticket sale de la
+     lista de espera. Si se cierra el diálogo a medias, lo ya pagado
+     queda guardado y se retoma donde iba. */
+  if(splitCtx){
+    var ctx=splitCtx;
+    var partTxt=splitPartText(m,ctx.amountCents,recvC,changeC,tipC);
+    var prevD=String(o.payment_detail||"").trim();
+    var detail=prevD?(prevD.indexOf("DIVIDIDO")===0?prevD+" | "+partTxt:"DIVIDIDO | "+prevD+" | "+partTxt):"DIVIDIDO | "+partTxt;
+    var prevTip=(typeof o.tip_cents==="number"&&o.tip_cents>0)?o.tip_cents:orderTipCents(o);
+    var prevRecv=(typeof o.pay_received_cents==="number")?o.pay_received_cents:0;
+    var prevChg=(typeof o.pay_change_cents==="number")?o.pay_change_cents:0;
+    var remAfter=splitRemainingCents(o)-ctx.amountCents;
+    var done=remAfter<=0;
+    var full2={payment_detail:detail,tip_cents:prevTip+tipC};
+    /* Los acumulados de efectivo se reenvían en cada parte (aunque
+       esta parte no sea en efectivo) para que la columna siempre
+       refleje el total cobrado hasta ahora. */
+    full2.pay_received_cents=prevRecv+(m==="efectivo"?(recvC||0):0);
+    full2.pay_change_cents=prevChg+(m==="efectivo"?(changeC||0):0);
+    if(m==="transferencia")full2.transfer_ok=payCalc.transOk;
+    if(done){full2.paid=true;full2.payment_method="mixto"}
+    var body2={payment_detail:detail};
+    if(done){body2.paid=true;body2.payment_method="mixto"}
+    var btn2=this;btn2.disabled=true;btn2.textContent="Guardando…";
+    patchPayOrder(o,full2,body2)
+      .then(function(){
+        o.payment_detail=detail;
+        if(done){o.paid=true;o.payment_method="mixto"}
+        splitPayConfirmed=true;splitCtx=null;
+        $("payDlg").close();
+        loadOrders();
+        if(done){alert2("✅ Cuenta dividida y cobrada","El folio <b>#"+esc(o.folio||o.id)+"</b> quedó cobrado por partes: <b>"+esc(detail)+"</b>.");}
+        else{openSplit(o)}
+      })
+      .catch(function(){alert2("⚠️ No se pudo guardar esta parte","Reintenta: la parte no quedó registrada.");})
+      .then(function(){btn2.disabled=false;btn2.textContent="Confirmar cobro"});
+    return;
   }
   /* Detalle de pago legible, guardado en el pedido. En apps arranca
      con el método ("efectivo"/"tarjeta") porque de ese texto depende
@@ -6077,6 +6181,99 @@ $("payYes").addEventListener("click",function(){
     .then(function(){btn.disabled=false;btn.textContent="Confirmar cobro"});
 });
 
+/* ===== DIVIDIR CUENTA (ticket en espera, comer aquí) =====
+   Varias personas en una sola comanda pagan por separado al final.
+   Cada parte se cobra con el panel de pago existente (splitCtx pone
+   el total a cobrar en el monto de la parte) y se registra de
+   inmediato en payment_detail con formato legible por máquina y por
+   persona: "DIVIDIDO | efectivo $120 (recibido $150, cambio $20,
+   propina $10) | efectivo $100 | transferencia $80". Las columnas
+   pay_received_cents / pay_change_cents / tip_cents acumulan lo de
+   las partes. La comanda solo se marca paid (método "mixto") cuando
+   el restante llega a $0. El corte entiende el desglose: el efectivo
+   cobrado suma solo las partes en efectivo, la transferencia no entra
+   en efectivo y lo por cobrar es el restante. */
+var splitTarget=null;
+var splitCtx=null;
+var splitPayConfirmed=false;
+function splitParts(o){
+  var d=String(o&&o.payment_detail||"");
+  if(d.indexOf("DIVIDIDO")!==0)return [];
+  var out=[];
+  d.split(" | ").slice(1).forEach(function(tok){
+    var m=tok.match(/^(efectivo|transferencia|tarjeta) \$([\d,]+(?:\.\d{1,2})?)(?: \(recibido \$([\d,]+(?:\.\d{1,2})?), cambio \$([\d,]+(?:\.\d{1,2})?), propina \$([\d,]+(?:\.\d{1,2})?)\))?$/);
+    if(!m)return;
+    out.push({method:m[1],amount:pc(parseFloat(m[2].replace(/,/g,""))||0),recv:m[3]?pc(parseFloat(m[3].replace(/,/g,""))||0):null,change:m[4]?pc(parseFloat(m[4].replace(/,/g,""))||0):null,tip:m[5]?pc(parseFloat(m[5].replace(/,/g,""))||0):0});
+  });
+  return out;
+}
+function splitPaidCents(o){return splitParts(o).reduce(function(a,p){return a+p.amount},0)}
+function splitRemainingCents(o){return Math.max(0,(o.total_cents||0)-splitPaidCents(o))}
+function splitMethodCents(o,method){return splitParts(o).filter(function(p){return p.method===method}).reduce(function(a,p){return a+p.amount},0)}
+/* Efectivo/transferencia/tarjeta cobrados de UN pedido: si trae
+   desglose DIVIDIDO, solo las partes de ese método (aunque siga sin
+   cobrar del todo, ese dinero ya está en caja); si no, el total solo
+   cuando ya está cobrado con ese método. */
+function orderMethodCents(o,method){
+  if(splitParts(o).length)return splitMethodCents(o,method);
+  return isPaid(o)&&o.payment_method===method?(o.total_cents||0):0;
+}
+function splitPartText(method,amountCents,recvC,changeC,tipC){
+  var t=method+" "+money(amountCents);
+  if(method==="efectivo"&&(recvC!==amountCents||tipC>0)){
+    t+=" (recibido "+money(recvC)+", cambio "+money(changeC)+", propina "+money(tipC)+")";
+  }
+  return t;
+}
+function renderSplit(){
+  var o=splitTarget;if(!o)return;
+  var parts=splitParts(o);
+  var paid=splitPaidCents(o),rem=splitRemainingCents(o);
+  $("splitTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(o.customer_name||"")+" · Total <b>"+money(o.total_cents||0)+"</b>";
+  $("splitRemain").innerHTML=rem>0?("Faltan <b>"+money(rem)+"</b>"):("✅ <b>Cuenta completa</b>");
+  var pl=$("splitPartsList");
+  pl.innerHTML=parts.length?parts.map(function(p,i){
+    var extra=(p.method==="efectivo"&&p.recv!=null)?(" · recibido "+money(p.recv)+", cambio "+money(p.change||0)+(p.tip>0?", propina "+money(p.tip):"")):"";
+    return "<div class='ins-row'><span>Parte "+(i+1)+" · "+PAY_LABEL[p.method]+" — <b>"+money(p.amount)+"</b>"+extra+"</span><span class='small'>✓ pagada</span></div>";
+  }).join(""):"<p class='small'>Aún no hay partes cobradas: cobra la primera parte abajo.</p>";
+  $("splitAmount").value=rem>0?(rem/100):"";
+}
+function openSplit(o){
+  splitTarget=o;
+  renderSplit();
+  if(!$("splitDlg").open)$("splitDlg").showModal();
+}
+/* Cobro de una parte con el panel de pago existente: el método queda
+   fijo en el elegido y el extra fuera de catálogo se oculta (una
+   parte divide el total, no lo aumenta). */
+function openPaySplit(o,amountCents,method){
+  splitCtx={order:o,amountCents:amountCents,method:method};
+  splitPayConfirmed=false;
+  payTarget=o;
+  $("payTxt").innerHTML="Parte de <b>"+money(amountCents)+"</b> del pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(o.customer_name||"")+" · Total <b>"+money(o.total_cents||0)+"</b> · Faltan <b>"+money(splitRemainingCents(o))+"</b>";
+  var sel=$("payMethod");sel.innerHTML="";
+  var op=document.createElement("option");op.value=method;op.textContent=PAY_LABEL[method];sel.appendChild(op);
+  sel.value=method;sel.disabled=true;
+  var eb=$("payExtraBlock");if(eb)eb.classList.add("hidden");
+  $("payExtraConcept").value="";$("payExtraAmount").value="";updPayExtraNote();
+  payCalc.recv="";payCalc.tip="";payCalc.transOk=false;paySyncCalc();
+  if(!$("payDlg").open)$("payDlg").showModal();
+}
+$("splitClose").addEventListener("click",function(){$("splitDlg").close();loadOrders()});
+$("splitDlg").addEventListener("close",function(){splitTarget=null});
+$("splitPayPart").addEventListener("click",function(){
+  if(!splitTarget)return;
+  var o=splitTarget;
+  var amt=parseFloat($("splitAmount").value);
+  var rem=splitRemainingCents(o);
+  if(!amt||amt<=0){alert2("Monto inválido","Escribe el monto de esta parte en pesos.");return}
+  var amtC=pc(amt);
+  if(amtC>rem){alert2("Monto mayor que lo que falta","Faltan "+money(rem)+". Ajusta el monto de esta parte.");return}
+  var method=$("splitMethod").value;
+  $("splitDlg").close();
+  openPaySplit(o,amtC,method);
+});
+
 /* ===== CORTE + GASTOS ===== */
 function loadExpenses(){
   if(!session.token)return;
@@ -6100,14 +6297,18 @@ function renderCorte(){
      no suman a nada: solo se listan en su historial de abajo. */
   var paidOrders=sold.filter(isPaid);
   var unpaidOrders=sold.filter(isUnpaid);
-  var unpaidTotal=unpaidOrders.reduce(function(a,o){return a+(o.total_cents||0)},0);
+  var unpaidTotal=unpaidOrders.reduce(function(a,o){return a+splitRemainingCents(o)},0);
   var total=paidOrders.reduce(function(a,o){return a+(o.total_cents||0)},0);
   var appsCash=paidOrders.filter(function(o){return["didi","uber","rappi"].indexOf(o.channel)>=0&&((o.payment_detail||"").indexOf("efectivo")>=0)}).reduce(function(a,o){return a+(o.total_cents||0)},0);
   var apart=Math.round(appsCash*0.33);
   var exp=state.expenses.reduce(function(a,e){return a+(e.amount_cents||0)},0);
-  var cash=paidOrders.filter(function(o){return o.payment_method==="efectivo"}).reduce(function(a,o){return a+(o.total_cents||0)},0);
-  var transf=paidOrders.filter(function(o){return o.payment_method==="transferencia"}).reduce(function(a,o){return a+(o.total_cents||0)},0);
-  var card=paidOrders.filter(function(o){return o.payment_method==="tarjeta"}).reduce(function(a,o){return a+(o.total_cents||0)},0);
+  /* Efectivo/transferencia/tarjeta: con cuenta dividida suman solo
+     las partes de cada método (las partes en efectivo ya cobradas
+     cuentan aunque el ticket siga en espera); sin dividir, igual que
+     siempre (total del pedido cobrado con ese método). */
+  var cash=sold.reduce(function(a,o){return a+orderMethodCents(o,"efectivo")},0);
+  var transf=sold.reduce(function(a,o){return a+orderMethodCents(o,"transferencia")},0);
+  var card=sold.reduce(function(a,o){return a+orderMethodCents(o,"tarjeta")},0);
   /* Cuadre de caja: el efectivo esperado arranca de la caja inicial
      (fondo de apertura) y suma solo el efectivo cobrado del día. */
   var cajaIni=state.cajaInicialCents||0;
@@ -6193,13 +6394,16 @@ function renderCorte(){
         row.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("button"))return;openPay(o)});
         var head=document.createElement("span");
         var its=(o.items||[]).map(function(i){return i.qty+" × "+i.name}).join(", ");
-        head.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(o.customer_name||"Mesa")+" — <b>"+money(o.total_cents||0)+"</b> · ya entregado"+(its?"<br><span class='small'>"+esc(its)+"</span>":"");
+        var spParts=splitParts(o),spPaid=splitPaidCents(o),spRem=splitRemainingCents(o);
+        head.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(o.customer_name||"Mesa")+" — <b>"+money(o.total_cents||0)+"</b> · ya entregado"+(its?"<br><span class='small'>"+esc(its)+"</span>":"")+(spParts.length?"<br><span class='small'>✂️ Pagado "+money(spPaid)+" de "+money(o.total_cents||0)+" — faltan "+money(spRem)+"</span>":"");
         var acts=document.createElement("div");acts.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
         var ab=document.createElement("button");ab.type="button";ab.className="btn-ghost";ab.style.cssText="padding:9px 14px;min-height:44px;flex:1 1 auto";ab.textContent="➕ Anexar productos";
         ab.addEventListener("click",function(){requestEditOrder(o)});
+        var sb=document.createElement("button");sb.type="button";sb.className="btn-ghost";sb.style.cssText="padding:9px 14px;min-height:44px;flex:1 1 auto";sb.textContent="✂️ Dividir cuenta";
+        sb.addEventListener("click",function(){openSplit(o)});
         var fb=document.createElement("button");fb.type="button";fb.className="add";fb.style.cssText="padding:9px 16px;min-height:44px;flex:1 1 auto";fb.textContent="💰 Finalizar y cobrar";
         fb.addEventListener("click",function(){openPay(o)});
-        acts.appendChild(ab);acts.appendChild(fb);
+        acts.appendChild(ab);acts.appendChild(sb);acts.appendChild(fb);
         row.appendChild(head);row.appendChild(acts);mw.appendChild(row);
       });
     }
@@ -9535,6 +9739,21 @@ function salidaDirURL(s){
   if(!s.coords&&s.link)return s.link;
   return "https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+(s.coords?(s.coords.lat+","+s.coords.lng):encodeURIComponent(s.addr||place));
 }
+/* ===== ENLACE DE RUTA PARA WHATSAPP (v39) =====
+   SOLO para los mensajes de WhatsApp, que los lee Ivan en su iPhone:
+   el enlace principal es SIEMPRE Apple Maps, sin depender del
+   dispositivo donde corre el POS (la tablet es Android). Con
+   coordenadas va directo al pin; sin coordenadas pero con el enlace
+   que compartió el cliente, se conserva ese enlace (ya es el pin
+   exacto); sin nada de eso, Apple Maps con la dirección escrita.
+   Los enlaces que se abren EN la tablet («Cómo llegar», salidaDirURL,
+   salidaMapsURL) se quedan en Google Maps, como estaban. */
+function waDirURL(s){
+  if(s.coords)return "https://maps.apple.com/?daddr="+s.coords.lat+","+s.coords.lng;
+  if(s.link)return s.link;
+  var place=s.colonia?("Col. "+s.colonia):(s.addr||"Sin dirección escrita");
+  return "https://maps.apple.com/?daddr="+encodeURIComponent(place);
+}
 function routeStopHTML(s,num,noloc){
   var o=s.o;
   var items=o.items||[];
@@ -9566,11 +9785,15 @@ function routeStopHTML(s,num,noloc){
     "<div class='route-leg'>"+legHTML+"</div>"+
   "</div>";
 }
-/* ===== WHATSAPP POR SALIDA (v35) =====
+/* ===== WHATSAPP POR SALIDA (v35, enlaces v39) =====
    Cada salida trae su botón «Enviar esta ruta por WhatsApp»: el
    mensaje lleva la lista de paradas (folio, cliente, dirección, km)
    y el enlace multi-parada de Google Maps ya calculado. wa.me solo
-   abre el chat de Ivan con el mensaje listo; el equipo toca enviar. */
+   abre el chat de Ivan con el mensaje listo; el equipo toca enviar.
+   La multi-parada se queda en Google Maps: Apple Maps web NO tiene
+   equivalente de ruta con varias paradas. Las entregas directas
+   (un solo destino) sí van en Apple Maps (directWaMsg/waDirURL),
+   porque Ivan las lee en su iPhone. */
 function salidaWaMsg(num,r){
   var L=["🛵 *Ruta de reparto — Salida "+num+" — Los Taquealex*"];
   var n=0;
@@ -9583,7 +9806,7 @@ function salidaWaMsg(num,r){
 function directWaMsg(num,s,kmTxt){
   var L=["🛵 *Entrega directa — Los Taquealex*","#"+(s.o.folio||s.o.id)+" · "+(s.o.customer_name||"")+" · "+(s.addr||"Sin dirección")];
   if(kmTxt&&kmTxt!=="—")L.push("Distancia: ~"+kmTxt+" km del local");
-  L.push("Ruta: "+salidaDirURL(s));
+  L.push("Ruta: "+waDirURL(s));
   return L.join("\n");
 }
 function renderSalidas(results){

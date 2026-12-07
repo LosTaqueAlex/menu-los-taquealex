@@ -1,0 +1,91 @@
+/* ============================================================
+   Los Taquealex · Reparto v4 — Service Worker (sw-reparto.js)
+   ------------------------------------------------------------
+   · Cachea el SHELL de la página (HTML, manifiesto e iconos)
+     para que la app abra sin internet tras la primera visita.
+   · Los DATOS de Supabase (pedidos, sesión) NUNCA se cachean:
+     son de otro origen y siempre van por red.
+   · Maneja el push (muestra la notificación) y el toque en la
+     notificación (abre o enfoca la página de Reparto).
+   ============================================================ */
+var CACHE = "taquealex-reparto-v4";
+var SHELL = [
+  "./repartidor.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png"
+];
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) {
+      return c.addAll(SHELL);
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener("activate", function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) {
+        return k !== CACHE;
+      }).map(function (k) {
+        return caches.delete(k);
+      }));
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener("fetch", function (e) {
+  if (e.request.method !== "GET") return;
+  var url = new URL(e.request.url);
+  /* Otro origen (Supabase, OSRM, Nominatim…): siempre red,
+     nunca caché. Aquí viajan los pedidos y la sesión. */
+  if (url.origin !== self.location.origin) return;
+  if (e.request.mode === "navigate") {
+    /* Navegación: red primero; sin internet, la copia guardada. */
+    e.respondWith(fetch(e.request).catch(function () {
+      return caches.match("./repartidor.html");
+    }));
+    return;
+  }
+  /* Archivos del shell en este origen: caché primero. */
+  e.respondWith(caches.match(e.request).then(function (hit) {
+    return hit || fetch(e.request);
+  }));
+});
+
+self.addEventListener("push", function (e) {
+  var data = {};
+  try {
+    if (e.data) data = e.data.json();
+  } catch (err) {
+    data = {};
+  }
+  var title = data.title || "🛵 Nuevo pedido a domicilio";
+  var body = data.body || "Hay un pedido nuevo esperando entrega.";
+  e.waitUntil(self.registration.showNotification(title, {
+    body: body,
+    icon: "./icon-192.png",
+    badge: "./icon-192.png",
+    tag: data.tag || "nuevo-pedido",
+    renotify: true,
+    data: { url: "./repartidor.html" }
+  }));
+});
+
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var url = (e.notification.data && e.notification.data.url) || "./repartidor.html";
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].url.indexOf("repartidor.html") !== -1) return list[i].focus();
+    }
+    return clients.openWindow(url);
+  }));
+});
