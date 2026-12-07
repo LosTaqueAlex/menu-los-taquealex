@@ -595,7 +595,8 @@ body{font-size:16px;-webkit-tap-highlight-color:transparent}
    (el logo ya marca el negocio), "Cerrar sesión" vive también en el
    menú ☰, y de la conexión queda solo el punto verde/rojo. */
 .top{padding:5px 8px;gap:6px;flex-wrap:nowrap}
-.top img{height:30px;max-width:96px}
+.top img{height:40px;max-width:128px}
+.login-card img{max-width:330px}
 .top .who{display:none}
 .top #menuBtn{white-space:nowrap}
 .top #logoutBtn{display:none}
@@ -621,7 +622,12 @@ body{font-size:16px;-webkit-tap-highlight-color:transparent}
 .mnav-btn .mbadge.gold{background:var(--gold);top:20px}
 body.reviewing #mobileNav{display:none!important}
 body.kb-open #mobileNav{display:none!important}
-/* ===== Venta: catálogo a 1 columna, tarjetas grandes ===== */
+/* ===== Venta: catálogo a 2 columnas compactas (v42-movil) =====
+   En 393 px cada columna mide ~185 px: caben 4-5 productos por
+   pantalla. Tarjeta compacta: nombre en máximo 2 renglones (los
+   largos se cortan con … sin romperse feo), precio abajo y botón +
+   de mínimo 48 px. El + sigue abriendo la personalización cuando
+   el producto tiene opciones (regla v42). */
 .venta-top{flex-wrap:wrap;gap:8px}
 .chan-seg{display:flex;flex:1 1 100%}
 .chan-seg button{flex:1;min-height:52px;font-size:16px}
@@ -629,13 +635,13 @@ body.kb-open #mobileNav{display:none!important}
 .venta-scroll{padding-bottom:8px}
 .cats{position:sticky;top:0;z-index:20;background:#fff;padding:6px 2px;margin:0 -2px}
 .cats button{min-height:48px;padding:10px 16px;font-size:15px}
-.grid{grid-template-columns:1fr!important;gap:10px}
-.card{padding:16px;gap:7px}
-.card h3{font-size:18px}
-.price{font-size:19px}
-.desc{font-size:14px;line-height:1.35}
-.card .add{min-height:56px;font-size:17px}
-.card .add.qa{min-height:60px;font-size:30px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.card{padding:10px;gap:6px;min-width:0}
+.card h3{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.price{font-size:16px}
+.desc{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .add{min-height:48px;font-size:16px}
+.card .add.qa{min-height:48px;font-size:26px}
 .qty-btn{flex-basis:60px;min-height:60px;font-size:30px}
 .qty-btn.sm{flex-basis:56px;min-height:56px;font-size:26px}
 .qty-step input{font-size:24px}
@@ -668,6 +674,22 @@ body.reviewing .comanda-panel{position:static;transform:none;width:auto;
 .key-btn{min-height:68px;font-size:26px;padding:14px 6px}
 .extra-display{font-size:36px;min-height:68px}
 .caja-box,.prop-box{padding:16px}
+/* ===== Corte claro (v42-movil): resumen arriba, secciones con
+   título grande y contador, insignias de estado con color + palabra
+   (nunca solo color). Las canceladas van atenuadas pero visibles. */
+.corte-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.corte-summary>div{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.corte-summary small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.corte-summary b{font-size:20px}
+.corte-summary .n{font-size:13px;font-weight:700;color:var(--mut)}
+#t-corte h3.corte-sec{font-size:20px;margin:18px 0 6px;padding-top:10px;border-top:2px solid var(--line)}
+#t-corte h3.corte-sec:first-of-type{border-top:0}
+#corteNotice{margin:8px 0 0}
+.badge.wait{background:#FFF1C9;color:#7A5200;border:1.5px solid #C98F04;font-size:13px;font-weight:800}
+.badge.paidok{background:#E7F6E3;color:#1E6B1A;border:1.5px solid #2E7D32;font-size:13px;font-weight:800}
+.badge.cancelled{background:#EDEDED;color:#555;border:1.5px solid #999;font-size:13px;font-weight:800}
+.ticket-cancelled{opacity:.65}
+.ticket-wait{font-size:13px;font-weight:700;color:var(--mut)}
 table{font-size:14px}
 td,th{padding:8px 6px}
 /* ===== Catálogo, apps y formularios ===== */
@@ -688,6 +710,12 @@ label{font-size:14px}
 #drawer nav button{min-height:56px;font-size:17px}
 dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
   border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+/* v42-movil: en el diálogo de personalización los chips de sabor /
+   opciones son grandes y legibles, y el botón de confirmar queda
+   visible y tocable sin que el teclado lo tape. */
+#pDlg .chip{min-height:52px;font-size:16px;padding:12px 16px}
+#pDlg .chips{gap:8px}
+#pDlg .dlg-actions{position:sticky;bottom:0;background:#fff;padding-top:8px}
 /* Avisos superiores: botones tocables */
 #newAlert .go,#newAlert .x,#lowAlert .go,#lowAlert .x{min-height:48px;padding:10px 14px}
 .sub-head h2{font-size:19px}
@@ -846,6 +874,7 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
         <option value="apps">Apps</option>
       </select>
       <button type="button" class="chip" id="voiceBtnVenta" style="flex:0 0 auto;min-height:48px;font-weight:800">🔎 Buscar</button>
+      <button type="button" class="chip" id="voiceMicVenta" style="flex:0 0 auto;min-height:48px;min-width:56px;font-weight:800;font-size:22px" aria-label="Buscar por voz">🎤</button>
       <button type="button" class="chip" id="extrasOpenBtn" style="flex:0 0 auto;min-height:48px;font-weight:800">🧮 Venta rápida</button>
     </div>
     <div class="venta-scroll">
@@ -1018,13 +1047,17 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
       </div>
     </div>
     <div class="kpi" id="kpis"></div>
+    <p id="corteNotice" class="hidden" role="status" style="margin:10px 0 0"></p>
+    <div class="corte-summary" id="corteSummary" aria-label="Resumen del día"></div>
     <h3>Ventas por canal</h3>
     <div id="byChannel"></div>
-    <h3>🪑 En el local — esperando cobro</h3>
+    <h3 class="corte-sec" id="h3Mesa">🪑 En el local — esperando cobro</h3>
     <div id="mesaWaitList"></div>
-    <h3>⏳ Por cobrar</h3>
+    <h3 class="corte-sec" id="h3PorCobrar">⏳ Por cobrar</h3>
     <div id="unpaidList"></div>
-    <h3>🚫 Pedidos cancelados hoy</h3>
+    <h3 class="corte-sec" id="h3Cobradas">✅ Cobradas / terminadas</h3>
+    <div id="paidList"><p class="small">Todavía no hay pedidos cobrados hoy.</p></div>
+    <h3 class="corte-sec" id="h3Canceladas">🚫 Pedidos cancelados hoy</h3>
     <div id="cancelledList"><p class="small">Sin pedidos cancelados hoy.</p></div>
     <h3>🍽️ Consumo del equipo</h3>
     <div id="staffConsInfo"><p class="small">Consumo del equipo hoy: 0 registros (no es venta).</p></div>
@@ -1298,7 +1331,7 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
 <div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada por fecha en este celular, con su hora de apertura.</p><p><b>Efectivo esperado</b> = caja inicial + efectivo cobrado del día (solo pedidos <b>cobrados</b> en efectivo, con el 33% de apps en efectivo apartado) − gastos del día. Tarjeta y transferencia no entran al efectivo; las propinas van apartadas y lo por cobrar queda fuera.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin salsa roja verde divorciados campechano bistec dependencias"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>Las <b>salsas también tienen su interruptor</b>: <b>Salsa Roja</b> y <b>Salsa Verde</b>. Si se acaba la roja, se apagan los chilaquiles <b>Rojos</b>; si se acaba la verde, se apagan los <b>Verdes</b>. Los <b>Divorciados se apagan solos si se acaba cualquiera de las dos salsas</b>, porque llevan las dos. Y si se acaban <b>las dos salsas</b>, los <b>chilaquiles dejan de venderse por completo</b> (salen como agotados en la venta).</p><p>El <b>campechano se apaga solo si se acaba el bistec o la longaniza</b>, porque el campechano lleva los dos: no hace falta apagarlo a mano, se bloquea en tacos, tortas, huevos, paquetes y extras.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p><p>Los <b>cereales</b> también tienen su interruptor, en su propio grupo <b>«Cereales»</b>: <b>Froot Loops</b>, <b>Zucaritas</b>, <b>Choco Krispis</b> y <b>Pop Corns</b>. Si se acaba uno, el <b>Cereal Preparado</b> ya no lo ofrece al elegir; si se acaban <b>los cuatro</b>, el Cereal Preparado deja de venderse por completo.</p></div></div>
-<div class="acc info-topic" data-k="buscar buscador lupa producto ingrediente salsa roja verde apaga prende agotado disponible longaniza bistec chilaquiles"><button class="acc-h" type="button">🔎 Buscar productos e ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>El botón <b>🔎 Buscar</b> (en Venta y en Catálogo) encuentra dos cosas escribiendo:</p><p><b>Productos:</b> escribe parte del nombre («chilaquiles», «torta», «cuernito») y toca el resultado para abrirlo en Venta y agregarlo.</p><p><b>Ingredientes:</b> escribe el ingrediente («salsa roja», «salsa verde», «longaniza», «bistec») y sale su tarjeta con su estado (<b>Disponible / Agotado</b>) y el botón para cambiarlo ahí mismo, con el PIN del dueño. Al apagarlo se apaga esa opción en el menú digital de los clientes al momento.</p><p>El dictado por voz se quitó: el celular no tiene reconocimiento de voz para páginas web, así que todo se escribe (o se dicta con el micrófono del propio teclado).</p></div></div>
+<div class="acc info-topic" data-k="buscar buscador lupa producto ingrediente salsa roja verde apaga prende agotado disponible longaniza bistec chilaquiles"><button class="acc-h" type="button">🔎 Buscar productos e ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>El botón <b>🔎 Buscar</b> (en Venta y en Catálogo) encuentra dos cosas escribiendo:</p><p><b>Productos:</b> escribe parte del nombre («chilaquiles», «torta», «cuernito») y toca el resultado para abrirlo en Venta y agregarlo.</p><p><b>Ingredientes:</b> escribe el ingrediente («salsa roja», «salsa verde», «longaniza», «bistec») y sale su tarjeta con su estado (<b>Disponible / Agotado</b>) y el botón para cambiarlo ahí mismo, con el PIN del dueño. Al apagarlo se apaga esa opción en el menú digital de los clientes al momento.</p><p><b>También por voz:</b> el botón <b>🎤</b> junto a 🔎 Buscar (o dentro del buscador) enciende el micrófono y entiende lo mismo que escribiendo: «apaga la longaniza», «prende el zucaritas», «pausa pedidos», «reanuda pedidos», «marca listo el pedido 12», «entrega el pedido 12» y «busca chilaquiles». La confirmación se <b>escribe siempre</b> en el buscador y, si el teléfono la soporta, también se <b>escucha</b>. Ojo honesto: el dictado por voz depende del navegador y del motor de voz del teléfono — en Chrome funciona; dentro de la APK (WebView) o en Firefox puede no estar disponible, y entonces el buscador lo dice claro y el comando se escribe (o se dicta con el micrófono del propio teclado), que funciona igual. La voz hablada de los avisos también depende del motor TTS del teléfono.</p><p><b>Entregar por voz:</b> solo si el pedido ya está Listo <b>y cobrado</b>. Si falta cobrar, el asistente lo dice y hay que usar el botón «Entregar ✓» de Cocina, que primero confirma que va completo y luego cobra.</p></div></div>
 <div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p></div></div>
 <div class="acc info-topic" data-k="horarios menu digital programar 8:30 domicilio recoger topes 30 minutos saturacion"><button class="acc-h" type="button">🕐 Horarios del menú digital <span class="acc-ar">▾</span></button><div class="acc-b"><p>El cliente programa cada <b>30 min</b>: primer horario <b>8:30 AM</b>; último a domicilio <b>2:30 PM</b> y último para recoger <b>3:00 PM</b>.</p><p>Máximo <b>3 pedidos por horario y por tipo</b>; al llenarse, el horario se marca «Horario lleno». Si el recorrido de un horario pasa de ~8 km con 2+ pedidos, se cierra solo.</p><p>Los pedidos <b>«lo antes posible»</b> cuentan en el siguiente horario: si se satura, el menú avisa de saturación y suma tiempo al estimado.</p></div></div>
 <div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>acepta</b> con el botón <b>«✅ Aceptar»</b> de su tarjeta, pudiendo sumar minutos al tiempo estimado; si no, se <b>rechaza</b> desde ese mismo panel o con el botón <b>«🚫 Cancelar pedido»</b>: pide el <b>PIN del dueño</b> y un motivo breve. El pedido cancelado no suma en el corte, no queda en «Por cobrar», no descuenta almacén y queda visible en el historial del día en Corte, con su motivo. Con «Sin repartidor» no hay revisión.</p></div></div>
@@ -1480,6 +1513,7 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
     <div id="rutaSummary" style="margin-top:12px"></div>
     <div id="rutaList" style="margin-top:6px"><p class="small">Calculando la ruta…</p></div>
     <a id="rutaMaps" class="adv green hidden" href="#" target="_blank" rel="noopener" style="margin-top:14px">🗺️ Abrir ruta en Google Maps</a>
+    <a id="rutaReparto" class="adv" href="repartidor.html" target="_blank" rel="noopener" style="margin-top:8px">🛵 Abrir app del repartidor</a>
     <p class="small" id="rutaMsg" style="margin:8px 0 0"></p>
   </section>
   <section id="t-historial" class="hidden">
@@ -1933,9 +1967,10 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
      «Ir» compacto. Debajo, una sola línea de estado y el resultado. -->
 <dialog id="voiceDlg">
   <h3 style="margin:0">🔎 Buscar</h3>
-  <p class="small" style="margin:6px 0 0">Escribe qué buscas: un <b>producto</b> («chilaquiles grandes») o un <b>ingrediente</b> para prenderlo o apagarlo («salsa roja», «longaniza», «bistec»).</p>
+  <p class="small" style="margin:6px 0 0">Escribe qué buscas o toca el <b>micrófono 🎤</b> y dilo: un <b>producto</b> («chilaquiles grandes»), un <b>ingrediente</b> para prenderlo o apagarlo («apaga la longaniza»), <b>«pausa pedidos»</b> o <b>«marca listo el pedido 12»</b>. Si el micrófono no está disponible en este teléfono, escribe el comando: funciona igual.</p>
   <div class="voice-row">
     <input id="voiceInput" type="text" placeholder="Ej. chilaquiles grandes · salsa roja · longaniza" autocomplete="off" enterkeyhint="search" readonly data-guard aria-label="Escribe qué buscas aquí">
+    <button id="voiceTalk" type="button" aria-label="Hablar por micrófono">🎤</button>
     <button id="voiceRun" type="button">Buscar</button>
   </div>
   <p class="small" id="voiceHeard" style="min-height:20px;margin:8px 0 0" role="status">Escribe qué buscas y toca «Buscar».</p>
@@ -2758,7 +2793,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-07-v41-movil";
+var POS_VERSION="2026-12-07-v42-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -4451,16 +4486,24 @@ $("pQty").addEventListener("keydown",function(ev){
 (function(){var el=$("extraConcept");if(!el)return;
   el.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();$("extraAdd").click()}});
 })();
-/* ===== AGREGAR RÁPIDO CON UN TOQUE (v35) =====
+/* ===== AGREGAR RÁPIDO CON UN TOQUE (v35, corregido v42-movil) =====
    quickAdd = abrir el diálogo y confirmar de inmediato con los
    valores por defecto que el diálogo ya preselecciona (primera
    opción disponible de cada grupo: salsa, cereal, bebida...).
-   Solo para productos de precio fijo sin elecciones obligatorias:
-   con variantes (precio en variantes), multi-taco, paquetes con
-   conteo exacto o Desayuno en Pareja se abre el diálogo. */
+   Solo para productos de precio fijo SIN ninguna elección
+   obligatoria: con variantes (precio en variantes), multi-taco,
+   paquetes con conteo exacto, Desayuno en Pareja, opciones a
+   elegir (opts: sabor, proteína, cereal...), salsa obligatoria
+   o bebida obligatoria, el botón + ABRE EL DIÁLOGO para que el
+   equipo elija antes de agregar. Antes de v42, un producto con
+   opts (ej. Refrescos 600 ml) se agregaba directo con la primera
+   opción disponible (Sprite) sin dejar elegir el sabor. */
 function quickAddable(it){
   if(!it||!it.p)return false;      /* precio vive en variantes */
   if(it.vars)return false;         /* variante a elegir */
+  if(it.opts&&it.opts.length)return false; /* opción a elegir: sabor, proteína, cereal... */
+  if(it.salsa)return false;        /* salsa obligatoria a elegir */
+  if(it.bebida)return false;       /* bebida incluida a elegir */
   if(isTacosMulti(it))return false;
   if(packPerOf(it))return false;
   if(it.desayunos)return false;
@@ -4650,13 +4693,15 @@ function drawV(c){
     p.textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));
     d.appendChild(p);
     var ds=document.createElement("div");ds.className="desc";ds.textContent=it.d;d.appendChild(ds);
-    /* Botón "+" grande: agrega directo con las opciones por defecto,
-       sin abrir el diálogo. Para productos con variantes obligatorias
-       (precio en variantes), multi-taco, paquetes con conteo exacto o
-       Desayuno en Pareja, quickAdd abre el diálogo como antes. */
+    /* Botón "+" grande (v42-movil): si el producto tiene alguna
+       elección obligatoria (opts/sabor, variantes, salsa, bebida,
+       multi-taco, reparto o Desayuno en Pareja), el "+" ABRE el
+       diálogo de personalización para elegir antes de agregar.
+       Solo los productos sin ninguna elección se agregan directo
+       con un toque. Tocar la tarjeta abre el diálogo siempre. */
     var btn=document.createElement("button");btn.type="button";btn.className="add qa";btn.textContent="+";
-    btn.setAttribute("aria-label","Agregar rápido: "+it.n+" con opciones por defecto");
-    btn.title=quickAddable(it)?"Agregar rápido (opciones por defecto)":"Elegir opciones";
+    btn.setAttribute("aria-label",quickAddable(it)?("Agregar rápido: "+it.n):("Elegir opciones de: "+it.n));
+    btn.title=quickAddable(it)?"Agregar rápido":"Elegir opciones";
     btn.addEventListener("click",function(ev){ev.stopPropagation();quickAdd(it)});
     d.appendChild(btn);
     /* Tocar la tarjeta (fuera del "+") abre el diálogo de opciones. */
@@ -5577,6 +5622,7 @@ $("cancelYes").addEventListener("click",function(){
     .then(function(){
       o.cancel_reason=motive;
       $("cancelDlg").close();cancelTarget=null;
+      setCorteFlash("🚫 El folio <b>#"+esc(o.folio||o.id)+"</b> quedó cancelado — se ve en «Pedidos cancelados hoy» de Corte, no desapareció.");
       alert2("🚫 Pedido cancelado","El pedido <b>#"+esc(o.folio||o.id)+"</b> quedó cancelado"+(motive?(" — motivo: "+esc(motive)):"")+". No suma en el corte ni descuenta almacén; queda en el historial del día en Corte.");
       loadOrders();
     })
@@ -6248,7 +6294,7 @@ $("payYes").addEventListener("click",function(){
         splitPayConfirmed=true;splitCtx=null;
         $("payDlg").close();
         loadOrders();
-        if(done){alert2("✅ Cuenta dividida y cobrada","El folio <b>#"+esc(o.folio||o.id)+"</b> quedó cobrado por partes: <b>"+esc(detail)+"</b>.");}
+        if(done){setCorteFlash("✅ Cobrado el folio <b>#"+esc(o.folio||o.id)+"</b> — ya está en «Cobradas / terminadas» de Corte.");alert2("✅ Cuenta dividida y cobrada","El folio <b>#"+esc(o.folio||o.id)+"</b> quedó cobrado por partes: <b>"+esc(detail)+"</b>.");}
         else{openSplit(o)}
       })
       .catch(function(){alert2("⚠️ No se pudo guardar esta parte","Reintenta: la parte no quedó registrada.");})
@@ -6283,6 +6329,7 @@ $("payYes").addEventListener("click",function(){
   patchPayOrder(o,full,body)
     .then(function(){
       $("payDlg").close();payTarget=null;
+      setCorteFlash("✅ Cobrado el folio <b>#"+esc(o.folio||o.id)+"</b> — ya está en «Cobradas / terminadas» de Corte.");
       /* Cobro abierto desde la última barrera de Cocina («No, cobrar
          ahora»): al completarse el cobro, el pedido pasa a Entregado
          en automático, con UNA sola actualización de estado (el
@@ -6406,6 +6453,19 @@ function loadExpenses(){
       if(isNetErr(err)||OFFLINE){hydrateFromCache();renderCorte()}
     });
 }
+/* ===== AVISO BREVE DE CORTE (v42-movil) =====
+   Cuando un ticket se cobra o se cancela, Corte muestra dónde quedó
+   («ya está en Cobradas / Canceladas») en vez de que el ticket
+   desaparezca sin explicación. Solo presentación: se borra solo a
+   los 2 minutos o al siguiente render. */
+var corteFlash=null;
+function setCorteFlash(html){corteFlash={html:html,ts:Date.now()}}
+/* Tiempo que lleva esperando un ticket: desde su creación hasta
+   ahora, en minutos («recién» si lleva menos de 1 minuto). */
+function corteWaitTxt(o){
+  var m=o&&o.created_at?elapsedMin(o.created_at):0;
+  return m<=0?"recién":("lleva "+m+" min esperando");
+}
 function renderCorte(){
   if(!$("kpis"))return;
   /* Blindaje is_test EN LA PROPIA AGREGACIÓN: el corte filtra su
@@ -6463,6 +6523,25 @@ function renderCorte(){
     "<div>Efectivo cobrado del día<b>"+money(cash)+"</b></div>"+
     "<div class='hero-k'>Efectivo esperado en caja<b>"+money(expected)+"</b></div>"+
     "<div>Total en caja con propinas (referencia)<b>"+money(totalCajaConPropinas)+"</b></div>";
+  /* ===== RESUMEN DEL DÍA (v42-movil, arriba y simple) =====
+     Cuatro cifras separadas, sin mezclar: vendido cobrado, por
+     cobrar, cancelado y propinas apartadas. Cada una con su monto
+     y su número de pedidos. */
+  var cancelledOrders0=state.orders.filter(function(o){return o.status==="cancelado"&&notTestOrder(o)});
+  var cancelledTotal=cancelledOrders0.reduce(function(a,o){return a+(o.total_cents||0)},0);
+  var cs=$("corteSummary");
+  if(cs){
+    cs.innerHTML=
+      "<div><small>💰 Vendido hoy (cobrado)</small><b>"+money(total)+"</b><div class='n'>"+paidOrders.length+" pedido"+(paidOrders.length===1?"":"s")+" cobrado"+(paidOrders.length===1?"":"s")+"</div></div>"+
+      "<div><small>⏳ Por cobrar</small><b>"+money(unpaidTotal)+"</b><div class='n'>"+unpaidOrders.length+" pedido"+(unpaidOrders.length===1?"":"s")+" pendiente"+(unpaidOrders.length===1?"":"s")+"</div></div>"+
+      "<div><small>🚫 Cancelado hoy</small><b>"+money(cancelledTotal)+"</b><div class='n'>"+cancelledOrders0.length+" pedido"+(cancelledOrders0.length===1?"":"s")+" (no suma)</div></div>"+
+      "<div><small>💵 Propinas (apartadas)</small><b>"+money(propinas)+"</b><div class='n'>No son venta</div></div>";
+  }
+  var cn=$("corteNotice");
+  if(cn){
+    if(corteFlash&&Date.now()-corteFlash.ts<120000){cn.innerHTML="<span class='ok'>"+corteFlash.html+"</span>";cn.classList.remove("hidden")}
+    else{cn.innerHTML="";cn.classList.add("hidden")}
+  }
   var by={};paidOrders.forEach(function(o){var ck=chKey(o.channel);by[ck]=by[ck]||{n:0,t:0};by[ck].n++;by[ck].t+=(o.total_cents||0)});
   var keys=Object.keys(by);
   $("byChannel").innerHTML=keys.length?
@@ -6502,6 +6581,12 @@ function renderCorte(){
      para no duplicarse. */
   var mesaWait=unpaidOrders.filter(function(o){return o.delivery_type==="local"&&o.status==="entregado"});
   var restUnpaid=unpaidOrders.filter(function(o){return !(o.delivery_type==="local"&&o.status==="entregado")});
+  /* Títulos de sección con su contador (v42-movil): siempre se ve
+     cuántos tickets hay en cada estado, sin entrar a contarlos. */
+  var hM=$("h3Mesa");if(hM)hM.textContent="🪑 En el local — esperando cobro ("+mesaWait.length+")";
+  var hP=$("h3PorCobrar");if(hP)hP.textContent="⏳ Por cobrar ("+restUnpaid.length+")";
+  var hC=$("h3Cobradas");if(hC)hC.textContent="✅ Cobradas / terminadas ("+paidOrders.length+")";
+  var hX=$("h3Canceladas");if(hX)hX.textContent="🚫 Pedidos cancelados hoy ("+cancelledOrders0.length+")";
   var mw=$("mesaWaitList");
   if(mw){
     if(!mesaWait.length){mw.innerHTML="<p class='small'>Sin mesas esperando cobro.</p>"}
@@ -6518,7 +6603,7 @@ function renderCorte(){
         var head=document.createElement("span");
         var its=(o.items||[]).map(function(i){return i.qty+" × "+i.name}).join(", ");
         var spParts=splitParts(o),spPaid=splitPaidCents(o),spRem=splitRemainingCents(o);
-        head.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(o.customer_name||"Mesa")+" — <b>"+money(o.total_cents||0)+"</b> · ya entregado"+(its?"<br><span class='small'>"+esc(its)+"</span>":"")+(spParts.length?"<br><span class='small'>✂️ Pagado "+money(spPaid)+" de "+money(o.total_cents||0)+" — faltan "+money(spRem)+"</span>":"");
+        head.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> <span class='badge wait'>🪑 EN ESPERA</span> · "+esc(o.customer_name||"Mesa")+" — <b>"+money(o.total_cents||0)+"</b> · ya entregado · <span class='ticket-wait'>"+esc(corteWaitTxt(o))+"</span>"+(its?"<br><span class='small'>"+esc(its)+"</span>":"")+(spParts.length?"<br><span class='small'>✂️ Pagado "+money(spPaid)+" de "+money(o.total_cents||0)+" — faltan "+money(spRem)+"</span>":"");
         var acts=document.createElement("div");acts.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
         var ab=document.createElement("button");ab.type="button";ab.className="btn-ghost";ab.style.cssText="padding:9px 14px;min-height:44px;flex:1 1 auto";ab.textContent="➕ Anexar productos";
         ab.addEventListener("click",function(){requestEditOrder(o)});
@@ -6541,7 +6626,7 @@ function renderCorte(){
       restUnpaid.forEach(function(o){
         var row=document.createElement("div");row.className="ins-row";
         var s=document.createElement("span");
-        s.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · pagará con "+esc(o.payment_method):"")+(o.status==="entregado"?" · ya entregado":"");
+        s.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> <span class='badge wait'>⏳ POR COBRAR</span> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · pagará con "+esc(o.payment_method):"")+(o.status==="entregado"?" · ya entregado":"")+" · <span class='ticket-wait'>"+esc(corteWaitTxt(o))+"</span>";
         var acts=document.createElement("div");acts.style.cssText="display:flex;gap:8px;flex:0 0 auto;flex-wrap:wrap";
         var b=document.createElement("button");b.type="button";b.className="add";b.style.cssText="padding:9px 16px;min-height:44px;flex:0 0 auto";b.textContent="💵 Marcar cobrado";
         b.addEventListener("click",function(){openPay(o)});
@@ -6561,18 +6646,36 @@ function renderCorte(){
       });
     }
   }
+  /* ===== COBRADAS / TERMINADAS (v42-movil) =====
+     Antes los pedidos cobrados DESAPARECÍAN de Corte (solo se veían
+     como totales): ahora quedan listados aquí, con folio, productos,
+     total e insignia «COBRADA», para que nada se pierda de vista. */
+  var plist=$("paidList");
+  if(plist){
+    if(!paidOrders.length){plist.innerHTML="<p class='small'>Todavía no hay pedidos cobrados hoy.</p>"}
+    else{
+      plist.innerHTML="";
+      paidOrders.forEach(function(o){
+        var row=document.createElement("div");row.className="ins-row";
+        var its2=(o.items||[]).map(function(i){return i.qty+" × "+i.name}).join(", ");
+        row.innerHTML="<span><b>#"+esc(o.folio||o.id)+"</b> <span class='badge paidok'>✅ COBRADA</span> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · "+esc(o.payment_method):"")+(its2?"<br><span class='small'>"+esc(its2)+"</span>":"")+"</span>";
+        plist.appendChild(row);
+      });
+    }
+  }
   /* Historial del día: pedidos cancelados, con su motivo. No suman
-     a ningún total; quedan visibles solo como registro. */
+     a ningún total; quedan visibles solo como registro, atenuados
+     pero nunca mezclados con los activos ni borrados. */
   var clist=$("cancelledList");
   if(clist){
-    var cancelledOrders=state.orders.filter(function(o){return o.status==="cancelado"&&notTestOrder(o)});
+    var cancelledOrders=cancelledOrders0;
     if(!cancelledOrders.length){clist.innerHTML="<p class='small'>Sin pedidos cancelados hoy.</p>"}
     else{
       clist.innerHTML="";
       cancelledOrders.forEach(function(o){
-        var row=document.createElement("div");row.className="ins-row";
+        var row=document.createElement("div");row.className="ins-row ticket-cancelled";
         var rs=cancelReasonOf(o);
-        row.innerHTML="<span><b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(rs?" · Motivo: "+esc(rs):" · Sin motivo anotado")+"</span>";
+        row.innerHTML="<span><b>#"+esc(o.folio||o.id)+"</b> <span class='badge cancelled'>🚫 CANCELADO</span> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(rs?" · Motivo: "+esc(rs):" · Sin motivo anotado")+"</span>";
         clist.appendChild(row);
       });
     }
@@ -11489,6 +11592,14 @@ var VOICE_ON_PHRASES=["ya hay","ya llego","ya tenemos","hay de nuevo","prende","
 var VOICE_SEARCH_PHRASES=["buscame","buscar","busca","busco","encuentrame","encontrar","encuentra","muestrame","muestra","quiero ver","quiero"];
 var VOICE_PAUSE_PHRASES=["pausa pedidos","pausar pedidos","pausa los pedidos","pausar los pedidos","pausa el menu","pausar el menu","pausa el menu digital","pausar el menu digital","deja de recibir pedidos","dejar de recibir pedidos","cierra pedidos","cerrar pedidos","cierra el menu","cerrar el menu","deten pedidos","detener pedidos","pausa la cocina"];
 var VOICE_RESUME_PHRASES=["reanuda pedidos","reanudar pedidos","reanuda los pedidos","reanudar los pedidos","reanuda el menu","reanudar el menu","activa pedidos","activar pedidos","abre pedidos","abrir pedidos","seguir recibiendo pedidos","sigue recibiendo pedidos","vuelve a recibir pedidos","volvemos a recibir pedidos"];
+/* v42-movil: cambiar el estado de un pedido por comando. El folio se
+   lee del propio comando («marca listo el pedido 12», «entrega el
+   pedido 12»). Solo avanzan: a Listo desde Confirmado/Preparando, y
+   a Entregado solo si ya está Listo Y cobrado (la barrera de pago
+   no se salta por voz: si falta cobrar, el comando lo dice y pide
+   usar el botón «Entregar ✓» de Cocina). */
+var VOICE_READY_PHRASES=["marca listo","marcar listo","pon listo","poner listo","ya esta listo","ya está listo","listo el pedido","marca como listo","preparado el pedido"];
+var VOICE_DELIVER_PHRASES=["entrega el pedido","entregar el pedido","marca entregado","marcar entregado","ya se entrego","ya se entregó","entregado el pedido","entrega pedido","entregar pedido"];
 var VOICE_FEM={longaniza:1,chuleta:1,pechuga:1,salsa_roja:1,salsa_verde:1};
 var VOICE_PAIRS_KEY="lt_voice_pairs",VOICE_USAGE_KEY="lt_voice_usage",VOICE_LAST_KEY="lt_voice_last",VOICE_LEARNED_KEY="lt_voice_learned";
 function voiceIngName(key){
@@ -11515,7 +11626,8 @@ function voiceFindIngredient(t){
   return null;
 }
 /* Intérprete puro: texto → {type:"off"|"on",key} | {type:"pause"}
-   | {type:"resume"} | {type:"search",query} | {type:"bare",query}
+   | {type:"resume"} | {type:"ready"|"delivered",folio} (v42-movil)
+   | {type:"search",query} | {type:"bare",query}
    | {type:"unknown-ingredient"} | {type:"empty"}.
    No aplica nada por sí mismo. Pausar/reanudar se revisa PRIMERO:
    «activa pedidos» contiene «activa» (frase de prender) y «cierra
@@ -11525,6 +11637,13 @@ function voiceParseCommand(raw){
   if(!t)return{type:"empty",text:t};
   if(voiceFindPhrase(t,VOICE_PAUSE_PHRASES))return{type:"pause",text:t};
   if(voiceFindPhrase(t,VOICE_RESUME_PHRASES))return{type:"resume",text:t};
+  /* v42-movil: «marca listo / entrega el pedido N» — el folio es el
+     número que venga en la frase; sin número no se aplica nada. */
+  var folioMatch=t.match(/(\d+)/);
+  if(folioMatch){
+    if(voiceFindPhrase(t,VOICE_READY_PHRASES))return{type:"ready",folio:folioMatch[1],text:t};
+    if(voiceFindPhrase(t,VOICE_DELIVER_PHRASES))return{type:"delivered",folio:folioMatch[1],text:t};
+  }
   var offP=voiceFindPhrase(t,VOICE_OFF_PHRASES);
   var onP=offP?null:voiceFindPhrase(t,VOICE_ON_PHRASES);
   if(offP||onP){
@@ -11635,15 +11754,73 @@ function voiceApplyPaused(on){
                  :"▶️ Pedidos reanudados. El menú digital vuelve a recibir pedidos.");
   say(on?"Pedidos pausados. El menú ya no recibe pedidos.":"Pedidos reanudados.");
 }
+/* ===== Cambiar el estado de un pedido por comando (v42-movil) =====
+   «marca listo el pedido 12» / «entrega el pedido 12». Busca el
+   pedido por folio en los pedidos del día (reales y de prueba).
+   A Listo solo avanza desde Confirmado o Preparando. A Entregado
+   solo si ya está Listo Y cobrado: la barrera de pago no se salta
+   por voz; si falta cobrar, el comando lo dice claro y pide usar
+   el botón «Entregar ✓» de Cocina. Confirmación escrita SIEMPRE y
+   hablada si la voz está encendida (say); nunca anuncia dinero. */
+function voiceFindOrderByFolio(folio){
+  var list=(state.orders||[]).concat(state.menuTestOrders||[]);
+  for(var i=0;i<list.length;i++){
+    var o=list[i];
+    if(String(o.folio||o.id)===String(folio))return o;
+  }
+  return null;
+}
+function voiceApplyOrderStatus(folio,target){
+  var o=voiceFindOrderByFolio(folio);
+  if(!o){
+    voiceShowMsg("🤔 No encontré el pedido "+folio+" entre los pedidos de hoy. Revisa el folio en su tarjeta de Cocina.");
+    return;
+  }
+  var label=o.folio||o.id;
+  if(target==="listo"){
+    if(o.status==="listo"){voiceShowMsg("ℹ️ El pedido "+label+" ya está Listo. No se cambió nada.");return}
+    if(o.status==="entregado"){voiceShowMsg("ℹ️ El pedido "+label+" ya está Entregado: ya no puede volver a Listo.");return}
+    if(o.status==="cancelado"){voiceShowMsg("ℹ️ El pedido "+label+" está Cancelado: no se puede marcar listo.");return}
+    if(o.status!=="confirmado"&&o.status!=="preparando"){
+      voiceShowMsg("🤔 El pedido "+label+" está en «"+(ST_LABEL[o.status]||o.status)+"»: primero hay que confirmarlo en Cocina para poder marcarlo listo.");
+      return;
+    }
+    patchOrder(o,{status:"listo"}).then(function(){
+      voiceShowMsg("✅ Pedido "+label+" marcado Listo. Ya se ve así en Cocina.");
+      say("Pedido "+label+" listo.");
+      loadOrders();
+    }).catch(function(){voiceShowMsg("⚠️ No se pudo marcar listo el pedido "+label+". Revisa la conexión e inténtalo de nuevo.");});
+    return;
+  }
+  /* target === "entregado" */
+  if(o.status==="entregado"){voiceShowMsg("ℹ️ El pedido "+label+" ya está Entregado. No se cambió nada.");return}
+  if(o.status==="cancelado"){voiceShowMsg("ℹ️ El pedido "+label+" está Cancelado: no se puede entregar.");return}
+  if(o.status!=="listo"){
+    voiceShowMsg("🤔 El pedido "+label+" está en «"+(ST_LABEL[o.status]||o.status)+"»: primero márcalo Listo («marca listo el pedido "+label+"») y luego entrégalo.");
+    return;
+  }
+  if(isUnpaid(o)){
+    voiceShowMsg("⏳ El pedido "+label+" está Listo pero todavía NO está cobrado. Por voz no se puede entregar sin cobrar: usa el botón «Entregar ✓» de su tarjeta en Cocina, que primero confirma que va completo y luego cobra.");
+    return;
+  }
+  patchOrder(o,{status:"entregado"}).then(function(){
+    voiceShowMsg("✅ Pedido "+label+" marcado Entregado. Ya está en «Cobradas / terminadas» de Corte.");
+    say("Pedido "+label+" entregado.");
+    loadOrders();
+  }).catch(function(){voiceShowMsg("⚠️ No se pudo entregar el pedido "+label+". Revisa la conexión e inténtalo de nuevo.");});
+}
 /* ===== Ejecutor de acciones (parse directo, frase aprendida o
    sugerencia confirmada comparten este camino) =====
-   action: {t:"off"|"on",k} | {t:"pause"} | {t:"resume"} | {t:"search",q} */
+   action: {t:"off"|"on",k} | {t:"pause"} | {t:"resume"} | {t:"search",q}
+   | {t:"ready"|"delivered",folio} (v42-movil) */
 function voiceExecAction(a,raw){
   if(!a)return;
   if(a.t==="off"){voiceApplyToggle(a.k,true);return}
   if(a.t==="on"){voiceApplyToggle(a.k,false);return}
   if(a.t==="pause"){voiceApplyPaused(true);return}
   if(a.t==="resume"){voiceApplyPaused(false);return}
+  if(a.t==="ready"){voiceApplyOrderStatus(a.folio,"listo");return}
+  if(a.t==="delivered"){voiceApplyOrderStatus(a.folio,"entregado");return}
   if(a.t==="search"){
     var res=voiceSearchCatalog(a.q);
     if(res.length){voiceShowResults(res,a.q,raw||a.q);return}
@@ -11871,6 +12048,8 @@ function voiceRunCommand(raw){
   var p=voiceParseCommand(raw);
   if(p.type==="pause"){voiceApplyPaused(true);return}
   if(p.type==="resume"){voiceApplyPaused(false);return}
+  if(p.type==="ready"){voiceApplyOrderStatus(p.folio,"listo");return}
+  if(p.type==="delivered"){voiceApplyOrderStatus(p.folio,"entregado");return}
   if(p.type==="off"||p.type==="on"){voiceApplyToggle(p.key,p.type==="off");return}
   if(p.type==="unknown-ingredient"){
     var sugU=voiceSuggest(raw);
@@ -11903,7 +12082,7 @@ function voiceRunCommand(raw){
      se parece a nada, no se aplica nada y se muestran ejemplos. */
   var sug=voiceSuggest(raw);
   if(sug){voiceShowSuggest(sug,p.text,raw);return}
-  voiceShowMsg("🤔 No entendí el comando «"+raw+"». Ejemplos: «apaga salsa roja» · «prende la longaniza» · «pausa pedidos» · «busca chilaquiles grandes».");
+  voiceShowMsg("🤔 No entendí el comando «"+raw+"». Ejemplos: «apaga salsa roja» · «prende la longaniza» · «pausa pedidos» · «marca listo el pedido 12» · «entrega el pedido 12» · «busca chilaquiles grandes».");
 }
 /* ===== Reconocimiento de voz (Web Speech API) ===== */
 var voiceRec=null,voiceNetRetried=false,voiceRetryStart=false,voiceMicAsking=false;
@@ -12053,9 +12232,11 @@ function openVoiceAssistant(){
    con su interruptor — incluidas las salsas, que ahora SÍ salen
    apartadas: «salsa roja» muestra su tarjeta con Disponible/
    Agotado y el botón para cambiarlo ahí mismo (con el PIN del
-   dueño, la misma regla de siempre). El dictado por voz se quitó:
-   en el celular (Firefox/WebView) no existe reconocimiento de voz
-   web y el botón solo confundía. */
+   dueño, la misma regla de siempre). El dictado por voz se
+   repone en v42-movil con el botón 🎤 (voiceTalkToggle): donde el
+   navegador lo soporta (Chrome) dicta el comando; donde no
+   (WebView de la APK, Firefox) el diálogo lo dice claro y el
+   comando se escribe, que funciona igual. */
 function searchRun(raw){
   raw=String(raw||"").trim();
   if(!raw){voiceShowMsg("Escribe qué buscas primero: un producto o un ingrediente.");return}
@@ -12091,6 +12272,18 @@ function searchRun(raw){
 }
 $("voiceBtnVenta").addEventListener("click",openVoiceAssistant);
 $("voiceBtnCat").addEventListener("click",openVoiceAssistant);
+/* v42-movil: el micrófono SÍ existe y se ve. En el diálogo, el botón
+   🎤 (#voiceTalk) arranca el dictado con la lógica de siempre
+   (voiceTalkToggle: permiso, reintento, mensajes simples). El botón
+   🎤 de Venta abre el diálogo y arranca a escuchar en el mismo toque.
+   Si el teléfono no tiene reconocimiento de voz web (WebView de la
+   APK, Firefox), el diálogo lo dice claro y el comando se escribe:
+   funciona igual. La confirmación escrita aparece siempre, suene o
+   no suene la voz. */
+var _vt=$("voiceTalk");
+if(_vt)_vt.addEventListener("click",voiceTalkToggle);
+var _vm=$("voiceMicVenta");
+if(_vm)_vm.addEventListener("click",function(){openVoiceAssistant();voiceTalkToggle()});
 $("voiceRun").addEventListener("click",function(){searchRun($("voiceInput").value)});
 $("voiceInput").addEventListener("keydown",function(ev){
   if(ev.key==="Enter"){ev.preventDefault();searchRun($("voiceInput").value)}
