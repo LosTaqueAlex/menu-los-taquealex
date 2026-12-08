@@ -74,7 +74,7 @@ html.fs-x .conn{font-size:14px}
 html.fs-x .top .btn-ghost{font-size:15.5px}
 #drawer .d-email{font-size:12.5px;color:var(--mut);margin-top:6px;word-break:break-all;line-height:1.35}
 .wrap{max-width:1240px;width:100%;margin:0 auto;padding:10px 12px;flex:1;min-height:0;display:flex;flex-direction:column}
-.view-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+.view-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:8px;touch-action:pan-y}
 .note{background:var(--warn);border:1px solid var(--gold);border-radius:12px;padding:11px 13px;margin:10px 0;font-size:14px}
 .note.red{border-color:var(--red)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;flex:none}
@@ -199,6 +199,7 @@ body.reviewing #viewScroll{padding-bottom:74px}
 .ktools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 .order{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:12px;padding:14px}
+.order{content-visibility:auto;contain-intrinsic-size:auto 220px}
 .order.st-nuevo{border-top-color:var(--red)}
 .order.st-confirmado{border-top-color:var(--gold)}
 .order.st-preparando{border-top-color:#D96C1E}
@@ -210,6 +211,12 @@ body.reviewing #viewScroll{padding-bottom:74px}
 .order ul{margin:8px 0;padding-left:19px;font-size:15px}
 .order ul li{margin:3px 0}
 .badge{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;margin:2px}
+/* v47.4 — RENGLÓN ANEXADO (2ª ronda). Estilo elegido: fondo amarillo vivo + borde grueso ámbar + pastilla negra «NUEVO». El amarillo era solo un ejemplo de Ivan; se eligió esta combinación porque el amarillo pálido solo se confunde con las tarjetas ámbar de «por vencer» y con el fondo blanco, mientras que el amarillo vivo con borde grueso y pastilla negra es lo que más se distingue a simple vista en la tablet y el Redmi, en modo claro. Los ya servidos siguen atenuados. */
+.li-r2{background:#FFE45E!important;border-left:5px solid #D99300;border-radius:10px;box-shadow:0 1px 0 rgba(0,0,0,.10);opacity:1!important}
+.li-r2 b{color:#1a1a1a}
+.badge-r2{display:inline-block;background:#1a1a1a;color:#FFE45E;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;margin:2px}
+.r2-line{display:inline-block;background:#FFE45E;border-left:4px solid #D99300;border-radius:6px;padding:1px 7px;font-weight:700;color:#1a1a1a}
+
 .badge.menutest{background:#6D28D9;border-color:#6D28D9;color:#fff}
 .badge.ch{color:#fff;border:0}
 .badge.ch-menu{background:var(--ch-menu)} .badge.ch-mostrador{background:var(--ch-mostrador)}
@@ -1473,7 +1480,7 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
 <div class="acc info-topic" data-k="aceptar pedido sumar tiempo minutos estimado carga trabajo confirmar nuevo menu digital aceptar mas 5 10 15"><button class="acc-h" type="button">✅ Aceptar un pedido y ajustar su tiempo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Los pedidos del <b>menú digital</b> llegan a Cocina como <b>Nuevos</b> y se aceptan con el botón <b>«✅ Aceptar»</b> de su tarjeta (ya no se confirman de un solo toque).</p><p>Al tocarlo se abre un panel breve con el <b>tiempo estimado calculado</b> y las opciones para sumarle <b>+5, +10 o +15 minutos</b> según la carga de trabajo, o <b>dejarlo igual</b>. El panel muestra el <b>tiempo final</b> antes de confirmar.</p><p>Al aceptar, el pedido pasa a <b>Confirmado</b> y el tiempo ajustado queda <b>guardado</b>: la cuenta regresiva de Cocina corre contra ese tiempo, y la tarjeta muestra la marca <b>«+10 min extra»</b> con el total de minutos sumados cuando se agregó tiempo. Sin internet también funciona: el ajuste se sincroniza solo al volver la conexión.</p><p>Las <b>solicitudes de revisión de envío</b> se resuelven en este mismo panel: <b>Aceptar</b> confirma con el tiempo elegido y <b>Rechazar</b> abre el cancelar pedido de siempre (PIN del dueño y motivo).</p><p>Al aceptar <b>no se envía ningún aviso automático al cliente</b>: el tiempo ajustado es el que ve el equipo en Cocina.</p></div></div>
 <div class="acc info-topic" data-k="tiempo estandar preparacion 15 minutos todos pedidos configuracion pedidos tiempos base"><button class="acc-h" type="button">⏱️ Tiempo estándar de preparación <span class="acc-ar">▾</span></button><div class="acc-b"><p><b>Todos</b> los pedidos — <b>Mostrador, Apps y los del menú digital</b> — trabajan con un <b>tiempo estándar de preparación</b>: por defecto <b>15 minutos</b>. Ya no hay tiempos distintos por producto ni minutos extra por la fila: cada pedido nuevo nace con el estándar y la <b>cuenta regresiva de Cocina</b> corre contra él.</p><p>El valor se cambia en <b>⚙️ Configuración → Pedidos y tiempos → «Tiempo estándar de preparación (min)»</b>: se guarda en este celular y aplica a los pedidos nuevos desde que lo cambias.</p><p>Si un pedido del <b>menú digital</b> ya trae un tiempo <b>mayor</b> guardado (por ejemplo, porque hubo saturación), <b>no se acorta</b>: manda el mayor entre el estándar y el tiempo ya prometido. Los extras de <b>aceptación</b> (+5/+10/+15) y los del <b>cocinero al empezar a preparar</b> se siguen sumando encima.</p></div></div>
 <div class="acc info-topic" data-k="tiempo extra cocinero empezar preparar confirmado preparando mucha gente sumar minutos limite"><button class="acc-h" type="button">👨‍🍳 Dar tiempo extra al empezar a preparar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al tocar <b>«Preparar →»</b> en un pedido <b>Confirmado</b>, ya no pasa directo: se abre un panel breve para el cocinero con el <b>tiempo restante</b> del pedido.</p><p>Ahí elige <b>«Empezar así»</b> (sin cambios) o sumar tiempo extra: <b>+5, +10 o +15 min</b>, por si hay mucha gente. Al confirmar, el pedido pasa a <b>Preparando</b> y el extra se <b>suma a su fecha límite</b>.</p><p>El extra se <b>acumula</b> con el que se haya sumado al <b>aceptar</b> el pedido: la tarjeta muestra el total con la marca discreta <b>«+N min extra»</b>. El ajuste queda guardado igual que los demás (con internet va a la base; sin internet se sincroniza al volver).</p></div></div>
-<div class="acc info-topic" data-k="editar comanda modificar pedido agregar quitar productos cambiar especificaciones pin cobrado total diferencia promo recalcular"><button class="acc-h" type="button">✏️ Editar una comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si el cliente cambia de opinión, en la tarjeta del pedido en <b>Cocina</b> (o en <b>Por cobrar</b> de Corte) toca <b>«✏️ Editar»</b>: puedes cambiar <b>cantidades con − / +</b>, <b>quitar renglones</b> y <b>agregar productos</b> con el botón «➕ Agregar producto», que abre el mismo catálogo y diálogo de opciones de Venta (tacos de varias proteínas y paquetes con selección exacta incluidos).</p><p>Para <b>cambiar las especificaciones</b> de un renglón (otra salsa, sin cebolla, otra proteína…): <b>quítalo y vuelve a agregarlo</b> con las opciones correctas. No se editan las especificaciones renglón por renglón.</p><p>Al guardar se <b>recalculan subtotal y total</b> solos. Si el pedido traía la <b>promo del menú digital</b>, el descuento se recalcula con el <b>mismo nivel de su promo original (10% o 5%)</b> sobre el nuevo subtotal, redondeado hacia abajo a pesos cerrados; el costo de envío a domicilio no cambia. En pedidos de <b>apps</b> solo cambian los productos: el total se queda como lo marcó la app. El pedido actualizado se refleja en Cocina, en Corte y en «Por cobrar», y el almacén se descuenta al <b>entregar</b>, con los productos finales.</p><p>Si el pedido <b>ya está cobrado</b>, editar pide el <b>PIN del dueño</b> antes de abrir el editor y avisa que el total cambiará: habrá que <b>ajustar la diferencia con el cliente</b>. Los pedidos <b>cancelados no se pueden editar</b>; los <b>entregados tampoco, EXCEPTO las mesas (comer aquí) que aún no pagan</b>: desde «Por cobrar» en Corte, el botón «➕ Anexar / Editar» agrega lo nuevo a la misma comanda y esta regresa a Cocina marcada como <b>2ª ronda</b> (lo ya servido se ve atenuado con «✓ ya entregado») (no traen el botón). Sin internet también funciona: la edición se sincroniza al volver la conexión.</p></div></div>
+<div class="acc info-topic" data-k="editar comanda modificar pedido agregar quitar productos cambiar especificaciones pin cobrado total diferencia promo recalcular"><button class="acc-h" type="button">✏️ Editar una comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si el cliente cambia de opinión, en la tarjeta del pedido en <b>Cocina</b> (o en <b>Por cobrar</b> de Corte) toca <b>«✏️ Editar»</b>: puedes cambiar <b>cantidades con − / +</b>, <b>quitar renglones</b> y <b>agregar productos</b> con el botón «➕ Agregar producto», que abre el mismo catálogo y diálogo de opciones de Venta (tacos de varias proteínas y paquetes con selección exacta incluidos).</p><p>Para <b>cambiar las especificaciones</b> de un renglón (otra salsa, sin cebolla, otra proteína…): <b>quítalo y vuelve a agregarlo</b> con las opciones correctas. No se editan las especificaciones renglón por renglón.</p><p>Al guardar se <b>recalculan subtotal y total</b> solos. Si el pedido traía la <b>promo del menú digital</b>, el descuento se recalcula con el <b>mismo nivel de su promo original (10% o 5%)</b> sobre el nuevo subtotal, redondeado hacia abajo a pesos cerrados; el costo de envío a domicilio no cambia. En pedidos de <b>apps</b> solo cambian los productos: el total se queda como lo marcó la app. El pedido actualizado se refleja en Cocina, en Corte y en «Por cobrar», y el almacén se descuenta al <b>entregar</b>, con los productos finales.</p><p>Si el pedido <b>ya está cobrado</b>, editar pide el <b>PIN del dueño</b> antes de abrir el editor y avisa que el total cambiará: habrá que <b>ajustar la diferencia con el cliente</b>. Los pedidos <b>cancelados no se pueden editar</b>; los <b>entregados tampoco, EXCEPTO las mesas (comer aquí) que aún no pagan</b>: desde «Por cobrar» en Corte, el botón «➕ Anexar / Editar» agrega lo nuevo a la misma comanda y esta regresa a Cocina marcada como <b>2ª ronda</b> (lo nuevo va resaltado en amarillo con «🆕 NUEVO · 2ª ronda» y lo ya servido se ve atenuado con «✓ ya entregado») (no traen el botón). Sin internet también funciona: la edición se sincroniza al volver la conexión.</p></div></div>
 <div class="acc info-topic" data-k="ticket camara nota insumos costos excel gramaje existencia leer foto ocr"><button class="acc-h" type="button">🎫 Leer ticket con la cámara e Insumos y costos <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Leer ticket</b>: foto del ticket o la nota. El sistema propone los renglones y ustedes los <b>revisan y corrigen</b> antes de guardar; nada se guarda solo desde la foto.</p><p>Al confirmar se registra <b>un gasto del día</b> por el total y cada renglón <b>actualiza costo y existencia</b> de su insumo, o lo crea si no existía.</p><p>En <b>☰ → 🌽 Almacén → Insumos y costos</b> se registra cada insumo en simple: <b>cómo lo compras</b> (kg, litro, pieza, paquete o caja), <b>cuánto trae</b> y <b>cuánto costó en total</b>. La pantalla calcula sola el <b>costo por kg y por gramo</b>.</p><p>Si un insumo se usa <b>por piezas</b> (ej. la tortilla), anota su <b>peso por pieza en gramos</b>: con eso las recetas por piezas sí descuentan almacén. Ahí mismo está la tabla completa y el botón del <b>Excel (CSV)</b>.</p></div></div>
 <div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90 tortilla piezas"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto, renglón por renglón: insumo, cantidad y unidad (<b>g, ml o piezas</b>). <b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g.</b> Editar pide el PIN.</p><p>Cada renglón muestra su <b>costo en vivo</b> y el producto su <b>costo estimado por porción</b>; si un insumo no tiene costo, el renglón se marca <b>«sin costo registrado»</b>.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta la receta, <b>una sola vez</b> por pedido. Lo capturado <b>por piezas</b> se convierte con el peso por pieza del insumo; si falta ese peso, el renglón queda <b>pendiente</b> y no descuenta. Los pedidos de <b>apps también descuentan</b> su receta al entregarse, porque ya traen sus productos marcados desde el catálogo sin precios.</p></div></div>
 <div class="acc info-topic" data-k="historial precios ganancias dia margen costo insumo compra subio bajo paso 11"><button class="acc-h" type="button">📈 Historial de precios y ganancias por día <span class="acc-ar">▾</span></button><div class="acc-b"><p>Está en <b>☰ → 🌽 Insumos y costos → 📈 Precios y ganancias por día</b>. Cada vez que se confirma una compra — con <b>🎫 Leer ticket</b> o registrando la compra a mano en Insumos — el sistema guarda en el historial la <b>fecha, la cantidad comprada y el costo</b> de cada insumo. Editar el costo de un insumo a mano en su botón ✏️ <b>no</b> es una compra y no genera registro.</p><p>El <b>margen del día</b> se calcula costeando cada producto vendido con su <b>receta</b> y con el <b>precio de cada insumo vigente ese día</b> (el de su última compra en o antes de ese día): si el queso subió el jueves, las ventas del lunes se costean al precio del lunes y las del jueves al nuevo. <b>Ganancia bruta = venta del día − costo de insumos de lo vendido</b>, y el margen es esa ganancia como porcentaje de la venta. Si un insumo no tenía compra registrada en o antes de ese día, se usa su primer costo conocido o el actual y la pantalla lo marca como <b>estimado</b>.</p><p>Los productos <b>sin receta</b> no se pueden costear: quedan fuera del costo y la pantalla lo dice («N productos sin receta no están costeados»), para que la ganancia no parezca mayor de lo real. Para costearlos, captura su receta en <b>📏 Recetas y gramajes por producto</b>.</p><p>La lista de <b>movimiento de precios</b> compara el costo actual de cada insumo contra su compra anterior: <b>rojo ▲ si subió, verde ▼ si bajó</b>. Tocando un insumo se ven sus compras recientes con fecha, cantidad, total y costo unitario.</p><p>Si el historial se está guardando <b>solo en este celular</b>, la vista muestra el aviso de que falta correr el <b>SQL paso 11</b> en Supabase; nada se pierde: los registros se quedan en el celular y se suben cuando la tabla exista.</p></div></div>
@@ -3051,7 +3058,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-07-v47.3-movil";
+var POS_VERSION="2026-12-07-v47.4-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -5705,7 +5712,9 @@ function loadHistorial(){
       var ul=document.createElement("ul");ul.style.cssText="margin:8px 0 4px";
       (o.items||[]).forEach(function(i){
         var li=document.createElement("li");
-        li.innerHTML="<b>"+(+i.qty||1)+" × "+esc(i.name)+"</b> — "+money((+i.unit_price_cents||0)*(+i.qty||1))+(i.specs?"<br><span class='small'>"+esc(i.specs)+"</span>":"");
+        if(i.r2)li.className="li-r2";
+        if(i.ya&&!i.r2)li.style.opacity=".55";
+        li.innerHTML="<b>"+(+i.qty||1)+" × "+esc(i.name)+"</b>"+(i.r2?" <span class='badge-r2'>🆕 NUEVO · 2ª ronda</span>":"")+(i.ya?" <span class='small'>✓ ya entregado</span>":"")+" — "+money((+i.unit_price_cents||0)*(+i.qty||1))+(i.specs?"<br><span class='small'>"+esc(i.specs)+"</span>":"");
         ul.appendChild(li);
       });
       det.appendChild(ul);
@@ -5828,7 +5837,9 @@ function loadOrders(){
         }
       });
       processPendingDeductions();
-      renderKitchen();renderCorte();refreshBusyNotes();renderVCart();refreshFrecuentes();
+      /* v47.4 — SCROLL FLUIDO: el sondeo cada 10 s reconstruía TODA Cocina y Corte aunque nada hubiera cambiado, y eso trababa el deslizamiento bajo el dedo (el DOM bajo el dedo se destruía y se volvía a crear, y los acordeones se reconstruían). Si los pedidos no cambiaron, no se re-renderiza. */
+      var _oSig=JSON.stringify((state.orders||[]).map(function(o){return[o.id,o.status,o.paid,o.total_cents,(o.items||[]).map(function(i){return[i.name,i.qty,i.r2?1:0,i.ya?1:0]}).join("|")]}));
+      if(_oSig!==state._ordersSig){state._ordersSig=_oSig;renderKitchen();renderCorte();refreshBusyNotes();renderVCart();refreshFrecuentes();}
       state.voiceReady=true;
       $("kUpdated").textContent="Actualizado "+new Date().toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit",second:"2-digit"});
     })
@@ -5895,6 +5906,8 @@ function hiddenNoteEl(n){
 }
 function renderKitchen(){
   var g=$("kGrid");
+  /* v47.4 — SCROLL FLUIDO: si un re-render sí ocurre (cambio real), la posición de deslizamiento se conserva. */
+  var _vs=$("viewScroll"),_st=_vs?_vs.scrollTop:0;if(_vs)setTimeout(function(){_vs.scrollTop=_st},0);
   /* En modo pruebas, la Cocina muestra además los pedidos del menú
      de prueba que llegan por el canal angosto (state.menuTestOrders,
      marcados _menuTest): van junto a las ventas locales de práctica
@@ -5973,7 +5986,7 @@ function renderKitchen(){
     if(!overdueHeadDone&&serviceDayKey(o)&&serviceDayKey(o)<kToday){overdueHeadDone=true;var oh=document.createElement("div");oh.className="note red";oh.style.cssText="margin:10px 0 4px";oh.textContent="⏰ Pendientes de días anteriores — siguen activos, atiéndelos primero.";g.appendChild(oh);}
     var d=document.createElement("div");d.className="order st-"+o.status+((o.channel==="menu"&&o.status==="nuevo")?" is-new":"")+(t.late?" late-card":t.soon?" warn-soon":"");
     var items=(o.items||[]).map(function(i){
-      return "<li"+(i.ya?" style='opacity:.55'":"")+"><b>"+(+i.qty||1)+" × "+esc(i.name)+"</b>"+(i.r2?" <span class='badge'>🆕 2ª ronda</span>":"")+(i.ya?" <span class='small'>✓ ya entregado</span>":"")+(i.specs?"<br><span class='small'>"+esc(i.specs)+"</span>":"")+"</li>";
+      return "<li"+(i.r2?" class='li-r2'":"")+(i.ya&&!i.r2?" style='opacity:.55'":"")+"><b>"+(+i.qty||1)+" × "+esc(i.name)+"</b>"+(i.r2?" <span class='badge-r2'>🆕 NUEVO · 2ª ronda</span>":"")+(i.ya?" <span class='small'>✓ ya entregado</span>":"")+(i.specs?"<br><span class='small'>"+esc(i.specs)+"</span>":"")+"</li>";
     }).join("");
     var mins=t.elapsed;
     var si=FLOW.indexOf(o.status);
@@ -6759,6 +6772,8 @@ function renderEditItems(){
     var b=document.createElement("b");
     b.textContent=(+i.qty||1)+" × "+i.name+(app?"":" — "+money((+i.unit_price_cents||0)*(+i.qty||1)));
     d.appendChild(b);
+    if(i.r2){d.classList.add("li-r2");var nb=document.createElement("span");nb.className="badge-r2";nb.textContent="🆕 NUEVO · 2ª ronda";d.appendChild(nb)}
+    if(i.ya&&!i.r2)d.style.opacity=".55";
     if(i.specs){var s=document.createElement("div");s.className="small";s.textContent=i.specs;d.appendChild(s)}
     /* v47.2-movil: tocar el renglón (fuera de sus botones − / + /
        Quitar) abre su pantalla de opciones con los valores actuales
@@ -7600,6 +7615,8 @@ function corteWaitTxt(o){
 }
 function renderCorte(){
   if(!$("kpis"))return;
+  /* v47.4 — SCROLL FLUIDO: si un re-render sí ocurre (cambio real), la posición de deslizamiento se conserva. */
+  var _vs2=$("viewScroll"),_st2=_vs2?_vs2.scrollTop:0;if(_vs2)setTimeout(function(){_vs2.scrollTop=_st2},0);
   /* Blindaje is_test EN LA PROPIA AGREGACIÓN: el corte filtra su
      lista con notTestOrder sin fiarse de cómo llegó state.orders.
      Solo se excluye is_test===true; un pedido real sin el campo
@@ -7784,9 +7801,10 @@ function renderCorte(){
            «Anexar productos» queda aparte para agregar más. */
         row.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("button"))return;openPay(o)});
         var head=document.createElement("span");
-        var its=(o.items||[]).map(function(i){return i.qty+" × "+i.name}).join(", ");
+        var itsHtml=(o.items||[]).map(function(i){var tx=(+i.qty||1)+" × "+i.name;return i.r2?"<span class='r2-line'>🆕 "+esc(tx)+"</span>":esc(tx)}).join(", ");
+        var itsNew=(o.items||[]).filter(function(i){return i.r2}).length;
         var spParts=splitParts(o),spPaid=splitPaidCents(o),spRem=splitRemainingCents(o);
-        head.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> <span class='badge wait'>🪑 EN ESPERA</span> · "+esc(o.customer_name||"Mesa")+" — <b>"+money(o.total_cents||0)+"</b> · ya entregado · <span class='ticket-wait'>"+esc(corteWaitTxt(o))+"</span>"+(its?"<br><span class='small'>"+esc(its)+"</span>":"")+(spParts.length?"<br><span class='small'>✂️ Pagado "+money(spPaid)+" de "+money(o.total_cents||0)+" — faltan "+money(spRem)+"</span>":"");
+        head.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> <span class='badge wait'>🪑 EN ESPERA</span> · "+esc(o.customer_name||"Mesa")+" — <b>"+money(o.total_cents||0)+"</b>"+(itsNew?" <span class='badge-r2'>🆕 "+itsNew+" NUEVO"+(itsNew>1?"S":"")+"</span>":"")+" · ya entregado · <span class='ticket-wait'>"+esc(corteWaitTxt(o))+"</span>"+(itsHtml?"<br><span class='small'>"+itsHtml+"</span>":"")+(spParts.length?"<br><span class='small'>✂️ Pagado "+money(spPaid)+" de "+money(o.total_cents||0)+" — faltan "+money(spRem)+"</span>":"");
         var acts=document.createElement("div");acts.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
         var ab=document.createElement("button");ab.type="button";ab.className="btn-ghost";ab.style.cssText="padding:9px 14px;min-height:44px;flex:1 1 auto";ab.textContent="➕ Anexar productos";
         ab.addEventListener("click",function(){requestEditOrder(o)});
