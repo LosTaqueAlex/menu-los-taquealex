@@ -454,6 +454,18 @@ html.fs-x .kpi b{font-size:26px}
 .route-body{flex:1;min-width:0}
 .route-leg{flex:0 0 auto;text-align:right;font-weight:800;color:var(--gold2);font-size:14.5px}
 @media(max-width:560px){.route-leg{text-align:left}}
+/* ===== v43: insignias de estado (color+palabra), gráficas de análisis y En reparto ===== */
+.badge.sent{background:#E8EEF7;color:#1D3A6E;border:1.5px solid #3B5B92;font-size:13px;font-weight:800}
+.badge.courierok{background:#E7F6E3;color:#1E6B1A;border:1.5px solid #2E7D32;font-size:13px;font-weight:800}
+.an-bar-row{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.an-bar-row .an-bar-lab{flex:0 0 74px;font-weight:700}
+.an-bar-row .an-bar-track{flex:1;height:16px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.an-bar-row .an-bar-fill{display:block;height:100%;background:var(--gold2)}
+.an-bar-row.best .an-bar-fill{background:var(--green)}
+.an-bar-row.worst .an-bar-fill{background:var(--red)}
+.an-bar-row .an-bar-val{flex:0 0 auto;font-weight:800;white-space:nowrap}
+.an-tax{border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0;background:#FFFBEB}
+.enrep-row{border:1.5px solid var(--gold);border-radius:12px;padding:10px 12px;margin:8px 0;background:#FFFBEB}
 a.adv{display:block;text-align:center;text-decoration:none;line-height:1.3}
 .salida-head{border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;margin:18px 0 4px;background:var(--soft)}
 .salida-head b{font-family:Fraunces,serif;font-size:19px}
@@ -680,7 +692,7 @@ body.reviewing .comanda-panel{position:static;transform:none;width:auto;
 .corte-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 4px}
 .corte-summary>div{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
 .corte-summary small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
-.corte-summary b{font-size:20px}
+.corte-summary b{font-size:28px}
 .corte-summary .n{font-size:13px;font-weight:700;color:var(--mut)}
 #t-corte h3.corte-sec{font-size:20px;margin:18px 0 6px;padding-top:10px;border-top:2px solid var(--line)}
 #t-corte h3.corte-sec:first-of-type{border-top:0}
@@ -995,18 +1007,7 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
 
   <!-- ===== COCINA ===== -->
   <section id="t-cocina" class="hidden">
-    <div class="deliv-card" id="delivCard">
-      <div class="deliv-top"><span class="deliv-title">🛵 Reparto a domicilio</span><span class="small" id="delivCount"></span></div>
-      <p class="small" id="delivCur" style="margin:2px 0 8px"></p>
-      <div class="deliv-btns" role="group" aria-label="Estado del repartidor">
-        <button type="button" class="deliv-btn" data-ds="disponible">✅ Disponible</button>
-        <button type="button" class="deliv-btn" data-ds="en_camino">🛵 En camino</button>
-        <button type="button" class="deliv-btn" data-ds="sin_repartidor">⛔ Sin repartidor</button>
-      </div>
-      <p class="small" id="delivHint" style="margin:8px 0 0"></p>
-      <p id="delivMsg" style="margin:6px 0 0;font-size:13.5px;min-height:18px"></p>
-      <button class="btn-ghost" id="delivRouteBtn" type="button" style="margin-top:8px">🗺️ Ver ruta de reparto</button>
-    </div>
+    
     <div class="note red hidden" id="pausedBanner" role="alert" style="font-weight:800;font-size:16px">⏸️ Pedidos del menú PAUSADOS — el menú digital no está recibiendo pedidos.</div>
     <div class="deliv-card" id="pauseCard">
       <div class="deliv-top"><span class="deliv-title">⏸️ Pedidos del menú digital</span></div>
@@ -1023,6 +1024,20 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
       <span class="small" id="kUpdated"></span>
     </div>
     <div class="kgrid" id="kGrid"><p class="small">Cargando comandas…</p></div>
+    <div id="enReparto" style="margin-top:6px"></div>
+    <!-- v43: Reparto ABAJO de Cocina (la parrilla va arriba) -->
+<div class="deliv-card" id="delivCard">
+      <div class="deliv-top"><span class="deliv-title">🛵 Reparto a domicilio</span><span class="small" id="delivCount"></span></div>
+      <p class="small" id="delivCur" style="margin:2px 0 8px"></p>
+      <div class="deliv-btns" role="group" aria-label="Estado del repartidor">
+        <button type="button" class="deliv-btn" data-ds="disponible">✅ Disponible</button>
+        <button type="button" class="deliv-btn" data-ds="en_camino">🛵 En camino</button>
+        <button type="button" class="deliv-btn" data-ds="sin_repartidor">⛔ Sin repartidor</button>
+      </div>
+      <p class="small" id="delivHint" style="margin:8px 0 0"></p>
+      <p id="delivMsg" style="margin:6px 0 0;font-size:13.5px;min-height:18px"></p>
+      <button class="btn-ghost" id="delivRouteBtn" type="button" style="margin-top:8px">🗺️ Ver ruta de reparto</button>
+    </div>
   </section>
 
   <!-- ===== CORTE ===== -->
@@ -1084,11 +1099,17 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
   <!-- ===== ANÁLISIS DEL MES ===== -->
   <section id="t-analisis" class="hidden">
     <div class="note hidden" id="anPending" style="margin-bottom:12px"></div>
-    <p class="small">Resumen del mes, solo con pedidos cobrados.</p>
+    <p class="small">Resumen del mes, solo con pedidos cobrados. El informe mensual completo (días, top 5, canales, gastos, ganancia e impuestos estimados) se genera el día 1 de cada mes y también con «Informe del mes anterior».</p>
     
     <div class="exp-row">
       <input type="month" id="anMonth" style="max-width:230px;font-size:17px">
       <button class="add" id="anLoad" type="button">Ver análisis</button>
+      <button class="btn-ghost" id="anPrevBtn" type="button">📊 Informe del mes anterior</button>
+    </div>
+    <div class="exp-row" style="margin-top:8px">
+      <span class="small">ISR plataformas <input id="anIsr" type="number" min="0" max="30" step="0.1" style="width:64px;font-size:16px" aria-label="ISR plataformas en porcentaje"> %</span>
+      <span class="small">IVA plataformas <input id="anIva" type="number" min="0" max="30" step="0.1" style="width:64px;font-size:16px" aria-label="IVA plataformas en porcentaje"> %</span>
+      <span class="small">Parámetros del informe (los indicó Ivan; verificar con su contador).</span>
     </div>
     <div id="anResults" style="margin-top:12px"><p class="small">Elige un mes y toca “Ver análisis”.</p></div>
     <button class="adv green" id="anSend" type="button" style="margin-top:12px" disabled>📲 Enviar análisis a Ivan</button>
@@ -1332,8 +1353,10 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin salsa roja verde divorciados campechano bistec dependencias"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>Las <b>salsas también tienen su interruptor</b>: <b>Salsa Roja</b> y <b>Salsa Verde</b>. Si se acaba la roja, se apagan los chilaquiles <b>Rojos</b>; si se acaba la verde, se apagan los <b>Verdes</b>. Los <b>Divorciados se apagan solos si se acaba cualquiera de las dos salsas</b>, porque llevan las dos. Y si se acaban <b>las dos salsas</b>, los <b>chilaquiles dejan de venderse por completo</b> (salen como agotados en la venta).</p><p>El <b>campechano se apaga solo si se acaba el bistec o la longaniza</b>, porque el campechano lleva los dos: no hace falta apagarlo a mano, se bloquea en tacos, tortas, huevos, paquetes y extras.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p><p>Los <b>cereales</b> también tienen su interruptor, en su propio grupo <b>«Cereales»</b>: <b>Froot Loops</b>, <b>Zucaritas</b>, <b>Choco Krispis</b> y <b>Pop Corns</b>. Si se acaba uno, el <b>Cereal Preparado</b> ya no lo ofrece al elegir; si se acaban <b>los cuatro</b>, el Cereal Preparado deja de venderse por completo.</p></div></div>
 <div class="acc info-topic" data-k="buscar buscador lupa producto ingrediente salsa roja verde apaga prende agotado disponible longaniza bistec chilaquiles"><button class="acc-h" type="button">🔎 Buscar productos e ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>El botón <b>🔎 Buscar</b> (en Venta y en Catálogo) encuentra dos cosas escribiendo:</p><p><b>Productos:</b> escribe parte del nombre («chilaquiles», «torta», «cuernito») y toca el resultado para abrirlo en Venta y agregarlo.</p><p><b>Ingredientes:</b> escribe el ingrediente («salsa roja», «salsa verde», «longaniza», «bistec») y sale su tarjeta con su estado (<b>Disponible / Agotado</b>) y el botón para cambiarlo ahí mismo, con el PIN del dueño. Al apagarlo se apaga esa opción en el menú digital de los clientes al momento.</p><p><b>También por voz:</b> el botón <b>🎤</b> junto a 🔎 Buscar (o dentro del buscador) enciende el micrófono y entiende lo mismo que escribiendo: «apaga la longaniza», «prende el zucaritas», «pausa pedidos», «reanuda pedidos», «marca listo el pedido 12», «entrega el pedido 12» y «busca chilaquiles». La confirmación se <b>escribe siempre</b> en el buscador y, si el teléfono la soporta, también se <b>escucha</b>. Ojo honesto: el dictado por voz depende del navegador y del motor de voz del teléfono — en Chrome funciona; dentro de la APK (WebView) o en Firefox puede no estar disponible, y entonces el buscador lo dice claro y el comando se escribe (o se dicta con el micrófono del propio teclado), que funciona igual. La voz hablada de los avisos también depende del motor TTS del teléfono.</p><p><b>Entregar por voz:</b> solo si el pedido ya está Listo <b>y cobrado</b>. Si falta cobrar, el asistente lo dice y hay que usar el botón «Entregar ✓» de Cocina, que primero confirma que va completo y luego cobra.</p></div></div>
-<div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p></div></div>
+<div class="acc info-topic" data-k="repartidor ruta reparto domicilio disponible en camino sin repartidor salidas google maps paradas"><button class="acc-h" type="button">🛵 Estado del repartidor y ruta de reparto <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> marcas el estado: <b>✅ Disponible</b>, <b>🛵 En camino</b> o <b>⛔ Sin repartidor</b>. El menú digital lo refleja en menos de 30 segundos; sin repartidor, el menú solo permite recoger.</p><p>La <b>Ruta de reparto</b> (☰) agrupa en <b>salidas</b> los pedidos con horas cercanas (<b>≤45 min</b>) y ordena las paradas por hora prometida y distancia, con su propio botón de Google Maps.</p><p>Un pedido <b>aislado</b> se entrega directo, sin ruta: trae su botón «Cómo llegar».</p><p>En <b>Cocina</b>, el pedido a domicilio listo se <b>«🛵 Envía»</b> (no se entrega): la entrega la confirma el repartidor desde su app y el cobro se cierra en Corte con OK.</p></div></div>
 <div class="acc info-topic" data-k="horarios menu digital programar 8:30 domicilio recoger topes 30 minutos saturacion"><button class="acc-h" type="button">🕐 Horarios del menú digital <span class="acc-ar">▾</span></button><div class="acc-b"><p>El cliente programa cada <b>30 min</b>: primer horario <b>8:30 AM</b>; último a domicilio <b>2:30 PM</b> y último para recoger <b>3:00 PM</b>.</p><p>Máximo <b>3 pedidos por horario y por tipo</b>; al llenarse, el horario se marca «Horario lleno». Si el recorrido de un horario pasa de ~8 km con 2+ pedidos, se cierra solo.</p><p>Los pedidos <b>«lo antes posible»</b> cuentan en el siguiente horario: si se satura, el menú avisa de saturación y suma tiempo al estimado.</p></div></div>
+<div class="acc info-topic" data-k="enviar domicilio reparto repartidor confirmacion ok cobro entregado transferencia"><button class="acc-h" type="button">🛵 Enviar a domicilio y confirmación del repartidor <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b>, un pedido a domicilio <b>listo</b> no se entrega: se <b>«🛵 Envía»</b> a reparto (pasa a <b>Enviado</b> y sale de la parrilla; se sigue en <b>🛵 En reparto</b>, debajo de Cocina, y en la <b>🗺️ Ruta de reparto</b>). Recoger y comer aquí conservan su «Entregar ✓» de siempre.</p><p>La <b>entrega la confirma el repartidor</b> desde su app: escribe con cuánto pagó el cliente y el cambio (o que fue transferencia). En el POS aparece solo en <b>Corte → Por cobrar</b> como <b>«✅ Entregado y pagado, pendiente de OK»</b> (efectivo, con recibido y cambio) o <b>«✅ Entregado, transferencia pendiente de confirmar»</b>. El personal toca <b>OK</b> (o confirma la transferencia) y ahí sí el pedido queda <b>cobrado</b> y entra al corte. <b>Sin ese OK no se marca cobrado</b>: ni la voz ni la app del repartidor saltan la barrera de pago.</p></div></div>
+<div class="acc info-topic" data-k="informe mensual analisis impuestos isr iva plataformas ganancia dia 1"><button class="acc-h" type="button">📊 Informe mensual, días e impuestos <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Análisis</b> se ven las <b>ventas por día</b> del mes (con el día más alto y el más bajo), el <b>producto más vendido y el top 5</b>, las <b>ventas por canal</b> (Mostrador, Menú digital y cada app: DiDi, Uber Eats y Rappi) y las <b>ventas totales</b>. Los canales sin pedidos registrados se muestran en <b>$0 — sin ventas registradas</b>: el informe no inventa ventas.</p><p>El <b>informe mensual completo</b> (ventas, gastos, ganancia e impuestos) se ofrece solo <b>el día 1 de cada mes</b> para el mes anterior, y también se puede pedir antes con el botón <b>«📊 Informe del mes anterior»</b>; se envía por WhatsApp o se copia. Los <b>impuestos estimados</b> usan los porcentajes que indicó Ivan para el régimen de plataformas — <b>ISR 2.5% e IVA 8%</b> sobre las ventas cobradas de apps — y se pueden cambiar en la misma pantalla: son parámetros, no valores fijos. El informe los etiqueta <b>«según los porcentajes indicados por Ivan — verificar con su contador»</b>.</p></div></div>
 <div class="acc info-topic" data-k="solicitud revision envio horario lleno cerca motoneta caminando aceptar cancelar"><button class="acc-h" type="button">🙋 Solicitudes de revisión de envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un horario de envío está cerrado (cupo o ruta), el cliente puede <b>pedir revisión</b> si su entrega está cerca, sin garantía: le confirman por WhatsApp.</p><p>La comanda llega a Cocina con la insignia ámbar <b>«⚠️ SOLICITUD: revisar envío»</b> y la voz lo anuncia.</p><p>El equipo decide viendo la ubicación: si se puede (auto, motoneta o caminando) se <b>acepta</b> con el botón <b>«✅ Aceptar»</b> de su tarjeta, pudiendo sumar minutos al tiempo estimado; si no, se <b>rechaza</b> desde ese mismo panel o con el botón <b>«🚫 Cancelar pedido»</b>: pide el <b>PIN del dueño</b> y un motivo breve. El pedido cancelado no suma en el corte, no queda en «Por cobrar», no descuenta almacén y queda visible en el historial del día en Corte, con su motivo. Con «Sin repartidor» no hay revisión.</p></div></div>
 <div class="acc info-topic" data-k="aceptar pedido sumar tiempo minutos estimado carga trabajo confirmar nuevo menu digital aceptar mas 5 10 15"><button class="acc-h" type="button">✅ Aceptar un pedido y ajustar su tiempo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Los pedidos del <b>menú digital</b> llegan a Cocina como <b>Nuevos</b> y se aceptan con el botón <b>«✅ Aceptar»</b> de su tarjeta (ya no se confirman de un solo toque).</p><p>Al tocarlo se abre un panel breve con el <b>tiempo estimado calculado</b> y las opciones para sumarle <b>+5, +10 o +15 minutos</b> según la carga de trabajo, o <b>dejarlo igual</b>. El panel muestra el <b>tiempo final</b> antes de confirmar.</p><p>Al aceptar, el pedido pasa a <b>Confirmado</b> y el tiempo ajustado queda <b>guardado</b>: la cuenta regresiva de Cocina corre contra ese tiempo, y la tarjeta muestra la marca <b>«+10 min extra»</b> con el total de minutos sumados cuando se agregó tiempo. Sin internet también funciona: el ajuste se sincroniza solo al volver la conexión.</p><p>Las <b>solicitudes de revisión de envío</b> se resuelven en este mismo panel: <b>Aceptar</b> confirma con el tiempo elegido y <b>Rechazar</b> abre el cancelar pedido de siempre (PIN del dueño y motivo).</p><p>Al aceptar <b>no se envía ningún aviso automático al cliente</b>: el tiempo ajustado es el que ve el equipo en Cocina.</p></div></div>
 <div class="acc info-topic" data-k="tiempo estandar preparacion 15 minutos todos pedidos configuracion pedidos tiempos base"><button class="acc-h" type="button">⏱️ Tiempo estándar de preparación <span class="acc-ar">▾</span></button><div class="acc-b"><p><b>Todos</b> los pedidos — <b>Mostrador, Apps y los del menú digital</b> — trabajan con un <b>tiempo estándar de preparación</b>: por defecto <b>15 minutos</b>. Ya no hay tiempos distintos por producto ni minutos extra por la fila: cada pedido nuevo nace con el estándar y la <b>cuenta regresiva de Cocina</b> corre contra él.</p><p>El valor se cambia en <b>⚙️ Configuración → Pedidos y tiempos → «Tiempo estándar de preparación (min)»</b>: se guarda en este celular y aplica a los pedidos nuevos desde que lo cambias.</p><p>Si un pedido del <b>menú digital</b> ya trae un tiempo <b>mayor</b> guardado (por ejemplo, porque hubo saturación), <b>no se acorta</b>: manda el mayor entre el estándar y el tiempo ya prometido. Los extras de <b>aceptación</b> (+5/+10/+15) y los del <b>cocinero al empezar a preparar</b> se siguen sumando encima.</p></div></div>
@@ -2240,10 +2263,10 @@ function tipoBadge(o){
   if(dt.indexOf("recog")>=0)return "🏠 Para recoger";
   return "🍽️ Comer aquí";
 }
-var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",entregado:"Entregado",cancelado:"Cancelado"};
+var ST_LABEL={nuevo:"Nuevo",confirmado:"Confirmado",preparando:"Preparando",listo:"Listo",enviado:"Enviado",entregado:"Entregado",cancelado:"Cancelado"};
 
 /* ===== Estado ===== */
-var state={vcart:[],appCart:[],orders:[],menuTestOrders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},deliveredHere:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cajaApertura:null,_cierreConPin:false,cierreLocal:null,cierreAnterior:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},r2Busy:{},pendingDeduct:{},spHist:[],spHistLocal:false,spHistDay:null,spHistOpenKey:null,spRenderSeq:0};
+var state={vcart:[],appCart:[],orders:[],menuTestOrders:[],expenses:[],active:0,off:{},promoUsed:null,seenMenu:{},sound:false,notif:false,ownIds:{},deliveredHere:{},courierSeen:{},alertTimer:null,lateBeeped:{},_corte:null,voiceFlags:{},voiceReady:false,insumos:[],paidMissing:false,payColsMissing:false,propinasCents:0,cajaInicialCents:0,cajaInicialSet:false,cajaApertura:null,_cierreConPin:false,cierreLocal:null,cierreAnterior:null,_analysis:null,anPending:null,ingOff:{},availMissing:false,supplies:[],suppliesMissing:false,prepMissing:false,lowAnnounced:{},recipes:{},recipesMissing:false,recipesReady:false,suppliesLoaded:false,staffCons:[],staffMissing:false,deductMissing:false,deductedIds:{},r2Busy:{},pendingDeduct:{},spHist:[],spHistLocal:false,spHistDay:null,spHistOpenKey:null,spRenderSeq:0};
 var session={token:null,refresh:null,email:null,exp:0};
 
 /* ===== AJUSTES DEL SISTEMA (⚙️ Configuración) =====
@@ -2256,7 +2279,7 @@ var session={token:null,refresh:null,email:null,exp:0};
 var SETTINGS_DEFAULTS={bizName:"Los Taquealex",openTime:"08:00",closeTime:"15:00",warnMin:30,
   fontSize:"normal",welcome:true,reduceAnim:false,
   voice:true,voiceRate:0.9,sound:true,notif:true,visualAlert:true,keepScreenOn:true,
-  queueMin:3,soonMin:5,prepStandard:15,lockEnabled:false,lockMin:3,lowStockAlert:false,lowStockPct:30,
+  queueMin:3,soonMin:5,prepStandard:15,taxIsrPct:2.5,taxIvaPct:8,lockEnabled:false,lockMin:3,lowStockAlert:false,lowStockPct:30,
   prepTimes:{chilaquiles:10,paquetes:15,familiares:20,tortas:8,tacos:6,bebidas:3,desayunos:10,apps:10}};
 var settings=(function(){
   var s={};
@@ -2292,6 +2315,14 @@ var settings=(function(){
   s.lowStockAlert=!!s.lowStockAlert;
   s.lowStockPct=parseInt(s.lowStockPct,10);
   if(!(s.lowStockPct>=5&&s.lowStockPct<=90))s.lowStockPct=30;
+  /* Impuestos del informe mensual (v43): porcentajes que indicó Ivan
+     para el régimen de plataformas — ISR 2.5% e IVA 8% sobre las
+     ventas de apps. Son PARÁMETROS (se cambian en Análisis), no
+     valores fijos en piedra. */
+  s.taxIsrPct=parseFloat(s.taxIsrPct);
+  if(!(s.taxIsrPct>=0&&s.taxIsrPct<=30))s.taxIsrPct=2.5;
+  s.taxIvaPct=parseFloat(s.taxIvaPct);
+  if(!(s.taxIvaPct>=0&&s.taxIvaPct<=30))s.taxIvaPct=8;
   /* Candado por inactividad (corrección del dueño, 01-dic-2026, 23:47):
      el bloqueo automático es una OPCIÓN y nace APAGADO; si el equipo lo
      enciende, el tiempo sugerido por el dueño es 3 minutos. Migración
@@ -2793,7 +2824,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-07-v42-movil";
+var POS_VERSION="2026-12-07-v43-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -5269,8 +5300,8 @@ function syncAppPayUI(){
 })();
 
 /* ===== COCINA ===== */
-var FLOW=["nuevo","confirmado","preparando","listo","entregado"];
-var NEXT={nuevo:"Confirmar →",confirmado:"Preparar →",preparando:"Marcar listo →",listo:"Entregar ✓"};
+var FLOW=["nuevo","confirmado","preparando","listo","enviado","entregado"];
+var NEXT={nuevo:"Confirmar →",confirmado:"Preparar →",preparando:"Marcar listo →",listo:"Entregar ✓",enviado:"Entregado ✓"};
 /* ===== HISTORIAL DE COMANDAS (día / semana / mes) =====
    Vista de consulta: trae las comandas del periodo elegido directo
    de la base (no solo las de hoy, que son las que carga el POS).
@@ -5398,15 +5429,32 @@ function loadOrders(){
       /* Alerta cuando el REPARTIDOR entrega desde su página: el pedido
          pasa a entregado sin que este celular lo haya marcado (no está
          en deliveredHere) → voz + notificación del sistema. En la
-         primera carga del día no se anuncia nada (hadPrev). */
+         primera carga del día no se anuncia nada (hadPrev). Los
+         pedidos pendientes de OK del repartidor NO se anuncian aquí:
+         tienen su propio aviso abajo (courierPendingOK). */
       if(hadPrev){
         state.orders.forEach(function(o){
-          if(prevStatus[o.id]&&prevStatus[o.id]!=="entregado"&&o.status==="entregado"&&!state.deliveredHere[o.id]){
+          if(prevStatus[o.id]&&prevStatus[o.id]!=="entregado"&&o.status==="entregado"&&!state.deliveredHere[o.id]&&!courierPendingOK(o)){
             say("Pedido número "+(o.folio||o.id)+" entregado.");
             notifySys("✅ Pedido entregado — Los Taquealex","Folio #"+(o.folio||o.id)+" · "+(o.customer_name||"")+" · "+(CH_LABEL[o.channel]||o.channel),"lt-delivered-"+o.id);
           }
         });
       }
+      /* v43: el REPARTIDOR confirmó la entrega desde su app (sin marcar
+         cobrado): voz + notificación, SIN decir dinero. El cobro se
+         cierra en Corte con OK. La marca se pone también en la primera
+         carga del día, para no re-anunciar pedidos viejos al entrar.
+         Contrato v5: el pedido ya está "entregado" y pendiente de OK;
+         el respaldo viejo lo trae aún en "enviado". */
+      state.orders.forEach(function(o){
+        if(courierPendingOK(o)&&!state.courierSeen[o.id]){
+          state.courierSeen[o.id]=1;
+          if(hadPrev){
+            say("Pedido número "+(o.folio||o.id)+" entregado por el repartidor. Falta confirmar el cobro en Corte.");
+            notifySys("🛵 Entregado por el repartidor — Los Taquealex","Folio #"+(o.folio||o.id)+" · "+(o.customer_name||"")+" · pendiente de OK en Corte","lt-courier-"+o.id);
+          }
+        }
+      });
       processPendingDeductions();
       renderKitchen();renderCorte();refreshBusyNotes();renderVCart();refreshFrecuentes();
       state.voiceReady=true;
@@ -5455,7 +5503,7 @@ function renderKitchen(){
      modo pruebas los pedidos locales de práctica no traen el campo
      y pasan igual). Los del menú de prueba van aparte, en
      state.menuTestOrders, y solo existen con el modo activo. */
-  var act=state.orders.filter(notTestOrder).concat(state.menuTestOrders||[]).filter(function(o){return o.status!=="entregado"&&o.status!=="cancelado"});
+  var act=state.orders.filter(notTestOrder).concat(state.menuTestOrders||[]).filter(function(o){return o.status!=="entregado"&&o.status!=="cancelado"&&o.status!=="enviado"});
   var menuNew=state.orders.filter(function(o){return o.channel==="menu"&&o.status==="nuevo"&&notTestOrder(o)}).length;
   var pill=$("kPill");pill.textContent=act.length;pill.classList.toggle("hidden",!act.length);
   var mp=$("mPill");mp.textContent=menuNew+" del menú";mp.classList.toggle("hidden",!menuNew);
@@ -5489,7 +5537,7 @@ function renderKitchen(){
       }
     });
   }
-  if(!act.length){g.innerHTML="<p class='small'>No hay comandas pendientes. Cuando un cliente pida por el menú digital del QR, su comanda aparece aquí sola. 🎉</p>";return}
+  if(!act.length){g.innerHTML="<p class='small'>No hay comandas pendientes. Cuando un cliente pida por el menú digital del QR, su comanda aparece aquí sola. 🎉</p>";renderEnReparto();return} /* v43: En reparto se actualiza también sin comandas activas */
   g.innerHTML="";
   act.forEach(function(o){
     var t=orderTiming(o);
@@ -5537,6 +5585,10 @@ function renderKitchen(){
            breve #prepDlg en vez de avanzar directo. */
         b.addEventListener("click",function(){openPrepStart(o)});
       }else if(o.status==="listo"){
+        /* v43: a domicilio el botón dice «Enviar» (la entrega la
+           confirma el repartidor); recoger y comer aquí conservan
+           «Entregar ✓». */
+        b.textContent=isDeliveryOrder(o)?"🛵 Enviar":"Entregar ✓";
         /* DOBLE CONFIRMACIÓN AL ENTREGAR (toda entrega, pagada o no):
            primero «¿El pedido va COMPLETO?» (#completeDlg) y solo si
            va completo sigue el flujo: si todavía NO está cobrado se
@@ -5589,8 +5641,188 @@ function renderKitchen(){
     d.appendChild(eb);
     g.appendChild(d);
   });
+  renderEnReparto();
 }
 $("kRefresh").addEventListener("click",loadOrders);
+
+
+/* ===== CONFIRMACIÓN DEL REPARTIDOR (v43, contrato POS ↔ app del repartidor) =====
+   CONTRATO ÚNICO (ver CONTRATO-REPARTIDOR-v43.md) — el que escribe el
+   repartidor v5, y el POS lo lee tal cual:
+   · Al entregar, el repartidor hace PATCH a orders con status
+     "entregado" (SÍ pasa a entregado), paid false (NO queda cobrado),
+     payment_pending true y delivery_confirmed_at con la hora (SQL
+     paso 18); en efectivo además payment_method "efectivo" y
+     pay_received_cents / pay_change_cents / tip_cents (cambio =
+     recibido − total − propina); en transferencia payment_method
+     "transferencia" y transfer_ok false. En ambos casos el marcador
+     en payment_detail ("pendiente de OK en tienda" / "pendiente de
+     confirmar en tienda").
+   · Si el SQL paso 18 aún no se corrió, el repartidor reintenta el
+     PATCH solo con las columnas que ya existen: el registro queda
+     igual (status entregado, paid false) y solo el marcador en
+     payment_detail deja la pista para el OK.
+   · El POS detecta ese pedido (courierPendingOK) y lo muestra en
+     Corte → Por cobrar como "Entregado y pagado, pendiente de OK"
+     (efectivo, con recibido y cambio) o "Entregado, transferencia
+     pendiente de confirmar". El personal toca OK (confirmCourierOk)
+     y AHÍ el pedido queda cobrado (PATCH paid true +
+     payment_pending false, transfer_ok true en transferencia, " ·
+     OK en tienda" en payment_detail) y entra al corte. Sin ese OK
+     / sin confirmar la transferencia, el pedido NO se marca
+     cobrado: ni la voz ni la app del repartidor saltan la barrera
+     de pago.
+   · Respaldo (contrato viejo): un pedido que sigue en "enviado"
+     con delivered_by_courier_at o con la marca "ENTREGA REPARTIDOR"
+     en notes se detecta igual; el OK lo pasa a entregado+cobrado.
+   · Compatibilidad: si llega un pedido ya marcado entregado+cobrado
+     por la app vieja del repartidor, se sigue viendo como cobrada. */
+var COURIER_MARK="ENTREGA REPARTIDOR";
+var COURIER_PENDING_RE=/pendiente de OK en tienda|pendiente de confirmar en tienda/i;
+function courierDelivered(o){
+  if(!o)return false;
+  /* Vía primaria (repartidor v5): ya entregado, sin cobrar, con el
+     flag payment_pending (SQL paso 18) o con el marcador en
+     payment_detail (sin ese SQL). */
+  if(o.status==="entregado"&&o.paid===false&&(o.payment_pending===true||COURIER_PENDING_RE.test(String(o.payment_detail||""))))return true;
+  /* Respaldo (contrato viejo): sigue en "enviado" y trae la hora de
+     entrega (delivered_by_courier_at) o la marca en notes. */
+  if(o.status==="enviado"){
+    if(o.delivered_by_courier_at)return true;
+    return String(o.notes||"").indexOf(COURIER_MARK)>=0;
+  }
+  return false;
+}
+function courierPayInfo(o){
+  if(!o)return{method:"",recvC:null,changeC:0,tipC:0};
+  var recv=(typeof o.pay_received_cents==="number")?o.pay_received_cents:null;
+  var tip=orderTipCents(o);
+  var ch=(typeof o.pay_change_cents==="number")?o.pay_change_cents:null;
+  if(recv!=null&&ch==null)ch=recv-(o.total_cents||0)-tip;
+  return{method:String(o.payment_method||"").toLowerCase(),recvC:recv,changeC:ch||0,tipC:tip};
+}
+function courierPendingOK(o){return !!o&&courierDelivered(o)&&isUnpaid(o)}
+function findOrderById(id){
+  var all=state.orders.concat(state.menuTestOrders||[]);
+  for(var i=0;i<all.length;i++){if(String(all[i].id)===String(id))return all[i]}
+  return null;
+}
+/* Cierra el cobro que confirmó el repartidor: el ÚNICO camino por el
+   que un pedido confirmado por el repartidor queda cobrado. En
+   efectivo valida que lo recibido cubra total+propina; si no, no
+   cierra y avisa. NO recalcula montos: usa los que el repartidor ya
+   guardó (recibido/cambio/propina). El descuento de almacén ya
+   ocurrió al pasar a "entregado" (al confirmar el repartidor), una
+   sola vez; este OK no lo toca. */
+function confirmCourierOk(o){
+  if(!o||!courierPendingOK(o))return;
+  var info=courierPayInfo(o);
+  var isTrans=info.method==="transferencia";
+  if(!isTrans){
+    var recv=info.recvC,tip=info.tipC||0;
+    if(recv!=null&&recv<(o.total_cents||0)+tip){
+      alert2("⚠️ Revisa el cobro","El repartidor registró recibido "+money(recv)+" para un total de "+money((o.total_cents||0)+tip)+" (con propina). No se cierra el cobro: cobra la diferencia o corrige con el repartidor.");
+      return;
+    }
+  }
+  var detail=String(o.payment_detail||"").trim();
+  var addPart=function(txt){detail=detail?(detail+" · "+txt):txt};
+  /* status:"entregado" se reitera para el respaldo viejo (pedido aún
+     en "enviado"); en el contrato v5 ya está entregado y no cambia
+     nada. payment_pending:false cierra el pendiente (SQL paso 18). */
+  var body={status:"entregado",paid:true,payment_pending:false};
+  if(isTrans){
+    body.payment_method="transferencia";body.transfer_ok=true;
+    addPart("transferencia confirmada en tienda");
+  }
+  addPart("OK en tienda");
+  body.payment_detail=detail;
+  state.deliveredHere[o.id]=1; /* que la voz no lo re-anuncie como entregado */
+  var doPatch=(o._menuTest?patchMenuTestOrder:patchOrder);
+  /* Sin la columna payment_pending no se puede mandar: quita solo esa
+     llave. paid=true ya cierra el registro (la detección de pendiente
+     exige paid=false), así que el cobro queda cerrado igual. */
+  var noFlag=function(b){var c={};Object.keys(b).forEach(function(k){if(k!=="payment_pending")c[k]=b[k]});return c};
+  var p;
+  if(o._local||OFFLINE){
+    /* Sin conexión no se puede saber si existe la columna (SQL paso
+       18): se guarda sin ella para que la bandeja de salida no se
+       atasque con un 400 al sincronizar. */
+    p=doPatch(o,noFlag(body));
+  }else{
+    /* Sin SQL paso 18 el PATCH con payment_pending falla con 400: se
+       reintenta sin esa columna, igual que hace el repartidor. */
+    p=doPatch(o,body).catch(function(err){
+      if(/Supabase 400/.test(String(err&&err.message||"")))return doPatch(o,noFlag(body));
+      throw err;
+    });
+  }
+  p.then(function(){
+      setCorteFlash("✅ Folio <b>#"+esc(o.folio||o.id)+"</b> "+(isTrans?"transferencia confirmada y cobro cerrado":"cobrado en efectivo y cerrado")+" — pasó a <b>Cobradas</b>.");
+      alert2("✅ Cobro cerrado","El folio <b>#"+esc(o.folio||o.id)+"</b> quedó <b>cobrado</b> y pasó a <b>Cobradas</b> en Corte."+(isTrans?"":" Recibido "+money(info.recvC||0)+" · cambio "+money(info.changeC||0)+"."));
+      loadOrders();
+    })
+    .catch(function(){alert2("⚠️ Sin conexión","No se pudo cerrar el cobro. Reintenta.")});
+}
+/* Fila de confirmación del repartidor en Corte → Por cobrar (v43):
+   el pedido ya se entregó y el cobro se cierra aquí con OK (o
+   confirmando la transferencia). «Cobrar manual» queda como salida
+   si los datos del repartidor están mal (abre el panel de cobro
+   normal, con su propio registro). */
+function renderCourierPendingRow(ul,o){
+  var info=courierPayInfo(o);
+  var isTrans=info.method==="transferencia";
+  var row=document.createElement("div");row.className="ins-row";row.style.cssText="border:2px solid var(--gold);background:#FFFBEB";
+  var s=document.createElement("span");
+  s.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> "+
+    (isTrans?"<span class='badge courierok'>✅ Entregado, transferencia pendiente de confirmar</span>":"<span class='badge courierok'>✅ Entregado y pagado, pendiente de OK</span>")+
+    " · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+
+    (isTrans?" · pagará por transferencia":" · pagó con <b>"+money(info.recvC!=null?info.recvC:(o.total_cents||0))+"</b> · cambio <b>"+money(info.changeC||0)+"</b>")+
+    (info.tipC>0?" · 🎁 propina "+money(info.tipC):"");
+  var acts=document.createElement("div");acts.style.cssText="display:flex;gap:8px;flex:0 0 auto;flex-wrap:wrap";
+  var ok=document.createElement("button");ok.type="button";ok.className="add";ok.style.cssText="padding:9px 16px;min-height:44px;flex:0 0 auto";ok.textContent=isTrans?"✅ Confirmar transferencia":"✅ OK, cerrar cobro";
+  ok.addEventListener("click",function(){confirmCourierOk(o)});
+  acts.appendChild(ok);
+  var man=document.createElement("button");man.type="button";man.className="btn-ghost";man.style.cssText="padding:9px 14px;min-height:44px;flex:0 0 auto";man.textContent="💵 Cobrar manual";
+  man.addEventListener("click",function(){openPay(o)});
+  acts.appendChild(man);
+  row.appendChild(s);row.appendChild(acts);ul.appendChild(row);
+}
+/* ===== EN REPARTO (v43, debajo de Cocina) =====
+   Pedidos a domicilio ya ENVIADOS (status "enviado"): salieron de la
+   parrilla de Cocina y se siguen aquí, debajo de ella (Cocina arriba,
+   Reparto abajo), con su estado: en camino, o entregado por el
+   repartidor pendiente de OK en Corte (solo con el respaldo viejo,
+   que lo deja en "enviado"). Con el contrato v5 el pedido confirmado
+   pasa a "entregado" y sale de aquí hacia Corte → Por cobrar. */
+function renderEnReparto(){
+  var el=$("enReparto");if(!el)return;
+  if(!el._bound){
+    el._bound=1;
+    el.addEventListener("click",function(ev){
+      var g=ev.target&&ev.target.closest?ev.target.closest("[data-gocorte]"):null;
+      if(g){openViewReal("corte");return}
+      var ok=ev.target&&ev.target.closest?ev.target.closest("[data-courier-ok]"):null;
+      if(ok){var o=findOrderById(ok.getAttribute("data-courier-ok"));if(o)confirmCourierOk(o)}
+    });
+  }
+  var list=state.orders.filter(notTestOrder).concat(state.menuTestOrders||[])
+    .filter(function(o){return o.status==="enviado"});
+  if(!list.length){el.innerHTML="";return}
+  var html="<h3 style='margin:14px 0 6px'>🛵 En reparto ("+list.length+")</h3>";
+  list.forEach(function(o){
+    var cd=courierDelivered(o),info=courierPayInfo(o);
+    var isTrans=info.method==="transferencia";
+    var st=cd?(isUnpaid(o)?(isTrans?"<span class='badge courierok'>✅ Entregado, transferencia pendiente de confirmar</span>":"<span class='badge courierok'>✅ Entregado y pagado, pendiente de OK</span>"):"<span class='badge courierok'>✅ Entregado por repartidor — cerrar en Corte</span>"):"<span class='badge sent'>🛵 En camino al cliente</span>";
+    html+="<div class='enrep-row'><b>#"+esc(o.folio||o.id)+"</b> "+st+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+
+      (o.address_refs?"<br><span class='small'>📍 "+esc(o.address_refs)+"</span>":"")+
+      (cd&&!isTrans&&info.recvC!=null?"<br><span class='small'>Pagó con "+money(info.recvC)+" · cambio "+money(info.changeC)+(info.tipC>0?" · 🎁 propina "+money(info.tipC):"")+"</span>":"")+
+      "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:6px'>"+
+      (cd&&isUnpaid(o)?"<button type='button' class='add' data-courier-ok='"+esc(o.id)+"' style='padding:9px 16px;min-height:44px'>"+(isTrans?"✅ Confirmar transferencia":"✅ OK, cerrar cobro")+"</button>":"")+
+      "<button type='button' class='btn-ghost' data-gocorte='1' style='padding:9px 14px;min-height:44px'>Ver en Corte</button></div></div>";
+  });
+  el.innerHTML=html;
+}
 
 /* ===== CANCELAR PEDIDO (PIN del dueño + motivo) =====
    El motivo viaja en las NOTAS del pedido ("CANCELADO: motivo"), una
@@ -6164,6 +6396,23 @@ $("completeDlg").addEventListener("close",function(){completeTarget=null});
 $("completeYes").addEventListener("click",function(){
   if(!completeTarget)return;
   var o=completeTarget;
+  /* ===== v43 ENVIAR A DOMICILIO =====
+     El pedido va completo y sale a reparto: pasa a "enviado" SIN
+     pasar por la barrera de pago — el cliente paga al entregar y la
+     entrega + el cobro los confirma el repartidor desde su app. El
+     cobro se cierra en Corte → Por cobrar con OK (efectivo) o
+     confirmando la transferencia. Recoger y comer aquí no cambian. */
+  if(isDeliveryOrder(o)){
+    completeTarget=null;
+    $("completeDlg").close();
+    var btn=this;btn.disabled=true;btn.textContent="Enviando…";
+    var sendPatch=(o._menuTest?patchMenuTestOrder:patchOrder);
+    sendPatch(o,{status:"enviado"})
+      .then(function(){alert2("🛵 Pedido enviado a reparto","El folio <b>#"+esc(o.folio||o.id)+"</b> salió a reparto. La entrega la confirma el repartidor desde su app y el cobro se cierra en <b>Corte → Por cobrar</b> con <b>OK</b>.");loadOrders()})
+      .catch(function(){alert2("⚠️ Sin conexión","No se pudo enviar el pedido. Reintenta.")})
+      .then(function(){btn.disabled=false;btn.textContent="✔ Sí, va completo"});
+    return;
+  }
   if(isUnpaid(o)&&o.delivery_type!=="local"){
     /* Va completo pero falta cobrar: sigue la barrera de pago.
        Los de COMER AQUÍ no pasan por aquí: pagan al final y se
@@ -6523,19 +6772,22 @@ function renderCorte(){
     "<div>Efectivo cobrado del día<b>"+money(cash)+"</b></div>"+
     "<div class='hero-k'>Efectivo esperado en caja<b>"+money(expected)+"</b></div>"+
     "<div>Total en caja con propinas (referencia)<b>"+money(totalCajaConPropinas)+"</b></div>";
-  /* ===== RESUMEN DEL DÍA (v42-movil, arriba y simple) =====
-     Cuatro cifras separadas, sin mezclar: vendido cobrado, por
-     cobrar, cancelado y propinas apartadas. Cada una con su monto
-     y su número de pedidos. */
+  /* ===== RESUMEN DEL DÍA (v43, igual en tablet y móvil) =====
+     Siete cifras grandes y separadas, sin mezclar: vendido cobrado,
+     efectivo, transferencias, por cobrar, cancelado, propinas
+     apartadas y gastos. Cada una con su monto y su conteo. */
   var cancelledOrders0=state.orders.filter(function(o){return o.status==="cancelado"&&notTestOrder(o)});
   var cancelledTotal=cancelledOrders0.reduce(function(a,o){return a+(o.total_cents||0)},0);
   var cs=$("corteSummary");
   if(cs){
     cs.innerHTML=
       "<div><small>💰 Vendido hoy (cobrado)</small><b>"+money(total)+"</b><div class='n'>"+paidOrders.length+" pedido"+(paidOrders.length===1?"":"s")+" cobrado"+(paidOrders.length===1?"":"s")+"</div></div>"+
+      "<div><small>💵 Cobrado en efectivo</small><b>"+money(cash)+"</b><div class='n'>En caja (antes del apartado)</div></div>"+
+      "<div><small>🏦 Transferencias</small><b>"+money(transf)+"</b><div class='n'>Cobradas hoy</div></div>"+
       "<div><small>⏳ Por cobrar</small><b>"+money(unpaidTotal)+"</b><div class='n'>"+unpaidOrders.length+" pedido"+(unpaidOrders.length===1?"":"s")+" pendiente"+(unpaidOrders.length===1?"":"s")+"</div></div>"+
       "<div><small>🚫 Cancelado hoy</small><b>"+money(cancelledTotal)+"</b><div class='n'>"+cancelledOrders0.length+" pedido"+(cancelledOrders0.length===1?"":"s")+" (no suma)</div></div>"+
-      "<div><small>💵 Propinas (apartadas)</small><b>"+money(propinas)+"</b><div class='n'>No son venta</div></div>";
+      "<div><small>🎁 Propinas (apartadas)</small><b>"+money(propinas)+"</b><div class='n'>No son venta</div></div>"+
+      "<div><small>🛒 Gastos del día</small><b>−"+money(exp)+"</b><div class='n'>Compras y gastos</div></div>";
   }
   var cn=$("corteNotice");
   if(cn){
@@ -6625,6 +6877,9 @@ function renderCorte(){
       ul.innerHTML="";
       restUnpaid.forEach(function(o){
         var row=document.createElement("div");row.className="ins-row";
+        /* v43: confirmación del repartidor — su fila es distinta y su
+           cobro se cierra con OK (o confirmando la transferencia). */
+        if(courierPendingOK(o)){renderCourierPendingRow(ul,o);return}
         var s=document.createElement("span");
         s.innerHTML="<b>#"+esc(o.folio||o.id)+"</b> <span class='badge wait'>⏳ POR COBRAR</span> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · pagará con "+esc(o.payment_method):"")+(o.status==="entregado"?" · ya entregado":"")+" · <span class='ticket-wait'>"+esc(corteWaitTxt(o))+"</span>";
         var acts=document.createElement("div");acts.style.cssText="display:flex;gap:8px;flex:0 0 auto;flex-wrap:wrap";
@@ -6659,6 +6914,14 @@ function renderCorte(){
         var row=document.createElement("div");row.className="ins-row";
         var its2=(o.items||[]).map(function(i){return i.qty+" × "+i.name}).join(", ");
         row.innerHTML="<span><b>#"+esc(o.folio||o.id)+"</b> <span class='badge paidok'>✅ COBRADA</span> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · "+esc(o.payment_method):"")+(its2?"<br><span class='small'>"+esc(its2)+"</span>":"")+"</span>";
+        /* v43: pedido ya pagado pero aún ENVIADO y confirmado por el
+           repartidor: el OK cierra la entrega (pasa a Entregado). */
+        if(o.status==="enviado"&&courierDelivered(o)){
+          var acts=document.createElement("div");acts.style.cssText="display:flex;gap:8px;flex:0 0 auto;flex-wrap:wrap";
+          var okb=document.createElement("button");okb.type="button";okb.className="add";okb.style.cssText="padding:9px 16px;min-height:44px;flex:0 0 auto";okb.textContent="✅ OK, cerrar entrega";
+          okb.addEventListener("click",function(){confirmCourierOk(o)});
+          acts.appendChild(okb);row.appendChild(acts);
+        }
         plist.appendChild(row);
       });
     }
@@ -7305,28 +7568,93 @@ function fetchAnalysis(key){
       (o.items||[]).forEach(function(i){if(i.free)return;var n=i.name||"—";prod[n]=prod[n]||{q:0,t:0};prod[n].q+=(+i.qty||1);prod[n].t+=(i.unit_price_cents||0)*(+i.qty||1)});
     });
     var top=Object.keys(prod).map(function(n){return{n:n,q:prod[n].q,t:prod[n].t}}).sort(function(a,b){return b.q-a.q}).slice(0,5);
-    return{key:key,label:monthLabel(key),total:total,paidCount:paidO.length,ordersCount:orders.length,ticket:paidO.length?Math.round(total/paidO.length):0,by:by,apart:apart,gastos:gastos,propinas:propinas,unpaidCount:unpaidO.length,unpaidTotal:unpaidTotal,top:top,closures:closures.length};
+    /* ===== v43: días, apps e impuestos del informe mensual =====
+       · byDay: ventas cobradas por día (gráfica y día más alto / más
+         bajo del mes).
+       · appsTotal: base de los impuestos de plataformas (ventas
+         cobradas de DiDi + Uber Eats + Rappi). ISR 2.5% e IVA 8% son
+         los porcentajes que indicó Ivan: PARÁMETROS de Análisis, no
+         fijos en piedra. Si no hay ventas de apps registradas, los
+         impuestos son $0 y el informe lo dice claro (no se inventan
+         ventas).
+       · ganancia estimada: ventas − gastos − apartado 33% − impuestos
+         estimados. Es ANTES del costo de insumos (el costeo por
+         receta vive en Insumos → Precios y ganancias por día). */
+    var byDay={};
+    paidO.forEach(function(o){var dk=String(o.created_at||"").slice(0,10);if(!dk)return;byDay[dk]=byDay[dk]||{n:0,t:0};byDay[dk].n++;byDay[dk].t+=(o.total_cents||0)});
+    var days=Object.keys(byDay).sort().map(function(dk){return{day:dk,n:byDay[dk].n,t:byDay[dk].t}});
+    var bestDay=days.slice().sort(function(a,b){return b.t-a.t})[0]||null;
+    var worstDay=days.slice().sort(function(a,b){return a.t-b.t})[0]||null;
+    var appsTotal=paidO.filter(function(o){return isAppChannel(o.channel)}).reduce(function(a,o){return a+(o.total_cents||0)},0);
+    var isrPct=settings.taxIsrPct,ivaPct=settings.taxIvaPct;
+    var isr=Math.round(appsTotal*isrPct/100),iva=Math.round(appsTotal*ivaPct/100);
+    var ganancia=total-gastos-apart-isr-iva;
+    return{key:key,label:monthLabel(key),total:total,paidCount:paidO.length,ordersCount:orders.length,ticket:paidO.length?Math.round(total/paidO.length):0,by:by,apart:apart,gastos:gastos,propinas:propinas,unpaidCount:unpaidO.length,unpaidTotal:unpaidTotal,top:top,closures:closures.length,days:days,bestDay:bestDay,worstDay:worstDay,appsTotal:appsTotal,isrPct:isrPct,ivaPct:ivaPct,isr:isr,iva:iva,ganancia:ganancia};
   });
 }
 function analysisText(a){
   var L=[];
-  L.push("📊 *Análisis de "+a.label+" — Los Taquealex*");
+  L.push("📊 *Informe mensual — "+a.label+" — Los Taquealex*");
   L.push("Ventas cobradas: "+money(a.total)+" ("+a.paidCount+" pedidos cobrados de "+a.ordersCount+" del mes)");
   L.push("Ticket promedio: "+money(a.ticket));
-  var keys=Object.keys(a.by);
-  if(keys.length){L.push("Por canal:");keys.forEach(function(k){L.push("• "+(CH_LABEL[k]||k)+": "+money(a.by[k].t)+" ("+a.by[k].n+" pedidos)")})}
+  if(a.bestDay)L.push("Día con más ventas: "+a.bestDay.day+" — "+money(a.bestDay.t)+" ("+a.bestDay.n+" pedidos)");
+  if(a.worstDay)L.push("Día con menos ventas: "+a.worstDay.day+" — "+money(a.worstDay.t)+" ("+a.worstDay.n+" pedidos)");
+  L.push("Ventas por canal:");
+  ["mostrador","menu","didi","uber","rappi"].forEach(function(k){
+    var b=a.by[k];
+    if(b)L.push("• "+(CH_LABEL[k]||k)+": "+money(b.t)+" ("+b.n+" pedidos)");
+    else L.push("• "+(CH_LABEL[k]||k)+": $0 — sin ventas registradas este mes");
+  });
   L.push("Apartado 33% apps en efectivo: "+money(a.apart));
   L.push("Gastos del mes: "+money(a.gastos));
   L.push("Propinas (apartadas, no son venta): "+money(a.propinas));
   L.push("Sin cobrar: "+a.unpaidCount+" pedido(s) por "+money(a.unpaidTotal));
-  if(a.top.length){L.push("Lo más vendido:");a.top.forEach(function(t,i){L.push((i+1)+". "+t.n+" — "+t.q+" pzas · "+money(t.t))})}
+  if(a.top.length){
+    L.push("Producto más vendido: "+a.top[0].n+" — "+a.top[0].q+" pzas · "+money(a.top[0].t));
+    L.push("Top 5:");a.top.forEach(function(t,i){L.push((i+1)+". "+t.n+" — "+t.q+" pzas · "+money(t.t))});
+  }else L.push("Sin productos vendidos en el mes.");
+  L.push("Impuestos estimados — régimen de plataformas (según los porcentajes indicados por Ivan — verificar con su contador):");
+  if(a.appsTotal>0){
+    L.push("• Base (ventas cobradas de apps): "+money(a.appsTotal));
+    L.push("• ISR "+a.isrPct+"%: "+money(a.isr));
+    L.push("• IVA "+a.ivaPct+"%: "+money(a.iva));
+  }else{
+    L.push("• Sin ventas de plataformas registradas este mes: ISR e IVA estimados $0 (no se inventan ventas).");
+  }
+  L.push("Ganancia estimada del mes: "+money(a.ganancia)+" (ventas − gastos − apartado 33% − impuestos estimados; antes del costo de insumos).");
   return L.join("\n");
 }
 function renderAnalysis(a){
   state._analysis=a;
   var keys=Object.keys(a.by);
-  var byHtml=keys.length?"<table><tr><th>Canal</th><th class='num'>Pedidos</th><th class='num'>Total cobrado</th></tr>"+keys.map(function(k){return "<tr><td>"+esc(CH_LABEL[k]||k)+"</td><td class='num'>"+a.by[k].n+"</td><td class='num'>"+money(a.by[k].t)+"</td></tr>"}).join("")+"</table>":"<p class='small'>Sin ventas cobradas en el mes.</p>";
+  var chanOrder=["mostrador","menu","didi","uber","rappi"];
+  var byHtml="<table><tr><th>Canal</th><th class='num'>Pedidos</th><th class='num'>Total cobrado</th></tr>"+
+    chanOrder.map(function(k){
+      var b=a.by[k];
+      return "<tr><td>"+esc(CH_LABEL[k]||k)+"</td><td class='num'>"+(b?b.n:0)+"</td><td class='num'>"+(b?money(b.t):"$0")+"</td></tr>";
+    }).join("")+"</table>"+
+    "<p class='small'>Canales con $0 no tienen pedidos registrados este mes: el informe no inventa ventas.</p>";
+  var chanMax=0;chanOrder.forEach(function(k){var b=a.by[k];if(b&&b.t>chanMax)chanMax=b.t});
+  var chanBars=chanOrder.map(function(k){
+    var b=a.by[k],t=b?b.t:0,w=chanMax?Math.round(t/chanMax*100):0;
+    return "<div class='an-bar-row'><span class='an-bar-lab'>"+esc(CH_LABEL[k]||k)+"</span><span class='an-bar-track'><span class='an-bar-fill' style='width:"+w+"%'></span></span><span class='an-bar-val'>"+(t?money(t):"sin ventas")+"</span></div>";
+  }).join("");
   var topHtml=a.top.length?"<table><tr><th>Producto</th><th class='num'>Piezas</th><th class='num'>Venta</th></tr>"+a.top.map(function(t){return "<tr><td>"+esc(t.n)+"</td><td class='num'>"+t.q+"</td><td class='num'>"+money(t.t)+"</td></tr>"}).join("")+"</table>":"<p class='small'>Sin productos vendidos en el mes.</p>";
+  var days=a.days||[];
+  var dayMax=0;days.forEach(function(d){if(d.t>dayMax)dayMax=d.t});
+  var dayHtml=days.length?days.map(function(d){
+    var w=dayMax?Math.round(d.t/dayMax*100):0;
+    var dl=(+d.day.slice(8))+" "+(MONTHS_ES[(+d.day.slice(5,7))-1]||"").slice(0,3);
+    var cls=(a.bestDay&&d.day===a.bestDay.day)?" best":(a.worstDay&&d.day===a.worstDay.day)?" worst":"";
+    var tag=(a.bestDay&&d.day===a.bestDay.day)?" ★ más alto":(a.worstDay&&d.day===a.worstDay.day)?" · más bajo":"";
+    return "<div class='an-bar-row"+cls+"'><span class='an-bar-lab'>"+esc(dl)+"</span><span class='an-bar-track'><span class='an-bar-fill' style='width:"+w+"%'></span></span><span class='an-bar-val'>"+money(d.t)+tag+"</span></div>";
+  }).join(""):"<p class='small'>Sin ventas cobradas en el mes.</p>";
+  var taxHtml="<div class='an-tax'><b>Impuestos estimados — régimen de plataformas</b><br>"+
+    "Base (ventas cobradas de apps): <b>"+money(a.appsTotal||0)+"</b><br>"+
+    "ISR "+(a.isrPct!=null?a.isrPct:settings.taxIsrPct)+"%: <b>"+money(a.isr||0)+"</b> · IVA "+(a.ivaPct!=null?a.ivaPct:settings.taxIvaPct)+"%: <b>"+money(a.iva||0)+"</b><br>"+
+    "<span class='small'>Según los porcentajes indicados por Ivan — verificar con su contador. "+
+    ((a.appsTotal||0)>0?"":"Sin ventas de plataformas registradas este mes: impuestos estimados $0 (no se inventan ventas).")+"</span><br>"+
+    "Ganancia estimada del mes: <b>"+money(a.ganancia||0)+"</b> <span class='small'>(ventas − gastos − apartado 33% − impuestos estimados; antes del costo de insumos)</span></div>";
   $("anResults").innerHTML=
     "<div class='kpi'>"+
     "<div>Ventas cobradas del mes<b>"+money(a.total)+"</b></div>"+
@@ -7336,9 +7664,14 @@ function renderAnalysis(a){
     "<div>Gastos del mes<b>−"+money(a.gastos)+"</b></div>"+
     "<div>Propinas (apartadas)<b>"+money(a.propinas)+"</b></div>"+
     "<div>⏳ Sin cobrar ("+a.unpaidCount+")<b>"+money(a.unpaidTotal)+"</b></div>"+
+    "<div>Ganancia estimada<b>"+money(a.ganancia||0)+"</b></div>"+
     "</div>"+
-    "<h4 style='margin:14px 0 6px'>Ventas por canal (solo cobradas)</h4>"+byHtml+
-    "<h4 style='margin:14px 0 6px'>Lo más vendido</h4>"+topHtml+
+    "<h4 style='margin:14px 0 6px'>Ventas por día</h4>"+dayHtml+
+    ((a.bestDay&&a.worstDay)?"<p class='small'>Día con más ventas: <b>"+esc(a.bestDay.day)+" — "+money(a.bestDay.t)+"</b> · Día con menos ventas: <b>"+esc(a.worstDay.day)+" — "+money(a.worstDay.t)+"</b>.</p>":"")+
+    "<h4 style='margin:14px 0 6px'>Ventas por canal (solo cobradas)</h4>"+chanBars+byHtml+
+    "<h4 style='margin:14px 0 6px'>Lo más vendido</h4>"+
+    (a.top.length?"<p><b>Producto más vendido: "+esc(a.top[0].n)+"</b> — "+a.top[0].q+" pzas · "+money(a.top[0].t)+"</p>":"")+topHtml+
+    taxHtml+
     (a.closures?"":"<p class='small'>Este mes aún no tiene cierres de caja guardados; las propinas del mes se leen de los cierres.</p>");
   $("anSend").disabled=false;
   $("anMsg").textContent="Análisis de "+a.label+" listo. Toca «Enviar análisis a Ivan» para mandarlo por WhatsApp a su número personal.";
@@ -7347,6 +7680,8 @@ function loadAnalysis(){
   if(!$("anMonth"))return;
   var inp=$("anMonth");
   if(!inp.value)inp.value=monthKeyOf(new Date());
+  var isrIn=$("anIsr");if(isrIn)isrIn.value=settings.taxIsrPct;
+  var ivaIn=$("anIva");if(ivaIn)ivaIn.value=settings.taxIvaPct;
   $("anResults").innerHTML="<p class='small'>Consultando la base…</p>";$("anSend").disabled=true;
   fetchAnalysis(inp.value).then(renderAnalysis).catch(function(){
     $("anResults").innerHTML="<p class='small'>Sin conexión con la base por ahora. Reintenta en unos segundos.</p>";
@@ -7354,6 +7689,28 @@ function loadAnalysis(){
 }
 $("anLoad").addEventListener("click",loadAnalysis);
 $("anMonth").addEventListener("change",loadAnalysis);
+/* ===== INFORME MENSUAL: botón para pedirlo antes + parámetros de impuestos (v43) =====
+   El informe del mes anterior también se ofrece SOLO el día 1 (ver
+   maybeOfferMonthlyReport, llamado al entrar) y al primer cierre de
+   un mes nuevo (offerPrevMonthAnalysis). Este botón lo genera cuando
+   Ivan lo pida, sin esperar al día 1. Los % de ISR e IVA son los que
+   indicó Ivan para plataformas y se guardan como ajustes. */
+$("anPrevBtn").addEventListener("click",function(){
+  var prevKey=monthKeyOf(new Date(new Date().getFullYear(),new Date().getMonth()-1,1));
+  var inp=$("anMonth");if(inp)inp.value=prevKey;
+  loadAnalysis();
+  $("anMsg").textContent="Informe del mes anterior ("+monthLabel(prevKey)+"): puedes enviarlo con «Enviar análisis a Ivan».";
+});
+$("anIsr").addEventListener("change",function(){
+  var v=parseFloat($("anIsr").value);
+  settings.taxIsrPct=(v>=0&&v<=30)?v:2.5;
+  $("anIsr").value=settings.taxIsrPct;saveSettings();loadAnalysis();
+});
+$("anIva").addEventListener("change",function(){
+  var v=parseFloat($("anIva").value);
+  settings.taxIvaPct=(v>=0&&v<=30)?v:8;
+  $("anIva").value=settings.taxIvaPct;saveSettings();loadAnalysis();
+});
 /* ===== DESTINO DEL ANÁLISIS (selector antes de enviar) =====
    El resumen es el mismo texto de siempre; lo que cambia es el destino
    que Ivan elige en el momento: su WhatsApp, otro número, correo
@@ -7454,6 +7811,20 @@ function checkAnPending(){
   try{var raw=localStorage.getItem("lt_pos_an_pending");if(raw)p=JSON.parse(raw)}catch(e){}
   state.anPending=p;
   renderAnPending();
+}
+/* ===== INFORME MENSUAL AUTOMÁTICO EL DÍA 1 (v43) =====
+   Al entrar el día 1 de cada mes se ofrece/genera solo el informe
+   completo del mes anterior (día 1 al último día). Una sola vez por
+   mes (marca lt_pos_an_offered_<mes>). El primer cierre de un mes
+   nuevo también lo ofrece (offerPrevMonthAnalysis, como antes); el
+   botón «Informe del mes anterior» lo genera cuando Ivan lo pida. */
+function maybeOfferMonthlyReport(){
+  var now=new Date();
+  if(now.getDate()!==1)return;
+  var prevKey=monthKeyOf(new Date(now.getFullYear(),now.getMonth()-1,1));
+  var flag="lt_pos_an_offered_"+prevKey;
+  try{if(localStorage.getItem(flag))return;localStorage.setItem(flag,"1")}catch(e){}
+  offerPrevMonthAnalysis();
 }
 function offerPrevMonthAnalysis(){
   var now=new Date();
@@ -9745,7 +10116,11 @@ syncPausedUI();
 var LOCAL_PT={lat:19.29639,lng:-98.90277};
 function isDeliveryOrder(o){
   var dt=String((o&&o.delivery_type)||"").toLowerCase();
-  return dt.indexOf("domicilio")>=0&&o.status!=="entregado"&&o.status!=="cancelado";
+  /* v43 AUDITORÍA DE RUTA: solo pedidos confirmados, preparando,
+     listos o enviados. Los NUEVOS aún no se aceptan (pueden
+     cancelarse o ser solicitud de revisión) y ya NO entran a la
+     ruta; los entregados y cancelados salen como antes. */
+  return dt.indexOf("domicilio")>=0&&["confirmado","preparando","listo","enviado"].indexOf(o.status)>=0;
 }
 function pendingDeliveries(){return state.orders.filter(function(o){return isDeliveryOrder(o)&&notTestOrder(o)})}
 function syncRutaPill(){
@@ -9858,13 +10233,16 @@ function calcRoute(){
   if(mapsA)mapsA.classList.add("hidden");
   if(msgEl)msgEl.textContent="";
   var done=function(){routeBusy=false;if(btn){btn.disabled=false;btn.textContent="↻ Actualizar salidas con los pedidos actuales"}};
-  sb("orders?created_at=gte."+encodeURIComponent(todayISO())+istestParam()+"&order=created_at.asc&select=*")
+  /* v43 AUDITORÍA DE RUTA: mismo filtro que loadOrders (creados HOY o
+     programados para HOY): un pedido programado para hoy creado ayer
+     entraba a Cocina pero NO a la Ruta. */
+    sb("orders?or=(created_at.gte."+encodeURIComponent(todayISO())+",scheduled_for.gte."+encodeURIComponent(todayISO())+")"+istestParam()+"&order=created_at.asc&select=*")
     .then(function(r){
       if(r)state.orders=r.filter(notTestOrder); /* blindaje is_test: la ruta tampoco ve pedidos de prueba */
       syncRutaPill();
       var pend=pendingDeliveries();
       if(!pend.length){
-        if(listEl)listEl.innerHTML="<p class='small'>Hoy no hay pedidos a domicilio pendientes de entregar. Cuando entre uno del menú digital, aquí podrás armar la ruta. 🎉</p>";
+        if(listEl)listEl.innerHTML="<p class='small'>Hoy no hay pedidos a domicilio confirmados, listos o enviados. Cuando entre uno del menú digital y se acepte, aquí podrás armar la ruta. 🎉</p>";
         done();return;
       }
       buildRoute(pend).then(done).catch(done);
@@ -9956,13 +10334,32 @@ function salidaMapsURL(res){
   var dest=parts[parts.length-1],wps=parts.slice(0,-1);
   return "https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+dest+(wps.length?("&waypoints="+wps.join("|")):"")+"&travelmode=driving";
 }
-function salidaDirURL(s){
+/* ===== ENLACE DE DESTINO ÚNICO SEGÚN DISPOSITIVO (v43) =====
+   En iPhone/iPad el destino único abre en Apple Maps (es el mapa del
+   repartidor); en Android/tablet sigue Google Maps. La multi-parada
+   se queda SIEMPRE en Google Maps: Apple Maps web no tiene ruta con
+   varias paradas. Los mensajes de WhatsApp ya usaban Apple Maps
+   (waDirURL) y no cambian. */
+function isIOSDevice(){
+  if(typeof navigator==="undefined")return false;
+  var ua=navigator.userAgent||"",pl=navigator.platform||"";
+  return /iPad|iPhone|iPod/.test(ua)||(pl==="MacIntel"&&(navigator.maxTouchPoints||0)>1);
+}
+function singleDestURL(s){
   var place=s.colonia?("Col. "+s.colonia):(s.addr||"Sin dirección escrita");
-  /* Sin coordenadas pero con enlace pegado (ej. la ubicación que el
-     cliente mandó por WhatsApp): «Cómo llegar» abre ese enlace, que
-     ya es el pin exacto del cliente en Google Maps. */
-  if(!s.coords&&s.link)return s.link;
-  return "https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+(s.coords?(s.coords.lat+","+s.coords.lng):encodeURIComponent(s.addr||place));
+  if(s.coords){
+    if(isIOSDevice())return "https://maps.apple.com/?daddr="+s.coords.lat+","+s.coords.lng;
+    return "https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+s.coords.lat+","+s.coords.lng;
+  }
+  if(s.link)return s.link;
+  if(isIOSDevice())return "https://maps.apple.com/?daddr="+encodeURIComponent(s.addr||place);
+  return "https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+encodeURIComponent(s.addr||place);
+}
+function salidaDirURL(s){
+  /* v43: destino único según dispositivo (Apple Maps en iPhone,
+     Google Maps en Android); con enlace pegado se conserva el pin
+     exacto del cliente. */
+  return singleDestURL(s);
 }
 /* ===== ENLACE DE RUTA PARA WHATSAPP (v39) =====
    SOLO para los mensajes de WhatsApp, que los lee Ivan en su iPhone:
@@ -9986,9 +10383,7 @@ function routeStopHTML(s,num,noloc){
   var names=items.map(function(i){return(+i.qty||1)+" × "+i.name}).join(", ");
   if(names.length>110)names=names.slice(0,110)+"…";
   var place=s.colonia?("Col. "+s.colonia):(s.addr||"Sin dirección escrita");
-  var dirLink=s.coords
-    ?("https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+s.coords.lat+","+s.coords.lng)
-    :(s.link?s.link:("https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+encodeURIComponent(s.addr||place)));
+  var dirLink=singleDestURL(s); /* v43: Apple Maps en iPhone, Google Maps en Android */
   var legHTML;
   if(noloc){legHTML="Sin ubicación<br>precisa"}
   else{legHTML=(num===1?"Desde el local":"Tramo")+"<br>"+(s.legKm!=null?s.legKm.toFixed(1)+" km":"—")}
@@ -12300,7 +12695,7 @@ function enterApp(){
   drawV(CAT[0]);renderVCart();
   if(vcartBack)setTimeout(function(){alert2("🧾 Comanda recuperada","La comanda que tenías en curso <b>se recuperó tal cual</b> después de la actualización: revisa la barra de la comanda abajo.")},600);
   hydrateFromCache(); /* datos locales del día al instante, sin esperar a la red */
-  loadPropinas();loadCajaInicial();checkAnPending();
+  loadPropinas();loadCajaInicial();checkAnPending();maybeOfferMonthlyReport();
   if($("ownerWaInput")&&!$("ownerWaInput").value)$("ownerWaInput").value=ownerWa();
   if($("anMonth")&&!$("anMonth").value)$("anMonth").value=monthKeyOf(new Date());
   syncSecurityUI();applySettings();
