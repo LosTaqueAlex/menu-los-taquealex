@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Reparto">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="theme-color" content="#111111">
-<title>Los Taquealex · Reparto v5</title>
+<title>Los Taquealex · Reparto v6</title>
 <style>
 :root{--gold:#b8860b;--gold2:#d4a017;--red:#b3261e;--ink:#1c1a17;--mut:#6b655c;--line:#e5ddcf;--card:#fff;--soft:#fdf6e3;--green:#1e7d32}
 *{box-sizing:border-box}
@@ -138,7 +138,7 @@ dialog h3{margin:0 0 8px}
 </dialog>
 
 <script>
-/* ===== Los Taquealex · Reparto v5 (paquete v43) =====
+/* ===== Los Taquealex · Reparto v6 (paquete v46-enlace) =====
    Página del repartidor (Ivan): entra con su usuario del equipo,
    ve los pedidos a domicilio DE HOY pendientes de entregar y marca
    cada uno como entregado, con cobro. Al marcarlo, el punto de venta
@@ -196,7 +196,7 @@ function autoLoginSaved(){
 }
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
-function money(c){ return "$" + (Math.round(c) / 100).toLocaleString("es-MX", { minimumFractionDigits: 0 }); }
+function money(c){ c=Math.round(c)||0; var neg=c<0, a=Math.abs(c), p=Math.floor(a/100), r=a%100; return (neg?"-$":"$")+p.toLocaleString("es-MX")+((r)?"."+(r<10?"0":"")+r:""); }
 function todayISO(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).toISOString(); }
 function saveSession(){
   try { localStorage.setItem(SES_KEY, JSON.stringify(session)); } catch (e) {}
@@ -254,6 +254,7 @@ function showApp(){
   $("logoutBtn").classList.remove("hidden");
   renderChrome();
   loadPending();
+  loadCourierStatus();
   syncPushUI();
 }
 function loginFailMsg(err){
@@ -313,12 +314,13 @@ function canDeliverOrder(o){
   return true;
 }
 var allOrders = [];
+var courierStatus = "disponible"; /* settings delivery_status: disponible | en_camino | sin_repartidor */
+function loadCourierStatus(){ return sb("settings?key=eq.delivery_status&select=value_json").then(function(r){ var v = (Array.isArray(r) && r.length) ? r[0].value_json : null; courierStatus = String((v && typeof v === "object" ? v.status : v) || "disponible"); renderChrome(); }).catch(function(){}); }
 var viewDay = null;
 var seenIds = null;
 var routeCache = { sig: "", results: null };
 var loadToken = 0;
 function isPendingStatus(o){ return o && PEND_ST.indexOf(o.status) >= 0; }
-function isDeliveredToday(o){ return o && o.status === "entregado"; }
 
 /* ----- Fechas en America/Mexico_City ----- */
 var WD_ES = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -358,6 +360,7 @@ function promisedLabel(o){
 
 /* ----- Horario del sistema (Lun–Sáb 8:00 AM–3:00 PM) ----- */
 function svcLineText(){
+  if (courierStatus === "sin_repartidor") return "🛵 Sin repartidor hoy · los domicilios quedan en espera";
   var n = mxParts(new Date());
   var mins = n.hh * 60 + n.mm;
   if (n.wd >= 1 && n.wd <= 6 && mins >= 480 && mins < 900) return "🟢 En servicio · hoy hasta las 3:00 PM";
@@ -379,7 +382,7 @@ function svcLineText(){
 function parseCoordsTxt(txt){
   if (!txt) return null;
   var s = String(txt);
-  var m = s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || s.match(/[?&](?:query|destination|ll|q)=(-?\d+\.\d+)%2C(-?\d+\.\d+)/i) || s.match(/[?&](?:query|destination|ll|q)=(-?\d+\.\d+),(-?\d+\.\d+)/i) || s.match(/(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{2,3}\.\d{4,})/);
+  var m = s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || s.match(/[?&](?:query|destination|daddr|ll|q)=(-?\d+\.\d+)%2C(-?\d+\.\d+)/i) || s.match(/[?&](?:query|destination|daddr|ll|q)=(-?\d+\.\d+),(-?\d+\.\d+)/i) || s.match(/(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{2,3}\.\d{4,})/);
   if (!m) return null;
   var la = parseFloat(m[1]), lo = parseFloat(m[2]);
   if (isNaN(la) || isNaN(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) return null;
@@ -650,6 +653,7 @@ function dayDelivered(){
   if (!viewDay) viewDay = mxParts(new Date()).key;
   return allOrders.filter(function(o){ return serviceDayOf(o) === viewDay && o.status === "entregado"; });
 }
+function routePendOf(){ return dayPending().filter(function(o){ return canDeliverOrder(o); }); }
 function routeSig(pend){
   return viewDay + "|" + pend.map(function(o){ return o.id + ":" + o.status; }).join(",");
 }
@@ -668,12 +672,12 @@ function renderPending(){
   $("sumLine").textContent = pend.length
     ? pend.length + " entrega" + (pend.length === 1 ? "" : "s") + " pendiente" + (pend.length === 1 ? "" : "s") + " · " + dayLabel(viewDay) + " · calculando la ruta más rápida…"
     : "Sin pendientes · " + dayLabel(viewDay);
-  var sig = routeSig(pend);
+  var sig = routeSig(routePendOf()); /* v46-enlace: la ruta solo agrupa pedidos ya aceptados (como la Ruta del POS); los nuevos van aparte */
   if (routeCache.sig === sig && routeCache.results) { renderFromResults(routeCache.results, done); return; }
   el.innerHTML = "<p class='empty'>Calculando la ruta más rápida…</p>";
-  buildRoute(pend).then(function(results){
+  buildRoute(routePendOf()).then(function(results){
     routeCache = { sig: sig, results: results };
-    if (sig !== routeSig(dayPending())) return; /* llegó una carga más nueva */
+    if (sig !== routeSig(routePendOf())) return; /* llegó una carga más nueva */
     renderFromResults(results, dayDelivered());
   }).catch(function(){
     routeCache = { sig: sig, results: [] };
@@ -702,12 +706,13 @@ function renderFromResults(results, done){
   var mb = $("mapsBtn");
   var totalKm = 0, nSalidas = results.length, nDirectas = 0;
   results.forEach(function(r){ totalKm += r.totalKm || 0; if (r.group.length < 2) nDirectas++; });
-  $("sumLine").textContent = pend.length
-    ? pend.length + " entrega" + (pend.length === 1 ? "" : "s") + " pendiente" + (pend.length === 1 ? "" : "s") + " · " + dayLabel(viewDay) + " · " + nSalidas + " salida" + (nSalidas === 1 ? "" : "s") + (totalKm ? (" · ~" + totalKm.toFixed(1) + " km en total") : "")
-    : "Sin pendientes · " + dayLabel(viewDay);
+  var nRoute = pend.filter(function(o){ return canDeliverOrder(o); }).length;
+  var nWait = pend.length - nRoute;
+  $("sumLine").textContent = (nRoute ? nRoute + " entrega" + (nRoute === 1 ? "" : "s") + " para ruta" : "Sin entregas para ruta") + (nWait ? " · " + nWait + " por aceptar" : "") + " · " + dayLabel(viewDay) + " · " + nSalidas + " salida" + (nSalidas === 1 ? "" : "s") + (totalKm ? (" · ~" + totalKm.toFixed(1) + " km en total") : "");
   var firstURL = null;
   results.forEach(function(r){ if (!firstURL) firstURL = salidaMapsURL(r); });
-  if (!firstURL && pend.length === 1) firstURL = salidaDirURL({ o: pend[0], coords: parseCoordsTxt(String(pend[0].address_refs || "")), colonia: coloniaOf(pend[0]), addr: addrCleanOf(pend[0]), link: (String(pend[0].address_refs || "").match(/https?:\/\/[^\s"'<>]+/) || [null])[0] });
+  var rp0 = routePendOf();
+  if (!firstURL && rp0.length === 1) firstURL = salidaDirURL({ o: rp0[0], coords: parseCoordsTxt(String(rp0[0].address_refs || "")), colonia: coloniaOf(rp0[0]), addr: addrCleanOf(rp0[0]), link: (String(rp0[0].address_refs || "").match(/https?:\/\/[^\s"'<>]+/) || [null])[0] });
   if (firstURL) { mb.disabled = false; mb.onclick = function(){ window.open(firstURL, "_blank"); }; }
   var html = "";
   results.forEach(function(r, ix){
@@ -732,6 +737,14 @@ function renderFromResults(results, done){
       if (url) html += "<button type='button' class='btn btn-gold' data-maps='" + esc(url) + "'>🗺️ Abrir ruta optimizada</button>";
     }
   });
+  var waiting = pend.filter(function(o){ return !canDeliverOrder(o); });
+  if (waiting.length) {
+    html += "<div class='sec-title'>⏳ Pendientes de aceptar en Cocina (" + waiting.length + ")</div>";
+    waiting.forEach(function(o){
+      var s = { o: o, coords: parseCoordsTxt(String(o.address_refs || "")), colonia: coloniaOf(o), addr: addrCleanOf(o), link: (String(o.address_refs || "").match(/https?:\/\/[^\s"'<>]+/) || [null])[0] };
+      html += "<div class='card wait'>" + stopCardHTML(s, 1, !s.coords) + "<div class='small'>⏳ Pendiente de aceptar en Cocina — todavía no se puede entregar.</div></div>";
+    });
+  }
   if (done.length) {
     html += "<div class='sec-title'>✅ Entregados " + dayLabel(viewDay) + " (" + done.length + ")</div>";
     done.forEach(function(o){
@@ -785,7 +798,7 @@ function renderFromResults(results, done){
    personal toque OK ahí. El OK del POS pone paid=true (y transfer_ok=true
    en transferencia) y payment_pending=false. Ver LEEME-v43-repartidor.txt.
    Columnas nuevas (SQL paso 18): payment_pending boolean y
-   delivery_confirmed_at timestamptz. Si el SQL aún no se ha corrido, el
+   delivery_confirmed_at timestamptz. Además delivered_by_courier_at con la misma hora (v46-enlace: el POS lo usa como respaldo). Si el SQL aún no se ha corrido, el
    PATCH con esas columnas falla con 400 y se reintenta solo con las
    columnas que ya existen; el marcador en payment_detail ("pendiente de
    OK en tienda" / "pendiente de confirmar en tienda") deja el registro
@@ -799,9 +812,34 @@ function delMethodOf(o){
 }
 function delTotalCents(){ return (delTarget && +delTarget.total_cents) || 0; }
 function delPesosToCents(v){
-  var n = parseFloat(String(v == null ? "" : v).replace(",", "."));
-  if (isNaN(n) || n < 0) return 0;
-  return Math.round(n * 100);
+  /* v46 (envios+corte): parseo exacto a centavos, sin parseFloat*100.
+     Acepta "200", "200.50", coma decimal ("20,50" -> $20.50) y miles
+     ("1,000" y "1.000,50" -> $1,000). Antes solo se cambiaba LA PRIMERA
+     coma por punto, asi que "1,000" se leia como $1.00. */
+  var s = String(v == null ? "" : v).trim().replace(/[\s$]/g, "");
+  if (!s) return 0;
+  if (s.indexOf(",") >= 0) {
+    if (s.indexOf(".") >= 0) {
+      if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
+      else s = s.replace(/,/g, "");
+    } else {
+      var parts = s.split(",");
+      if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) s = parts.join("");
+      else s = s.replace(",", ".");
+    }
+  } else if ((s.match(/\./g) || []).length > 1) {
+    var lp = s.lastIndexOf(".");
+    s = s.slice(0, lp).replace(/\./g, "") + s.slice(lp);
+  }
+  var neg = s.charAt(0) === "-";
+  if (neg) s = s.slice(1);
+  var dp = s.split(".");
+  var cents = (parseInt(dp[0] || "0", 10) || 0) * 100;
+  var fp = dp[1] || "";
+  if (fp.length === 1) cents += parseInt(fp, 10) * 10;
+  else if (fp.length === 2) cents += parseInt(fp, 10);
+  else if (fp.length > 2) { cents += parseInt(fp.slice(0, 2), 10); if (parseInt(fp.charAt(2), 10) >= 5) cents += 1; }
+  return neg ? 0 : cents;
 }
 function delCashVals(){
   return { recvC: delPesosToCents($("delRecv").value), tipC: delPesosToCents($("delTip").value) };
@@ -834,7 +872,7 @@ function doneTipCents(o){
   if (typeof o.tip_cents === "number" && o.tip_cents > 0) return o.tip_cents;
   var m = String(o.payment_detail || "").match(/propina \$([\d,]+(?:\.\d{1,2})?)/i);
   if (!m) return 0;
-  return Math.round(parseFloat(m[1].replace(/,/g, "")) * 100) || 0;
+  return delPesosToCents(m[1]);
 }
 function donePaySummary(o){
   if (!o.paid) return "";
@@ -883,7 +921,7 @@ function delBuildBody(o, kind, vals){
   var totalC = +o.total_cents || 0;
   var body = { status: "entregado" };
   var base = { status: "entregado" };
-  if (delNewColsOk) body.delivery_confirmed_at = now;
+  if (delNewColsOk) body.delivery_confirmed_at = now; body.delivered_by_courier_at = now;
   if (kind === "cash") {
     var changeC = vals.recvC - totalC - vals.tipC;
     var det = "efectivo · pagó con " + money(vals.recvC) + " · cambio " + money(changeC);
@@ -893,20 +931,20 @@ function delBuildBody(o, kind, vals){
     base.pay_received_cents = vals.recvC; base.pay_change_cents = changeC;
     base.tip_cents = vals.tipC; base.payment_detail = delAppendDetail(o, det);
     body = Object.assign({}, base);
-    if (delNewColsOk) { body.delivery_confirmed_at = now; body.payment_pending = true; }
+    if (delNewColsOk) { body.delivery_confirmed_at = now; body.delivered_by_courier_at = now; body.payment_pending = true; }
   } else if (kind === "transfer") {
     base.paid = false; base.payment_method = "transferencia"; base.transfer_ok = false;
     base.payment_detail = delAppendDetail(o, "transferencia sin confirmar · entregado por repartidor, pendiente de confirmar en tienda");
     body = Object.assign({}, base);
-    if (delNewColsOk) { body.delivery_confirmed_at = now; body.payment_pending = true; }
+    if (delNewColsOk) { body.delivery_confirmed_at = now; body.delivered_by_courier_at = now; body.payment_pending = true; }
   } else if (kind === "nopay") {
     base.paid = false;
     base.payment_detail = delAppendDetail(o, "entregado por repartidor, sin cobrar");
     body = Object.assign({}, base);
-    if (delNewColsOk) { body.delivery_confirmed_at = now; body.payment_pending = false; }
+    if (delNewColsOk) { body.delivery_confirmed_at = now; body.delivered_by_courier_at = now; body.payment_pending = false; }
   } else { /* "paid": ya estaba cobrado; solo se confirma la entrega */
     body = { status: "entregado" };
-    if (delNewColsOk) body.delivery_confirmed_at = now;
+    if (delNewColsOk) body.delivery_confirmed_at = now; body.delivered_by_courier_at = now;
     base = { status: "entregado" };
   }
   return { body: body, baseBody: base };
@@ -1032,7 +1070,7 @@ function delConfirm(kind, vals){
   }).catch(function(){ doPatch(o); });
 }
 $("refreshBtn").addEventListener("click", loadPending);
-setInterval(function(){ if (!$("appView").classList.contains("hidden") && session.token) loadPending(); }, 10000);
+setInterval(function(){ if (!$("appView").classList.contains("hidden") && session.token) { loadPending(); loadCourierStatus(); } }, 10000);
 
 /* Sonido: interruptor, prueba y primer gesto (iOS exige gesto para audio). */
 $("soundBtn").addEventListener("click", function(){
