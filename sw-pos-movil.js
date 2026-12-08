@@ -1,10 +1,10 @@
-// Service worker del Punto de Venta MÓVIL Los Taquealex (v41).
+// Service worker del Punto de Venta MÓVIL Los Taquealex (v45).
 // Igual que el de la tablet, pero con caché y página propias, para no
 // compartir ni reemplazar el service worker de la tablet.
 // Su función principal es permitir que la página se instale como app
 // (pantalla completa, sin barra del navegador). Siempre busca la versión
 // más nueva de la página en la red; la caché solo es respaldo sin conexión.
-const CACHE = 'taquealex-pos-movil-v1';
+const CACHE = 'taquealex-pos-movil-v45';
 const PAGE = 'punto-de-venta-movil-los-taquealex.html';
 
 self.addEventListener('install', (event) => {

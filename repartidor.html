@@ -302,6 +302,16 @@ var ETA_STD = 15;
 var GEO_KEY = "lt_rep_geocache";
 var CH_LABEL = { menu: "Menú digital", mostrador: "Mostrador", whatsapp: "WhatsApp", mesa: "Mostrador", didi: "Apps · DiDi", uber: "Apps · Uber Eats", rappi: "Apps · Rappi" };
 var PEND_ST = ["nuevo", "confirmado", "preparando", "listo"];
+/* v45 (M7): solo se puede entregar un pedido ya ACEPTADO por Cocina:
+   confirmado, preparando, listo o enviado. Un «nuevo» (incluida una
+   solicitud de revisión sin aceptar) NO se entrega desde aquí. */
+var DELIVERABLE_ST = ["confirmado", "preparando", "listo", "enviado"];
+function canDeliverOrder(o){
+  if (!o) return false;
+  if (DELIVERABLE_ST.indexOf(o.status) < 0) return false;
+  if (o.notes && String(o.notes).trim().indexOf("SOLICITUD DE REVISIÓN:") === 0 && o.status === "nuevo") return false;
+  return true;
+}
 var allOrders = [];
 var viewDay = null;
 var seenIds = null;
@@ -736,10 +746,20 @@ function renderFromResults(results, done){
     results.forEach(function(r){ r.ordered.forEach(function(s){ all.push(s.o); }); r.unlocated.forEach(function(s){ all.push(s.o); }); });
     order = all[idx];
     if (!order) return;
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "btn btn-green"; b.textContent = "✅ Entregado";
-    b.addEventListener("click", function(){ openDeliver(order); });
-    card.appendChild(b);
+    /* v45 (M7): sin aceptar en Cocina no hay botón de entrega: el
+       pedido «nuevo» (incluida una solicitud de revisión) solo
+       muestra que falta aceptarlo. */
+    if (!canDeliverOrder(order)) {
+      var w = document.createElement("div");
+      w.className = "small";
+      w.textContent = "⏳ Pendiente de aceptar en Cocina — todavía no se puede entregar.";
+      card.appendChild(w);
+    } else {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn-green"; b.textContent = "✅ Entregado";
+      b.addEventListener("click", function(){ openDeliver(order); });
+      card.appendChild(b);
+    }
   });
   Array.prototype.forEach.call(el.querySelectorAll("[data-maps]"), function(btn){
     btn.addEventListener("click", function(){ window.open(btn.getAttribute("data-maps"), "_blank"); });
@@ -908,6 +928,11 @@ function delPatchOrder(o, built){
     });
 }
 function openDeliver(o){
+  /* v45 (M7): sin aceptar en Cocina no hay entrega. */
+  if (!canDeliverOrder(o)) {
+    alert("⏳ Este pedido todavía está en «" + (o.status || "nuevo") + "»: Cocina tiene que aceptarlo primero. Una solicitud de revisión tampoco se entrega sin aceptar.");
+    return;
+  }
   delTarget = o;
   var m = delMethodOf(o);
   $("delFolio").textContent = "#" + (o.folio || o.id);
@@ -966,25 +991,45 @@ $("delYes").addEventListener("click", function(){
 function delConfirm(kind, vals){
   var o = delTarget;
   if (!o) return;
-  var built = delBuildBody(o, kind, vals);
   $("delYes").disabled = true;
-  delPatchOrder(o, built)
-    .then(function(applied){
-      $("delDlg").close();
-      delTarget = null;
-      allOrders.forEach(function(x){
-        if (x.id === o.id) {
-          Object.keys(applied).forEach(function(k){ x[k] = applied[k]; });
-          if (applied.payment_detail) x.payment_detail = applied.payment_detail;
-        }
-      });
-      routeCache.sig = "";
-      renderPending();
-    })
-    .catch(function(){
-      alert("No se pudo marcar entregado: sin conexión. Reintenta.");
-    })
-    .then(function(){ $("delYes").disabled = false; });
+  var doPatch = function(oo){
+    var built = delBuildBody(oo, kind, vals);
+    return delPatchOrder(oo, built)
+      .then(function(applied){
+        $("delDlg").close();
+        delTarget = null;
+        allOrders.forEach(function(x){
+          if (x.id === oo.id) {
+            Object.keys(applied).forEach(function(k){ x[k] = applied[k]; });
+            if (applied.payment_detail) x.payment_detail = applied.payment_detail;
+          }
+        });
+        routeCache.sig = "";
+        renderPending();
+      })
+      .catch(function(){
+        alert("No se pudo marcar entregado: sin conexión. Reintenta.");
+      })
+      .then(function(){ $("delYes").disabled = false; });
+  };
+  var abort = function(msg){
+    alert(msg);
+    $("delDlg").close(); delTarget = null; $("delYes").disabled = false; loadPending();
+  };
+  /* v45 (m3): re-leer el pedido antes del PATCH: si el POS ya lo
+     cobró, canceló o entregó, no se sobrescribe nada: se avisa
+     «este pedido ya cambió» y se recarga la lista. Sin red para
+     re-leer, se intenta el PATCH con los datos del diálogo (el POS
+     revalida al dar el OK). */
+  sb("orders?id=eq." + o.id + "&select=*").then(function(rows){
+    var fresh = rows && rows[0];
+    if (!fresh) { doPatch(o); return; }
+    if (fresh.status === "entregado" || fresh.status === "cancelado") { abort("Este pedido ya cambió (" + fresh.status + "): recargando la lista."); return; }
+    if (fresh.paid && kind !== "paid") { abort("Este pedido ya cambió (ya aparece cobrado en tienda): recargando la lista."); return; }
+    if (!canDeliverOrder(fresh)) { abort("Este pedido todavía no se puede entregar (está en «" + (fresh.status || "nuevo") + "»): recargando la lista."); return; }
+    delTarget = fresh;
+    doPatch(fresh);
+  }).catch(function(){ doPatch(o); });
 }
 $("refreshBtn").addEventListener("click", loadPending);
 setInterval(function(){ if (!$("appView").classList.contains("hidden") && session.token) loadPending(); }, 10000);
