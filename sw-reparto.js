@@ -1,5 +1,5 @@
 /* ============================================================
-   Los Taquealex · Reparto v5 — Service Worker (sw-reparto.js)
+   Los Taquealex · Reparto v11 — Service Worker (sw-reparto.js)
    ------------------------------------------------------------
    · Cachea el SHELL de la página (HTML, manifiesto e iconos)
      para que la app abra sin internet tras la primera visita.
@@ -8,7 +8,7 @@
    · Maneja el push (muestra la notificación) y el toque en la
      notificación (abre o enfoca la página de Reparto).
    ============================================================ */
-var CACHE = "taquealex-reparto-v5";
+var CACHE = "taquealex-reparto-v11";
 var SHELL = [
   "./repartidor.html",
   "./manifest.json",
@@ -31,7 +31,7 @@ self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) {
-        return k !== CACHE;
+        return k.indexOf('taquealex-reparto-') === 0 && k !== CACHE;
       }).map(function (k) {
         return caches.delete(k);
       }));
@@ -75,7 +75,7 @@ self.addEventListener("push", function (e) {
     badge: "./icon-192.png",
     tag: data.tag || "nuevo-pedido",
     renotify: true,
-    data: { url: "./repartidor.html" }
+    data: { url: data.url || "./repartidor.html", orderId: data.orderId || null }
   }));
 });
 
@@ -84,7 +84,13 @@ self.addEventListener("notificationclick", function (e) {
   var url = (e.notification.data && e.notification.data.url) || "./repartidor.html";
   e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
     for (var i = 0; i < list.length; i++) {
-      if (list[i].url.indexOf("repartidor.html") !== -1) return list[i].focus();
+      if (list[i].url.indexOf("repartidor.html") !== -1) {
+        var c = list[i];
+        var dia = null;
+        try { dia = new URL(url, self.location.href).searchParams.get("dia"); } catch (err) {}
+        if (c.postMessage) c.postMessage({ type: "lt-open-order", orderId: e.notification.data.orderId, dia: dia });
+        return c.focus();
+      }
     }
     return clients.openWindow(url);
   }));

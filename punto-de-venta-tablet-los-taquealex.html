@@ -1187,7 +1187,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
     <div class="acc">
       <button class="acc-h" type="button">📍 Zona cercana — envío $0, sin mínimo <span class="acc-ar">▾</span></button>
       <div class="acc-b">
-        <p class="small" style="margin:0 0 6px">Pedidos <b>a domicilio</b> dentro de esta zona: <b>envío $0 y SIN mínimo de compra</b>, automático. Para los vecinos y maestros de siempre: la primaria, el polivalente, la esquina del pollo, la esquina de Francisco Márquez con Santa Bárbara… La tabla de envíos de las demás zonas no cambia.</p>
+        <p class="small" style="margin:0 0 6px">Pedidos <b>a domicilio</b> dentro de esta zona: <b>envío $0 y SIN mínimo de compra</b>, automático. Para los vecinos y maestros de siempre: la primaria, el polivalente, la esquina del pollo, la esquina de Francisco Márquez con Santa Bárbara… La tabla de envíos de las demás zonas no cambia.</p><p><b>Entrega cercana (equipo):</b> al estar listo, el botón dice «🚶 Entrega cercana (equipo)»: un colaborador lo entrega caminando y se confirma completo y cobrado desde el POS. No va a la ruta ni a las notificaciones de Ivan.</p>
         <div class="cfg-row">
           <span class="lab">Radio cercano (metros, por ruta)<small>Distancia por ruta desde el local. Por defecto 200 m: cubre la Primaria Andrés Quintana Roo y las calles cercanas (5 de Febrero, Vicente Suárez, Francisco Javier Mina…). Si Ivan lo pide, se ajusta.</small></span>
           <input type="number" id="cfgNearRadius" min="0" max="10000" step="50" inputmode="numeric" style="width:130px;font-size:19px;font-weight:800">
@@ -1286,7 +1286,7 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN del dueño, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>7 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>9 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -1314,12 +1314,12 @@ html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.01m
 <div class="acc info-topic" data-k="cobrar antes entregar ultimo recordatorio pagado entregar listo barrera olvido cobrar confirmar completo complementos salsas cebollitas nopales doble confirmacion"><button class="acc-h" type="button">💵 Entregar: doble confirmación (completo + pagado) <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b>, al tocar <b>«Entregar ✓»</b> en un pedido en <b>Listo</b> hay una <b>doble confirmación</b>, en este orden. <b>Primera, en TODA entrega (esté pagada o no): «¿El pedido va COMPLETO?»</b> — revisa que lleve todo: sus complementos (<b>salsas, cebollitas, nopales, limón</b>) y cada producto tal como lo pidió el cliente. Con <b>«✔ Sí, va completo»</b> sigue la entrega; con <b>«✖ No, revisar»</b> la entrega se cancela y el pedido se queda exactamente como estaba, en <b>Listo</b>, sin marcar nada.</p><p><b>Segunda, solo si todavía NO está cobrado:</b> sale el aviso <b>«¿Este pedido ya fue pagado?»</b> con el total. Es la última barrera por si se olvidó cobrar o marcar el pago durante el proceso.</p><p><b>«Sí, ya pagó»</b>: el pedido se marca cobrado en ese momento con el detalle <b>«Confirmado al entregar»</b> (si ya traía forma de pago, se conserva; no se inventa ninguna) y pasa a <b>Entregado en automático</b>.</p><p><b>«No, cobrar ahora»</b>: se abre el panel de <b>«Marcar cobrado»</b> de ese pedido (calculadora de efectivo, confirmación de transferencia y propina opcional); al completar el cobro, el pedido pasa a <b>Entregado en automático</b>.</p><p><b>«Cancelar»</b> cierra el aviso de pago sin hacer nada: el pedido se queda en <b>Listo</b>. Si el pedido <b>ya estaba cobrado</b>, tras confirmar que va completo se entrega directo, sin el aviso de pago (los de apps con tarjeta nacen cobrados; los de apps en efectivo sin cobrar sí muestran las dos confirmaciones). El descuento de almacén sigue ocurriendo <b>una sola vez</b>, al llegar a Entregado por cualquiera de los caminos.</p></div></div>
 <div class="acc info-topic" data-k="borrar articulo vaciar comanda quitar renglon arrepentir antes registrar enviar cocina eliminar"><button class="acc-h" type="button">🗑 Borrar un artículo o vaciar la comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>Esto es solo para la comanda que se está armando en <b>Venta</b>, <b>antes</b> de registrarla y enviarla a cocina (barra expandida y modo revisión): todavía no hay nada guardado, por eso es simple y <b>no pide PIN</b>.</p><p><b>Borrar un artículo:</b> cada renglón trae su botón <b>«🗑 Quitar»</b>, además de los <b>− / +</b> de cantidad (con − hasta 0 también se quita). El renglón sale y los totales se recalculan solos.</p><p><b>Vaciar todo:</b> toca <b>«🗑 Vaciar comanda»</b>: el botón se convierte en <b>«¿Seguro? Vaciar / Cancelar»</b> por unos segundos. Con <b>Vaciar</b> se borran todos los artículos, la comanda queda vacía (totales en $0) y, si estabas en la revisión, sales de ella a la comanda vacía. Con <b>Cancelar</b> (o esperando unos segundos) no se borra nada.</p><p>Las comandas <b>ya registradas</b> no se tocan aquí: esas siguen con su flujo de <b>Editar</b> o <b>Cancelar con PIN</b> en Cocina.</p></div></div>
 <div class="acc info-topic" data-k="cocina prepara preparar quitar renglon seleccionado agregar extra editar renglon opciones acordeon secciones"><button class="acc-h" type="button">👨‍🍳 Cocina: PREPARA, Quitar, agregar extra y editar renglón <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Cocina</b> los pedidos se agrupan por estado en secciones desplegables: <b>🆕 Nuevos, ✅ Aceptados, 🔥 Preparando y ✅ Listos</b>. Toca el encabezado para abrir o cerrar cada sección; la que tiene trabajo queda abierta.</p><p>El botón principal de la tarjeta es grande y dorado: <b>✅ Aceptar</b> (pedido nuevo), <b>🔥 PREPARA</b> (pedido aceptado: empieza a prepararse, pudiendo sumar tiempo extra) y <b>Entregar ✓ / 🛵 Enviar</b> (pedido listo). Abajo, en su propia fila, van las opciones chicas: <b>Marcar cobrado, Agregar extra, Cancelar, Editar y Quitar</b>.</p><p><b>🗑 Quitar:</b> toca primero un renglón de la comanda (se marca en ámbar) y luego «Quitar» para quitar <b>ese renglón</b> del pedido (los totales se recalculan). Sin renglón seleccionado, «Quitar» saca el pedido <b>solo de la lista visible de Cocina</b>: NO lo cancela ni lo borra, sigue en Corte y vuelve con «Mostrar pedidos ocultos».</p><p><b>➕ Agregar extra</b> (en Cocina y en Por cobrar) tiene dos pestañas: <b>Concepto libre</b> (nombre + monto, fuera de catálogo) y <b>Producto del menú</b> (buscador y catálogo; se abre su personalización normal y se agrega con su precio real; si lleva receta, descuenta almacén al entregar).</p><p><b>Editar renglón:</b> en «✏️ Editar», toca un renglón para abrir EL APARTADO DE ESE PRODUCTO con sus opciones actuales ya marcadas (proteínas, salsa, Con/Sin, cantidad…); al guardar, ese renglón se reemplaza en su lugar con precio y especificaciones recalculados, sin tocar el resto. Si el producto ya no existe o su opción está agotada, avisa y no cambia nada.</p></div></div>
-<div class="acc info-topic" data-k="zona cercana envio gratis sin minimo radio 200 metros primaria andres quintana roo polivalente esquina pollo vecinos maestros domicilio"><button class="acc-h" type="button">📍 Zona cercana: envío $0 y sin mínimo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Los pedidos <b>a domicilio</b> muy cercanos — la <b>Primaria Andrés Quintana Roo</b>, el polivalente, la esquina del pollo, la esquina de Francisco Márquez con Santa Bárbara — van con <b>envío $0 y SIN mínimo de compra</b>, automático: son maestros y vecinos.</p><p><b>Radio: 200 metros por ruta</b> desde el local (cubre la Primaria y las calles cercanas: 5 de Febrero, Vicente Suárez, Francisco Javier Mina…). Se ajusta en <b>☰ → Configuración → «📍 Zona cercana»</b>, en metros.</p><p><b>Lugares cercanos:</b> en esa misma pantalla se agregan lugares por nombre con su ubicación («📍 Usar mi ubicación actual» estando ahí, o copiando las coordenadas de Google Maps con «🗺️ Abrir mapa»). Un pedido a un lugar guardado va con envío $0 y sin mínimo <b>aunque el radio no lo cubra</b> (vale a 150 m a la redonda del punto).</p><p>La comanda en <b>Zona cercana</b> se marca en Cocina y en Corte con la insignia verde <b>«📍 Zona cercana · envío $0»</b>, y en Venta, al pegar la ubicación del cliente, el mensaje avisa si cae en zona cercana. La tabla de envíos de las demás zonas no cambia.</p></div></div>
+<div class="acc info-topic" data-k="zona cercana envio gratis sin minimo radio 200 metros primaria andres quintana roo polivalente esquina pollo vecinos maestros domicilio"><button class="acc-h" type="button">📍 Zona cercana: envío $0 y sin mínimo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Los pedidos <b>a domicilio</b> muy cercanos — la <b>Primaria Andrés Quintana Roo</b>, el polivalente, la esquina del pollo, la esquina de Francisco Márquez con Santa Bárbara — van con <b>envío $0 y SIN mínimo de compra</b>, automático: son maestros y vecinos.</p><p><b>Radio: 200 metros por ruta</b> desde el local (cubre la Primaria y las calles cercanas: 5 de Febrero, Vicente Suárez, Francisco Javier Mina…). Se ajusta en <b>☰ → Configuración → «📍 Zona cercana»</b>, en metros.</p><p><b>Lugares cercanos:</b> en esa misma pantalla se agregan lugares por nombre con su ubicación («📍 Usar mi ubicación actual» estando ahí, o copiando las coordenadas de Google Maps con «🗺️ Abrir mapa»). Un pedido a un lugar guardado va con envío $0 y sin mínimo <b>aunque el radio no lo cubra</b> (vale a 150 m a la redonda del punto).</p><p>La comanda en <b>Zona cercana</b> se marca en Cocina y en Corte con la insignia verde <b>«🚶 Zona cercana · entrega el equipo · envío $0»</b>, y en Venta, al pegar la ubicación del cliente, el mensaje avisa si cae en zona cercana. La tabla de envíos de las demás zonas no cambia.</p></div></div>
 <div class="acc info-topic" data-k="extras sueltos venta rapida fuera de catalogo cigarro chicle monto teclado"><button class="acc-h" type="button">🧮 Extras sueltos / venta rápida <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para cobrar algo <b>fuera del menú</b> (un cigarro, un chicle): botón <b>«Extras sueltos — venta rápida»</b> en Venta.</p><p>Escribe el monto con el teclado en pantalla: <b>suma al total del día y al corte</b>, no pasa por cocina y no entra al catálogo.</p><p>A un pedido por cobrar también se le agrega un extra desde su <b>«Marcar cobrado»</b>.</p></div></div>
 <div class="acc info-topic" data-k="cocina estados nuevo confirmado preparando listo entregado tiempos por vencer retrasado barra proceso"><button class="acc-h" type="button">👨‍🍳 Cocina: estados y tiempos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cada comanda avanza: <b>Nuevo → Confirmado → Preparando → Listo → Entregado</b>, con su barra de proceso. Al pasar de <b>Confirmado</b> a <b>Preparando</b>, el cocinero puede <b>sumar tiempo extra</b> (+5/+10/+15) si hay mucha gente.</p><p>Trae cuenta regresiva: en <b>ámbar «por vencer»</b> cuando le quedan pocos minutos y en <b>rojo «¡RETRASADO!»</b> si se pasa del estimado; arriba se cuentan los retrasados.</p><p>Las del <b>menú digital (QR)</b> caen solas con sus especificaciones. La vista se actualiza cada 10 segundos y los pedidos nuevos suenan y se anuncian por voz.</p></div></div>
 <div class="acc info-topic" data-k="corte caja cierre 3 pm confirmacion gastos dia csv efectivo esperado descargar"><button class="acc-h" type="button">🧮 Corte de caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>La caja cierra a las <b>3:00 PM</b> y el aviso sale desde las 2:30 PM. El cierre pide <b>confirmación</b> por si llegan clientes de última hora.</p><p><b>Efectivo esperado (lo que debe haber físicamente en caja)</b> = caja inicial + efectivo cobrado + propinas en efectivo − 33% de apps en efectivo cobradas − gastos del día. El cambio ya está descontado (lo cobrado en efectivo es el total del pedido). Lo no cobrado no suma. Las propinas de transferencia/tarjeta no están en caja.</p><p>Los gastos se registran en <b>☰ → Compras y gastos</b>. El botón <b>«Descargar corte (CSV)»</b> guarda el resumen del día.</p></div></div>
 <div class="acc info-topic" data-k="abrir caja cerrar caja horario 8 am 3 pm ventana 15 minutos pin fuera horario anticipada tardia habilitar fondo apertura cierre reabrir reapertura segundo cierre reemplaza sesion automatica cliente tardio"><button class="acc-h" type="button">🔓 Abrir y cerrar la caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Corte → Caja del día</b> se ve siempre el estado: <b>🔒 Caja sin abrir</b>, <b>🟢 Caja abierta desde las HH:MM · Fondo $X</b> o <b>✅ Caja cerrada a las HH:MM</b>. Vender funciona igual aunque la caja no esté abierta; la tarjeta solo avisa en ámbar.</p><p><b>Abrir caja:</b> se habilita a las <b>8:00 AM</b>. Capturas el <b>fondo</b> (con cuánto dinero se abre) y tocas <b>«🔓 Abrir caja»</b>: queda registrada la <b>hora de apertura</b> del día. Ya abierta, el botón desaparece.</p><p><b>Cerrar caja:</b> se habilita a las <b>3:00 PM</b> con el botón <b>«Cerrar caja de hoy»</b>: es el cierre de siempre (efectivo contado, diferencia en vivo, resumen, CSV y al final el reporte de insumos). Queda registrada la <b>hora de cierre</b>. Si la caja no se abrió, el botón de cerrar te lleva primero a abrirla.</p><p><b>Al cerrar la caja, la sesión se cierra sola:</b> en cuanto el cierre queda guardado y el reporte de insumos se envía, se marca sin faltantes o se salta, el sistema se despide («¡Excelente trabajo, TaqueAlex's!») y vuelve a la pantalla de inicio de sesión del equipo. Si el guardado del cierre <b>falla</b>, la sesión <b>no</b> se cierra: el equipo se queda dentro para reintentarlo.</p><p><b>¿Llega un cliente tardío después del cierre?</b> En la tarjeta de la caja aparece el botón <b>«🔓 Reabrir caja»</b>: pide <b>siempre el PIN del dueño</b>, a cualquier hora, sin importar las ventanas normales. La caja vuelve a abrirse <b>con el mismo fondo del día</b> (no se recaptura), la reapertura queda registrada con su hora y la marca <b>«con PIN»</b> junto a la apertura del día, y se puede vender con normalidad: las ventas del día no se reinician, son los pedidos del día.</p><p><b>El segundo cierre también es solo con PIN del dueño</b>, a cualquier hora, y al guardarse <b>reemplaza al cierre anterior de ese mismo día</b> con el corte completo y actualizado (ya no marca error por fecha duplicada). Tras guardarlo y pasar el reporte de insumos, la sesión se cierra sola otra vez.</p><p><b>¿Cuándo pide el PIN del dueño?</b> Hay una <b>tolerancia sin PIN de 30 minutos</b> alrededor de cada hora, <b>15 antes y 15 después</b>: abrir entre <b>7:45 y 8:15 AM</b> y cerrar entre <b>2:45 y 3:15 PM</b> no pide nada. <b>Fuera de esa ventana sí pide el PIN</b>: abrir antes de las 7:45 o después de las 8:15, y cerrar antes de las 2:45 PM o después de las 3:15. Antes de la ventana, el botón muestra el candado con su explicación («Sin PIN desde las 7:45 AM · Abrir antes con PIN de dueño»): no es un error, es el camino con PIN. La apertura o el cierre fuera de horario quedan marcados <b>«con PIN»</b> en el estado y en el corte. La reapertura y el segundo cierre son la excepción: <b>siempre</b> piden el PIN, a cualquier hora.</p><p>El aviso de <b>«se acerca el cierre»</b> sigue saliendo desde las <b>2:30 PM</b>, y las horas se leen del reloj de esta tablet.</p></div></div>
-<div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada por fecha en esta tablet, con su hora de apertura.</p><p><b>Efectivo esperado</b> = caja inicial + efectivo cobrado del día (solo pedidos <b>cobrados</b> en efectivo, con el 33% de apps en efectivo apartado) + propinas en efectivo − gastos del día. Tarjeta y transferencia no entran al efectivo; las propinas van apartadas (las de transferencia/tarjeta no están en caja) y lo por cobrar queda fuera. En Corte cada cifra muestra su fórmula.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
+<div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada en la base compartida por fecha, con su hora de apertura: si se abre en el celular, la tablet lo ve en máximo 10 segundos y ya no pide abrirla de nuevo (igual al cerrar).</p><p><b>Efectivo esperado</b> = caja inicial + efectivo cobrado del día (solo pedidos <b>cobrados</b> en efectivo, con el 33% de apps en efectivo apartado) + propinas en efectivo − gastos del día. Tarjeta y transferencia no entran al efectivo; las propinas van apartadas (las de transferencia/tarjeta no están en caja) y lo por cobrar queda fuera. En Corte cada cifra muestra su fórmula.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin salsa roja verde divorciados campechano bistec dependencias"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>Las <b>salsas también tienen su interruptor</b>: <b>Salsa Roja</b> y <b>Salsa Verde</b>. Si se acaba la roja, se apagan los chilaquiles <b>Rojos</b>; si se acaba la verde, se apagan los <b>Verdes</b>. Los <b>Divorciados se apagan solos si se acaba cualquiera de las dos salsas</b>, porque llevan las dos. Y si se acaban <b>las dos salsas</b>, los <b>chilaquiles dejan de venderse por completo</b> (salen como agotados en la venta).</p><p>El <b>campechano se apaga solo si se acaba el bistec o la longaniza</b>, porque el campechano lleva los dos: no hace falta apagarlo a mano, se bloquea en tacos, tortas, huevos, paquetes y extras.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p><p>Los <b>cereales</b> también tienen su interruptor, en su propio grupo <b>«Cereales»</b>: <b>Froot Loops</b>, <b>Zucaritas</b>, <b>Choco Krispis</b> y <b>Pop Corns</b>. Si se acaba uno, el <b>Cereal Preparado</b> ya no lo ofrece al elegir; si se acaban <b>los cuatro</b>, el Cereal Preparado deja de venderse por completo.</p></div></div>
 <div class="acc info-topic" data-k="buscar buscador lupa producto ingrediente salsa roja verde apaga prende agotado disponible longaniza bistec chilaquiles"><button class="acc-h" type="button">🔎 Buscar productos e ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>El botón <b>🔎 Buscar</b> (en Venta y en Catálogo) encuentra dos cosas escribiendo:</p><p><b>Productos:</b> escribe parte del nombre («chilaquiles», «torta», «cuernito») y toca el resultado para abrirlo en Venta y agregarlo.</p><p><b>Ingredientes:</b> escribe el ingrediente («salsa roja», «salsa verde», «longaniza», «bistec») y sale su tarjeta con su estado (<b>Disponible / Agotado</b>) y el botón para cambiarlo ahí mismo, con el PIN del dueño. Al apagarlo se apaga esa opción en el menú digital de los clientes al momento.</p><p><b>También por voz:</b> el botón <b>🎤</b> del buscador enciende el micrófono y entiende lo mismo que escribiendo: «apaga la longaniza», «apágala» (entiende typos como «longanisa»), «prende el zucaritas», «pausa pedidos», «reanuda pedidos», «marca listo el pedido 12», «mándalo a reparto el pedido 12», «entrega el pedido 12» y «busca chilaquiles». La confirmación se <b>escribe siempre</b> y, si el equipo la soporta, también se <b>escucha</b>. Ojo honesto: el dictado depende del teléfono — en la APK usa el reconocimiento de voz de Android y en Chrome el del navegador; en Firefox no hay dictado. Si este equipo no trae reconocimiento de voz, el botón 🎤 queda desactivado y el comando se escribe (o se dicta con el micrófono del propio teclado), que funciona igual. La voz que AVISA (pedidos nuevos, por vencer, listos) sí suena en la APK y en Chrome; en Firefox no hay voz: usa la APK o Chrome. El estado exacto (incluido el acento es-MX) se ve en ⚙️ Configuración → Notificaciones y voz.</p><p><b>Entregar por voz:</b> solo si el pedido ya está Listo <b>y cobrado</b>. Si falta cobrar, el asistente lo dice y hay que usar el botón «Entregar ✓» de Cocina, que primero confirma que va completo y luego cobra. <b>«Mándalo a reparto»</b> solo vale para domicilio y con el pedido Listo: abre la pregunta «¿va completo?» igual que el botón «Enviar» de Cocina.</p><p><b>🧠 Lo que ya aprendí:</b> cuando el asistente pregunta «¿Quisiste decir…?» y dices que sí, guarda tu frase en esta tablet y la próxima vez va directo. Las frases guardadas se ven en el propio buscador, con un botón para borrarlas (solo borra eso).</p></div></div>
@@ -2045,7 +2045,7 @@ var TEST_FLAG_KEY="lt_test_mode";
 var TEST_DB_KEY="lt_test_db_v1";
 var TEST_MODE=false;
 try{TEST_MODE=localStorage.getItem(TEST_FLAG_KEY)==="1"}catch(e){}
-function testDbEmpty(){return{orders:[],expenses:[],closures:{},supplies:[],purchases:[],recipes:{},staff:[],deducted:[],availabilityOff:[],settings:{},seqFolio:0}}
+function testDbEmpty(){return{orders:[],expenses:[],closures:{},cashDays:{},supplies:[],purchases:[],recipes:{},staff:[],deducted:[],availabilityOff:[],settings:{},seqFolio:0}}
 function testDbLoad(){
   try{
     var j=JSON.parse(localStorage.getItem(TEST_DB_KEY)||"null");
@@ -2136,6 +2136,21 @@ function sbTest(path,opts){
       if(method==="PATCH"){
         var eqD2=qParam("closure_date");
         if(eqD2&&db.closures[eqD2]){db.closures[eqD2]=testClone((body||{}).data||{});return done([{closure_date:eqD2,data:testClone(db.closures[eqD2])}])}
+        return done([]);
+      }
+    }
+    if(table==="cash_days"){
+      if(method==="GET"){var eqDay=qParam("day");return done(eqDay&&db.cashDays[eqDay]?[testClone(db.cashDays[eqDay])]:[])}
+      if(method==="POST"){
+        var cd2=body&&body.day;
+        var merge=String((opts.headers||{}).Prefer||"").indexOf("merge-duplicates")>=0;
+        if(cd2&&db.cashDays[cd2]&&!merge){var er2=new Error("Supabase 409");return Promise.reject(er2)}
+        if(cd2)db.cashDays[cd2]=testClone(body||{});
+        return done([testClone(db.cashDays[cd2])]);
+      }
+      if(method==="PATCH"){
+        var eqDay2=qParam("day");
+        if(eqDay2&&db.cashDays[eqDay2]){Object.keys(body||{}).forEach(function(k){db.cashDays[eqDay2][k]=body[k]});return done([testClone(db.cashDays[eqDay2])])}
         return done([]);
       }
     }
@@ -2909,7 +2924,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-07-v47.4";
+var POS_VERSION="2026-12-09-v47.12";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -3150,6 +3165,7 @@ function tryOfflineEntry(email){
 }
 /* ===== CREACIÓN LOCAL: pedidos, gastos y parches de pedido ===== */
 function createLocalOrder(order){
+  if(!order.id)order.id=genUuid(); /* v47.11: id desde el primer intento, sin duplicar si se pierde la respuesta */
   var body={};
   Object.keys(order).forEach(function(k){body[k]=order[k]});
   if(state.paidMissing)delete body.paid;
@@ -3191,7 +3207,9 @@ function patchOrder(o,body){
     outboxAdd({type:"order_patch",order_id:o.id,body:body});
     return Promise.resolve(null);
   }
-  return sb("orders?id=eq."+o.id,{method:"PATCH",body:JSON.stringify(body)})
+  var _guard=(body&&body.status&&o.status&&body.status!==o.status)?"&status=eq."+encodeURIComponent(o.status):"";
+  return sb("orders?id=eq."+o.id+_guard,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)})
+    .then(function(r){if(_guard&&(!r||!r.length)){loadOrders();throw new Error("Este pedido ya cambió en otro aparato. Se recargó la lista.")}return r})
     .catch(function(err){
       if(isNetErr(err)){noteOffline();applyLocalPatch(o,body);outboxAdd({type:"order_patch",order_id:o.id,body:body});return null}
       throw err;
@@ -3477,6 +3495,7 @@ function insertOrder(order){
   if(state.paidMissing)delete body.paid;
   return sb("orders",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)})
     .catch(function(err){
+      if(/409/.test(String(err&&err.message||"")))return [body]; /* ya existía: éxito */
       if(isNetErr(err)){noteOffline();return createLocalOrder(order)}
       if("paid" in body){
         delete body.paid;
@@ -3519,8 +3538,9 @@ try{Object.keys(localStorage).filter(function(k){return k.indexOf("lt_pos_extras
 
 /* ===== CAJA INICIAL Y CUADRE DEL CORTE (solo tablet, por fecha) =====
    La caja inicial (fondo con el que se abrió la caja) se captura en
-   Corte → Caja del día con el botón «Abrir caja» y se guarda en esta
-   tablet por fecha (localStorage), junto con la hora de apertura.
+   Corte → Caja del día con el botón «Abrir caja» y se guarda en la base
+   compartida (cash_days, v47.12) por fecha, junto con la hora
+   de apertura; localStorage es solo espejo sin internet.
    Abrir y cerrar se gobiernan por el horario de la jornada (ver
    ABRIR Y CERRAR CAJA POR HORARIO, abajo). Entra al efectivo esperado:
    esperado = caja inicial + efectivo cobrado del día (solo pedidos
@@ -3598,6 +3618,132 @@ function saveCajaApertura(rec){
   state.cajaApertura=rec;
   try{localStorage.setItem(posLocalPrefix()+"caja_apertura_"+dateKeyLocal(),JSON.stringify(rec))}catch(e){}
 }
+/* ===== CAJA COMPARTIDA ENTRE APARATOS (v47.12) =====
+   CAUSA DEL BUG 09-dic-2026: la apertura, el fondo y el cierre
+   vivían SOLO en localStorage de cada aparato; el cierre sí se
+   guardaba en day_closures, pero el otro aparato nunca lo leía.
+   Por eso el celular abrió 8:27 AM y la tablet, sin enterarse,
+   volvió a abrir 8:46 AM. Ahora el estado del día vive en la
+   tabla cash_days (SQL paso 27), UNA fila por fecha:
+   - Abrir = INSERT: si ya existe fila, gana la PRIMERA apertura
+     y el otro aparato la adopta (no puede abrir de nuevo).
+   - Cada aparato lee la fila en el mismo sondeo de 10 s de los
+     pedidos (y al volver a primer plano): apertura/cierre hechos
+     en un aparato se ven en el otro en <=10 s.
+   - Cerrar/reabrir actualizan la misma fila.
+   - Si un aparato ya traía apertura local de hoy (como las dos
+     de hoy) y aún no hay fila, la publica; si la fila trae una
+     hora posterior a la local, se corrige a la MÁS TEMPRANA con
+     su fondo: el corte se queda con la primera del día.
+   localStorage queda solo como espejo sin internet. */
+var cajaSharedSig="";
+function cajaRowFromLocal(status){
+  var ap=state.cajaApertura||{};
+  var cl=state.cierreLocal||null;
+  return{day:dateKeyLocal(),status:status||(cl?"cerrada":(state.cierreAnterior?"reabierta":"abierta")),
+    fondo_cents:state.cajaInicialCents||0,
+    apertura_ts:ap.ts||null,apertura_con_pin:!!ap.con_pin,apertura_fase:ap.fase||null,
+    reaperturas:ap.reaperturas||[],
+    cierre_ts:cl?cl.ts:null,cierre_hora:cl?cl.hora_cierre:null,cierre_con_pin:cl?!!cl.con_pin:false,
+    contado_cents:cl?cl.contado_cents:null,diferencia_cents:cl?cl.diferencia_cents:null,
+    esperado_cents:cl?cl.esperado_cents:null,segundo_cierre:cl?!!cl.segundo:false,
+    cierre_anterior:state.cierreAnterior||null};
+}
+function applyCajaRow(row){
+  if(!row)return false;
+  var sig=JSON.stringify(row);
+  if(sig===cajaSharedSig)return false;
+  cajaSharedSig=sig;
+  state.cajaInicialCents=row.fondo_cents||0;state.cajaInicialSet=true;
+  state.cajaApertura={ts:row.apertura_ts||null,fondo_cents:row.fondo_cents||0,
+    con_pin:!!row.apertura_con_pin,fase:row.apertura_fase||"ventana",
+    reaperturas:Array.isArray(row.reaperturas)?row.reaperturas:[]};
+  if(row.status==="cerrada"){
+    state.cierreLocal={caja_inicial_cents:row.fondo_cents||0,esperado_cents:row.esperado_cents||0,
+      contado_cents:row.contado_cents,diferencia_cents:row.diferencia_cents,
+      ts:row.cierre_ts||Date.now(),hora_cierre:row.cierre_hora||fmtHora(row.cierre_ts||Date.now()),
+      con_pin:!!row.cierre_con_pin};
+    if(row.segundo_cierre)state.cierreLocal.segundo=true;
+    state.cierreAnterior=null;
+  }else{
+    state.cierreLocal=null;
+    state.cierreAnterior=(row.status==="reabierta")?(row.cierre_anterior||{ts:row.cierre_ts||null}):null;
+  }
+  try{
+    var p=posLocalPrefix(),d=dateKeyLocal();
+    localStorage.setItem(p+"caja_inicial_"+d,String(state.cajaInicialCents));
+    localStorage.setItem(p+"caja_apertura_"+d,JSON.stringify(state.cajaApertura));
+    if(state.cierreLocal)localStorage.setItem(p+"cierre_"+d,JSON.stringify(state.cierreLocal));
+    else localStorage.removeItem(p+"cierre_"+d);
+    if(state.cierreAnterior)localStorage.setItem(p+"cierre_anterior_"+d,JSON.stringify(state.cierreAnterior));
+    else localStorage.removeItem(p+"cierre_anterior_"+d);
+  }catch(e){}
+  syncCajaCard();
+  if(typeof renderCorte==="function")renderCorte();
+  return true;
+}
+function fetchCajaRow(){
+  return sb("cash_days?day=eq."+dateKeyLocal()+"&select=*")
+    .then(function(r){return (r&&r[0])||null});
+}
+function upsertCajaRow(row){
+  return sb("cash_days",{method:"POST",
+    headers:{"Prefer":"resolution=merge-duplicates,return=representation"},
+    body:JSON.stringify(row)}).then(function(r){return (r&&r[0])||row});
+}
+function loadCajaShared(){
+  if(!session.token&&!TEST_MODE)return Promise.resolve(null);
+  return fetchCajaRow().then(function(row){
+    if(row){
+      var ap=state.cajaApertura;
+      /* Dos aperturas locales de hoy (8:27 celular / 8:46 tablet):
+         la fila se queda con la PRIMERA y su fondo. */
+      if(ap&&ap.ts&&row.apertura_ts&&ap.ts<row.apertura_ts-60000&&row.status!=="cerrada"){
+        var fix={apertura_ts:ap.ts,apertura_con_pin:!!ap.con_pin,
+          apertura_fase:ap.fase||row.apertura_fase,fondo_cents:ap.fondo_cents!=null?ap.fondo_cents:state.cajaInicialCents};
+        return sb("cash_days?day=eq."+dateKeyLocal(),{method:"PATCH",
+          headers:{"Prefer":"return=representation"},body:JSON.stringify(fix)})
+          .then(function(r){applyCajaRow((r&&r[0])||Object.assign({},row,fix));return row})
+          .catch(function(){applyCajaRow(row);return row});
+      }
+      /* Cierre hecho sin internet en este aparato y la fila sigue
+         abierta: se sube el cierre local. */
+      if(row.status!=="cerrada"&&state.cierreLocal&&state.cierreLocal.ts){
+        return upsertCajaRow(cajaRowFromLocal("cerrada"))
+          .then(function(r2){applyCajaRow(r2);return r2}).catch(function(){applyCajaRow(row);return row});
+      }
+      applyCajaRow(row);return row;
+    }
+    /* Sin fila todavía: si este aparato ya abrió/cerró hoy en
+       local (antes de la v47.12 o sin internet), publica su
+       estado; si el otro aparato publicó primero, el INSERT
+       choca (409) y se adopta el de la base. */
+    if(state.cajaInicialSet||state.cajaApertura||state.cierreLocal){
+      return sb("cash_days",{method:"POST",headers:{"Prefer":"return=representation"},
+        body:JSON.stringify(cajaRowFromLocal())})
+        .then(function(r){applyCajaRow((r&&r[0])||cajaRowFromLocal());return r&&r[0]})
+        .catch(function(err){
+          if(/409/.test(String(err&&err.message||err)))
+            return fetchCajaRow().then(function(r2){if(r2)applyCajaRow(r2);return r2});
+          return null;
+        });
+    }
+    return null;
+  }).catch(function(){return null});
+}
+function syncCajaCloseShared(){
+  if(!session.token&&!TEST_MODE)return;
+  upsertCajaRow(cajaRowFromLocal("cerrada"))
+    .then(function(r){cajaSharedSig=JSON.stringify(r)})
+    .catch(function(){}); /* sin internet: loadCajaShared lo sube al volver */
+}
+function syncCajaReopenShared(){
+  if(!session.token&&!TEST_MODE)return;
+  upsertCajaRow(cajaRowFromLocal("reabierta"))
+    .then(function(r){cajaSharedSig=JSON.stringify(r)})
+    .catch(function(){});
+}
+
 function diffLabel(d){
   if(d===0)return "Diferencia: $0 · Cuadra ✅";
   if(d>0)return "Diferencia: +"+money(d)+" · Sobra dinero en caja";
@@ -4158,7 +4304,7 @@ function openViewReal(name){
   }
   var vs=$("viewScroll");if(vs)vs.scrollTop=0;
   if(name==="cocina")loadOrders();
-  if(name==="corte"){loadOrders();loadExpenses();}
+  if(name==="corte"){loadOrders();loadCajaShared();loadExpenses();}
   if(name==="analisis")loadAnalysis();
   if(name==="insumos"){loadSupplies();loadRecipes();loadSupplyPurchases().then(function(){renderSpMetrics()});renderSpMetrics()}
   if(name==="consumo"){loadStaffCons();loadSupplies();loadRecipes();fillConsSelects()}
@@ -5614,16 +5760,18 @@ function loadOrders(){
      queda apagado para la sesión; el filtro en cliente de
      mergeServerOrders sigue activo en cualquier caso. */
   var qOrders=function(useFilter){
-    return sb("orders?or=(created_at.gte."+encodeURIComponent(todayISO())+",scheduled_for.gte."+encodeURIComponent(todayISO())+")"+(useFilter?istestFilter():"")+"&order=created_at.asc&select=*");
+    return sb("orders?or=(created_at.gte."+encodeURIComponent(todayISO())+",scheduled_for.gte."+encodeURIComponent(todayISO())+",and(status.in.(nuevo,confirmado,preparando,listo,enviado),created_at.gte."+encodeURIComponent(daysAgoISO(30))+"))"+(useFilter?istestFilter():"")+"&order=created_at.asc&select=*");
   };
+  var _ltok=(state._loadTok=(state._loadTok||0)+1);
   qOrders(ISTEST_OK)
     .catch(function(err){
       if(ISTEST_OK&&err&&/^Supabase 4/.test(String(err.message||""))){ISTEST_OK=false;return qOrders(false)}
       throw err;
     })
     .then(function(r){
+      if(_ltok!==state._loadTok)return; /* respuesta vieja: no pisa la nueva */
       var prevIds={},prevStatus={};state.orders.forEach(function(o){prevIds[o.id]=1;prevStatus[o.id]=o.status});
-      var hadPrev=Object.keys(prevIds).length>0;
+      var hadPrev=!!state._ordersLoadedOnce;state._ordersLoadedOnce=true; /* v47.11: el primer pedido del día sí avisa */
       state.orders=mergeServerOrders(r||[]);
       /* v45 (M10): pendientes viejos, aparte (ver loadPrevUnpaid). */
       if(!state._prevLoaded&&!TEST_MODE){state._prevLoaded=true;loadPrevUnpaid()}
@@ -5695,7 +5843,7 @@ function loadOrders(){
       });
       processPendingDeductions();
       /* v47.4 — SCROLL FLUIDO: el sondeo cada 10 s reconstruía TODA Cocina y Corte aunque nada hubiera cambiado, y eso trababa el deslizamiento bajo el dedo (el DOM bajo el dedo se destruía y se volvía a crear, y los acordeones se reconstruían). Si los pedidos no cambiaron, no se re-renderiza. */
-      var _oSig=JSON.stringify((state.orders||[]).map(function(o){return[o.id,o.status,o.paid,o.total_cents,(o.items||[]).map(function(i){return[i.name,i.qty,i.r2?1:0,i.ya?1:0]}).join("|")]}));
+      var _oSig=JSON.stringify((state.orders||[]).map(function(o){return[o.id,o.status,o.paid,o.total_cents,o.payment_method,o.payment_detail,o.tip_cents,o.customer_name,o.address_refs,o.notes,o.scheduled_for,o.eta_minutes,o.payment_pending,(o.items||[]).map(function(i){return[i.name,i.qty,i.specs,i.unit_price_cents,i.r2?1:0,i.ya?1:0]}).join("|")]}));
       if(_oSig!==state._ordersSig){state._ordersSig=_oSig;renderKitchen();renderCorte();refreshBusyNotes();renderVCart();refreshFrecuentes();}
       state.voiceReady=true;
       $("kUpdated").textContent="Actualizado "+new Date().toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit",second:"2-digit"});
@@ -6043,7 +6191,7 @@ function buildKitchenCard(o){
         /* v43: a domicilio el botón dice «Enviar» (la entrega la
            confirma el repartidor); recoger y comer aquí conservan
            «Entregar ✓». */
-        b.textContent=isDeliveryOrder(o)?"🛵 Enviar":"Entregar ✓";
+        b.textContent=isDeliveryOrder(o)?(nearZoneOf(o)?"🚶 Entrega cercana (equipo)":"🛵 Enviar"):"Entregar ✓";
         /* DOBLE CONFIRMACIÓN AL ENTREGAR (toda entrega, pagada o no):
            primero «¿El pedido va COMPLETO?» (#completeDlg) y solo si
            va completo sigue el flujo: si todavía NO está cobrado se
@@ -6317,7 +6465,11 @@ function renderEnReparto(){
       var g=ev.target&&ev.target.closest?ev.target.closest("[data-gocorte]"):null;
       if(g){openViewReal("corte");return}
       var ok=ev.target&&ev.target.closest?ev.target.closest("[data-courier-ok]"):null;
-      if(ok){var o=findOrderById(ok.getAttribute("data-courier-ok"));if(o)confirmCourierOk(o)}
+      if(ok){var o=findOrderById(ok.getAttribute("data-courier-ok"));if(o)confirmCourierOk(o);return}
+      var dm=ev.target&&ev.target.closest?ev.target.closest("[data-deliver-manual]"):null;
+      if(dm){var o2=findOrderById(dm.getAttribute("data-deliver-manual"));if(o2&&confirm("¿Marcar el pedido #"+(o2.folio||o2.id)+" como ENTREGADO manualmente? Úsalo solo si ya se entregó y no se pudo confirmar en Reparto.")){patchOrder(o2,{status:"entregado",payment_pending:false}).then(function(){loadOrders()}).catch(function(e){alert2("No se pudo",String(e&&e.message||e))})}return}
+      var cx=ev.target&&ev.target.closest?ev.target.closest("[data-cancel-enviado]"):null;
+      if(cx){var o3=findOrderById(cx.getAttribute("data-cancel-enviado"));if(o3)openCancel(o3);return}
     });
   }
   var list=state.orders.filter(notTestOrder).concat(state.menuTestOrders||[])
@@ -6337,6 +6489,8 @@ function renderEnReparto(){
       (cd&&!isTrans&&info.recvC!=null?"<br><span class='small'>Pagó con "+money(info.recvC)+" · cambio "+money(info.changeC)+(info.tipC>0?" · 🎁 propina "+money(info.tipC):"")+"</span>":"")+
       "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:6px'>"+
       (cd&&isUnpaid(o)?"<button type='button' class='add' data-courier-ok='"+esc(o.id)+"' style='padding:9px 16px;min-height:44px'>"+(isTrans?"✅ Confirmar transferencia":"✅ OK, cerrar cobro")+"</button>":"")+
+      (!cd?"<button type='button' class='btn-ghost' data-deliver-manual='"+esc(o.id)+"' style='padding:9px 14px;min-height:44px'>✅ Entregado manual</button>":"")+
+      (!cd?"<button type='button' class='btn-ghost' data-cancel-enviado='"+esc(o.id)+"' style='padding:9px 14px;min-height:44px'>✖ Cancelar</button>":"")+
       "<button type='button' class='btn-ghost' data-gocorte='1' style='padding:9px 14px;min-height:44px'>Ver en Corte</button></div></div>";
   });
   sec.body.innerHTML=html;
@@ -6722,7 +6876,7 @@ function renderEditItems(){
     t.innerHTML="Subtotal: <b>"+money(c.sub)+"</b>"+
       (editCtx.o.promo_applied?" · Promo "+promoPctOf(editCtx.o)+"%: <b>−"+money(c.disc)+"</b>":"")+
       (c.ship?" · Envío: <b>"+money(c.ship)+"</b>":"")+
-      (editCtx.o&&nearZoneOf(editCtx.o)?" · <span class='badge nearz'>📍 Zona cercana · envío $0</span>":"")+
+      (editCtx.o&&nearZoneOf(editCtx.o)?" · <span class='badge nearz'>🚶 Zona cercana · entrega el equipo · envío $0</span>":"")+
       "<br>Total: <span class='grand'>"+money(c.total)+"</span>";
   }
 }
@@ -7300,7 +7454,8 @@ $("completeYes").addEventListener("click",function(){
      entrega + el cobro los confirma el repartidor desde su app. El
      cobro se cierra en Corte → Por cobrar con OK (efectivo) o
      confirmando la transferencia. Recoger y comer aquí no cambian. */
-  if(isDeliveryOrder(o)){
+  /* v47.10 ENTREGA CERCANA (equipo): un domicilio en zona cercana NO pasa a "enviado" ni a la ruta/push de Ivan: lo entrega un colaborador caminando y sigue el flujo de abajo (barrera de cobro si falta, o entregado directo si ya está cobrado), quedando entregado y cobrado desde el POS. */
+  if(isDeliveryOrder(o)&&!nearZoneOf(o)){
     completeTarget=null;
     $("completeDlg").close();
     var btn=this;btn.disabled=true;btn.textContent="Enviando…";
@@ -7998,10 +8153,34 @@ $("cajaSave").addEventListener("click",function(){
   if(isNaN(v)||v<0){$("cajaMsg").innerHTML="<span class='err'>Escribe el fondo con el que se abre la caja (0 o más).</span>";return}
   var sc=cajaSchedule("open");
   var doOpen=function(){
-    saveCajaInicialCents(pc(v));
-    saveCajaApertura({ts:Date.now(),fondo_cents:state.cajaInicialCents,con_pin:sc.needsPin,fase:sc.phase});
-    $("cajaMsg").innerHTML="<span class='ok'>✓ Caja abierta a las "+fmtHora(Date.now())+" con fondo de "+money(state.cajaInicialCents)+(sc.needsPin?" (fuera de horario, con PIN del dueño)":"")+" — ya entra al efectivo esperado del corte.</span>";
-    syncCajaCard();renderCorte();
+    /* v47.12: primero se pregunta a la base compartida. Si otro
+       aparato ya abrió hoy, se adopta esa apertura (la primera)
+       y NO se abre de nuevo. */
+    fetchCajaRow().then(function(row){
+      if(row){applyCajaRow(row);
+        $("cajaMsg").innerHTML="<span class='ok'>ℹ️ La caja ya estaba abierta"+(row.apertura_ts?(" desde las "+fmtHora(row.apertura_ts)):"")+" (se abrió en otro aparato) con fondo de "+money(row.fondo_cents||0)+". No se abrió de nuevo.</span>";
+        return;
+      }
+      saveCajaInicialCents(pc(v));
+      saveCajaApertura({ts:Date.now(),fondo_cents:state.cajaInicialCents,con_pin:sc.needsPin,fase:sc.phase});
+      sb("cash_days",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(cajaRowFromLocal("abierta"))})
+        .then(function(r){if(r&&r[0])cajaSharedSig=JSON.stringify(r[0]);
+          $("cajaMsg").innerHTML="<span class='ok'>✓ Caja abierta a las "+fmtHora(state.cajaApertura.ts)+" con fondo de "+money(state.cajaInicialCents)+(sc.needsPin?" (fuera de horario, con PIN del dueño)":"")+" — ya se ve en el otro aparato y entra al efectivo esperado del corte.</span>";
+          syncCajaCard();renderCorte();})
+        .catch(function(err){
+          if(/409/.test(String(err&&err.message||err))){
+            fetchCajaRow().then(function(r2){if(r2)applyCajaRow(r2);
+              $("cajaMsg").innerHTML="<span class='ok'>ℹ️ La caja ya se había abierto en otro aparato; se quedó la primera apertura del día.</span>";});
+          }else{
+            $("cajaMsg").innerHTML="<span class='ok'>✓ Caja abierta a las "+fmtHora(state.cajaApertura.ts)+" con fondo de "+money(state.cajaInicialCents)+" (sin conexión: se sincroniza sola al volver internet).</span>";
+            syncCajaCard();renderCorte();
+          }});
+    }).catch(function(){
+      saveCajaInicialCents(pc(v));
+      saveCajaApertura({ts:Date.now(),fondo_cents:state.cajaInicialCents,con_pin:sc.needsPin,fase:sc.phase});
+      $("cajaMsg").innerHTML="<span class='ok'>✓ Caja abierta a las "+fmtHora(state.cajaApertura.ts)+" con fondo de "+money(state.cajaInicialCents)+" (sin conexión: se sincroniza sola al volver internet).</span>";
+      syncCajaCard();renderCorte();
+    });
   };
   if(sc.needsPin){
     if(ownerAuthorized()){doOpen();return}
@@ -8037,6 +8216,7 @@ function doReopenCaja(){
   ap.reaperturas=ap.reaperturas||[];
   ap.reaperturas.push({ts:Date.now(),con_pin:true});
   saveCajaApertura(ap);
+  syncCajaReopenShared();
   $("cajaMsg").innerHTML="<span class='ok'>🔓 Caja reabierta a las "+fmtHora(Date.now())+" con PIN del dueño, con el mismo fondo del día ("+money(state.cajaInicialCents)+"). Ya puedes vender con normalidad. Al cerrar de nuevo pedirá el PIN y el cierre nuevo reemplazará al anterior del día.</span>";
   syncCajaCard();renderCorte();
 }
@@ -8316,6 +8496,7 @@ function closeBoxConfirmed(){
   if(esRecierre)cierreRec.segundo=true;
   var closureDone=function(isLocal){
     saveCierreLocal(cierreRec);
+    syncCajaCloseShared();
     if(esRecierre)saveCierreAnterior(null); /* el cierre anterior ya quedó reemplazado por este */
     $("closeMsg").innerHTML="<span class='ok'>✅ Caja cerrada"+(isLocal?" <b>sin internet</b>: quedó guardada en esta tablet y se sincroniza sola al volver la conexión":"")+". Efectivo esperado en caja: "+money(c.expected||0)+" · Propinas apartadas: "+money(c.propinas_cents||0)+(contado!=null?" · Contado: "+money(contado)+" · "+diffLabel(dif):" · Sin conteo de efectivo capturado")+(esRecierre?"<br>🔒 Fue el <b>segundo cierre del día</b>: reemplazó al cierre anterior con el corte actualizado.":"")+"</span>";
     syncCajaCard();
@@ -9164,7 +9345,7 @@ function resyncOnForeground(){
      todo: los pedidos del menú digital que entraron mientras la tablet
      estaba sin internet aparecen solos con esa recarga. */
   syncOutbox().then(function(){
-    loadOrders();loadAvailability();loadDeliveryStatus();loadOrdersPaused();loadNearZone();loadPrepTimes();loadSupplies();loadExpenses();checkClose();refreshLowStock();
+    loadOrders();loadCajaShared();loadAvailability();loadDeliveryStatus();loadOrdersPaused();loadNearZone();loadPrepTimes();loadSupplies();loadExpenses();checkClose();refreshLowStock();
     heartbeatNow();
   });
 }
@@ -11155,7 +11336,7 @@ syncPausedUI();
    El MENÚ DIGITAL lee ESTA MISMA fila (settings, llave 'near_zone')
    en su refresco y aplica la misma regla al calcular el envío; el
    repartidor la lee igual. El POS la usa para marcar las comandas
-   (insignia «📍 Zona cercana · envío $0» en Cocina y en Corte) y para
+   (insignia «🚶 Zona cercana · entrega el equipo · envío $0» en Cocina y en Corte) y para
    avisar en el formulario de domicilio. SIN SQL nuevo: es otra fila de
    la misma tabla settings que ya usan orders_paused y prep_times.
    SIN INTERNET: rige de inmediato en esta tablet (estado local +
@@ -11203,18 +11384,24 @@ function nearZoneCheck(lat,lng,routeKm){
    domicilio. Si el menú ya marcó near_zone:true se respeta tal cual;
    si no, se calcula de las coords guardadas en address_refs con la
    estima por ruta (recta ×1.35, el mismo factor que usa la Ruta). */
+function nearNormTxt(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function nearZoneOf(o){
   if(!o||String(o.delivery_type||"").indexOf("domicilio")<0)return null;
   if(o.near_zone===true)return{near:true,why:"menu",name:o.near_zone_name||null};
-  var c=parseCoordsTxt(String(o.address_refs||""));
-  if(!c)return null;
-  var r=nearZoneCheck(c.lat,c.lng,havKm(LOCAL_PT,c)*1.35);
-  return r.near?r:null;
+  var refs=String(o.address_refs||"");
+  if(/ZONA CERCANA/i.test(refs))return{near:true,why:"menu"};
+  var c=parseCoordsTxt(refs);
+  if(c){var r=nearZoneCheck(c.lat,c.lng,havKm(LOCAL_PT,c)*1.35);if(r.near)return r}
+  /* Manual sin coordenadas: el nombre de un lugar cercano registrado
+     en la dirección (ej. "Primaria Andrés Quintana Roo") también vale. */
+  var nr=nearNormTxt(refs),places=(nearZoneCfg||nearZoneDefault()).places||[];
+  for(var i=0;i<places.length;i++){var np=nearNormTxt(places[i].name);if(np&&nr.indexOf(np)>=0)return{near:true,why:"lugar",name:places[i].name}}
+  return null;
 }
 function nearZoneBadgeHtml(o){
   var z=nearZoneOf(o);
   if(!z)return "";
-  return " <span class='badge nearz'>📍 Zona cercana · envío $0"+(z.why==="lugar"&&z.name?" · "+esc(z.name):"")+"</span>";
+  return " <span class='badge nearz'>🚶 Zona cercana · entrega el equipo · envío $0"+(z.why==="lugar"&&z.name?" · "+esc(z.name):"")+"</span>";
 }
 function syncNearZoneUI(msg){
   var r=$("cfgNearRadius");
@@ -11292,7 +11479,7 @@ function isDeliveryOrder(o){
 /* v45 (M8): la Ruta es solo del día de HOY: un pedido programado para
    mañana no entra aunque ya esté confirmado; los de mañana van a su
    día. El día de servicio es la fecha programada si la trae. */
-function pendingDeliveries(){var today=dateKeyLocal();return state.orders.filter(function(o){return isDeliveryOrder(o)&&notTestOrder(o)&&serviceDayKey(o)===today})}
+function pendingDeliveries(){var today=dateKeyLocal();return state.orders.filter(function(o){return isDeliveryOrder(o)&&notTestOrder(o)&&serviceDayKey(o)===today&&!nearZoneOf(o)})}
 function syncRutaPill(){
   var n=pendingDeliveries().length;
   var p=$("dwRutaPill");if(p){p.textContent=n;p.classList.toggle("hidden",!n)}
@@ -13482,6 +13669,7 @@ function voiceApplyOrderStatus(folio,target){
       voiceShowMsg("🤔 El pedido "+label+" no es a domicilio: a reparto solo salen los de domicilio. Para recoger o comer aquí, di «entrega el pedido "+label+"».");
       return;
     }
+    if(nearZoneOf(o)){voiceShowMsg("🚶 El pedido "+label+" es de ZONA CERCANA: lo entrega el equipo con el botón «Entrega cercana (equipo)» en Cocina, no sale a reparto.");return}
     if($("voiceDlg").open)$("voiceDlg").close();
     openCompleteCheck(o);
     return;
@@ -13493,6 +13681,7 @@ function voiceApplyOrderStatus(folio,target){
     voiceShowMsg("🤔 El pedido "+label+" está en «"+(ST_LABEL[o.status]||o.status)+"»: primero márcalo Listo («marca listo el pedido "+label+"») y luego entrégalo.");
     return;
   }
+  if(isDeliveryOrder(o)&&!nearZoneOf(o)){voiceShowMsg("🛵 El pedido "+label+" es a domicilio: no se entrega por voz. Di «mándalo a reparto» y el repartidor confirma la entrega.");return}
   if(isUnpaid(o)){
     voiceShowMsg("⏳ El pedido "+label+" está Listo pero en el sistema todavía aparece SIN cobrar. Si ya pagó, usa el botón «Entregar ✓» de su tarjeta en Cocina y ahí confirma el pago; por voz no puedo entregarlo sin cobrar.");
     return;
@@ -14187,13 +14376,13 @@ function enterApp(){
     if(exitNote){sessionStorage.removeItem(TEST_EXIT_NOTE_KEY);setTimeout(function(){alert2("🧪 Pruebas terminadas",exitNote)},700)}
   }catch(e){}
   requestWakeLock(); /* pantalla encendida desde que se entra al sistema */
-  loadOrders();loadExpenses();loadPromo();checkClose();loadAvailability();loadSupplies();loadPrepTimes();loadDeliveryStatus();loadOrdersPaused();loadNearZone();loadRecipes();loadStaffCons();loadSupplyPurchases();
+  loadOrders();loadCajaShared();loadExpenses();loadPromo();checkClose();loadAvailability();loadSupplies();loadPrepTimes();loadDeliveryStatus();loadOrdersPaused();loadNearZone();loadRecipes();loadStaffCons();loadSupplyPurchases();
   startHeartbeat(); /* señal de vida cada 2 min mientras haya internet */
   syncOutbox(); /* si quedó algo en la bandeja de una sesión anterior, se sube ahora */
   clearInterval(window._ltPoll);
-  window._ltPoll=setInterval(function(){loadOrders();checkClose();refreshLowStock();checkScheduledAlerts()},10000);
+  window._ltPoll=setInterval(function(){loadOrders();loadCajaShared();checkClose();refreshLowStock();checkScheduledAlerts()},10000);
   clearInterval(window._ltExpPoll);
-  window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability();loadSupplies();loadStaffCons();retryDeliverySync();retryPausedSync();retryNearZoneSync();loadSupplyPurchases()},60000);
+  window._ltExpPoll=setInterval(function(){loadExpenses();loadAvailability();loadSupplies();loadStaffCons();retryDeliverySync();retryPausedSync();retryNearZoneSync();loadDeliveryStatus();loadOrdersPaused();loadNearZone();loadPrepTimes()},60000);
   /* Canal angosto de pruebas: SOLO con el modo activo se sondean
      los pedidos del menú de prueba (is_test=true), al mismo ritmo
      del sondeo normal de pedidos. Fuera del modo pruebas este
