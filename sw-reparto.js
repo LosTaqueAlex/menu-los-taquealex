@@ -1,5 +1,5 @@
 /* ============================================================
-   Los Taquealex · Reparto v11 — Service Worker (sw-reparto.js)
+   Los Taquealex · Reparto v12 (15-dic-2026) — Service Worker (sw-reparto.js)
    ------------------------------------------------------------
    · Cachea el SHELL de la página (HTML, manifiesto e iconos)
      para que la app abra sin internet tras la primera visita.
@@ -8,7 +8,7 @@
    · Maneja el push (muestra la notificación) y el toque en la
      notificación (abre o enfoca la página de Reparto).
    ============================================================ */
-var CACHE = "taquealex-reparto-v11";
+var CACHE = "taquealex-reparto-v12";
 var SHELL = [
   "./repartidor.html",
   "./manifest.json",
