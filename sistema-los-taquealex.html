@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="light dark"/>
+<meta name="color-scheme" content="light"/>
 <link rel="icon" href="data:,"/>
 <title>Menú Digital — Los Taquealex</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#FFFFFF;--card:#fff;--ink:#1C1710;--mut:#6B5D4A;--gold:#B07D3C;--gold2:#8C6228;--red:#C13A1A;--green:#2E7D32;--line:#DED3BC;--soft:#FAF6EE;--warn:#FFF6DC;--radius:16px}
 /* v47.18: fondo blanco completo siempre (formal), sin modo oscuro */
@@ -70,7 +70,7 @@ body.hascart{padding-bottom:84px}
 .cartbar.pulse{animation:pl .5s ease}@keyframes pl{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.03)}100%{transform:translateX(-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.cartbar.pulse{animation:none}}
 .splash{position:fixed;inset:0;z-index:90;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;cursor:pointer}
-@media(prefers-color-scheme:dark){.splash{background:#171310}}
+
 .splash img{width:min(260px,70vw);height:auto;border-radius:14px}
 .splash h2{font-family:Fraunces,serif;font-size:28px;margin:6px 0 0}
 .splash p{color:var(--gold2);font-weight:700;margin:0;font-size:16px}
@@ -89,7 +89,7 @@ body.hascart{padding-bottom:84px}
 .testbanner{position:sticky;top:0;z-index:80;background:#6D28D9;color:#fff;text-align:center;font-weight:800;font-size:15px;letter-spacing:.02em;padding:10px 14px;box-shadow:0 2px 10px rgba(109,40,217,.35)}
 .bgdeco{position:fixed;inset:0;z-index:-1;pointer-events:none;color:#1C1710;opacity:.15;overflow:hidden}
 .bgdeco svg{width:100%;height:100%;display:block}
-@media(prefers-color-scheme:dark){.bgdeco{color:#F5EAD3;opacity:.13}}
+
 @media print{.bgdeco{display:none}}
 .shipmsg{background:var(--soft);border:1.5px dashed var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14.5px;line-height:1.55}
 .addrchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
@@ -132,6 +132,155 @@ body{background:#FFFFFF}
 .top{background:#FFFFFF;box-shadow:0 1px 8px rgba(23,19,16,.06)}
 dialog{border-radius:20px}
 .chip{min-height:46px;padding:9px 16px}
+
+/* v47.18.2 contraste: fondo blanco siempre; ningun texto blanco sobre blanco.
+   Causa del bug: botones sin color explicito heredaban el ButtonText del
+   navegador (blanco en modo oscuro del telefono) sobre fondo blanco. */
+:root{color-scheme:light}
+html{color-scheme:light}
+button{color:var(--ink)}
+input,select,textarea{color:var(--ink);background:var(--card)}
+::placeholder{color:var(--mut);opacity:1}
+.cats button,.chip{color:var(--ink);background:#FFFFFF;border-color:var(--gold)}
+.cats button:hover,.chip:hover{color:var(--ink);background:#FFF9EC}
+.cats button.on,.chip.on,.achip.on,.seg button.on{color:#FFFFFF;background:var(--gold2);border-color:var(--gold2)}
+.cats button.on:hover,.chip.on:hover{color:#FFFFFF;background:var(--gold2)}
+.chip.off,.chip:disabled,.cats button:disabled{color:var(--mut);background:#FFFFFF}
+
+.splash{background:#FFFFFF}
+@media(prefers-color-scheme:dark){.splash{background:#FFFFFF}.bgdeco{color:#B07D3C;opacity:.10}}
+.cartbar button{color:var(--ink)}
+
+
+/* ===== v47.19 diseño profesional + responsive (solo CSS; logo y lógica intactos) =====
+   Tokens exactos compartidos. Dorado #B07D3C = 3.59:1 sobre blanco: solo bordes/
+   decoración/elementos grandes; texto normal siempre tinta, secundario o bronce oscuro. */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--card:#FFFFFF;--ink:#1C1710;--mut:#6B5D4A;--gold:#B07D3C;--gold2:#8C6228;--soft:#FAF3E3;--warn:#FAF3E3;--line:#E7D9B8;--red:#C13A1A;--green:#2E7D32;--radius:16px;color-scheme:light}
+html{color-scheme:light;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:#FFFFFF;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;overflow-x:clip}
+h1,h2,h3,h4,h5,.top b,.splash h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+h2{font-size:22px;line-height:1.2;margin:26px 0 12px}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:var(--ink);min-height:48px}
+button{font-weight:700;border-radius:14px;-webkit-tap-highlight-color:transparent}
+input,select,textarea{background:#FFFFFF;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;max-width:100%}
+::placeholder{color:var(--mut);opacity:1}
+:focus-visible{outline:3px solid rgba(176,125,60,.45);outline-offset:2px}
+.price,.rprice,.rcount,#cartTotal{font-variant-numeric:tabular-nums}
+.price{color:var(--gold2);font-weight:800;font-size:18px;line-height:1.2}
+.small,footer,.desc{color:var(--mut)}
+/* Encabezado limpio, logo intacto sin marco */
+.top{background:#FFFFFF;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(28,23,16,.06);padding:10px 16px;gap:12px;flex-wrap:nowrap}
+.top img{height:48px;max-width:128px;border:0;padding:0;border-radius:0;background:#FFFFFF;flex:none}
+.top>div{min-width:0}
+.top b{font-size:19px;line-height:1.15}
+.top small{color:var(--mut);font-size:13px;line-height:1.35;overflow-wrap:break-word}
+.wrap{max-width:1100px;padding:16px 16px 24px}
+.searchbar{margin:2px 0 12px}
+.searchbar input{min-height:52px;border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:#FFFFFF;box-shadow:0 2px 10px rgba(28,23,16,.06)}
+.searchbar input:focus{border-color:var(--gold)}
+/* Avisos y banner de promos formal dorado suave */
+.note,.promo,.shipmsg,.sumline,.addrsel{background:#FAF3E3;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(28,23,16,.06);padding:13px 16px;line-height:1.5;overflow-wrap:break-word}
+.promo b{color:var(--ink);font-size:18px}
+.noticebar{font-weight:700}
+/* Categorías pill deslizables, sin scroll lateral de página */
+.cats{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 12px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;max-width:100%}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;scroll-snap-align:start;min-height:48px;padding:11px 18px;border-radius:999px;border:1px solid var(--gold);background:#FFFFFF;color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap}
+.cats button:hover{background:#FAF3E3;color:var(--ink)}
+.cats button.on{background:#8C6228;border-color:#8C6228;color:#FFFFFF}
+.cats button.on:hover{background:#8C6228;color:#FFFFFF}
+/* Tarjetas de producto */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(28,23,16,.06);padding:14px;gap:7px;min-width:0}
+.card .cimg{width:100%;height:128px;object-fit:cover;border-radius:12px}
+.card h3{font-size:16.5px;line-height:1.25;overflow-wrap:break-word}
+.desc{font-size:13.5px;line-height:1.45;overflow-wrap:break-word}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px;min-width:0}
+.card .add,.add{width:48px;height:48px;min-width:48px;min-height:48px;border-radius:50%;background:var(--red);color:#FFFFFF;border:0;font-size:26px;font-weight:800;line-height:1;padding:0;flex:none}
+.card .add.ok{background:var(--green);color:#FFFFFF}
+.add:disabled{background:var(--mut);color:#FFFFFF;opacity:1}
+.rbadge{font-size:12px;color:var(--mut);border:1px solid var(--line);background:#FFFFFF}
+.chip.off small{font-size:12px}
+.tagstar{background:#FAF3E3;border:1px solid var(--line);color:var(--gold2);font-size:12px;padding:4px 9px;align-self:flex-start}
+/* Botones, chips y controles: ≥48px, radio 14 / pill */
+.chip,.achip{min-height:48px;padding:11px 16px;border-radius:999px;border:1px solid var(--gold);background:#FFFFFF;color:var(--ink);font-weight:700;max-width:100%;overflow-wrap:break-word}
+.chip:hover,.achip:hover{background:#FAF3E3;color:var(--ink)}
+.chip.on,.achip.on,.seg button.on{background:#8C6228;border-color:#8C6228;color:#FFFFFF}
+.chip.off,.chip:disabled{color:var(--mut);background:#FFFFFF;border-color:var(--line);opacity:1}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;min-height:48px;border:1px solid var(--gold);background:#FFFFFF;color:var(--ink);border-radius:14px;padding:12px 10px;font-size:15px;font-weight:700;overflow-wrap:break-word}
+.seg button:disabled{color:var(--mut);background:#FFFFFF;opacity:1}
+.adv,.sendbtn,.geobtn,.morebtn,.dettoggle,.repeat,.dlgfoot #cSend,.dlgfoot #pAdd,.dlgfoot .cancelx{min-height:48px;border-radius:14px;font-weight:700;padding:12px 16px;max-width:100%}
+.adv{background:var(--ink);color:#FAF3E3;border:0}
+.sendbtn,.dlgfoot #cSend{background:var(--green);color:#FFFFFF;border:0}
+.dlgfoot #pAdd{background:var(--red);color:#FFFFFF;border:0}
+.dlgfoot #cSend:disabled{background:var(--mut);color:#FFFFFF;opacity:1}
+.geobtn,.morebtn,.dettoggle,.repeat{background:#FAF3E3;color:var(--ink);border:1px solid var(--line)}
+.morebtn,.repeat{color:var(--gold2)}
+.detb,.linkbtn,.rquit{min-height:48px;padding:12px 8px;color:var(--gold2);font-weight:700;background:none;border:0}
+.qty button,.rbtn{width:48px;height:48px;min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:#FAF3E3;color:var(--ink);font-size:20px;font-weight:800;padding:0;flex:none}
+.qty input{min-height:48px;width:58px}
+.rrow{border:1px solid var(--line);border-radius:16px;background:#FFFFFF;box-shadow:0 2px 10px rgba(28,23,16,.06);padding:10px 12px;min-width:0}
+.rname{min-width:0;overflow-wrap:break-word}
+.rrow.off{background:#FAF3E3;opacity:1;color:var(--mut)}
+.ordenes .oblock{border:1px solid var(--line);border-radius:16px;background:#FFFFFF;box-shadow:0 2px 10px rgba(28,23,16,.06)}
+.field-err{color:var(--red)}
+label{color:var(--ink);font-weight:700}
+/* Diálogos completos con scroll en cualquier móvil */
+dialog{width:min(520px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);margin:auto;padding:20px;border:1px solid var(--line);border-radius:16px;background:#FFFFFF;color:var(--ink);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;box-shadow:0 2px 10px rgba(28,23,16,.06)}
+dialog::backdrop{background:rgba(28,23,16,.55)}
+.dlgfoot{position:sticky;bottom:-20px;background:#FFFFFF;border-top:1px solid var(--line);padding:12px 0 calc(4px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dlgfoot #cSend,.dlgfoot #pAdd,#rConfirm{flex:1 1 180px}
+.dlgfoot .cancelx{flex:0 1 auto;border:1px solid var(--line);background:#FFFFFF;color:var(--ink)}
+#tcDlg h4,#tcDlg h5{color:var(--gold2)}
+#tcDlg h5{color:var(--ink);border-bottom:1px solid var(--line)}
+#tcDlg p{color:var(--ink);overflow-wrap:break-word}
+/* Barra de carrito fija, contrastada, con safe-area y espacio inferior */
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;background:var(--ink);color:#FFFFFF;border-radius:16px;padding:10px 12px 10px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(28,23,16,.06)}
+.cartbar>span{min-width:0;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.cartbar button{flex:none;min-height:48px;background:#FAF3E3;color:var(--ink);border:0;border-radius:14px;font-weight:800;padding:12px 18px}
+body.hascart{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mut);overflow-wrap:break-word}
+.splash{background:#FFFFFF;color:var(--ink);padding:24px calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+.splash p{color:var(--gold2)}
+.splash .sub{color:var(--mut)}
+.testbanner{overflow-wrap:break-word}
+.hero div{background:linear-gradient(transparent,rgba(28,23,16,.82));color:#FFFFFF}
+@media(prefers-color-scheme:dark){body,.top,.splash,dialog{background:#FFFFFF;color:var(--ink)}.bgdeco{color:#B07D3C;opacity:.10}}
+/* Responsive móvil: 360 / 390 / 430 */
+@media(max-width:560px){
+  .wrap{padding:14px 12px 22px}
+  .top{padding:9px 12px;gap:10px}
+  .top img{height:44px;max-width:108px}
+  .top b{font-size:18px}
+  .top small{font-size:12.5px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{padding:12px}
+  .card .cimg{height:104px}
+  .card h3{font-size:15.5px}
+  .price{font-size:17px}
+  h2{font-size:20px;margin:22px 0 10px}
+  dialog{padding:18px 16px}
+  .dlgfoot{bottom:-18px}
+  .cartbar{width:calc(100% - 20px);padding:9px 10px 9px 14px}
+  .cartbar button{padding:12px 14px}
+}
+@media(max-width:380px){
+  .card{padding:11px}
+  .card .cimg{height:92px}
+  .desc{font-size:13px}
+  .cartbar{font-size:14.5px}
+  .cartbar button{font-size:14.5px;padding:12px 12px}
+}
+/* Tablet */
+@media(min-width:700px){
+  .wrap{padding:20px 20px 28px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+  .card .cimg{height:142px}
+  dialog{width:min(560px,calc(100vw - 48px))}
+}
+
 </style>
 </head>
 <body>
@@ -246,7 +395,7 @@ dialog{border-radius:20px}
 <select id="fWhen" class="hidden" aria-hidden="true" tabindex="-1"><option value="asap">Lo antes posible</option><option value="prog">Programar hora</option></select>
 <div id="timeBox" class="hidden"><label>Hora (cada 30 min · hoy y siguientes días de servicio · domicilio hasta 2:30 PM · recoger hasta 3:00 PM)</label><select id="fTime"></select><p class="small" id="slotHint" style="margin:6px 0 0"></p></div>
 <div id="satNotice" class="note hidden" role="status" style="margin:8px 0 0;font-weight:600"></div>
-<div id="revBox" class="hidden" style="margin:8px 0 0"><button type="button" id="revBtn" style="width:100%;border:1.5px solid var(--gold);background:var(--soft);border-radius:10px;font-weight:700;padding:10px"></button><p class="small hidden" id="revNote" style="margin:6px 0 0"></p></div>
+<div id="revBox" class="hidden" style="margin:8px 0 0"><button type="button" id="revBtn" style="width:100%;border:1.5px solid var(--gold);background:var(--soft);border-radius:14px;font-weight:700;padding:12px 16px;min-height:48px;color:var(--ink)"></button><p class="small hidden" id="revNote" style="margin:6px 0 0"></p></div>
 <label>Pago al recibir</label>
 <div class="seg" id="paySeg"><button type="button" id="payEf" class="on">💵 Efectivo</button><button type="button" id="payTr">📲 Transferencia</button></div>
 <select id="fPay" class="hidden" aria-hidden="true" tabindex="-1"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="tarjeta">Tarjeta</option></select>
@@ -261,11 +410,11 @@ dialog{border-radius:20px}
 </div>
 <p class="small" id="cEta"></p><p id="cMsg"></p>
 <p class="small" style="margin:10px 0 0">Al confirmar, tu pedido entra directo a cocina; WhatsApp es solo el aviso.</p>
-<p class="small" style="margin:6px 0 0;text-align:center">Al hacer tu pedido aceptas nuestros <button type="button" class="linkbtn" id="termsLink2" style="padding:2px;min-height:0">términos y condiciones</button>.</p>
+<p class="small" style="margin:6px 0 0;text-align:center">Al hacer tu pedido aceptas nuestros <button type="button" class="linkbtn" id="termsLink2">términos y condiciones</button>.</p>
 <div class="dlgfoot"><button type="button" id="cSend">Revisar mi pedido</button><button type="button" class="cancelx" data-close>Seguir viendo</button></div></form></dialog>
 
 <dialog id="rDlg"><form method="dialog"><h3 style="margin:0">Revisa tu pedido</h3><div id="rBody"></div>
-<div class="dlgfoot"><button type="button" id="rConfirm" style="flex:1;background:var(--green);color:#fff;border:0;border-radius:12px;font-weight:800;font-size:17px;padding:14px">Confirmar pedido</button><button type="button" class="cancelx" data-close>← Volver</button></div></form></dialog>
+<div class="dlgfoot"><button type="button" id="rConfirm" style="flex:1;background:var(--green);color:#fff;border:0;border-radius:14px;font-weight:700;font-size:17px;padding:14px;min-height:48px">Confirmar pedido</button><button type="button" class="cancelx" data-close>← Volver</button></div></form></dialog>
 
 <dialog id="okDlg"><form method="dialog"><h3 style="margin:0" id="okTitle">🍳 ¡Pedido enviado! Ya entró a cocina</h3><p id="okTxt"></p><button type="button" id="okSendBtn" class="adv hidden" style="background:var(--green);color:#fff;margin:0 0 8px">Enviar mi pedido</button><button type="button" class="adv" data-close>Entendido</button></form></dialog>
 
@@ -370,7 +519,7 @@ var WA = "5662695324";
 /* ===== Versión visible del menú (m8, v45; v46) =====
    Marcador único de versión: se muestra en el pie del menú y permite
    saber qué versión está sirviendo el navegador sin comparar md5. */
-var MENU_VERSION="2026-12-20-v47.18";
+var MENU_VERSION="2026-12-20-v47.19";
 /* ===== Modo prueba del menú (?prueba=1) =====
    Contraparte del modo pruebas del POS: se activa con ?prueba=1 y se
    recuerda durante la sesión (sessionStorage lt_test_mode) para que una
@@ -1401,7 +1550,7 @@ var dispatch=function(){msg.textContent="Enviando a cocina…";if(state.geoPendi
    de siempre (pausa, sin repartidor, opciones agotadas, horario lleno).
    SIN CONEXIÓN no se bloquea: el pedido se guarda pendiente en el teléfono
    como siempre (no entra al sistema hasta volver en línea y reenviarse). */
-var guardsFailTxt="⚠️ No pudimos verificar disponibilidad, horarios ni el estado del local en este momento. Por seguridad no podemos enviar tu pedido ahorita: revisa tu conexión e inténtalo de nuevo en un momento.";
+var guardsFailTxt="⚠️ No pudimos verificar disponibilidad, horarios ni el estado del local en este momento. Tu pedido todavía no se envió y tu carrito sigue aquí. Revisa tu conexión e inténtalo de nuevo en un momento.";
 Promise.all([loadAvail(),loadDeliveryStatus(),loadPaused(),loadSlots(),loadNearZone(),loadPromo(),loadClosed()]).then(function(){if(!navigator.onLine){dispatch();return}if(!state.availFresh||!state.slotsFresh||!state.pausedFresh||!state.deliveryFresh){msg.textContent=guardsFailTxt;return}if(!schedInfo&&closedToday()){applyClosed();msg.textContent=closedTxt();return}if(ordersPaused()){applyPaused();msg.textContent=PAUSED_TXT;return}if(schedInfo&&isClosedDateStr(schedInfo.ds)){renderSlots();msg.textContent="🔒 Ese día estamos cerrados. Elige otro día de servicio para tu pedido programado.";return}if(state.deliveryStatus==="sin_repartidor"&&deliv==="domicilio"&&!isNearZone(state.geo.lat,state.geo.lng,state.geo.km)){applyDeliveryStatus();refreshCheckoutEta();msg.textContent=DELIVERY_SIN_TXT+" Tu pedido quedó en «Para recoger»: revísalo y vuelve a enviarlo.";return}if(state.availFresh){var offNow=cartOffOptions();if(offNow.length){msg.textContent="⚠️ Se acaba de agotar: "+offNow.map(function(k){var lbl=k.replace(/_/g," ");return lbl.charAt(0).toUpperCase()+lbl.slice(1)}).join(", ")+". Quítalo o cámbialo de tu pedido para continuar.";return}}if(schedInfo&&state.slotsFresh&&slotClosed(schedInfo.ds,schedInfo.hhmm,schedInfo.tipo)){var revOk=!!state.review&&schedInfo.tipo==="domicilio"&&state.deliveryStatus!=="sin_repartidor";if(!revOk){renderSlots();msg.textContent="⚠️ Ese horario se acaba de llenar. Elige otro horario para continuar.";return}}if(!IS_TEST&&cartTacoPromoQty(state.cart)>0){if(deliv!=="recoger"){msg.textContent="🌮 La promo de tacos 2×$50 es solo recogiendo en tienda: quítala de tu pedido o cambia a «Para recoger».";return}if(!promosVigentes()){msg.textContent="🌮 La promo de tacos venció el 24 de diciembre a las 2:00 PM: quítala de tu pedido para continuar.";renderTacoPromos();return}var _tpBad=null;TACO_PROMOS.forEach(function(tp){var left=tacoPromoLeft(tp);if(left!==null&&cartTacoPromoQty(state.cart,tp.key)>left)_tpBad=tp});if(_tpBad){msg.textContent="🌮 Se acaba de agotar la promo de tacos de "+_tpBad.label.toLowerCase()+": quítala de tu pedido para continuar.";renderTacoPromos();return}}dispatch()},function(){if(!navigator.onLine){dispatch();return}msg.textContent=guardsFailTxt});
 }
 
@@ -1417,14 +1566,14 @@ document.querySelectorAll("dialog form").forEach(function(f){f.addEventListener(
 document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){var d=b.closest("dialog");if(d)d.close()})});
 ["termsLink","termsLink2"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){document.getElementById("tcDlg").showModal()})});
 loadProfile();prefillFromProfile();segWire();wireSearch();initWelcome();applyPrep();loadPromo();loadQueue();var _gv1=loadAvail(),_gv2=loadDeliveryStatus(),_gv3=loadPaused(),_gv4=loadSlots(),_gv5=loadNearZone(),_gv6=loadClosed();Promise.all([_gv1,_gv2,_gv3,_gv4,_gv5,_gv6]).then(function(){state.guardsSettled=true;renderVerifyBar()},function(){state.guardsSettled=true;renderVerifyBar()});loadPrep();loadHeartbeat();renderCart();
-var _mv=document.getElementById("menuVer");if(_mv)_mv.textContent="Menú "+MENU_VERSION;setInterval(function(){loadQueue()},30000);setInterval(loadPromo,60000);
+var _mv=document.getElementById("menuVer");if(_mv)_mv.textContent="Menú "+MENU_VERSION;setInterval(function(){loadQueue()},30000);setInterval(function(){if(!document.hidden)loadPromo()},30000);
 /* Disponibilidad CASI INMEDIATA: refresco cada 30 s (antes 2 min), al volver
    la página a primer plano y al recuperar el foco, para que el cliente no se
    tope con una opción que el equipo acaba de apagar en el POS. El estado
    del repartidor (delivery_status) y la pausa de pedidos (orders_paused)
    se refrescan en el MISMO ciclo de 30 s y con los mismos disparadores.
    Los tiempos compartidos (prep_times) siguen en su ciclo de 2 minutos. */
-setInterval(function(){loadAvail();loadDeliveryStatus();loadPaused();loadClosed();loadSlots();loadNearZone();loadHeartbeat();loadPromo()},30000);setInterval(function(){loadPrep()},120000);
+setInterval(function(){if(document.hidden)return;loadAvail();loadDeliveryStatus();loadPaused();loadClosed();loadSlots();loadNearZone();loadHeartbeat();loadPromo()},15000);setInterval(function(){if(!document.hidden)loadPrep()},60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden){loadAvail();loadDeliveryStatus();loadPaused();loadClosed();loadSlots();loadNearZone();loadHeartbeat();loadPromo()}});
 window.addEventListener("focus",function(){loadAvail();loadDeliveryStatus();loadPaused();loadClosed();loadSlots();loadNearZone();loadHeartbeat();loadPromo()});
 /* ===== Modo sin internet: avisos, pedido pendiente y service worker ===== */

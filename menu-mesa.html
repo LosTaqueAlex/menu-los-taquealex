@@ -7,7 +7,7 @@
 <link rel="icon" href="data:," />
 <title>Menú de Mesa — Los TaqueAlex</title>
 <style>
-/* v47.18: fondo blanco completo, formal blanco/dorado/negro (solo CSS) */
+/* v47.19: diseño profesional blanco/negro/dorado, solo consulta (solo CSS) */
 :root{
   --bg:#FFFFFF; --bg2:#FFFFFF; --surface:#FFFFFF;
   --ink:#1C1710; --ink2:#3A2E1E; --muted:#6B5D4A;
@@ -120,6 +120,124 @@ footer b{color:var(--ink2)}
 .mascot-anim{animation:floaty 3.6s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1.2deg)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+
+/* v47.18.2 contraste: fondo blanco siempre; ningun texto blanco sobre blanco. */
+:root{color-scheme:light}
+html{color-scheme:light}
+button{color:var(--ink)}
+input,select,textarea{color:var(--ink);background:var(--surface)}
+::placeholder{color:var(--muted);opacity:1}
+.chip{color:var(--ink2);background:#FFFFFF;border-color:var(--line2)}
+.chip:hover{color:var(--ink);background:#FFF9EC}
+.chip.active{color:#FFFFFF;background:var(--green);border-color:var(--green)}
+.chip.active:hover{color:#FFFFFF;background:var(--green)}
+
+
+/* ===== v47.19 diseño profesional + responsive, solo consulta (solo CSS) =====
+   Tokens exactos compartidos. Dorado #B07D3C = 3.59:1: solo bordes/decoración;
+   texto en tinta, secundario o bronce oscuro. Categoría activa: bronce oscuro. */
+:root{--bg:#FFFFFF;--bg2:#FFFFFF;--surface:#FFFFFF;--ink:#1C1710;--ink2:#1C1710;--muted:#6B5D4A;--gold:#B07D3C;--gold-soft:#FAF3E3;--bronze:#B07D3C;--bronze-dark:#8C6228;--red:#C13A1A;--red-dark:#C13A1A;--green:#2E7D32;--green-dark:#2E7D32;--green-soft:#FAF3E3;--line:#E7D9B8;--line2:#E7D9B8;--shadow:0 2px 10px rgba(28,23,16,.06);--shadow-sm:0 2px 10px rgba(28,23,16,.06);color-scheme:light}
+html{color-scheme:light;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:#FFFFFF;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;overflow-x:clip}
+h1,h2,h3,.disp,.group-title,.rec-price,.item-price{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+h1,h2,h3,.disp{font-weight:800}
+button,input,select,textarea{font:inherit;color:var(--ink);min-height:48px}
+button{font-weight:700;border-radius:14px;-webkit-tap-highlight-color:transparent}
+::placeholder{color:var(--muted);opacity:1}
+:focus-visible{outline:3px solid rgba(176,125,60,.45);outline-offset:2px}
+.rec-price,.item-price,.variants b{font-variant-numeric:tabular-nums;font-weight:800;color:var(--bronze-dark)}
+/* Barra superior: logo intacto */
+.topbar{background:#FFFFFF;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(28,23,16,.06)}
+.topbar-in{padding:8px 14px;gap:10px}
+.topbar img{height:36px;max-width:132px;flex:none}
+.hours-pill{color:var(--bronze-dark);background:#FAF3E3;border:1px solid var(--line);font-weight:700}
+.call-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:999px;background:#8C6228;color:#FFFFFF;font-weight:700;text-decoration:none;white-space:nowrap;flex:none}
+/* Portada */
+.hero{padding:16px 14px 0}
+.brand-card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(28,23,16,.06);padding:18px 16px 14px}
+.brand-card .slogan{color:var(--bronze-dark)}
+.brand-card .addr{color:var(--muted);overflow-wrap:break-word}
+.hero-photo{border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(28,23,16,.06)}
+.hero-photo .cap{background:linear-gradient(180deg,transparent,rgba(28,23,16,.84));color:#FFFFFF}
+.atencion{background:#FAF3E3;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(28,23,16,.06)}
+.atencion p{color:var(--ink)}
+.offline-note{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;color:var(--ink);box-shadow:0 2px 10px rgba(28,23,16,.06)}
+/* Buscador claro */
+.search-wrap{padding:14px 14px 0}
+.search-box input{min-height:52px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;color:var(--ink);font-size:16px;font-weight:600;padding:13px 62px 13px 44px;box-shadow:0 2px 10px rgba(28,23,16,.06)}
+.search-box input:focus{border-color:var(--gold);box-shadow:0 2px 10px rgba(28,23,16,.06)}
+.search-box svg{color:var(--muted)}
+.search-clear{width:48px;height:48px;min-width:48px;min-height:48px;right:3px;border:1px solid var(--line);border-radius:50%;background:#FFFFFF;color:var(--ink)}
+/* Categorías pill deslizables; activa bronce oscuro */
+.chips-bar{top:65px;background:#FFFFFF;border-bottom:1px solid var(--line);padding:8px 0;max-width:100%}
+.chips{gap:8px;padding:2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.chip{flex:none;scroll-snap-align:start;min-height:48px;padding:11px 18px;border-radius:999px;border:1px solid var(--gold);background:#FFFFFF;color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap}
+.chip:hover{background:#FAF3E3;color:var(--ink)}
+.chip.active{background:#8C6228;border-color:#8C6228;color:#FFFFFF}
+.chip.active:hover{background:#8C6228;color:#FFFFFF}
+/* Secciones y tarjetas */
+.wrap{padding:6px 14px calc(30px + env(safe-area-inset-bottom))}
+.sec-head{scroll-margin-top:140px}
+.sec-head h2{line-height:1.15}
+.sec-sub{color:var(--muted);overflow-wrap:break-word}
+.note{background:#FAF3E3;border:1px solid var(--line);border-radius:16px;color:var(--ink);box-shadow:0 2px 10px rgba(28,23,16,.06);overflow-wrap:break-word}
+.note b{color:var(--red)}
+.group-title{font-weight:800}
+.group-title::after{background:var(--line)}
+.rec-card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(28,23,16,.06);min-width:0}
+.rec-body{padding:15px 16px 16px}
+.rec-name{font-weight:800;line-height:1.25;min-width:0;overflow-wrap:break-word}
+.rec-price{font-size:1.25rem}
+.rec-why{color:var(--muted);overflow-wrap:break-word}
+.rec-badge{background:var(--red);color:#FFFFFF;font-weight:700}
+.item{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(28,23,16,.06);min-width:0}
+.item-body{padding:14px 15px 15px;gap:7px}
+.item-name{font-weight:800;line-height:1.28;min-width:0;overflow-wrap:break-word}
+.item-price{font-size:1.15rem}
+.item-price small{color:var(--muted);font-weight:700}
+.badge{font-size:12px}
+.item-price small{font-size:12px}
+.badge{background:#FAF3E3;color:var(--bronze-dark);border:1px solid var(--line);font-weight:700}
+.badge.fav{background:var(--red);border-color:var(--red);color:#FFFFFF}
+.item-desc{color:var(--muted);overflow-wrap:break-word}
+.item-meta{color:var(--muted);overflow-wrap:break-word}
+.item-meta b{color:var(--ink)}
+.variants{border:1px solid var(--line);border-radius:14px}
+.variants div{background:#FFFFFF;color:var(--ink);min-width:0}
+.variants div>span:first-child{min-width:0;overflow-wrap:break-word}
+.variants div+div{border-top:1px solid var(--line)}
+.empty{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;color:var(--muted)}
+footer{padding:8px 16px calc(44px + env(safe-area-inset-bottom));color:var(--muted);overflow-wrap:break-word}
+footer b{color:var(--ink)}
+.dom-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;background:#FFFFFF;border:1px solid var(--gold);color:var(--bronze-dark);font-weight:700;border-radius:14px;padding:12px 18px;overflow-wrap:break-word}
+@media(prefers-color-scheme:dark){body,.topbar,.chips-bar{background:#FFFFFF;color:var(--ink)}}
+/* Responsive móvil: 360 / 390 / 430 */
+@media(max-width:560px){
+  .topbar-in{padding:8px 12px}
+  .topbar img{max-width:112px}
+  .call-btn{padding:12px 13px;font-size:.84rem}
+  .hero,.search-wrap{padding-left:12px;padding-right:12px}
+  .wrap{padding-left:12px;padding-right:12px}
+  .hero-photo img{height:205px}
+  .atencion{padding:15px 16px;gap:11px}
+  .atencion .big{font-size:26px}
+  .item img{height:142px}
+  .rec-card img{height:176px}
+  .sec-head .mascot{width:46px;height:46px}
+}
+@media(max-width:380px){
+  .topbar img{max-width:96px}
+  .call-btn{padding:12px 11px}
+  .brand-card{padding:15px 12px 12px}
+  .item-body,.rec-body{padding:13px 14px 14px}
+}
+/* Tablet */
+@media(min-width:700px){
+  .hero,.search-wrap,.wrap{padding-left:20px;padding-right:20px}
+  .item-list,.rec-grid{gap:16px}
+  .chips{padding-left:20px;padding-right:20px}
+}
+
 </style>
 </head>
 <body>
