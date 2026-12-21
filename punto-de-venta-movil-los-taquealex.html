@@ -1831,7 +1831,7 @@ dialog{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
 <div class="acc info-topic" data-k="extras sueltos venta rapida fuera de catalogo cigarro chicle monto teclado"><button class="acc-h" type="button">🧮 Extras sueltos / venta rápida <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para cobrar algo <b>fuera del menú</b> (un cigarro, un chicle): botón <b>«Extras sueltos — venta rápida»</b> en Venta.</p><p>Lo usa Caja o Ivan (al Chef no le aparece). Escribe el monto con el teclado en pantalla: suma al total del día y al corte , no pasa por cocina y no entra al catálogo.</p><p>A un pedido por cobrar también se le agrega un extra desde su <b>«Marcar cobrado»</b>.</p></div></div>
 <div class="acc info-topic" data-k="cocina estados nuevo confirmado preparando listo entregado tiempos por vencer retrasado barra proceso"><button class="acc-h" type="button">👨‍🍳 Cocina: estados y tiempos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cada comanda avanza: <b>Nuevo → Confirmado → Preparando → Listo → Entregado</b>, con su barra de proceso. Al pasar de <b>Confirmado</b> a <b>Preparando</b>, el cocinero puede <b>sumar tiempo extra</b> (+5/+10/+15) si hay mucha gente.</p><p>Trae cuenta regresiva: en <b>ámbar «por vencer»</b> cuando le quedan pocos minutos y en <b>rojo «¡RETRASADO!»</b> si se pasa del estimado; arriba se cuentan los retrasados.</p><p>Las del <b>menú digital (QR)</b> caen solas con sus especificaciones. La vista se actualiza cada 10 segundos y los pedidos nuevos suenan y se anuncian por voz. La voz nunca anuncia dinero.</p></div></div>
 <div class="acc info-topic" data-k="corte caja cierre 3 pm confirmacion gastos dia csv efectivo esperado descargar"><button class="acc-h" type="button">🧮 Corte de caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>El aviso de cierre sale a las <b>3:00 PM</b>; cerrar sin PIN es de <b>3:15 a 4:00 PM</b> y fuera de esa ventana pide PIN. Si desde las 3:15 PM ya no hay nada en espera ni pendientes en Corte y la caja sigue abierta, aparece <b>«✅ Todo confirmado. Es hora de cerrar caja»</b> con botón directo al cierre. El cierre pide <b>confirmación</b> por si llegan clientes de última hora.</p><p><b>Efectivo esperado (lo que debe haber físicamente en caja)</b> = fondo + efectivo no apps + <b>100% del efectivo de apps</b> + propinas en efectivo − gastos del día. El 33% de apps en efectivo ya no se aparta de la caja: se descuenta del depósito semanal. Las apps con tarjeta van separadas como por cobrar semanal y no bloquean el cierre. El cambio ya está descontado (lo cobrado en efectivo es el total del pedido). Lo no cobrado no suma. Las propinas de transferencia/tarjeta no están en caja.</p><p><b>Caja (Midory)</b> ve el <b>corte sencillo</b>: lo necesario para cobrar y cerrar, sin el detalle completo. <b>Ivan</b> ve el corte completo. El <b>Chef no ve Corte ni dinero</b>. El cierre lo controla Caja (Ivan siempre puede) y vale para todos los aparatos.</p><p>Los gastos se registran en <b>☰ → Compras y gastos</b>. El botón <b>«Descargar corte (CSV)»</b> guarda el resumen del día.</p></div></div>
-<div class="acc info-topic" data-k="abrir caja cerrar caja horario 8 am 3 pm ventana 15 minutos pin fuera horario anticipada tardia habilitar fondo apertura cierre reabrir reapertura segundo cierre reemplaza sesion automatica cliente tardio"><button class="acc-h" type="button">🔓 Abrir y cerrar la caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Corte → Caja del día</b> se ve siempre el estado: <b>🔒 Caja sin abrir</b>, <b>🟢 Caja abierta desde las HH:MM · Fondo $X</b> o <b>✅ Caja cerrada a las HH:MM</b>. Desde la v47.18 el turno es <b>bloqueante</b>: si la caja no está abierta no se pueden meter pedidos ni cobrar en ningún aparato hasta abrirla (quien abre, abre para todos).</p><p><b>Abrir caja:</b> al entrar al POS, si la caja de hoy no está abierta en ningún aparato, aparece la pantalla <b>«Abre el turno para empezar»</b> con el fondo prellenado: hasta abrirla <b>no se pueden meter pedidos ni cobrar en ningún aparato</b>. Quien abre en un aparato <b>desbloquea todos</b>; si otro ya abrió, no molesta y Corte muestra la caja abierta con su fondo. También se puede abrir en <b>Corte → Caja del día</b>.</p><p><b>Cerrar caja:</b> lo controla <b>Caja (Midory)</b>; Ivan siempre puede y el Chef no cierra. El aviso previo sale a las 3:00 PM y el cierre <b>sin PIN es de 3:15 a 4:00 PM</b> con el botón <b>«Cerrar caja de hoy»</b>: efectivo contado, diferencia en vivo, resumen, CSV y al final el reporte de insumos. El cierre es <b>una sola vez para todos los aparatos</b>. Si Corte queda vacío desde las 3:15 PM, aparece el aviso directo de cerrar caja. Queda registrada la <b>hora de cierre</b>. Si la caja no se abrió, el botón de cerrar te lleva primero a abrirla.</p><p><b>Al cerrar la caja, la sesión se cierra sola:</b> en cuanto el cierre queda guardado y el reporte de insumos se envía, se marca sin faltantes o se salta, el sistema se despide («¡Excelente trabajo, equipo de Los Taquealex!») y vuelve a la pantalla de inicio de sesión. El turno queda cerrado en todos los aparatos. Si el guardado del cierre <b>falla</b>, la sesión <b>no</b> se cierra: el equipo se queda dentro para reintentarlo.</p><p><b>¿Llega un cliente tardío después del cierre?</b> En la tarjeta de la caja aparece el botón <b>«🔓 Reabrir caja»</b>: pide <b>siempre el PIN del dueño</b>, a cualquier hora, sin importar las ventanas normales. La caja vuelve a abrirse <b>con el mismo fondo del día</b> (no se recaptura), la reapertura queda registrada con su hora y la marca <b>«con PIN»</b> junto a la apertura del día, y se puede vender con normalidad: las ventas del día no se reinician, son los pedidos del día.</p><p><b>El segundo cierre también es solo con PIN del dueño</b>, a cualquier hora, y al guardarse <b>reemplaza al cierre anterior de ese mismo día</b> con el corte completo y actualizado (ya no marca error por fecha duplicada). Tras guardarlo y pasar el reporte de insumos, la sesión se cierra sola otra vez.</p><p><b>¿Cuándo pide PIN?</b> Abrir entre 7:45 y 8:15 AM y cerrar entre 3:15 y 4:00 PM no pide PIN. Fuera de esas ventanas, <b>Caja mete su PIN de usuario</b> e Ivan el PIN del dueño. Antes de la ventana, el botón muestra el candado con su explicación: no es un error, es el camino con PIN. La apertura o el cierre fuera de horario quedan marcados «con PIN» en el estado y en el corte. La reapertura y el segundo cierre son la excepción: <b>siempre PIN del dueño</b>, a cualquier hora.</p><p>El aviso previo de cierre sale a las <b>3:00 PM</b>. Desde las <b>3:15 PM</b>, si En el local, Por cobrar y Pendientes están en cero y la caja sigue abierta, aparece <b>«✅ Todo confirmado. Es hora de cerrar caja»</b>; si entra un pedido nuevo, desaparece. Las horas se leen del reloj de este aparato.</p></div></div>
+<div class="acc info-topic" data-k="abrir caja cerrar caja horario 8 am 3 pm ventana 15 minutos pin fuera horario anticipada tardia habilitar fondo apertura cierre reabrir reapertura segundo cierre reemplaza sesion automatica cliente tardio"><button class="acc-h" type="button">🔓 Abrir y cerrar la caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Corte → Caja del día</b> se ve siempre el estado: <b>🔒 Caja sin abrir</b>, <b>🟢 Caja abierta desde las HH:MM · Fondo $X</b> o <b>✅ Caja cerrada a las HH:MM</b>. Desde la v47.18 el turno es <b>bloqueante para operar</b>: si la caja no está abierta no se pueden meter pedidos, cobrar ni entregar en ningún aparato hasta abrirla (quien abre, abre para todos y ningún otro aparato vuelve a pedir abrirla). <b>Excepción solo del dueño:</b> Ivan puede entrar con su PIN a <b>consultar todo sin abrir el turno</b> (ventas, resumen, Corte, historial y configuración) con el aviso «Turno sin abrir · solo consulta» y el botón «Abrir turno»; consultar no abre el turno. Christov y Midory siguen con la compuerta completa: sin turno abierto no entran a sus pantallas de trabajo.</p><p><b>Abrir caja:</b> al entrar Chef o Caja, si la caja de hoy no está abierta en ningún aparato, aparece la pantalla <b>«Abre el turno para empezar»</b> con el fondo prellenado: hasta abrirla <b>no se pueden meter pedidos, cobrar ni entregar en ningún aparato</b>. Ivan, como dueño, entra a consultar sin esa pantalla y abre el turno solo si toca «Abrir turno». Quien abre en un aparato <b>desbloquea todos en segundos</b>; si otro ya abrió, la compuerta desaparece sola sin pedir fondo otra vez y Corte muestra la caja abierta con su fondo. También se puede abrir en <b>Corte → Caja del día</b>.</p><p><b>Cerrar caja:</b> lo controla <b>Caja (Midory)</b>; Ivan siempre puede y el Chef no cierra. El aviso previo sale a las 3:00 PM y el cierre <b>sin PIN es de 3:15 a 4:00 PM</b> con el botón <b>«Cerrar caja de hoy»</b>: efectivo contado, diferencia en vivo, resumen, CSV y al final el reporte de insumos. El cierre es <b>una sola vez para todos los aparatos</b>. Si Corte queda vacío desde las 3:15 PM, aparece el aviso directo de cerrar caja. Queda registrada la <b>hora de cierre</b>. Si la caja no se abrió, el botón de cerrar te lleva primero a abrirla.</p><p><b>Al cerrar la caja, la sesión se cierra sola:</b> en cuanto el cierre queda guardado y el reporte de insumos se envía, se marca sin faltantes o se salta, el sistema se despide («¡Excelente trabajo, equipo de Los Taquealex!») y vuelve a la pantalla de inicio de sesión. El turno queda cerrado en todos los aparatos. Si el guardado del cierre <b>falla</b>, la sesión <b>no</b> se cierra: el equipo se queda dentro para reintentarlo.</p><p><b>¿Llega un cliente tardío después del cierre?</b> En la tarjeta de la caja aparece el botón <b>«🔓 Reabrir caja»</b>: pide <b>siempre el PIN del dueño</b>, a cualquier hora, sin importar las ventanas normales. La caja vuelve a abrirse <b>con el mismo fondo del día</b> (no se recaptura), la reapertura queda registrada con su hora y la marca <b>«con PIN»</b> junto a la apertura del día, y se puede vender con normalidad: las ventas del día no se reinician, son los pedidos del día.</p><p><b>El segundo cierre también es solo con PIN del dueño</b>, a cualquier hora, y al guardarse <b>reemplaza al cierre anterior de ese mismo día</b> con el corte completo y actualizado (ya no marca error por fecha duplicada). Tras guardarlo y pasar el reporte de insumos, la sesión se cierra sola otra vez.</p><p><b>¿Cuándo pide PIN?</b> Abrir entre 7:45 y 8:15 AM y cerrar entre 3:15 y 4:00 PM no pide PIN. Fuera de esas ventanas, <b>Caja mete su PIN de usuario</b> e Ivan el PIN del dueño. Antes de la ventana, el botón muestra el candado con su explicación: no es un error, es el camino con PIN. La apertura o el cierre fuera de horario quedan marcados «con PIN» en el estado y en el corte. La reapertura y el segundo cierre son la excepción: <b>siempre PIN del dueño</b>, a cualquier hora.</p><p>El aviso previo de cierre sale a las <b>3:00 PM</b>. Desde las <b>3:15 PM</b>, si En el local, Por cobrar y Pendientes están en cero y la caja sigue abierta, aparece <b>«✅ Todo confirmado. Es hora de cerrar caja»</b>; si entra un pedido nuevo, desaparece. Las horas se leen del reloj de este aparato.</p></div></div>
 <div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada en la base compartida por fecha, con su hora de apertura: si se abre en la tablet, este celular lo ve en segundos y ya no pide abrirla de nuevo. Quien abre, abre para todos; igual el cierre, una sola vez para todos.</p><p><b>Efectivo esperado</b> = fondo + efectivo no apps + <b>100% del efectivo de apps cobrado</b> + propinas en efectivo − gastos del día. El 33% de ese efectivo de apps se descuenta después del depósito semanal, no de la caja. Tarjeta y transferencia no entran al efectivo; las apps con tarjeta se ven aparte como por cobrar semanal. Las propinas van apartadas (las de transferencia/tarjeta no están en caja) y lo por cobrar queda fuera. En Corte cada cifra muestra su fórmula.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin salsa roja verde divorciados campechano bistec dependencias"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>Las <b>salsas también tienen su interruptor</b>: <b>Salsa Roja</b> y <b>Salsa Verde</b>. Si se acaba la roja, se apagan los chilaquiles <b>Rojos</b>; si se acaba la verde, se apagan los <b>Verdes</b>. Los <b>Divorciados se apagan solos si se acaba cualquiera de las dos salsas</b>, porque llevan las dos. Y si se acaban <b>las dos salsas</b>, los <b>chilaquiles dejan de venderse por completo</b> (salen como agotados en la venta).</p><p>El <b>campechano se apaga solo si se acaba el bistec o la longaniza</b>, porque el campechano lleva los dos: no hace falta apagarlo a mano, se bloquea en tacos, tortas, huevos, paquetes y extras.</p><p>El cambio de ingrediente se refleja en seguida en el menú digital de los clientes y en Venta, donde la opción se ve como Agotado .</p><p>Cambiar un interruptor en Catálogo <b>no pide PIN del dueño</b>: queda registrado con tu usuario (quién hizo qué). Desde el buscador o por voz sí pide el PIN del dueño. El «Agotado» de producto completo vale solo en este celular; el de ingrediente sí se refleja en el menú digital.</p><p>Los <b>cereales</b> también tienen su interruptor, en su propio grupo <b>«Cereales»</b>: <b>Froot Loops</b>, <b>Zucaritas</b>, <b>Choco Krispis</b> y <b>Pop Corns</b>. Si se acaba uno, el <b>Cereal Preparado</b> ya no lo ofrece al elegir; si se acaban <b>los cuatro</b>, el Cereal Preparado deja de venderse por completo.</p></div></div>
@@ -3605,7 +3605,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-21-v47.21.1-movil";
+var POS_VERSION="2026-12-21-v47.21.2-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -16053,7 +16053,7 @@ var ROLE_VIEWS={
 };
 var ROLE_HOME={dueno:"inicio",chef:"cocina",caja:"corte"};
 var users=[],usersLoaded=false,usersMissing=false;
-var currentUser=null,consultOnly=false,gateKnown=false,idleTimer=null;
+var currentUser=null,consultOnly=false,gateKnown=false,idleTimer=null,gateKind=null,gateForced=false;
 var auditToday=[],pinTarget=null,pinMode="login",pinFirst="";
 var USERS_CACHE=TEST_MODE?"lt_test_users_cache":"lt_pos_users_cache";
 var CUR_KEY=TEST_MODE?"lt_test_current_user":"lt_pos_current_user";
@@ -16064,7 +16064,11 @@ function el(id){return document.getElementById(id)}
 function role(){return currentUser?currentUser.role:null}
 function turnoAbierto(){return cajaIsOpen()&&!cajaIsClosed()}
 function diaCerrado(){return new Date().getDay()===0||(typeof esDiaCerradoHoy==="function"&&esDiaCerradoHoy())}
-function canOperate(){return !!currentUser&&(turnoAbierto()||consultOnly)}
+function ownerConsulting(){return role()==="dueno"&&!turnoAbierto()}
+function canOperate(){return !!currentUser&&turnoAbierto()}
+function consultError(){var e=new Error("Turno sin abrir · solo consulta");e.code="LT_CONSULT_ONLY";return e}
+var consultNoticeAt=0;
+function consultBlockedNotice(){var now=Date.now();if(now-consultNoticeAt<2000)return;consultNoticeAt=now;if(typeof showSyncToast==="function")showSyncToast("Turno sin abrir · solo consulta. Toca «Abrir turno» para operar.")}
 
 /* ---------- estilos ---------- */
 var css=document.createElement("style");
@@ -16084,6 +16088,8 @@ css.textContent=
 ".lt-ms-users{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;width:100%}"+
 ".lt-user-chip{background:#171310;color:#F3D27A;border:2px solid #C9A227;border-radius:22px;padding:13px 18px;font-size:20px;font-weight:900;cursor:pointer;min-width:0}"+
 ".lt-user-chip small{display:block;font-size:13px;font-weight:700}"+
+".lt-owner-consult{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#FFF3D6;color:#241C12;border:2px solid #C9A227;border-radius:16px;padding:12px 16px;margin:10px 0;font-size:17px;font-weight:900;box-shadow:0 2px 10px rgba(23,19,16,.07)}"+
+".lt-owner-consult.hidden{display:none!important}.lt-owner-consult button{background:#2E9E44;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:17px;font-weight:900;cursor:pointer;min-height:52px}"+
 "#ltGate{position:fixed;inset:0;z-index:100;background:rgba(23,19,16,.96);color:#FFF7E8;display:flex;padding:20px;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}"+
 ".lt-gate-card{background:#FFFDF7;color:#241C12;border-radius:20px;padding:28px;max-width:480px;width:100%;text-align:center;margin:auto;box-sizing:border-box}"+
 ".lt-gate-card h2{font-size:30px;margin:0 0 8px}.lt-gate-card p{font-size:17px}"+
@@ -16124,6 +16130,12 @@ document.body.appendChild(ms);
 var gate=document.createElement("div");gate.id="ltGate";gate.className="hidden";
 gate.innerHTML="<div class='lt-gate-card' id='ltGateCard'></div>";
 document.body.appendChild(gate);
+
+/* v47.21.2: el dueño consulta sin abrir turno; aviso + botón, sin obligarlo */
+var ownerBanner=document.createElement("div");ownerBanner.id="ltOwnerConsultBanner";ownerBanner.className="lt-owner-consult hidden";ownerBanner.setAttribute("role","status");
+ownerBanner.innerHTML="<span id='ltOwnerConsultTxt'>Turno sin abrir · solo consulta</span><button id='ltOwnerOpenBtn' type='button'>Abrir turno</button>";
+(function(){var tabs=el("mainTabs");if(tabs&&tabs.parentNode)tabs.parentNode.insertBefore(ownerBanner,tabs);else document.body.appendChild(ownerBanner)})();
+el("ltOwnerOpenBtn").addEventListener("click",function(){ownerOpenTurno()});
 
 var pin=document.createElement("div");pin.id="ltPin";pin.className="hidden";
 pin.innerHTML="<div class='lt-pin-card'><h2 id='ltPinTitle' style='font-size:28px;margin:0'></h2><p id='ltPinSub' style='font-size:16px;opacity:.85'></p>"+
@@ -16259,7 +16271,7 @@ function loadAudit(){
 
 /* ---------- entrada / cambio de usuario ---------- */
 function enterUser(u){
-  currentUser=u;consultOnly=false;
+  currentUser=u;consultOnly=(u.role==="dueno"&&!turnoAbierto());gateForced=false;gateKind=null;
   try{localStorage.setItem(CUR_KEY,u.id)}catch(e){}
   if(u.role==="dueno")unlockOwner();
   audit("entrada","Entró a su vista ("+ROLE_LABEL[u.role]+")");
@@ -16270,7 +16282,7 @@ function enterUser(u){
 }
 function exitToMain(){
   if(currentUser)audit("salida","Regresó a pantalla principal");
-  currentUser=null;consultOnly=false;
+  currentUser=null;consultOnly=false;gateForced=false;gateKind=null;
   try{localStorage.removeItem(CUR_KEY)}catch(e){}
   applyRoleUI();renderEntry();syncGate();
 }
@@ -16299,6 +16311,7 @@ function applyRoleUI(){
   ["delivCard","pauseCard"].forEach(function(id){var c=el(id);if(c)c.style.display=role()==="chef"?"none":""});
   var ex=el("extrasOpenBtn");if(ex)ex.style.display=role()==="chef"?"none":"";
   document.querySelectorAll("#chanSeg [data-ch='apps']").forEach(function(b){b.style.display=role()==="chef"?"none":""});
+  syncOwnerBanner();
   scrubChefMoney();
 }
 function armIdle(){
@@ -16447,16 +16460,50 @@ function renderEntry(){
 setInterval(renderMainScreen,5000);
 
 /* ---------- gate de turno bloqueante ---------- */
+function syncOwnerBanner(){
+  if(!ownerBanner)return;
+  var app=el("appView");
+  var show=!!(app&&!app.classList.contains("hidden")&&ownerConsulting());
+  ownerBanner.classList.toggle("hidden",!show);
+  if(!show)return;
+  var txt=el("ltOwnerConsultTxt");
+  if(txt)txt.textContent=cajaIsClosed()?"Turno cerrado · solo consulta":(diaCerrado()?"Día cerrado · solo consulta":"Turno sin abrir · solo consulta");
+  var btn=el("ltOwnerOpenBtn");if(btn)btn.textContent="Abrir turno";
+}
+function ownerOpenTurno(){
+  if(turnoAbierto()){gateForced=false;syncGate();return}
+  if(cajaIsClosed()){
+    requireOwnerStrict(function(ok){if(ok){doReopenCaja();setTimeout(syncGate,300)}});
+    return;
+  }
+  gateForced=true;gateKind=null;showGate("open");
+}
 function syncGate(){
   var app=el("appView");
-  if(!app||app.classList.contains("hidden")||!currentUser){gate.classList.add("hidden");return}
-  if(turnoAbierto()||consultOnly){gate.classList.add("hidden");return}
+  consultOnly=ownerConsulting();
+  if(!app||app.classList.contains("hidden")||!currentUser){
+    gate.classList.add("hidden");gateKind=null;gateForced=false;syncOwnerBanner();return;
+  }
+  if(turnoAbierto()){
+    gate.classList.add("hidden");gateKind=null;gateForced=false;consultOnly=false;syncOwnerBanner();return;
+  }
+  /* Solo el dueño consulta sin turno: no se le pone la compuerta,
+     salvo que él mismo toque «Abrir turno» (gateForced). Consultar
+     no abre el turno ni dispara la apertura. Chef y caja siguen
+     con la compuerta completa hasta que el turno se abra. */
+  if(role()==="dueno"){
+    if(!gateForced){gate.classList.add("hidden");gateKind=null}
+    syncOwnerBanner();return;
+  }
+  syncOwnerBanner();
   if(!gateKnown){showGate("connecting");return}
   if(cajaIsClosed())showGate("closed");
   else if(diaCerrado())showGate("diacerrado");
   else showGate("open");
 }
 function showGate(kind){
+  if(gateKind===kind&&!gate.classList.contains("hidden"))return;
+  gateKind=kind;
   var card=el("ltGateCard");
   if(kind==="connecting"){
     card.innerHTML="<h2>Conectando…</h2><p>Verificando el turno en todos los aparatos.</p>";
@@ -16467,6 +16514,7 @@ function showGate(kind){
       "<label style='font-weight:800'>Fondo de caja ($)</label><br><input id='ltGateFondo' type='number' min='0' step='1' inputmode='decimal' value='"+esc(fondo)+"'>"+
       "<div id='ltGateMsg' style='min-height:24px;font-weight:800;margin-top:8px'></div>"+
       "<button class='lt-big-btn' id='ltGateOpen' type='button'>Abrir turno</button>"+
+      (role()==="dueno"?"<button class='lt-ghost-btn' id='ltGateConsult' type='button'>Seguir consultando</button>":"")+
       "<button class='lt-ghost-btn' id='ltGateSwitch' type='button'>Cambiar de usuario</button>";
     el("ltGateOpen").addEventListener("click",function(){
       var raw=String(el("ltGateFondo").value||"").trim();
@@ -16475,6 +16523,7 @@ function showGate(kind){
         if(ok||turnoAbierto()){syncGate()}
       });
     });
+    var gc=el("ltGateConsult");if(gc)gc.addEventListener("click",function(){gateForced=false;gateKind=null;gate.classList.add("hidden");syncGate()});
     el("ltGateSwitch").addEventListener("click",exitToMain);
   }else if(kind==="closed"){
     card.innerHTML="<h2>Turno cerrado</h2><p>La caja de hoy ya se cerró"+(state.cierreLocal&&state.cierreLocal.hora_cierre?" a las "+esc(state.cierreLocal.hora_cierre):"")+". El día quedó cerrado en todos los aparatos.</p>"+
@@ -16638,7 +16687,7 @@ function ltRefreshSoon(){
 }
 var _insertOrder=insertOrder;
 insertOrder=function(order){
-  if(currentUser&&!canOperate()){syncGate();return Promise.reject(new Error("Turno sin abrir"))}
+  if(currentUser&&!canOperate()){syncGate();consultBlockedNotice();return Promise.reject(consultError())}
   return _insertOrder(order).then(function(r){
     audit("comanda_creada","Metió comanda #"+((r&&r[0]&&r[0].folio)||order.folio||"")+" ("+(CH_LABEL[order.channel]||order.channel)+")",order.id);
     ltRefreshSoon();
@@ -16647,8 +16696,8 @@ insertOrder=function(order){
 };
 var _patchOrder=patchOrder;
 patchOrder=function(o,body){
-  if(currentUser&&!canOperate()&&body&&(body.status||body.paid!==undefined||body.items)){
-    syncGate();return Promise.reject(new Error("Turno sin abrir"));
+  if(currentUser&&!canOperate()&&body&&Object.keys(body).length){
+    syncGate();consultBlockedNotice();return Promise.reject(consultError());
   }
   return _patchOrder(o,body).then(function(r){
     if(body){
@@ -16666,6 +16715,7 @@ var _attemptOpenCaja=attemptOpenCaja;
 attemptOpenCaja=function(cents,msgEl,onDone){
   _attemptOpenCaja(cents,msgEl,function(ok,row){
     if(ok)audit("apertura","Abrió el turno con fondo "+money(cents));
+    if(ok||turnoAbierto())gateForced=false;
     gateKnown=true;syncGate();renderMainScreen();
     if(onDone)onDone(ok,row);
   });
@@ -16675,7 +16725,7 @@ doReopenCaja=function(){_doReopenCaja();audit("reapertura","Reabrió la caja (PI
 var _syncCajaCloseShared=syncCajaCloseShared;
 syncCajaCloseShared=function(){audit("cierre","Cerró la caja del día");_syncCajaCloseShared();setTimeout(syncGate,300)};
 var _loadCajaShared=loadCajaShared;
-loadCajaShared=function(){return _loadCajaShared().then(function(r){gateKnown=true;syncGate();renderMainScreen();return r})};
+loadCajaShared=function(){return _loadCajaShared().then(function(r){gateKnown=true;if(turnoAbierto())gateForced=false;syncGate();renderMainScreen();return r})};
 var _saveStaffCons=saveStaffCons;
 saveStaffCons=function(row){
   return _saveStaffCons(row).then(function(r){
@@ -16716,7 +16766,7 @@ function injectInfo(){
    "<div class='acc-b'><p>Cada quien entra tocando su nombre y metiendo su <b>PIN de 4 dígitos</b>; también puede entrar desde su propio celular con el mismo enlace del POS móvil y su PIN.</p>"+
    "<p><b>Ivan (Dueño):</b> todo, con las ventas del día en Inicio. <b>Christov (Chef):</b> Cocina y meter comandas, sin dinero ni corte. <b>Midory (Caja):</b> cobros, corte sencillo, estado de reparto y el cierre del día.</p>"+
    "<p>La <b>tablet es la pantalla principal</b>: muestra las comandas en curso <b>sin montos</b>, regresa sola tras 3 minutos sin uso y ahí cada quien toca su nombre y mete su PIN.</p>"+
-   "<p><b>Turno bloqueante:</b> si la caja no está abierta, no se pueden meter pedidos ni cobrar en ningún aparato. Quien abre el turno lo abre para todos; el cierre lo controla Caja, Midory (Ivan siempre puede), es una sola vez y vale para todos. La reapertura sigue siendo solo con PIN del dueño.</p>"+
+   "<p><b>Turno bloqueante para operar:</b> si la caja no está abierta, no se pueden meter pedidos, cobrar ni entregar en ningún aparato. Solo Ivan puede entrar a <b>consultar</b> sin abrir el turno; Christov y Midory no entran a sus pantallas de trabajo hasta que se abra. Quien abre el turno lo abre para todos y ningún otro aparato vuelve a pedir abrirlo; el cierre lo controla Caja, Midory (Ivan siempre puede), es una sola vez y vale para todos. La reapertura sigue siendo solo con PIN del dueño.</p>"+
    "<p>En Inicio, el dueño ve <b>quién hizo qué</b> hoy: comandas, cobros, entregas, cancelaciones, apertura y cierre, con nombre y hora.</p></div>";
   list.insertBefore(d,list.firstChild);
   d.querySelector(".acc-h").addEventListener("click",function(){d.classList.toggle("open")});
@@ -17042,9 +17092,44 @@ gateHelp();buildSatConfig();loadSatNear();buildHelpConfig();loadHelpVisible();
 setInterval(loadSatNear,60000);
 setInterval(loadHelpVisible,30000);
 
+/* v47.21.2: en consulta del dueño no se escribe nada operativo.
+   Solo pasan lecturas, auditoría de entrada/salida, verificación de
+   PIN, latido y la propia apertura/reapertura del turno. La bandeja
+   de salida tampoco encola operaciones nuevas en consulta; lo que
+   ya estaba encolado de antes se sigue sincronizando. */
+function consultWriteAllowed(path,opts){
+  if(!ownerConsulting())return true;
+  var method=String((opts&&opts.method)||"GET").toUpperCase();
+  if(method==="GET"||method==="HEAD")return true;
+  var p=String(path||"");
+  if(p.indexOf("pos_audit")===0)return true;
+  if(p==="rpc/lt_verify_pin"||p==="rpc/lt_list_users")return true;
+  var body=null;try{body=opts&&opts.body?JSON.parse(opts.body):null}catch(e){}
+  if(p.indexOf("settings")===0&&((body&&body.key==="pos_heartbeat")||p.indexOf("key=eq.pos_heartbeat")>=0))return true;
+  if(p.indexOf("cash_days")===0&&body&&(body.status==="abierta"||body.status==="reabierta"))return true;
+  return false;
+}
+var _sb4722=sb;
+sb=function(path,opts){
+  if(!consultWriteAllowed(path,opts)){consultBlockedNotice();return Promise.reject(consultError())}
+  return _sb4722(path,opts);
+};
+var _outboxAdd4722=outboxAdd;
+outboxAdd=function(entry){
+  if(ownerConsulting()){consultBlockedNotice();throw consultError()}
+  return _outboxAdd4722(entry);
+};
+var _outboxReplace4722=outboxReplaceMarker;
+outboxReplaceMarker=function(type,entry){
+  if(ownerConsulting()){consultBlockedNotice();throw consultError()}
+  return _outboxReplace4722(type,entry);
+};
+
 window.LT4718={users:function(){return users},current:function(){return currentUser},
   turnoAbierto:turnoAbierto,canOperate:canOperate,audit:function(){return auditToday},
   enterUser:enterUser,exitToMain:exitToMain,syncGate:syncGate,renderMainScreen:renderMainScreen,
+  ownerConsulting:ownerConsulting,consultOnly:function(){return consultOnly},loadCajaShared:loadCajaShared,
+  gateVisible:function(){return !gate.classList.contains("hidden")},ownerBannerVisible:function(){return !ownerBanner.classList.contains("hidden")},
   roleViews:ROLE_VIEWS};
 })();
 
