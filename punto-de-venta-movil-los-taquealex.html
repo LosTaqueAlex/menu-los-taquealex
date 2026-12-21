@@ -1457,7 +1457,7 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN del dueño, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>15 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>20 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -1491,7 +1491,7 @@ dialog{width:100vw;max-width:480px;margin:auto auto 0;max-height:94vh;
 <div class="acc info-topic" data-k="extras sueltos venta rapida fuera de catalogo cigarro chicle monto teclado"><button class="acc-h" type="button">🧮 Extras sueltos / venta rápida <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para cobrar algo <b>fuera del menú</b> (un cigarro, un chicle): botón <b>«Extras sueltos — venta rápida»</b> en Venta.</p><p>Escribe el monto con el teclado en pantalla: <b>suma al total del día y al corte</b>, no pasa por cocina y no entra al catálogo.</p><p>A un pedido por cobrar también se le agrega un extra desde su <b>«Marcar cobrado»</b>.</p></div></div>
 <div class="acc info-topic" data-k="cocina estados nuevo confirmado preparando listo entregado tiempos por vencer retrasado barra proceso"><button class="acc-h" type="button">👨‍🍳 Cocina: estados y tiempos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cada comanda avanza: <b>Nuevo → Confirmado → Preparando → Listo → Entregado</b>, con su barra de proceso. Al pasar de <b>Confirmado</b> a <b>Preparando</b>, el cocinero puede <b>sumar tiempo extra</b> (+5/+10/+15) si hay mucha gente.</p><p>Trae cuenta regresiva: en <b>ámbar «por vencer»</b> cuando le quedan pocos minutos y en <b>rojo «¡RETRASADO!»</b> si se pasa del estimado; arriba se cuentan los retrasados.</p><p>Las del <b>menú digital (QR)</b> caen solas con sus especificaciones. La vista se actualiza cada 10 segundos y los pedidos nuevos suenan y se anuncian por voz.</p></div></div>
 <div class="acc info-topic" data-k="corte caja cierre 3 pm confirmacion gastos dia csv efectivo esperado descargar"><button class="acc-h" type="button">🧮 Corte de caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>El aviso de cierre sale a las <b>3:00 PM</b>; cerrar sin PIN es de <b>3:15 a 4:00 PM</b> y fuera de esa ventana pide PIN. Si desde las 3:15 PM ya no hay nada en espera ni pendientes en Corte y la caja sigue abierta, aparece <b>«✅ Todo confirmado. Es hora de cerrar caja»</b> con botón directo al cierre. El cierre pide <b>confirmación</b> por si llegan clientes de última hora.</p><p><b>Efectivo esperado (lo que debe haber físicamente en caja)</b> = fondo + efectivo no apps + <b>100% del efectivo de apps</b> + propinas en efectivo − gastos del día. El 33% de apps en efectivo ya no se aparta de la caja: se descuenta del depósito semanal. Las apps con tarjeta van separadas como por cobrar semanal y no bloquean el cierre. El cambio ya está descontado (lo cobrado en efectivo es el total del pedido). Lo no cobrado no suma. Las propinas de transferencia/tarjeta no están en caja.</p><p>Los gastos se registran en <b>☰ → Compras y gastos</b>. El botón <b>«Descargar corte (CSV)»</b> guarda el resumen del día.</p></div></div>
-<div class="acc info-topic" data-k="abrir caja cerrar caja horario 8 am 3 pm ventana 15 minutos pin fuera horario anticipada tardia habilitar fondo apertura cierre reabrir reapertura segundo cierre reemplaza sesion automatica cliente tardio"><button class="acc-h" type="button">🔓 Abrir y cerrar la caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Corte → Caja del día</b> se ve siempre el estado: <b>🔒 Caja sin abrir</b>, <b>🟢 Caja abierta desde las HH:MM · Fondo $X</b> o <b>✅ Caja cerrada a las HH:MM</b>. Vender funciona igual aunque la caja no esté abierta; la tarjeta solo avisa en ámbar.</p><p><b>Abrir caja:</b> al entrar al POS en la mañana, si la caja de hoy no está abierta en ningún aparato, aparece el aviso <b>«Abrir caja»</b> preguntando con cuánto fondo, prellenado con el último fondo registrado. Puedes confirmar, ajustar o tocar <b>«Ahora no»</b> sin bloquear ventas; el aviso regresa al volver a entrar mientras siga sin abrir en la mañana. Si el otro aparato ya abrió, no molesta y Corte muestra la caja abierta con su fondo. También se puede abrir en Corte → Caja del día.</p><p><b>Cerrar caja:</b> el aviso previo sale a las <b>3:00 PM</b> y el cierre sin PIN es de <b>3:15 a 4:00 PM</b> con el botón <b>«Cerrar caja de hoy»</b>: es el cierre de siempre (efectivo contado, diferencia en vivo, resumen, CSV y al final el reporte de insumos). Si Corte queda vacío desde las 3:15 PM, aparece el aviso directo de cerrar caja. Queda registrada la <b>hora de cierre</b>. Si la caja no se abrió, el botón de cerrar te lleva primero a abrirla.</p><p><b>Al cerrar la caja, la sesión se cierra sola:</b> en cuanto el cierre queda guardado y el reporte de insumos se envía, se marca sin faltantes o se salta, el sistema se despide («¡Excelente trabajo, TaqueAlex's!») y vuelve a la pantalla de inicio de sesión del equipo. Si el guardado del cierre <b>falla</b>, la sesión <b>no</b> se cierra: el equipo se queda dentro para reintentarlo.</p><p><b>¿Llega un cliente tardío después del cierre?</b> En la tarjeta de la caja aparece el botón <b>«🔓 Reabrir caja»</b>: pide <b>siempre el PIN del dueño</b>, a cualquier hora, sin importar las ventanas normales. La caja vuelve a abrirse <b>con el mismo fondo del día</b> (no se recaptura), la reapertura queda registrada con su hora y la marca <b>«con PIN»</b> junto a la apertura del día, y se puede vender con normalidad: las ventas del día no se reinician, son los pedidos del día.</p><p><b>El segundo cierre también es solo con PIN del dueño</b>, a cualquier hora, y al guardarse <b>reemplaza al cierre anterior de ese mismo día</b> con el corte completo y actualizado (ya no marca error por fecha duplicada). Tras guardarlo y pasar el reporte de insumos, la sesión se cierra sola otra vez.</p><p><b>¿Cuándo pide el PIN del dueño?</b> Abrir entre <b>7:45 y 8:15 AM</b> y cerrar entre <b>3:15 y 4:00 PM</b> no pide PIN. <b>Fuera de esas ventanas sí pide el PIN</b>: abrir antes de las 7:45 o después de las 8:15, y cerrar antes de las 3:15 PM o después de las 4:00. Antes de la ventana, el botón muestra el candado con su explicación: no es un error, es el camino con PIN. La apertura o el cierre fuera de horario quedan marcados <b>«con PIN»</b> en el estado y en el corte. La reapertura y el segundo cierre son la excepción: <b>siempre</b> piden el PIN, a cualquier hora.</p><p>El aviso previo de cierre sale a las <b>3:00 PM</b>. Desde las <b>3:15 PM</b>, si En el local, Por cobrar y Pendientes están en cero y la caja sigue abierta, aparece <b>«✅ Todo confirmado. Es hora de cerrar caja»</b>; si entra un pedido nuevo, desaparece. Las horas se leen del reloj de este aparato.</p></div></div>
+<div class="acc info-topic" data-k="abrir caja cerrar caja horario 8 am 3 pm ventana 15 minutos pin fuera horario anticipada tardia habilitar fondo apertura cierre reabrir reapertura segundo cierre reemplaza sesion automatica cliente tardio"><button class="acc-h" type="button">🔓 Abrir y cerrar la caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Corte → Caja del día</b> se ve siempre el estado: <b>🔒 Caja sin abrir</b>, <b>🟢 Caja abierta desde las HH:MM · Fondo $X</b> o <b>✅ Caja cerrada a las HH:MM</b>. Desde la v47.18 el turno es <b>bloqueante</b>: si la caja no está abierta no se pueden meter pedidos ni cobrar en ningún aparato hasta abrirla (quien abre, abre para todos).</p><p><b>Abrir caja:</b> al entrar al POS en la mañana, si la caja de hoy no está abierta en ningún aparato, aparece el aviso <b>«Abrir caja»</b> preguntando con cuánto fondo, prellenado con el último fondo registrado. Puedes confirmar, ajustar o tocar <b>«Ahora no»</b> sin bloquear ventas; el aviso regresa al volver a entrar mientras siga sin abrir en la mañana. Si el otro aparato ya abrió, no molesta y Corte muestra la caja abierta con su fondo. También se puede abrir en Corte → Caja del día.</p><p><b>Cerrar caja:</b> el aviso previo sale a las <b>3:00 PM</b> y el cierre sin PIN es de <b>3:15 a 4:00 PM</b> con el botón <b>«Cerrar caja de hoy»</b>: es el cierre de siempre (efectivo contado, diferencia en vivo, resumen, CSV y al final el reporte de insumos). Si Corte queda vacío desde las 3:15 PM, aparece el aviso directo de cerrar caja. Queda registrada la <b>hora de cierre</b>. Si la caja no se abrió, el botón de cerrar te lleva primero a abrirla.</p><p><b>Al cerrar la caja, la sesión se cierra sola:</b> en cuanto el cierre queda guardado y el reporte de insumos se envía, se marca sin faltantes o se salta, el sistema se despide («¡Excelente trabajo, TaqueAlex's!») y vuelve a la pantalla de inicio de sesión del equipo. Si el guardado del cierre <b>falla</b>, la sesión <b>no</b> se cierra: el equipo se queda dentro para reintentarlo.</p><p><b>¿Llega un cliente tardío después del cierre?</b> En la tarjeta de la caja aparece el botón <b>«🔓 Reabrir caja»</b>: pide <b>siempre el PIN del dueño</b>, a cualquier hora, sin importar las ventanas normales. La caja vuelve a abrirse <b>con el mismo fondo del día</b> (no se recaptura), la reapertura queda registrada con su hora y la marca <b>«con PIN»</b> junto a la apertura del día, y se puede vender con normalidad: las ventas del día no se reinician, son los pedidos del día.</p><p><b>El segundo cierre también es solo con PIN del dueño</b>, a cualquier hora, y al guardarse <b>reemplaza al cierre anterior de ese mismo día</b> con el corte completo y actualizado (ya no marca error por fecha duplicada). Tras guardarlo y pasar el reporte de insumos, la sesión se cierra sola otra vez.</p><p><b>¿Cuándo pide el PIN del dueño?</b> Abrir entre <b>7:45 y 8:15 AM</b> y cerrar entre <b>3:15 y 4:00 PM</b> no pide PIN. <b>Fuera de esas ventanas sí pide el PIN</b>: abrir antes de las 7:45 o después de las 8:15, y cerrar antes de las 3:15 PM o después de las 4:00. Antes de la ventana, el botón muestra el candado con su explicación: no es un error, es el camino con PIN. La apertura o el cierre fuera de horario quedan marcados <b>«con PIN»</b> en el estado y en el corte. La reapertura y el segundo cierre son la excepción: <b>siempre</b> piden el PIN, a cualquier hora.</p><p>El aviso previo de cierre sale a las <b>3:00 PM</b>. Desde las <b>3:15 PM</b>, si En el local, Por cobrar y Pendientes están en cero y la caja sigue abierta, aparece <b>«✅ Todo confirmado. Es hora de cerrar caja»</b>; si entra un pedido nuevo, desaparece. Las horas se leen del reloj de este aparato.</p></div></div>
 <div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada por fecha en este celular, con su hora de apertura.</p><p><b>Efectivo esperado</b> = fondo + efectivo no apps + <b>100% del efectivo de apps cobrado</b> + propinas en efectivo − gastos del día. El 33% de ese efectivo de apps se descuenta después del depósito semanal, no de la caja. Tarjeta y transferencia no entran al efectivo; las apps con tarjeta se ven aparte como por cobrar semanal. Las propinas van apartadas (las de transferencia/tarjeta no están en caja) y lo por cobrar queda fuera. En Corte cada cifra muestra su fórmula.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin salsa roja verde divorciados campechano bistec dependencias"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>Las <b>salsas también tienen su interruptor</b>: <b>Salsa Roja</b> y <b>Salsa Verde</b>. Si se acaba la roja, se apagan los chilaquiles <b>Rojos</b>; si se acaba la verde, se apagan los <b>Verdes</b>. Los <b>Divorciados se apagan solos si se acaba cualquiera de las dos salsas</b>, porque llevan las dos. Y si se acaban <b>las dos salsas</b>, los <b>chilaquiles dejan de venderse por completo</b> (salen como agotados en la venta).</p><p>El <b>campechano se apaga solo si se acaba el bistec o la longaniza</b>, porque el campechano lleva los dos: no hace falta apagarlo a mano, se bloquea en tacos, tortas, huevos, paquetes y extras.</p><p>El cambio se refleja <b>en seguida</b> en el menú digital de los clientes y en Venta, donde la opción se ve como <b>Agotado</b>.</p><p>Cambiar un interruptor pide el <b>PIN del dueño</b>.</p><p>Los <b>cereales</b> también tienen su interruptor, en su propio grupo <b>«Cereales»</b>: <b>Froot Loops</b>, <b>Zucaritas</b>, <b>Choco Krispis</b> y <b>Pop Corns</b>. Si se acaba uno, el <b>Cereal Preparado</b> ya no lo ofrece al elegir; si se acaban <b>los cuatro</b>, el Cereal Preparado deja de venderse por completo.</p></div></div>
@@ -2257,7 +2257,7 @@ var TEST_FLAG_KEY="lt_test_mode";
 var TEST_DB_KEY="lt_test_db_v1";
 var TEST_MODE=false;
 try{TEST_MODE=localStorage.getItem(TEST_FLAG_KEY)==="1"}catch(e){}
-function testDbEmpty(){return{orders:[],expenses:[],closures:{},cashDays:{},supplies:[],purchases:[],recipes:{},staff:[],deducted:[],availabilityOff:[],settings:{},seqFolio:0,appPayouts:[]}}
+function testDbEmpty(){return{orders:[],expenses:[],closures:{},cashDays:{},supplies:[],purchases:[],recipes:{},staff:[],deducted:[],availabilityOff:[],settings:{},seqFolio:0,appPayouts:[],users:[],audit:[]}}
 function testDbLoad(){
   try{
     var j=JSON.parse(localStorage.getItem(TEST_DB_KEY)||"null");
@@ -2394,7 +2394,7 @@ function sbTest(path,opts){
     }
     if(table==="staff_consumption"){
       if(method==="GET")return done(testClone(db.staff.slice().sort(function(a,b){return String(a.created_at||"")<String(b.created_at||"")?-1:1})));
-      if(method==="POST"){var st1=testClone(body)||{};if(!st1.created_at)st1.created_at=new Date().toISOString();db.staff.push(st1);return done([testClone(st1)])}
+      if(method==="POST"){var st1=testClone(body)||{};if(st1.client_key&&db.staff.some(function(x){return x.client_key===st1.client_key}))return done([testClone(st1)]);if(!st1.created_at)st1.created_at=new Date().toISOString();db.staff.push(st1);return done([testClone(st1)])}
     }
     if(table==="stock_deductions"){
       if(method==="POST"){
@@ -2419,6 +2419,22 @@ function sbTest(path,opts){
         if(!ap1.created_at)ap1.created_at=new Date().toISOString();
         db.appPayouts.push(ap1);return done([testClone(ap1)]);
       }
+      return done(null);
+    }
+    if(table==="pos_users"){
+      if(!Array.isArray(db.users))db.users=[];
+      if(method==="GET")return done(testClone(db.users.filter(function(u){return u.active!==false})));
+      if(method==="POST"||method==="PATCH"){
+        var uu=testClone(body)||{};var ix=db.users.findIndex(function(x){return x.id===uu.id});
+        if(ix>=0)db.users[ix]=Object.assign({},db.users[ix],uu);else db.users.push(uu);
+        return done([testClone(uu)]);
+      }
+      return done(null);
+    }
+    if(table==="pos_audit"){
+      if(!Array.isArray(db.audit))db.audit=[];
+      if(method==="GET"){var dEq=qParam("day");return done(testClone(db.audit.filter(function(r){return !dEq||r.day===dEq})))}
+      if(method==="POST"){db.audit.push(testClone(body)||{});return done(null)}
       return done(null);
     }
     if(table==="settings"){
@@ -3133,10 +3149,29 @@ function sb(path,opts){
     return handleSb(r);
   });
   function handleSb(r){
-    if(!r.ok)throw new Error("Supabase "+r.status);
+    if(!r.ok){
+      return r.json().catch(function(){return null}).then(function(j){
+        var e=new Error("Supabase "+r.status);
+        e.status=r.status;
+        e.code=(j&&j.code)||"";
+        e.serverMsg=(j&&(j.message||j.hint||j.details))||"";
+        throw e;
+      });
+    }
     return r.status===204?null:r.json().catch(function(){return null});
   }
 }
+/* Mensaje claro según el error REAL (v47.18): red, permiso, columna
+   o duplicado ya no se disfrazan todos de «sin conexión». */
+function errMsg(err,accion){
+  if(isNetErr(err))return "Sin internet: "+(accion||"no se pudo guardar")+". Quedó en esta tablet y se sincroniza solo al volver la conexión.";
+  var st=err&&err.status,code=String((err&&err.code)||""),sm=(err&&err.serverMsg)||"";
+  if(st===403||code==="42501")return "La base rechazó el cambio por permisos (403). Avísale a Ivan: puede faltar correr el SQL más reciente en Supabase."+(sm?"<br><span class='small'>"+esc(sm)+"</span>":"");
+  if(st===400||st===404)return "La base no aceptó el cambio ("+st+"): puede faltar una columna o tabla del SQL más reciente. Avísale a Ivan."+(sm?"<br><span class='small'>"+esc(sm)+"</span>":"");
+  if(st===409)return "Ese cambio ya existía o el registro cambió en otro aparato. Se recargó la información.";
+  return "No se pudo completar: "+esc(sm||String((err&&err.message)||err||"error desconocido"))+". Inténtalo de nuevo y si sigue, avísale a Ivan.";
+}
+function isColErr(err){return !!err&&(err.status===400||err.status===404||/PGRST204|42703|42P01/.test(String(err.code||"")))}
 function setConn(ok,txt){
   var d=$("connDot");d.className="conn "+(ok?"live":"down");
   $("connTxt").textContent=txt||(ok?"Conectado":"Sin conexión");
@@ -3230,7 +3265,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-15-v47.17-movil";
+var POS_VERSION="2026-12-20-v47.18-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -3475,7 +3510,6 @@ function createLocalOrder(order){
   var body={};
   Object.keys(order).forEach(function(k){body[k]=order[k]});
   if(state.paidMissing)delete body.paid;
-  body.id=genUuid();
   body.folio=nextLocalFolio();
   body.created_at=new Date().toISOString();
   body._local=true;
@@ -3510,14 +3544,14 @@ function patchOrder(o,body){
   if(o._menuTest)return patchMenuTestOrder(o,body); /* pedido del menú de prueba: su PATCH va a la nube, solo a su fila is_test */
   if(o._local||OFFLINE){
     applyLocalPatch(o,body);
-    outboxAdd({type:"order_patch",order_id:o.id,body:body});
+    outboxAdd({type:"order_patch",order_id:o.id,body:body,base_status:o.status});
     return Promise.resolve(null);
   }
   var _guard=(body&&body.status&&o.status&&body.status!==o.status)?"&status=eq."+encodeURIComponent(o.status):"";
   return sb("orders?id=eq."+o.id+_guard,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)})
     .then(function(r){if(_guard&&(!r||!r.length)){loadOrders();throw new Error("Este pedido ya cambió en otro aparato. Se recargó la lista.")}return r})
     .catch(function(err){
-      if(isNetErr(err)){noteOffline();applyLocalPatch(o,body);outboxAdd({type:"order_patch",order_id:o.id,body:body});return null}
+      if(isNetErr(err)){noteOffline();var _bs=o.status;applyLocalPatch(o,body);outboxAdd({type:"order_patch",order_id:o.id,body:body,base_status:_bs});return null}
       throw err;
     })
     .then(function(r){if(body.status==="entregado")state.deliveredHere[o.id]=1;return r});
@@ -3674,8 +3708,11 @@ function runOutboxEntry(e){
           throw err;
         });
     }
-    case "order_patch":
-      return sbRaw("orders?id=eq."+e.order_id,{method:"PATCH",body:JSON.stringify(e.body)}).then(function(){});
+    case "order_patch":{
+      var _g=(e.body&&e.body.status&&e.base_status&&e.body.status!==e.base_status)?"&status=eq."+encodeURIComponent(e.base_status):"";
+      return sbRaw("orders?id=eq."+e.order_id+_g,{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify(e.body)})
+        .then(function(r){if(_g&&(!r||!r.length))showSyncToast("⚠️ Un pedido ya había cambiado en otro aparato; no se pisó su estado.")});
+    }
     case "expense_create":{
       var b={};
       Object.keys(e.expense).forEach(function(k){b[k]=e.expense[k]});
@@ -3715,7 +3752,7 @@ function runOutboxEntry(e){
     case "staff":
       return sbRaw("staff_consumption",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(e.row)})
         .then(function(){})
-        .catch(function(err){if(/Supabase 404/.test(String(err&&err.message||""))){state.staffMissing=true;syncPaso9Note();return}throw err});
+        .catch(function(err){var m=String(err&&err.message||"");if(/Supabase (404|409)/.test(m)){if(/404/.test(m)){state.staffMissing=true;syncPaso9Note()}return}throw err});
     case "availability":
       return sbRaw("availability",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({key:"ingredientes",off_options:e.off})})
         .catch(function(){return sbRaw("availability?key=eq.ingredientes",{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({off_options:e.off})})})
@@ -3743,7 +3780,8 @@ function syncOutbox(){
       loadOrders();loadExpenses();loadCajaShared();loadAppsSettlement(true,true);
       return Promise.resolve(true);
     }
-    var e=q[0];
+    var e=q.filter(function(x){return !x._stuck})[0];
+    if(!e){offSyncing=false;syncOfflineUI();return Promise.resolve(false)}
     return runOutboxEntry(e).then(function(){
       outboxRemove(e.qid);
       return step();
@@ -3755,8 +3793,18 @@ function syncOutbox(){
         outboxRemove(e.qid);
         return step();
       }
+      if(!isNetErr(err)){
+        /* v47.18: un cambio rechazado por la base NO atasca el resto:
+           se marca, se avisa y la sincronización sigue. */
+        var q2=outboxLoad();var ix=q2.findIndex(function(x){return x.qid===e.qid});
+        if(ix>=0){q2[ix]._stuck=(err&&err.status)||"error";q2[ix]._stuckMsg=(err&&err.serverMsg)||"";outboxSave(q2)}
+        showSyncToast("⚠️ Un cambio fue rechazado por la base y quedó marcado; el resto sí se sincroniza. Avísale a Ivan.");
+        var rest=outboxLoad().filter(function(x){return !x._stuck});
+        if(!rest.length){offSyncing=false;syncOfflineUI();return Promise.resolve(false)}
+        return step();
+      }
       offSyncing=false;
-      if(isNetErr(err))noteOffline();
+      noteOffline();
       syncOfflineUI();
       return Promise.resolve(false);
     });
@@ -3799,6 +3847,7 @@ function syncPaidNote(){
 function insertOrder(order){
   /* Sin internet: el pedido nace LOCAL (folio L-n, insignia «Local ·
      por sincronizar») y queda en la bandeja de salida. */
+  if(!order.id)order.id=genUuid(); /* id desde el primer intento: sin duplicados */
   if(OFFLINE)return Promise.resolve(createLocalOrder(order));
   var body={};
   Object.keys(order).forEach(function(k){body[k]=order[k]});
@@ -3807,7 +3856,7 @@ function insertOrder(order){
     .catch(function(err){
       if(/409/.test(String(err&&err.message||"")))return [body]; /* ya existía: éxito */
       if(isNetErr(err)){noteOffline();return createLocalOrder(order)}
-      if("paid" in body){
+      if("paid" in body&&isColErr(err)){
         delete body.paid;
         return sb("orders",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)})
           .then(function(r){state.paidMissing=true;syncPaidNote();return r})
@@ -4023,6 +4072,10 @@ function loadCajaShared(){
       }
       /* Cierre hecho sin internet en este aparato y la fila sigue
          abierta: se sube el cierre local. */
+      if(row.status==="cerrada"&&state.cierreAnterior){
+        return upsertCajaRow(cajaRowFromLocal("reabierta"))
+          .then(function(r2){applyCajaRow(r2);return r2}).catch(function(){applyCajaRow(row);return row});
+      }
       if(row.status!=="cerrada"&&state.cierreLocal&&state.cierreLocal.ts){
         return upsertCajaRow(cajaRowFromLocal("cerrada"))
           .then(function(r2){applyCajaRow(r2);return r2}).catch(function(){applyCajaRow(row);return row});
@@ -6097,7 +6150,7 @@ function loadPrevUnpaid(){
       state.prevOrders=(ro||[]).filter(function(o){return notTestOrder(o)&&o.status!=="cancelado"});/* v46 (3a): los cancelados no entran a Pendientes de días anteriores (también filtrados en la consulta). */
       renderCorte();
     })
-    .catch(function(){state.prevOrders=[]});
+    .catch(function(){state._prevLoadErr=true;renderCorte()});
 }
 function loadOrders(){
   if(!session.token)return;
@@ -6206,8 +6259,8 @@ function loadOrders(){
         $("kUpdated").textContent="Sin internet · datos locales de este celular · "+new Date().toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"});
         return;
       }
-      setConn(false,"Sin conexión — reintentando");
-      if(!$("t-cocina").classList.contains("hidden"))$("kGrid").innerHTML="<p class='small'>Sin conexión con la base por ahora; se reintenta solo cada 10 segundos…</p>";
+      setConn(false,"La base rechazó la lectura — reintentando");
+      $("kUpdated").textContent="⚠️ La base rechazó leer pedidos ("+((err&&err.status)||"error")+"); se conserva la última lista y se reintenta cada 10 s.";
     });
 }
 /* Tiempo en vivo de una comanda: estimado total (su eta_minutes guardado;
@@ -6567,7 +6620,7 @@ function closeCourierDelivery(o){
       alert2("✅ Entrega cerrada","El folio <b>#"+esc(o.folio||o.id)+"</b> ya estaba cobrado; solo faltaba cerrar la entrega. Ya quedó en <b>Entregado</b>.");
       loadOrders();
     })
-    .catch(function(){alert2("⚠️ Sin conexión","No se pudo cerrar la entrega. Reintenta.")});
+    .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))});
 }
 /* v45 (m3): el OK re-lee el pedido antes de aplicar el PATCH: si en la
    base ya cambió de estado o de pagado, no se sobrescribe nada, se
@@ -6647,7 +6700,7 @@ function confirmCourierOkLocal(o){
       alert2("✅ Cobro cerrado","El folio <b>#"+esc(o.folio||o.id)+"</b> quedó <b>cobrado</b> y pasó a <b>Cobradas</b> en Corte."+(isTrans?"":isCard?" Quedó como <b>tarjeta/app</b>: no suma al efectivo esperado de caja.":" Recibido "+money(info.recvC||0)+" · cambio "+money(info.changeC||0)+"."));
       loadOrders();
     })
-    .catch(function(){alert2("⚠️ Sin conexión","No se pudo cerrar el cobro. Reintenta.")});
+    .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))});
 }
 /* Fila de confirmación del repartidor en Corte → Por cobrar (v43,
    v45 M9): el pedido ya se entregó y el cobro se cierra aquí con OK
@@ -6756,7 +6809,7 @@ $("cancelYes").addEventListener("click",function(){
       alert2("🚫 Pedido cancelado","El pedido <b>#"+esc(o.folio||o.id)+"</b> quedó cancelado"+(motive?(" — motivo: "+esc(motive)):"")+". No suma en el corte ni descuenta almacén; queda en el historial del día en Corte.");
       loadOrders();
     })
-    .catch(function(){alert2("⚠️ Sin conexión","No se pudo cancelar el pedido. Reintenta.")})
+    .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))})
     .then(function(){btn.disabled=false;btn.textContent="Sí, cancelar pedido"});
 });
 
@@ -6918,7 +6971,7 @@ $("addExtraYes").addEventListener("click",function(){
   var o=addExtraTarget,btn=this;btn.disabled=true;btn.textContent="Agregando…";
   patchAddExtra(o,concept,cents)
     .then(function(){$("addExtraDlg").close();addExtraTarget=null;addExtraCtx=null;loadOrders()})
-    .catch(function(){alert2("⚠️ Sin conexión","No se pudo agregar el extra al pedido. Reintenta.")})
+    .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))})
     .then(function(){btn.disabled=false;btn.textContent="Agregar al pedido"});
 });
 /* ===== CIERRE DEL DIÁLOGO DE PRODUCTO (pDlg) — v47.2-movil =====
@@ -7046,7 +7099,7 @@ $("acceptYes").addEventListener("click",function(){
       $("acceptDlg").close();acceptTarget=null;
       loadOrders();
     })
-    .catch(function(){alert2("⚠️ Sin conexión","No se pudo aceptar el pedido. Reintenta.")})
+    .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))})
     .then(function(){btn.disabled=false;btn.textContent="Aceptar pedido"});
 });
 
@@ -7098,7 +7151,7 @@ $("prepYes").addEventListener("click",function(){
       $("prepDlg").close();prepTarget=null;
       loadOrders();
     })
-    .catch(function(){alert2("⚠️ Sin conexión","No se pudo empezar a preparar el pedido. Reintenta.")})
+    .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))})
     .then(function(){btn.disabled=false;btn.textContent="Empezar a preparar"});
 });
 
@@ -7547,7 +7600,7 @@ function patchPayOrder(o,full,fb){
        tolerancia de columnas nuevas que el cobro normal. */
     return patchMenuTestOrder(o,full).then(function(){applyPayLocal(o,full)})
       .catch(function(err){
-        if(isNetErr(err))throw err;
+        if(isNetErr(err)||!isColErr(err))throw err;
         state.payColsMissing=true;
         return patchMenuTestOrder(o,fb).then(function(){applyPayLocal(o,full)});
       });
@@ -7559,6 +7612,7 @@ function patchPayOrder(o,full,fb){
     .then(function(){applyPayLocal(o,full)})
     .catch(function(err){
       if(isNetErr(err)){noteOffline();return patchOrder(o,fb).then(function(){applyPayLocal(o,full)})}
+      if(!isColErr(err))throw err;
       state.payColsMissing=true;
       return sb("orders?id=eq."+o.id,{method:"PATCH",body:JSON.stringify(fb)})
         .then(function(){applyPayLocal(o,full)});
@@ -7686,7 +7740,7 @@ $("completeYes").addEventListener("click",function(){
     var sendPatch=(o._menuTest?patchMenuTestOrder:patchOrder);
     sendPatch(o,{status:"enviado"})
       .then(function(){alert2("🛵 Pedido enviado a reparto","El folio <b>#"+esc(o.folio||o.id)+"</b> salió a reparto. La entrega la confirma el repartidor desde su app y el cobro se cierra en <b>Corte → Por cobrar</b> con <b>OK</b>.");loadOrders()})
-      .catch(function(){alert2("⚠️ Sin conexión","No se pudo enviar el pedido. Reintenta.")})
+      .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))})
       .then(function(){btn.disabled=false;btn.textContent="✔ Sí, va completo"});
     return;
   }
@@ -7703,7 +7757,7 @@ $("completeYes").addEventListener("click",function(){
   var btn=this;btn.disabled=true;btn.textContent="Entregando…";
   patchOrder(o,{status:"entregado"})
     .then(function(){completeTarget=null;$("completeDlg").close();loadOrders()})
-    .catch(function(){alert2("⚠️ Sin conexión","No se pudo entregar el pedido. Reintenta.")})
+    .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))})
     .then(function(){btn.disabled=false;btn.textContent="✔ Sí, va completo"});
 });
 
@@ -7740,7 +7794,7 @@ $("deliverYesPaid").addEventListener("click",function(){
   if(o.payment_method)body.payment_method=o.payment_method;
   patchOrder(o,body)
     .then(function(){$("deliverDlg").close();deliverTarget=null;loadOrders()})
-    .catch(function(){alert2("⚠️ Sin conexión","No se pudo confirmar el pago ni entregar el pedido. Reintenta.")})
+    .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))})
     .then(function(){btn.disabled=false;btn.textContent="Sí, ya pagó"});
 });
 $("deliverPayNow").addEventListener("click",function(){
@@ -7891,10 +7945,10 @@ $("payYes").addEventListener("click",function(){
       }
       loadOrders();
     })
-    .catch(function(){
+    .catch(function(err){
       pendingDeliverOrder=null;
-      state.paidMissing=true;syncPaidNote();
-      alert2("⚠️ No se pudo marcar cobrado","Puede faltar la columna <b>paid</b> en la base: corre el <b>SQL paso 4</b> en Supabase y reintenta (el aviso quedó en Configuración → Sistema y datos). El pedido sigue marcado como por cobrar.");
+      if(isColErr(err)){state.paidMissing=true;syncPaidNote()}
+      alert2("⚠️ No se pudo marcar cobrado",errMsg(err,"no se marcó cobrado")+" El pedido sigue marcado como por cobrar.");
     })
     .then(function(){btn.disabled=false;btn.textContent="Confirmar cobro"});
 });
@@ -8172,7 +8226,7 @@ function renderCorte(){
       var del=document.createElement("button");del.type="button";del.className="exp-del";del.textContent="Borrar";
       del.addEventListener("click",function(){
         /* Candado del dueño: BORRAR gastos pide el PIN (agregar sigue libre). */
-        var doDel=function(){deleteExpense(e).then(function(){renderCorte()}).catch(function(){alert2("⚠️ Sin conexión","No se pudo borrar el gasto.")})};
+        var doDel=function(){deleteExpense(e).then(function(){renderCorte()}).catch(function(err){alert2("⚠️ No se pudo",errMsg(err))})};
         if(ownerAuthorized()){doDel();return}
         requireOwner(function(ok){if(ok)doDel()});
       });
@@ -8427,7 +8481,7 @@ function attemptOpenCaja(cents,msgEl,onDone){
               if(msgEl)msgEl.innerHTML="<span class='ok'>ℹ️ La caja ya se había abierto en otro aparato; se quedó la primera apertura del día.</span>";
               onDone(false,r2);});
           }else{
-            if(msgEl)msgEl.innerHTML="<span class='ok'>✓ Caja abierta a las "+fmtHora(state.cajaApertura.ts)+" con fondo de "+money(state.cajaInicialCents)+" (sin conexión: se sincroniza sola al volver internet).</span>";
+            if(msgEl)msgEl.innerHTML=isNetErr(err)?"<span class='ok'>✓ Caja abierta a las "+fmtHora(state.cajaApertura.ts)+" con fondo de "+money(state.cajaInicialCents)+" (sin conexión: se sincroniza sola al volver internet).</span>":"<span class='err'>⚠️ La caja quedó abierta SOLO en esta tablet: la base rechazó la apertura y el otro aparato no la ve. Avísale a Ivan.</span>";
             syncCajaCard();renderCorte();onDone(true,null);
           }});
     }).catch(function(){
@@ -8440,7 +8494,7 @@ function attemptOpenCaja(cents,msgEl,onDone){
   };
   if(sc.needsPin){
     if(ownerAuthorized()){doOpen();return}
-    requireOwner(function(ok){
+    requireShiftPin(function(ok){
       if(ok)doOpen();
       else{
         if(msgEl)msgEl.innerHTML="<span class='err'>Apertura fuera de horario cancelada: no se escribió el PIN del dueño. La caja sigue sin abrir.</span>";
@@ -8655,7 +8709,7 @@ $("csvBtn").addEventListener("click",function(){
   var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
-  a.download="corte-los-taquealex-"+new Date().toISOString().slice(0,10)+".csv";
+  a.download="corte-los-taquealex-"+dateKeyLocal()+".csv";
   a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 });
 function checkClose(){
@@ -8704,7 +8758,7 @@ $("closeBtn").addEventListener("click",function(){
   }
   if(sc.needsPin){
     if(ownerAuthorized()){openDlg(true);return}
-    requireOwner(function(ok){
+    requireClosePin(function(ok){
       if(ok)openDlg(true);
       else $("closeMsg").innerHTML="<span class='err'>Cierre fuera de horario cancelado: no se escribió el PIN del dueño. La caja sigue abierta.</span>";
     });
@@ -8728,7 +8782,7 @@ $("cfYes").addEventListener("click",function(ev){
   $("cfDlg").close();closeBoxConfirmed();
 });
 function closeBoxConfirmed(){
-  var key=new Date().toISOString().slice(0,10);
+  var key=dateKeyLocal();
   var c=state._corte||{};
   /* SEGUNDO CIERRE (caja reabierta tras un cierre guardado): pide
      siempre PIN (ya confirmado en el botón) y al guardar REEMPLAZA el
@@ -8877,7 +8931,7 @@ function openInsumos(){
   if(!$("insDlg").open)$("insDlg").showModal();
 }
 function saveInsumos(list){
-  var key=new Date().toISOString().slice(0,10);
+  var key=dateKeyLocal();
   return sb("day_closures?closure_date=eq."+key+"&select=data")
     .then(function(r){
       if(!r||!r.length)return false;
@@ -9696,7 +9750,7 @@ function renderIngList(){
           :("✅ "+g.n+" disponible de nuevo en el menú digital y en la Venta de este celular.");
       };
       if(ownerAuthorized()){doToggle();return}
-      requireOwner(function(ok){if(ok)doToggle()});
+      requireAvailPin(function(ok){if(ok)doToggle()});
     });
     r.appendChild(s);r.appendChild(b);el.appendChild(r);
   });
@@ -9762,7 +9816,7 @@ function saveOffProducts(){try{localStorage.setItem(OFF_PRODUCTS_KEY,JSON.string
           drawV(currentCat);
         };
         if(ownerAuthorized()){doToggle();return}
-        requireOwner(function(ok){if(ok)doToggle()});
+        requireAvailPin(function(ok){if(ok)doToggle()});
       });
       r.appendChild(s);r.appendChild(b);el.appendChild(r);
     });
@@ -10017,7 +10071,7 @@ function renderSupplies(){
           $("supMsg").innerHTML="<span class='ok'>✓ Insumo borrado: "+esc(s.name)+".</span>";
         };
         if(state.suppliesMissing||!s.id){done();return}
-        sb("supplies?id=eq."+s.id,{method:"DELETE"}).then(done).catch(function(){alert2("⚠️ Sin conexión","No se pudo borrar el insumo de la base. Reintenta.")});
+        sb("supplies?id=eq."+s.id,{method:"DELETE"}).then(done).catch(function(err){alert2("⚠️ No se pudo",errMsg(err))});
       };
       if(ownerAuthorized()){doDel();return}
       requireOwner(function(ok){if(ok)doDel()});
@@ -10048,7 +10102,7 @@ function openStockAdjust(s,anchor){
       upsertSupply(data).then(function(){
         $("supMsg").innerHTML="<span class='ok'>✓ Existencia ajustada: "+esc(s.name)+".</span>";
         renderSupplies();
-      }).catch(function(){alert2("⚠️ Sin conexión","No se pudo guardar el ajuste. Reintenta.")});
+      }).catch(function(err){alert2("⚠️ No se pudo",errMsg(err))});
     };
     if(ownerAuthorized()){doApply();return}
     requireOwner(function(ok){if(ok)doApply()});
@@ -10083,7 +10137,7 @@ function openSupplyEdit(s,anchor){
     if((refP!=null&&(isNaN(refP)||refP<0))||(minP!=null&&(isNaN(minP)||minP<0))){alert2("Referencia inválida","La referencia y el mínimo deben ser 0 o más, o dejarse vacíos.");return}
     upsertSupply({name:name,unit:unit,costCents:pc(cost),qty:isNaN(qty)?null:qty,source:"manual",purchaseUnit:unit,portionGrams:isNaN(portion)?null:portion,stockGrams:isNaN(stock)?undefined:stock,refPortions:refP,minPortions:minP})
       .then(function(){$("supMsg").innerHTML="<span class='ok'>✓ Insumo actualizado: "+esc(name)+".</span>";renderSupplies()})
-      .catch(function(){alert2("⚠️ Sin conexión","No se pudo guardar el insumo en la base. Reintenta.")});
+      .catch(function(err){alert2("⚠️ No se pudo",errMsg(err))});
   });
   box.appendChild(save);
   anchor.parentNode.insertBefore(box,anchor.nextSibling);
@@ -10282,7 +10336,7 @@ $("supExcel").addEventListener("click",function(){
   var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x==null?"":x).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
-  a.download="insumos-los-taquealex-"+new Date().toISOString().slice(0,10)+".csv";
+  a.download="insumos-los-taquealex-"+dateKeyLocal()+".csv";
   a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 });
 
@@ -10809,7 +10863,7 @@ function recipeEditor(it,rec){
     saveRecipe(it.n,items).then(function(){
       recEditKey=null;renderRecipes();fillConsSelects();
       $("recMsg").innerHTML="<span class='ok'>✓ Receta guardada: "+esc(it.n)+".</span>"+(items.length?" Desde ahora, cada venta entregada de este producto descuenta su receta del almacén.":" La receta quedó vacía: este producto no descuenta almacén.");
-    }).catch(function(){alert2("⚠️ Sin conexión","No se pudo guardar la receta. Reintenta.")})
+    }).catch(function(err){alert2("⚠️ No se pudo",errMsg(err))})
     .then(function(){saveB.disabled=false;saveB.textContent="Guardar receta"});
   });
   box.appendChild(addB);box.appendChild(costLine);box.appendChild(saveB);
@@ -10927,7 +10981,9 @@ function loadStaffCons(){
   if(!session.token)return Promise.resolve();
   return sb("staff_consumption?created_at=gte."+encodeURIComponent(todayISO())+"&order=created_at.asc&select=*")
     .then(function(r){
-      state.staffCons=(r||[]).concat(loadStaffLocal());
+      var _srvKeys={};(r||[]).forEach(function(x){if(x.client_key)_srvKeys[x.client_key]=1});
+      var _queued=outboxLoad().filter(function(e){return e.type==="staff"&&!(e.row&&e.row.client_key&&_srvKeys[e.row.client_key])}).map(function(e){return Object.assign({created_at:new Date(e.ts).toISOString(),local:true,queued:true},e.row)});
+      state.staffCons=(r||[]).concat(_queued).concat(loadStaffLocal().filter(function(x){return !(x.client_key&&_srvKeys[x.client_key])}));
       state.staffCons.sort(function(a,b){return String(a.created_at||"")<String(b.created_at||"")?-1:1});
       if(state.staffMissing){state.staffMissing=false;syncPaso9Note()}
       renderStaffCons();renderCorte();
@@ -10946,6 +11002,7 @@ function loadStaffCons(){
     });
 }
 function saveStaffCons(row){
+  if(!row.client_key)row.client_key=genUuid(); /* v47.18: idempotente, reintentos sin duplicar */
   if(OFFLINE&&!state.staffMissing){
     var lo=Object.assign({created_at:new Date().toISOString(),local:true},row);
     outboxAdd({type:"staff",row:row});
@@ -10969,12 +11026,15 @@ function saveStaffCons(row){
         outboxAdd({type:"staff",row:row});
         state.staffCons.push(lr3);return lr3;
       }
-      if(/404/.test(String(err&&err.message||""))){
-        state.staffMissing=true;syncPaso9Note();
-        var lr2=Object.assign({created_at:new Date().toISOString(),local:true},row);
-        saveStaffLocalRow(lr2);state.staffCons.push(lr2);return lr2;
-      }
-      throw err;
+      /* v47.18 — CORRECCIÓN del bug «error de conexión» al meter
+         consumo: si Supabase rechaza el INSERT (RLS, columna o
+         tabla del paso 9), antes caía en el catch genérico y no
+         dejaba registrar nada. Ahora el consumo SIEMPRE se guarda:
+         local + bandeja de salida para subirlo al corregirse la
+         base (el SQL paso 32 asegura tabla/columnas/permisos). */
+      var lr2=Object.assign({created_at:new Date().toISOString(),local:true,queued:true},row);
+      outboxAdd({type:"staff",row:row});
+      state.staffCons.push(lr2);return lr2;
     });
 }
 function renderStaffCons(){
@@ -11069,7 +11129,7 @@ $("consSaveProd").addEventListener("click",function(){
       $("consNote").value="";$("consQty").value=1;
       renderStaffCons();renderCorte();
     })
-    .catch(function(){$("consMsg").innerHTML="<span class='err'>Sin conexión: no se pudo registrar el consumo. Reintenta.</span>"})
+    .catch(function(){$("consMsg").innerHTML="<span class='err'>No se pudo registrar el consumo en este aparato. Avísale a Ivan y vuelve a intentarlo.</span>"})
     .then(function(){btn.disabled=false;btn.textContent="Registrar consumo"});
 });
 $("consSaveSup").addEventListener("click",function(){
@@ -11090,7 +11150,7 @@ $("consSaveSup").addEventListener("click",function(){
       $("consSupNote").value="";$("consSupQty").value="";
       updConsSupHint();renderStaffCons();renderCorte();
     })
-    .catch(function(){$("consMsg").innerHTML="<span class='err'>Sin conexión: no se pudo registrar el consumo. Reintenta.</span>"})
+    .catch(function(){$("consMsg").innerHTML="<span class='err'>No se pudo registrar el consumo en este aparato. Avísale a Ivan y vuelve a intentarlo.</span>"})
     .then(function(){btn.disabled=false;btn.textContent="Registrar consumo"});
 });
 
@@ -11438,7 +11498,7 @@ function syncDeliveryUI(msg){
   syncRutaPill();
 }
 function loadDeliveryStatus(){
-  if(!session.token)return;
+  if(!session.token||!deliveryRemoteOk)return; /* cambio local pendiente: no pisar */
   sb("settings?key=eq.delivery_status&select=value_json").then(function(r){
     var v=r&&r[0]?r[0].value_json:null;
     if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){v=null}}
@@ -11534,6 +11594,7 @@ function syncPausedUI(msg){
   var m=$("pauseMsg");if(m&&msg!==undefined)m.innerHTML=msg;
 }
 function loadOrdersPaused(){
+  if(!pausedRemoteOk)return; /* v47.18: cambio local pendiente, no pisar con el valor viejo */
   if(!session.token)return;
   sb("settings?key=eq.orders_paused&select=value_json").then(function(r){
     var p=parsePausedValue(r&&r[0]?r[0].value_json:null);
@@ -11656,6 +11717,7 @@ function renderNearZoneCfg(){
   }).join("");
 }
 function loadNearZone(){
+  if(!nearZoneRemoteOk)return; /* v47.18: cambio local pendiente, no pisar con el valor viejo */
   if(!session.token)return;
   sb("settings?key=eq.near_zone&select=value_json").then(function(r){
     var v=r&&r[0]?r[0].value_json:null;
@@ -11784,6 +11846,7 @@ function syncDiasCerradosUI(msg){
   var m=$("closedDaysMsg");if(m&&msg!==undefined)m.innerHTML=msg;
 }
 function loadDiasCerrados(){
+  if(!diasCerradosRemoteOk)return; /* v47.18: cambio local pendiente, no pisar con el valor viejo */
   if(!session.token)return;
   sb("settings?key=eq.dias_cerrados&select=value_json").then(function(r){
     var p=parseDiasCerrados(r&&r[0]?r[0].value_json:null);
@@ -12291,7 +12354,7 @@ function showOpenCajaPrompt(){
     ?"Estás fuera de la ventana sin PIN (7:45–8:15 AM): al abrir pedirá el PIN del dueño."
     :"Estás en la ventana sin PIN de apertura (7:45–8:15 AM).";
   var connTxt=cajaSharedKnown?"":"<br>Sin conexión para confirmar la caja compartida: si otro aparato ya abrió, se quedará la primera apertura al sincronizar.";
-  $("cajaOpenTxt").innerHTML="La caja de hoy todavía no está abierta en ningún aparato.<br><br>"+lastTxt+"<br><span class='small'>"+pinTxt+connTxt+" Vender no se bloquea si eliges «Ahora no».</span>";
+  $("cajaOpenTxt").innerHTML="La caja de hoy todavía no está abierta en ningún aparato.<br><br>"+lastTxt+"<br><span class='small'>"+pinTxt+connTxt+" Sin abrir el turno no se puede operar.</span>";
   $("cajaOpenMsg").innerHTML="";
   dlg.showModal();
 }
@@ -15448,5 +15511,709 @@ if('caches' in window){try{caches.open('lt-pos-movil-v2').then(function(c){retur
 })();
 </script>
 
+<script>
+/* ===== v47.18 — USUARIOS POR ROL, PANTALLA PRINCIPAL Y TURNO =====
+   Ivan, 20-dic-2026: cada quien entra con su PIN corto de 4 dígitos
+   y ve SOLO lo suyo (Dueño todo + ventas del día; Chef cocina y
+   comandas sin dinero; Caja cobros y corte sencillo). La tablet es
+   la pantalla principal (KDS sin montos) y regresa sola tras un
+   rato sin uso. La apertura de turno BLOQUEA operar hasta abrir;
+   abrir/cerrar vale para todos los aparatos (caja compartida).
+   Quién hizo qué queda en pos_audit (SQL paso 32); sin SQL todavía,
+   usuarios/auditoría viven en este aparato y se sincronizan al
+   correrlo. Modo pruebas: usuarios y auditoría de práctica locales
+   (sbTest), jamás tocan la base real. */
+(function(){
+"use strict";
+var IS_TABLET=POS_VERSION.indexOf("movil")<0;
+var ROLE_LABEL={dueno:"👑 Dueño",chef:"👨‍🍳 Chef",caja:"💰 Caja"};
+var ROLE_VIEWS={
+  dueno:["inicio","venta","cocina","corte","catalogo","analisis","config","ticket","insumos","consumo","compras","ruta","info","historial"],
+  chef:["venta","cocina","catalogo","consumo","info"],
+  caja:["venta","cocina","corte","catalogo","consumo","compras","info"]
+};
+var ROLE_HOME={dueno:"inicio",chef:"cocina",caja:"corte"};
+var users=[],usersLoaded=false,usersMissing=false;
+var currentUser=null,consultOnly=false,gateKnown=false,idleTimer=null;
+var auditToday=[],pinTarget=null,pinMode="login",pinFirst="";
+var USERS_CACHE=TEST_MODE?"lt_test_users_cache":"lt_pos_users_cache";
+var CUR_KEY=TEST_MODE?"lt_test_current_user":"lt_pos_current_user";
+var AUDIT_Q=TEST_MODE?"lt_test_audit_queue":"lt_pos_audit_queue";
+var GUARD_KEY="lt_pos_user_guard";
+
+function el(id){return document.getElementById(id)}
+function role(){return currentUser?currentUser.role:null}
+function turnoAbierto(){return cajaIsOpen()&&!cajaIsClosed()}
+function diaCerrado(){return new Date().getDay()===0||(typeof esDiaCerradoHoy==="function"&&esDiaCerradoHoy())}
+function canOperate(){return !!currentUser&&(turnoAbierto()||consultOnly)}
+
+/* ---------- estilos ---------- */
+var css=document.createElement("style");
+css.textContent=
+"#ltMainScreen{position:fixed;inset:0;z-index:60;background:#FFFFFF;color:#171310;display:flex;flex-direction:column;padding:18px;box-sizing:border-box}"+
+"#ltMainScreen.hidden,#ltGate.hidden,#ltPin.hidden{display:none!important}"+
+".lt-ms-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}"+
+".lt-ms-title{font-size:34px;font-weight:900;letter-spacing:.5px}"+
+".lt-ms-sub{font-size:17px;opacity:.85}"+
+".lt-ms-pill{border:2px solid #C9A227;border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px}"+
+".lt-ms-grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:16px 0;align-content:start}"+
+".lt-kds{background:#FFFFFF;color:#171310;border-radius:16px;padding:16px 18px;border:1.5px solid #E7D9B8;border-left:12px solid #C9A227;box-shadow:0 2px 10px rgba(23,19,16,.07)}"+
+".lt-kds.nuevo{border-left-color:#D43A2F}.lt-kds.preparando{border-left-color:#E8A13A}.lt-kds.listo{border-left-color:#2E9E44}.lt-kds.enviado{border-left-color:#3A7BD5}"+
+".lt-kds h3{margin:0 0 4px;font-size:23px}.lt-kds ul{margin:6px 0 0;padding-left:20px;font-size:18px;line-height:1.35}"+
+".lt-kds .meta{font-size:15px;font-weight:700;opacity:.75}.lt-kds .wait{font-size:17px;font-weight:900}.lt-kds .wait.late{color:#D43A2F}"+
+".lt-ms-foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center}"+
+".lt-user-chip{background:#171310;color:#F3D27A;border:2px solid #C9A227;border:0;border-radius:999px;padding:16px 26px;font-size:21px;font-weight:900;cursor:pointer}"+
+".lt-user-chip small{display:block;font-size:13px;font-weight:700}"+
+"#ltGate{position:fixed;inset:0;z-index:70;background:rgba(23,19,16,.96);color:#FFF7E8;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}"+
+".lt-gate-card{background:#FFFDF7;color:#241C12;border-radius:20px;padding:28px;max-width:480px;width:100%;text-align:center}"+
+".lt-gate-card h2{font-size:30px;margin:0 0 8px}.lt-gate-card p{font-size:17px}"+
+".lt-gate-card input{font-size:26px;text-align:center;width:180px;padding:10px;border:2px solid #C9A227;border-radius:12px}"+
+".lt-big-btn{background:#2E9E44;color:#fff;border:0;border-radius:14px;padding:16px 22px;font-size:20px;font-weight:900;cursor:pointer;width:100%;margin-top:14px}"+
+".lt-ghost-btn{background:transparent;border:2px solid #C9A227;color:inherit;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px}"+
+"#ltPin{position:fixed;inset:0;z-index:80;background:#FFFFFF;color:#171310;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}"+
+".lt-pin-card{text-align:center;max-width:380px;width:100%}"+
+".lt-pin-dots{font-size:40px;letter-spacing:14px;margin:14px 0;min-height:52px}"+
+".lt-pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}"+
+".lt-pin-pad button{background:#FFFFFF;color:#171310;border:2px solid #C9A227;border-radius:16px;font-size:30px;font-weight:900;padding:18px 0;cursor:pointer}"+
+"#ltUserChip{background:#171310;color:#F3D27A;border:2px solid #C9A227;border-radius:999px;padding:8px 16px;font-weight:900;cursor:pointer;font-size:15px}"+
+".lt-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}"+
+".lt-card{background:#FFFDF7;border:1.5px solid #E7D9B8;border-radius:16px;padding:16px}"+
+".lt-card .n{font-size:32px;font-weight:900}.lt-card .t{font-size:14px;font-weight:800;opacity:.7;text-transform:uppercase}"+
+"body.lt-role-chef #mainTabs .tab[data-t='corte']{display:none!important}"+
+".lt-audit-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #E7D9B8;font-size:15px}"+
+/* v47.18 diseño: formal, dorado/negro sobre blanco, botones grandes */
+"body{background:#FFFFFF}"+
+"#mainTabs{gap:8px;padding:8px 10px;background:#FFFFFF;border-bottom:2px solid #E7D9B8}"+
+"#mainTabs .tab{min-height:56px;border-radius:14px;font-size:17px;font-weight:800;border:1.5px solid #E7D9B8;background:#FFFFFF;color:#171310;padding:10px 16px}"+
+"#mainTabs .tab.on{background:#171310;color:#F3D27A;border-color:#C9A227}"+
+".order,.acc,.deliv-card{border-radius:16px;box-shadow:0 2px 10px rgba(23,19,16,.06)}"+
+"button{min-height:48px}"+
+".adv{border-radius:14px;font-weight:900}"+
+"h2,h3{letter-spacing:.2px}";
+document.head.appendChild(css);
+
+/* ---------- DOM: pantalla principal, gate, PIN ---------- */
+var ms=document.createElement("div");ms.id="ltMainScreen";ms.className="hidden";
+ms.innerHTML="<div class='lt-ms-head'><div><div class='lt-ms-title'>Los Taquealex</div><div class='lt-ms-sub'>El placer de un buen taco · Pantalla principal</div></div>"+
+"<span class='lt-ms-pill' id='ltMsClock'></span><span class='lt-ms-pill' id='ltMsTurno'></span></div>"+
+"<div class='lt-ms-grid' id='ltMsGrid'></div>"+
+"<div class='lt-ms-foot'><span style='font-size:19px;font-weight:800'>Toca tu nombre y mete tu PIN:</span><span id='ltMsUsers' style='display:flex;gap:12px;flex-wrap:wrap'></span></div>";
+document.body.appendChild(ms);
+
+var gate=document.createElement("div");gate.id="ltGate";gate.className="hidden";
+gate.innerHTML="<div class='lt-gate-card' id='ltGateCard'></div>";
+document.body.appendChild(gate);
+
+var pin=document.createElement("div");pin.id="ltPin";pin.className="hidden";
+pin.innerHTML="<div class='lt-pin-card'><h2 id='ltPinTitle' style='font-size:28px;margin:0'></h2><p id='ltPinSub' style='font-size:16px;opacity:.85'></p>"+
+"<div class='lt-pin-dots' id='ltPinDots'>○ ○ ○ ○</div><div id='ltPinMsg' style='min-height:24px;font-weight:800'></div>"+
+"<div class='lt-pin-pad'>"+[1,2,3,4,5,6,7,8,9,"C",0,"⌫"].map(function(k){return "<button type='button' data-k='"+k+"'>"+k+"</button>"}).join("")+"</div>"+
+"<button class='lt-ghost-btn' id='ltPinCancel' type='button'>Cancelar</button></div>";
+document.body.appendChild(pin);
+var pinBuf="";
+el("ltPinCancel").addEventListener("click",closePin);
+pin.querySelector(".lt-pin-pad").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-k]");if(!b)return;
+  var k=b.getAttribute("data-k");
+  if(k==="C")pinBuf="";else if(k==="⌫")pinBuf=pinBuf.slice(0,-1);
+  else if(pinBuf.length<4)pinBuf+=k;
+  pinDots();
+  if(pinBuf.length===4)setTimeout(submitPin,120);
+});
+function pinDots(){el("ltPinDots").textContent=pinBuf.length?Array(pinBuf.length+1).join("●")+" "+Array(5-pinBuf.length).join("○"):"○ ○ ○ ○"}
+function openPin(user,mode){
+  pinTarget=user;pinMode=mode||"login";pinBuf="";pinFirst="";
+  el("ltPinTitle").textContent=(mode==="create"?"🔑 Crea tu PIN, ":"Hola, ")+user.name;
+  el("ltPinSub").textContent=mode==="create"?"Elige tu PIN de 4 dígitos. Lo usarás para entrar a tu vista.":ROLE_LABEL[user.role]+" · Mete tu PIN de 4 dígitos";
+  el("ltPinMsg").textContent="";pinDots();pin.classList.remove("hidden");
+}
+function closePin(){pin.classList.add("hidden");pinBuf="";pinTarget=null}
+
+/* ---------- usuarios ---------- */
+function cacheUsers(){try{localStorage.setItem(USERS_CACHE,JSON.stringify(users))}catch(e){}}
+function loadUsersCache(){try{var a=JSON.parse(localStorage.getItem(USERS_CACHE)||"[]");if(Array.isArray(a))users=a}catch(e){}}
+function loadUsers(){
+  if(!session.token&&!TEST_MODE){usersLoaded=true;renderEntry();return Promise.resolve()}
+  return sb("pos_users?select=*&order=created_at.asc").then(function(r){
+    users=(r||[]).filter(function(u){return u.active!==false});
+    usersMissing=false;usersLoaded=true;cacheUsers();renderEntry();renderUsersAdmin();
+  }).catch(function(){
+    usersMissing=true;usersLoaded=true;loadUsersCache();renderEntry();renderUsersAdmin();
+  });
+}
+function saveUser(u){
+  var i=users.findIndex(function(x){return x.id===u.id});
+  if(i>=0)users[i]=u;else if(u.active!==false)users.push(u);
+  cacheUsers();
+  if(usersMissing&&!TEST_MODE)return Promise.resolve(u);
+  var body={id:u.id,name:u.name,role:u.role,pin_hash:u.pin_hash||null,active:u.active!==false,updated_at:new Date().toISOString()};
+  return sb("pos_users",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=representation"},body:JSON.stringify(body)})
+    .then(function(){return u}).catch(function(){usersMissing=true;return u});
+}
+function seedDefaultUsers(){
+  if(users.length||!usersLoaded)return;
+  /* Ivan, Christov y Midory (20-dic-2026): ids fijos para que la
+     siembra en tablet y celular sea el MISMO usuario al sincronizar.
+     Cada quien elige su PIN la primera vez que entra. */
+  users=[
+    {id:"lt-user-ivan",name:"Ivan",role:"dueno",pin_hash:null,active:true},
+    {id:"lt-user-christov",name:"Christov",role:"chef",pin_hash:null,active:true},
+    {id:"lt-user-midory",name:"Midory",role:"caja",pin_hash:null,active:true}
+  ];
+  if(TEST_MODE){
+    hashPin("1234").then(function(h){
+      users.forEach(function(u){u.pin_hash=h;saveUser(u)});
+      renderEntry();
+    });
+    return;
+  }
+  users.forEach(function(u){saveUser(u)});
+  renderEntry();
+}
+function guard(){try{return JSON.parse(localStorage.getItem(GUARD_KEY)||"{}")}catch(e){return{}}}
+function guardSave(g){try{localStorage.setItem(GUARD_KEY,JSON.stringify(g))}catch(e){}}
+function submitPin(){
+  var u=pinTarget;if(!u)return;
+  var g=guard();
+  if(g.lockUntil&&g.lockUntil>Date.now()){el("ltPinMsg").textContent="⛔ Demasiados intentos. Espera un minuto.";pinBuf="";pinDots();return}
+  if(pinMode==="create"){
+    if(!pinFirst){pinFirst=pinBuf;pinBuf="";pinDots();el("ltPinSub").textContent="Escríbelo otra vez para confirmarlo.";return}
+    if(pinFirst!==pinBuf){pinFirst="";pinBuf="";pinDots();el("ltPinMsg").textContent="No coincidieron. Inténtalo de nuevo.";return}
+    hashPin(pinBuf).then(function(h){
+      u.pin_hash=h;
+      if(u._bootstrap){closePin();return}
+      saveUser(u).then(function(){closePin();enterUser(u);audit("pin_creado","Creó su PIN")});
+    });
+    return;
+  }
+  if(pinMode==="verify"){ /* PIN de caja/dueño para cerrar/abrir fuera de ventana */
+    hashPin(pinBuf).then(function(h){
+      if(h===u.pin_hash){guardSave({});var cb=pinVerifyCb;pinVerifyCb=null;closePin();if(cb)cb(true)}
+      else{pinFail()}
+    });
+    return;
+  }
+  hashPin(pinBuf).then(function(h){
+    if(u.pin_hash&&h===u.pin_hash){guardSave({});closePin();enterUser(u)}
+    else pinFail();
+  });
+}
+var pinVerifyCb=null;
+function pinFail(){
+  var g=guard();g.fails=(g.fails||0)+1;
+  if(g.fails>=5){g.fails=0;g.lockUntil=Date.now()+60000}
+  guardSave(g);pinBuf="";pinDots();
+  el("ltPinMsg").textContent=g.lockUntil&&g.lockUntil>Date.now()?"⛔ Demasiados intentos. Espera un minuto.":"PIN incorrecto. Inténtalo de nuevo.";
+}
+function verifyUserPin(u,cb){pinVerifyCb=cb;openPin(u,"verify")}
+
+/* ---------- auditoría: quién hizo qué ---------- */
+function audit(action,detail,orderId){
+  var row={id:genUuid(),day:dateKeyLocal(),ts:new Date().toISOString(),
+    user_id:currentUser?currentUser.id:null,user_name:currentUser?currentUser.name:"(sin usuario)",
+    role:role(),action:action,detail:detail||"",order_id:orderId||null};
+  auditToday.push(row);
+  if(TEST_MODE){sb("pos_audit",{method:"POST",body:JSON.stringify(row)}).catch(function(){});return}
+  sb("pos_audit",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(row)})
+    .catch(function(){
+      try{var q=JSON.parse(localStorage.getItem(AUDIT_Q)||"[]");q.push(row);localStorage.setItem(AUDIT_Q,JSON.stringify(q.slice(-300)))}catch(e){}
+    });
+}
+function flushAuditQueue(){
+  if(TEST_MODE||!session.token)return;
+  var q=[];try{q=JSON.parse(localStorage.getItem(AUDIT_Q)||"[]")}catch(e){}
+  if(!q.length)return;
+  var row=q[0];
+  sb("pos_audit",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(row)})
+    .then(function(){q.shift();try{localStorage.setItem(AUDIT_Q,JSON.stringify(q))}catch(e){}flushAuditQueue()})
+    .catch(function(){});
+}
+function loadAudit(){
+  if(role()!=="dueno")return;
+  sb("pos_audit?day=eq."+dateKeyLocal()+"&order=ts.asc&select=*").then(function(r){
+    if(r&&r.length)auditToday=r;
+    renderOwnerHome();
+  }).catch(function(){});
+}
+
+/* ---------- entrada / cambio de usuario ---------- */
+function enterUser(u){
+  currentUser=u;consultOnly=false;
+  try{localStorage.setItem(CUR_KEY,u.id)}catch(e){}
+  if(u.role==="dueno")unlockOwner();
+  audit("entrada","Entró a su vista ("+ROLE_LABEL[u.role]+")");
+  applyRoleUI();renderEntry();syncGate();
+  openViewReal(ROLE_HOME[u.role]);
+  if(u.role==="dueno")loadAudit();
+  armIdle();
+}
+function exitToMain(){
+  if(currentUser)audit("salida","Regresó a pantalla principal");
+  currentUser=null;consultOnly=false;
+  try{localStorage.removeItem(CUR_KEY)}catch(e){}
+  applyRoleUI();renderEntry();syncGate();
+}
+function applyRoleUI(){
+  document.body.classList.remove("lt-role-dueno","lt-role-chef","lt-role-caja");
+  if(currentUser)document.body.classList.add("lt-role-"+currentUser.role);
+  var chip=el("ltUserChip");
+  if(chip)chip.textContent=currentUser?("👤 "+currentUser.name+" · "+ROLE_LABEL[currentUser.role]+" · Cambiar"):"👤 Entrar con PIN";
+  /* drawer por rol */
+  var dw={chef:["dwConsumo","dwInfo"],caja:["dwConsumo","dwCompras","dwInfo"]};
+  ["dwRuta","dwConsumo","dwHistorial","dwSupplies","dwCompras","dwTicket","dwAnalisis","dwCatalogo","dwConfig","dwTestMode","dwInfo"].forEach(function(id){
+    var b=el(id);if(!b)return;
+    b.style.display=(!currentUser||currentUser.role==="dueno"||(dw[currentUser.role]||[]).indexOf(id)>=0)?"":"none";
+  });
+  /* corte sencillo para caja: solo lo necesario para cerrar */
+  var hideAcc=["corte-formula","corte-canales","corte-cobradas","corte-canceladas","corte-propinas","corte-resumen"];
+  document.querySelectorAll(".acc[data-acc]").forEach(function(a){
+    a.style.display=(role()==="caja"&&hideAcc.indexOf(a.getAttribute("data-acc"))>=0)?"none":"";
+  });
+  ["accFormula","accCanales","accCobradas","accCanceladas","accPropinas","accResumen"].forEach(function(id){
+    var a=el(id);if(a)a.style.display=role()==="caja"?"none":"";
+  });
+  var it=el("ltInicioTab");if(it)it.style.display=role()==="dueno"?"":"none";
+  var lo=el("dwLogout");if(lo)lo.style.display=(!currentUser||role()==="dueno")?"":"none";
+  ["delivCard","pauseCard"].forEach(function(id){var c=el(id);if(c)c.style.display=role()==="chef"?"none":""});
+  var ex=el("extrasOpenBtn");if(ex)ex.style.display=role()==="chef"?"none":"";
+  document.querySelectorAll("#chanSeg [data-ch='apps']").forEach(function(b){b.style.display=role()==="chef"?"none":""});
+  scrubChefMoney();
+}
+function armIdle(){
+  clearTimeout(idleTimer);
+  if(!IS_TABLET||!currentUser)return;
+  idleTimer=setTimeout(function(){
+    if(document.querySelector("dialog[open]")){armIdle();return}
+    exitToMain();
+  },3*60000);
+}
+["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(){if(currentUser)armIdle()},{passive:true})});
+
+/* chef sin dinero: se ocultan montos en su vista */
+var scrubbing=false;
+function scrubChefMoney(){
+  if(role()!=="chef"||scrubbing)return;
+  scrubbing=true;
+  try{
+    var root=el("appView");if(!root)return;
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      if(n.nodeValue&&/\$\s?[\d]/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\$\s?[\d][\d.,]*/g,"•••");
+    });
+    root.querySelectorAll("button").forEach(function(b){
+      if(/cobrar|dividir cuenta/i.test(b.textContent||""))b.style.display="none";
+    });
+  }catch(e){}
+  scrubbing=false;
+}
+setInterval(scrubChefMoney,2500);
+
+/* ---------- pantalla principal (KDS) / entrada móvil ---------- */
+function activeOrders(){
+  var today=dateKeyLocal();
+  return state.orders.filter(notTestOrder).filter(function(o){
+    var k=serviceDayKey(o);
+    return ["nuevo","confirmado","preparando","listo","enviado"].indexOf(o.status)>=0&&(!k||k<=today);
+  }).sort(function(a,b){return String(a.created_at||"")<String(b.created_at||"")?-1:1});
+}
+function renderMainScreen(){
+  if(ms.classList.contains("hidden"))return;
+  el("ltMsClock").textContent=fmtHora(Date.now());
+  el("ltMsTurno").textContent=turnoAbierto()?"🟢 Turno abierto":(cajaIsClosed()?"✅ Turno cerrado":"🔒 Turno sin abrir");
+  var act=activeOrders();
+  var groups=[["🍳 Por preparar",["nuevo","confirmado","preparando"]],["✅ Listas",["listo"]],["🛵 En reparto",["enviado"]]];
+  var card=function(o){
+    var wait=elapsedMin(o.created_at),late=typeof orderTiming==="function"&&orderTiming(o).late;
+    var tipo=o.delivery_type==="domicilio"?"🛵 Domicilio":(o.delivery_type==="recoger"?"🛍️ Recoger":"🍽️ En el local");
+    var ini=String(o.customer_name||"C").trim().charAt(0).toUpperCase();
+    var prom=o.scheduled_for?fmtTime(o.scheduled_for):(o.eta_minutes?fmtTime(new Date(new Date(o.created_at).getTime()+o.eta_minutes*60000).toISOString()):"");
+    var items=(o.items||[]).map(function(i){return "<li><b>"+esc(i.qty||1)+" × "+esc(i.name||"")+"</b>"+(i.specs?"<br><span class='meta'>"+esc(i.specs)+"</span>":"")+"</li>"}).join("");
+    return "<div class='lt-kds "+esc(o.status)+"'><h3>#"+esc(o.folio||"")+" · "+esc(ini)+".</h3>"+
+      "<div class='meta'>"+tipo+" · "+esc(CH_LABEL[o.channel]||o.channel||"")+(prom?" · Prometido "+prom:"")+"</div>"+
+      "<div class='wait"+(late?" late":"")+"'>⏱ "+wait+" min esperando"+(late?" · RETRASADO":"")+"</div><ul>"+items+"</ul></div>";
+  };
+  var html=turnoAbierto()?"":"<div style='grid-column:1/-1;background:#D43A2F;color:#fff;border-radius:14px;padding:16px 20px;font-size:22px;font-weight:900'>🔒 El turno no está abierto — toca tu nombre, mete tu PIN y ábrelo para empezar a operar.</div>";
+  groups.forEach(function(g){
+    var list=act.filter(function(o){return g[1].indexOf(o.status)>=0});
+    if(!list.length)return;
+    html+="<div style='grid-column:1/-1;font-size:24px;font-weight:900;margin-top:6px'>"+g[0]+" ("+list.length+")</div>"+list.map(card).join("");
+  });
+  el("ltMsGrid").innerHTML=html||"<div style='font-size:24px;font-weight:800;padding:30px'>Sin comandas en curso 🎉</div>";
+  renderUserChips(el("ltMsUsers"));
+}
+function renderUserChips(box){
+  if(!box)return;
+  if(!usersLoaded){box.innerHTML="<span>Cargando usuarios…</span>";return}
+  if(!users.length){
+    box.innerHTML="<button class='lt-user-chip' id='ltBootstrap' type='button'>👑 Crear usuario Dueño<small>Primera vez</small></button>";
+    el("ltBootstrap").addEventListener("click",bootstrapOwner);
+    return;
+  }
+  box.innerHTML=users.map(function(u){
+    return "<button class='lt-user-chip' type='button' data-uid='"+esc(u.id)+"'>"+esc(u.name)+"<small>"+ROLE_LABEL[u.role]+(u.pin_hash?"":" · crea tu PIN")+"</small></button>";
+  }).join("");
+  box.querySelectorAll("[data-uid]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var u=users.filter(function(x){return x.id===b.getAttribute("data-uid")})[0];
+      if(!u)return;
+      if(u.role==="dueno"&&!u.pin_hash&&hasOwnerPin()){
+        pinPrompt("🔒 PIN del dueño","Hola, Ivan. Escribe tu PIN del dueño para activar tu usuario.").then(function(pin){
+          if(pin==null)return;
+          verifyOwnerPin(pin).then(function(r){
+            if(r!=="ok"){alert2("PIN incorrecto","No se activó el usuario.");return}
+            if(pin.length===4){hashPin(pin).then(function(h){u.pin_hash=h;saveUser(u).then(function(){enterUser(u)})})}
+            else openPin(u,"create");
+          });
+        });
+        return;
+      }
+      openPin(u,u.pin_hash?"login":"create");
+    });
+  });
+}
+function bootstrapOwner(){
+  var create=function(pinHash){
+    var u={id:genUuid(),name:"Ivan",role:"dueno",pin_hash:pinHash,active:true};
+    saveUser(u).then(function(){audit("usuario_creado","Usuario Dueño inicial");enterUser(u);
+      alert2("👑 Usuario Dueño creado","Ya puedes crear los usuarios del Chef y de Caja en <b>Configuración → Usuarios</b>. Cada quien elige su PIN la primera vez que entra."+(usersMissing?"<br><br>⚠️ Falta correr el <b>SQL paso 32</b> en Supabase para que los usuarios se compartan entre aparatos; mientras tanto viven en este aparato.":""));
+    });
+  };
+  if(hasOwnerPin()){
+    pinPrompt("🔒 PIN del dueño","Escribe tu PIN del dueño para crear tu usuario.").then(function(pin){
+      if(pin==null)return;
+      verifyOwnerPin(pin).then(function(r){
+        if(r!=="ok"){alert2("PIN incorrecto","No se creó el usuario.");return}
+        if(pin.length===4)hashPin(pin).then(create);
+        else{ /* PIN de dueño de 5-6 dígitos: el usuario usa PIN corto de 4 */
+          var tmp={id:"tmp",name:"Ivan",role:"dueno",pin_hash:null};
+          pinTarget=tmp;pinMode="create";pinFirst="";pinBuf="";
+          el("ltPinTitle").textContent="🔑 Tu PIN corto de usuario";
+          el("ltPinSub").textContent="Elige un PIN de 4 dígitos para entrar rápido (tu PIN del dueño sigue igual para acciones delicadas).";
+          el("ltPinMsg").textContent="";pinDots();pin.classList.remove("hidden");
+          var iv=setInterval(function(){
+            if(tmp.pin_hash){clearInterval(iv);create(tmp.pin_hash)}
+            if(pin.classList.contains("hidden")&&!tmp.pin_hash)clearInterval(iv);
+          },300);
+          /* submitPin guardará sobre tmp vía saveUser: se intercepta abajo */
+          tmp._bootstrap=true;
+        }
+      });
+    });
+  }else{
+    var tmp2={id:"tmp",name:"Ivan",role:"dueno",pin_hash:null,_bootstrap:true};
+    pinTarget=tmp2;pinMode="create";pinFirst="";pinBuf="";
+    el("ltPinTitle").textContent="🔑 Crea tu PIN de Dueño";
+    el("ltPinSub").textContent="Elige tu PIN de 4 dígitos.";
+    el("ltPinMsg").textContent="";pinDots();pin.classList.remove("hidden");
+    var iv2=setInterval(function(){
+      if(tmp2.pin_hash){clearInterval(iv2);
+        try{localStorage.setItem("lt_pos_owner_pin",tmp2.pin_hash)}catch(e){}
+        create(tmp2.pin_hash)}
+      if(pin.classList.contains("hidden")&&!tmp2.pin_hash)clearInterval(iv2);
+    },300);
+  }
+}
+function renderEntry(){
+  var app=el("appView");
+  var inApp=app&&!app.classList.contains("hidden");
+  if(!inApp){ms.classList.add("hidden");return}
+  if(!currentUser){
+    ms.classList.remove("hidden");renderMainScreen();
+  }else ms.classList.add("hidden");
+}
+setInterval(renderMainScreen,5000);
+
+/* ---------- gate de turno bloqueante ---------- */
+function syncGate(){
+  var app=el("appView");
+  if(!app||app.classList.contains("hidden")||!currentUser){gate.classList.add("hidden");return}
+  if(turnoAbierto()||consultOnly){gate.classList.add("hidden");return}
+  if(!gateKnown){showGate("connecting");return}
+  if(cajaIsClosed())showGate("closed");
+  else if(diaCerrado())showGate("diacerrado");
+  else showGate("open");
+}
+function showGate(kind){
+  var card=el("ltGateCard");
+  if(kind==="connecting"){
+    card.innerHTML="<h2>Conectando…</h2><p>Verificando el turno en todos los aparatos.</p>";
+  }else if(kind==="open"){
+    var fondo=(typeof cajaLastFondoCents!=="undefined"&&cajaLastFondoCents!==null)?String(cajaLastFondoCents/100):"";
+    card.innerHTML="<h2>🔒 Abre el turno para empezar</h2>"+
+      "<p>Hola, <b>"+esc(currentUser.name)+"</b>. Todavía no se abre la caja de hoy: no se pueden meter pedidos ni cobrar hasta abrirla. Quien la abra, la abre <b>para todos los aparatos</b>.</p>"+
+      "<label style='font-weight:800'>Fondo de caja ($)</label><br><input id='ltGateFondo' type='number' min='0' step='1' inputmode='decimal' value='"+esc(fondo)+"'>"+
+      "<div id='ltGateMsg' style='min-height:24px;font-weight:800;margin-top:8px'></div>"+
+      "<button class='lt-big-btn' id='ltGateOpen' type='button'>🔓 Abrir turno</button>"+
+      "<button class='lt-ghost-btn' id='ltGateSwitch' type='button'>Cambiar de usuario</button>";
+    el("ltGateOpen").addEventListener("click",function(){
+      var raw=String(el("ltGateFondo").value||"").trim();
+      if(raw===""){el("ltGateMsg").textContent="Escribe el fondo (0 o más).";return}
+      attemptOpenCaja(pc(raw),el("ltGateMsg"),function(ok){
+        if(ok||turnoAbierto()){syncGate()}
+      });
+    });
+    el("ltGateSwitch").addEventListener("click",exitToMain);
+  }else if(kind==="closed"){
+    card.innerHTML="<h2>✅ Turno cerrado</h2><p>La caja de hoy ya se cerró"+(state.cierreLocal&&state.cierreLocal.hora_cierre?" a las "+esc(state.cierreLocal.hora_cierre):"")+". El día quedó cerrado en todos los aparatos.</p>"+
+      (role()==="dueno"?"<button class='lt-big-btn' id='ltGateConsult' type='button'>👑 Ver ventas del día</button>":"")+
+      "<button class='lt-ghost-btn' id='ltGateReopen' type='button'>🔓 Reabrir (solo PIN del dueño)</button>"+
+      "<button class='lt-ghost-btn' id='ltGateSwitch' type='button'>Cambiar de usuario</button>";
+    var c=el("ltGateConsult");if(c)c.addEventListener("click",function(){consultOnly=true;syncGate();openViewReal("inicio")});
+    el("ltGateReopen").addEventListener("click",function(){
+      requireOwnerStrict(function(ok){if(ok){doReopenCaja();syncGate()}});
+    });
+    el("ltGateSwitch").addEventListener("click",exitToMain);
+  }else{
+    card.innerHTML="<h2>📅 Hoy es día cerrado</h2><p>Los Taquealex no trabaja hoy. El menú sigue recibiendo pedidos programados para el siguiente día de servicio.</p>"+
+      (role()==="dueno"?"<button class='lt-big-btn' id='ltGateConsult' type='button'>👑 Entrar a consultar</button>":"")+
+      "<button class='lt-ghost-btn' id='ltGateOpenAnyway' type='button'>Abrir turno de todos modos</button>"+
+      "<button class='lt-ghost-btn' id='ltGateSwitch' type='button'>Cambiar de usuario</button>";
+    var c2=el("ltGateConsult");if(c2)c2.addEventListener("click",function(){consultOnly=true;syncGate();openViewReal("inicio")});
+    el("ltGateOpenAnyway").addEventListener("click",function(){showGate("open")});
+    el("ltGateSwitch").addEventListener("click",exitToMain);
+  }
+  gate.classList.remove("hidden");
+}
+setInterval(syncGate,3000);
+
+/* ---------- vista Dueño: ventas del día ---------- */
+function buildOwnerHome(){
+  if(el("t-inicio"))return;
+  var sec=document.createElement("section");sec.id="t-inicio";sec.className="hidden";
+  sec.innerHTML="<h2 style='margin:6px 0'>👑 Cómo van las ventas hoy</h2><div id='ltOwnerCards'></div>"+
+    "<h3>🧾 Quién hizo qué hoy</h3><div id='ltAuditList'><p class='small'>Cargando registro…</p></div>";
+  var vs=el("viewScroll");if(vs)vs.appendChild(sec);
+  var tabs=el("mainTabs");
+  if(tabs){
+    var b=document.createElement("button");b.type="button";b.className="tab";b.id="ltInicioTab";b.dataset.t="inicio";
+    b.textContent="🏠 Inicio";
+    b.addEventListener("click",function(){openViewReal("inicio")});
+    tabs.insertBefore(b,tabs.firstChild);
+  }
+  VIEWS.unshift("inicio");MAIN_VIEWS.unshift("inicio");
+}
+function renderOwnerHome(){
+  var box=el("ltOwnerCards");if(!box||role()!=="dueno")return;
+  var today=dateKeyLocal();
+  var sold=state.orders.filter(notTestOrder).filter(function(o){
+    return serviceDayKey(o)===today&&o.status!=="cancelado"&&isPaid(o);
+  });
+  var grp={mostrador:0,menu:0,apps:0},cnt={mostrador:0,menu:0,apps:0},total=0;
+  sold.forEach(function(o){
+    var g=(o.channel==="didi"||o.channel==="uber"||o.channel==="rappi")?"apps":(o.channel==="menu"||o.channel==="whatsapp")?"menu":"mostrador";
+    grp[g]+=o.total_cents||0;cnt[g]++;total+=o.total_cents||0;
+  });
+  var porCobrar=state.orders.filter(notTestOrder).filter(function(o){
+    return o.status!=="cancelado"&&isUnpaid(o)&&serviceDayKey(o)<=today;
+  });
+  var pcTotal=porCobrar.reduce(function(a,o){return a+(o.total_cents||0)},0);
+  var corte=state._corte||{};
+  var appsRec=corte.apps_receivable_cents!=null?corte.apps_receivable_cents:null;
+  var card=function(t,n,s){return "<div class='lt-card'><div class='t'>"+t+"</div><div class='n'>"+n+"</div><div class='small'>"+(s||"")+"</div></div>"};
+  box.innerHTML="<div class='lt-cards'>"+
+    card("Venta del día (cobrada)",money(total),sold.length+" pedidos cobrados")+
+    card("Mostrador",money(grp.mostrador),cnt.mostrador+" pedidos")+
+    card("Menú digital",money(grp.menu),cnt.menu+" pedidos")+
+    card("Apps",money(grp.apps),cnt.apps+" pedidos")+
+    card("Ticket promedio",sold.length?money(Math.round(total/sold.length)):"$0","por pedido cobrado")+
+    card("Por cobrar en local",money(pcTotal),porCobrar.length+" comandas sin cobrar")+
+    card("Apps por cobrar (semanal)",appsRec!=null?money(appsRec):"—","DiDi martes · Uber lunes")+
+    card("Caja",turnoAbierto()?"🟢 Abierta":(cajaIsClosed()?"✅ Cerrada":"🔒 Sin abrir"),
+      "Fondo "+money(state.cajaInicialCents||0)+(corte.expected!=null?" · Esperado "+money(corte.expected):""))+
+    card("En cocina ahora",String(activeOrders().length),"comandas en curso")+
+    card("Reparto",DELIV_LABEL[deliveryStatus]||deliveryStatus,"")+
+    "</div>";
+  var al=el("ltAuditList");
+  if(al){
+    al.innerHTML=auditToday.length?auditToday.slice().reverse().map(function(r){
+      return "<div class='lt-audit-row'><span><b>"+esc(r.user_name||"")+"</b> · "+esc(r.detail||r.action)+"</span><span>"+fmtTime(r.ts)+"</span></div>";
+    }).join(""):"<p class='small'>Todavía no hay movimientos registrados hoy.</p>";
+  }
+}
+setInterval(function(){if(role()==="dueno"&&el("t-inicio")&&!el("t-inicio").classList.contains("hidden"))renderOwnerHome()},10000);
+
+/* ---------- administración de usuarios (Configuración, dueño) ---------- */
+function buildUsersAdmin(){
+  var cfg=el("t-config");if(!cfg||el("ltUsersAdmin"))return;
+  var div=document.createElement("div");div.id="ltUsersAdmin";
+  div.innerHTML="<h3 style='margin-top:22px'>👥 Usuarios y roles</h3>"+
+    "<p class='small'>Cada quien entra con su PIN de 4 dígitos y ve solo lo suyo. El Chef no ve dinero ni corte; Caja ve el corte sencillo y controla el cierre; tú ves todo. Al crear un usuario, esa persona elige su PIN la primera vez que entra.</p>"+
+    "<div id='ltUsersList'></div>"+
+    "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px'>"+
+    "<input id='ltNewUserName' data-guard readonly placeholder='Nombre' maxlength='30' style='flex:1;min-width:140px;padding:12px;border-radius:10px;border:1.5px solid #E7D9B8'>"+
+    "<select id='ltNewUserRole' style='padding:12px;border-radius:10px'><option value='chef'>👨‍🍳 Chef</option><option value='caja'>💰 Caja</option><option value='dueno'>👑 Dueño</option></select>"+
+    "<button class='add' id='ltAddUser' type='button'>➕ Crear usuario</button></div>"+
+    "<div id='ltUsersMsg' style='font-weight:800;margin-top:8px'></div>";
+  cfg.appendChild(div);
+  el("ltAddUser").addEventListener("click",function(){
+    var name=el("ltNewUserName").value.trim(),r=el("ltNewUserRole").value;
+    if(name.length<2){el("ltUsersMsg").textContent="Escribe el nombre.";return}
+    var u={id:genUuid(),name:name,role:r,pin_hash:null,active:true};
+    saveUser(u).then(function(){
+      audit("usuario_creado","Creó usuario "+name+" ("+ROLE_LABEL[r]+")");
+      el("ltNewUserName").value="";el("ltUsersMsg").textContent="✓ Usuario creado. "+name+" elige su PIN al entrar por primera vez.";
+      renderUsersAdmin();renderEntry();
+    });
+  });
+}
+function renderUsersAdmin(){
+  var box=el("ltUsersList");if(!box)return;
+  box.innerHTML=users.map(function(u){
+    return "<div class='lt-audit-row'><span><b>"+esc(u.name)+"</b> · "+ROLE_LABEL[u.role]+(u.pin_hash?"":" · <i>sin PIN todavía</i>")+"</span>"+
+      "<span><button class='btn-ghost' type='button' data-reset='"+esc(u.id)+"'>Reiniciar PIN</button> "+
+      (currentUser&&u.id===currentUser.id?"":"<button class='btn-ghost danger' type='button' data-del='"+esc(u.id)+"'>Quitar</button>")+"</span></div>";
+  }).join("")||"<p class='small'>Sin usuarios todavía.</p>";
+  box.querySelectorAll("[data-reset]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var u=users.filter(function(x){return x.id===b.getAttribute("data-reset")})[0];if(!u)return;
+      u.pin_hash=null;saveUser(u).then(function(){audit("pin_reiniciado","Reinició el PIN de "+u.name);renderUsersAdmin();renderEntry()});
+    });
+  });
+  box.querySelectorAll("[data-del]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var u=users.filter(function(x){return x.id===b.getAttribute("data-del")})[0];if(!u)return;
+      u.active=false;users=users.filter(function(x){return x.id!==u.id});cacheUsers();
+      saveUser(u).then(function(){audit("usuario_quitado","Quitó usuario "+u.name);renderUsersAdmin();renderEntry()});
+    });
+  });
+}
+
+/* ---------- chip de usuario en encabezado ---------- */
+function buildUserChip(){
+  if(el("ltUserChip"))return;
+  var tabs=el("mainTabs");if(!tabs||!tabs.parentNode)return;
+  var chip=document.createElement("button");chip.id="ltUserChip";chip.type="button";chip.textContent="👤 Entrar con PIN";
+  chip.addEventListener("click",function(){
+    if(currentUser){exitToMain()}else{renderEntry()}
+  });
+  tabs.parentNode.insertBefore(chip,tabs);
+}
+
+/* ---------- envolturas del núcleo ---------- */
+var _openViewReal=openViewReal;
+openViewReal=function(name){
+  if(currentUser&&ROLE_VIEWS[currentUser.role].indexOf(name)<0){
+    alert2("🔒 Vista no disponible","Tu rol ("+ROLE_LABEL[currentUser.role]+") no usa esa pantalla.");
+    name=ROLE_HOME[currentUser.role];
+  }
+  _openViewReal(name);
+  if(name==="inicio"){renderOwnerHome();loadAudit()}
+  if(name==="config")renderUsersAdmin();
+  scrubChefMoney();
+};
+var _insertOrder=insertOrder;
+insertOrder=function(order){
+  if(currentUser&&!canOperate()){syncGate();return Promise.reject(new Error("Turno sin abrir"))}
+  return _insertOrder(order).then(function(r){
+    audit("comanda_creada","Metió comanda #"+((r&&r[0]&&r[0].folio)||order.folio||"")+" ("+(CH_LABEL[order.channel]||order.channel)+")",order.id);
+    return r;
+  });
+};
+var _patchOrder=patchOrder;
+patchOrder=function(o,body){
+  if(currentUser&&!canOperate()&&body&&(body.status||body.paid!==undefined||body.items)){
+    syncGate();return Promise.reject(new Error("Turno sin abrir"));
+  }
+  return _patchOrder(o,body).then(function(r){
+    if(body){
+      if(body.status==="cancelado")audit("cancelacion","Canceló comanda #"+(o.folio||""),o.id);
+      else if(body.paid===true)audit("cobro","Cobró comanda #"+(o.folio||""),o.id);
+      else if(body.status==="entregado")audit("entrega","Entregó comanda #"+(o.folio||""),o.id);
+      else if(body.items)audit("edicion","Editó comanda #"+(o.folio||""),o.id);
+      else if(body.status)audit("estado","Comanda #"+(o.folio||"")+" → "+body.status,o.id);
+    }
+    return r;
+  });
+};
+var _attemptOpenCaja=attemptOpenCaja;
+attemptOpenCaja=function(cents,msgEl,onDone){
+  _attemptOpenCaja(cents,msgEl,function(ok,row){
+    if(ok)audit("apertura","Abrió el turno con fondo "+money(cents));
+    gateKnown=true;syncGate();renderMainScreen();
+    if(onDone)onDone(ok,row);
+  });
+};
+var _doReopenCaja=doReopenCaja;
+doReopenCaja=function(){_doReopenCaja();audit("reapertura","Reabrió la caja (PIN del dueño)");syncGate()};
+var _syncCajaCloseShared=syncCajaCloseShared;
+syncCajaCloseShared=function(){audit("cierre","Cerró la caja del día");_syncCajaCloseShared();setTimeout(syncGate,300)};
+var _loadCajaShared=loadCajaShared;
+loadCajaShared=function(){return _loadCajaShared().then(function(r){gateKnown=true;syncGate();renderMainScreen();return r})};
+var _saveStaffCons=saveStaffCons;
+saveStaffCons=function(row){
+  return _saveStaffCons(row).then(function(r){
+    audit("consumo","Consumo del equipo: "+(row.qty||1)+" × "+(row.name||""));
+    return r;
+  });
+};
+/* el aviso viejo de abrir caja ya no aplica: el gate bloqueante manda */
+maybeOfferOpenCajaPrompt=function(){};
+/* PIN según rol para abrir/cerrar fuera de ventana (caja o dueño) */
+window.requireShiftPin=function(cb){
+  if(role()==="caja"&&currentUser.pin_hash){verifyUserPin(currentUser,cb);return}
+  if(role()==="dueno"){requireOwner(cb);return}
+  requireOwner(cb);
+};
+window.requireAvailPin=function(cb){
+  if(currentUser){audit("disponibilidad","Cambió disponibilidad de productos/ingredientes");cb(true);return}
+  requireOwner(cb);
+};
+window.requireClosePin=function(cb){
+  if(role()==="chef"){alert2("🔒 Cierre no disponible","El cierre lo controla Caja (o el dueño).");cb(false);return}
+  window.requireShiftPin(cb);
+};
+/* cierre: solo caja/dueño, aunque se toque el botón */
+document.addEventListener("click",function(ev){
+  if(ev.target&&ev.target.id==="closeBtn"&&role()==="chef"){
+    ev.stopPropagation();ev.preventDefault();
+    alert2("🔒 Cierre no disponible","El cierre lo controla Caja (o el dueño).");
+  }
+},true);
+
+/* información: tema de usuarios */
+function injectInfo(){
+  var list=el("infoList");if(!list||el("ltInfoUsers"))return;
+  var d=document.createElement("div");d.className="acc info-topic";d.id="ltInfoUsers";
+  d.setAttribute("data-k","usuarios roles pin chef caja dueno pantalla principal turno abrir bloquear quien hizo que");
+  d.innerHTML="<button class='acc-h' type='button'>👥 Usuarios, roles y turno <span class='acc-ar'>▾</span></button>"+
+   "<div class='acc-b'><p>Cada quien entra tocando su nombre y metiendo su <b>PIN de 4 dígitos</b>; también puede entrar desde su propio celular con el mismo enlace del POS móvil y su PIN.</p>"+
+   "<p><b>Dueño:</b> todo, con las ventas del día en Inicio. <b>Chef:</b> Cocina y meter comandas, sin dinero ni corte. <b>Caja:</b> cobros, corte sencillo y el cierre del día.</p>"+
+   "<p>La <b>tablet es la pantalla principal</b>: muestra las comandas en curso sin montos y regresa sola tras 3 minutos sin uso.</p>"+
+   "<p><b>Turno bloqueante:</b> si la caja no está abierta, no se pueden meter pedidos ni cobrar en ningún aparato. Quien abre el turno lo abre para todos; el cierre lo controla Caja (el dueño siempre puede) y vale para todos. La reapertura sigue siendo solo con PIN del dueño.</p>"+
+   "<p>En Inicio, el dueño ve <b>quién hizo qué</b> hoy: comandas, cobros, entregas, cancelaciones, apertura y cierre, con nombre y hora.</p></div>";
+  list.insertBefore(d,list.firstChild);
+  d.querySelector(".acc-h").addEventListener("click",function(){d.classList.toggle("open")});
+}
+
+/* ---------- arranque ---------- */
+function boot(){
+  buildOwnerHome();buildUsersAdmin();buildUserChip();injectInfo();
+  loadUsersCache();
+  var savedId=null;try{savedId=localStorage.getItem(CUR_KEY)}catch(e){}
+  loadUsers().then(function(){
+    seedDefaultUsers();
+    if(!IS_TABLET&&savedId){
+      var u=users.filter(function(x){return x.id===savedId})[0];
+      if(u&&u.pin_hash){currentUser=u;applyRoleUI()}
+    }
+    gateKnown=TEST_MODE||cajaIsOpen()||cajaIsClosed();
+    loadCajaShared();flushAuditQueue();
+    applyRoleUI();renderEntry();syncGate();
+    if(currentUser)openViewReal(ROLE_HOME[currentUser.role]);
+  });
+  setTimeout(function(){gateKnown=true;syncGate()},6000);
+}
+var bootIv=setInterval(function(){
+  var app=el("appView");
+  if(app&&!app.classList.contains("hidden")){clearInterval(bootIv);boot()}
+},400);
+window.LT4718={users:function(){return users},current:function(){return currentUser},
+  turnoAbierto:turnoAbierto,canOperate:canOperate,audit:function(){return auditToday},
+  enterUser:enterUser,exitToMain:exitToMain,syncGate:syncGate,renderMainScreen:renderMainScreen,
+  roleViews:ROLE_VIEWS};
+})();
+
+</script>
 </body>
 </html>

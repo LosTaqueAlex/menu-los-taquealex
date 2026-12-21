@@ -1,5 +1,5 @@
 /* ============================================================
-   Los Taquealex · Reparto v12 (15-dic-2026) — Service Worker (sw-reparto.js)
+   Los Taquealex · Reparto v13 (20-dic-2026) — Service Worker (sw-reparto.js)
    ------------------------------------------------------------
    · Cachea el SHELL de la página (HTML, manifiesto e iconos)
      para que la app abra sin internet tras la primera visita.
@@ -8,7 +8,7 @@
    · Maneja el push (muestra la notificación) y el toque en la
      notificación (abre o enfoca la página de Reparto).
    ============================================================ */
-var CACHE = "taquealex-reparto-v12";
+var CACHE = "taquealex-reparto-v13";
 var SHELL = [
   "./repartidor.html",
   "./manifest.json",
@@ -20,7 +20,7 @@ var SHELL = [
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(SHELL);
+      return Promise.all(SHELL.map(function(u){ return c.add(u).catch(function(){}); }));
     }).then(function () {
       return self.skipWaiting();
     })
@@ -48,8 +48,12 @@ self.addEventListener("fetch", function (e) {
      nunca caché. Aquí viajan los pedidos y la sesión. */
   if (url.origin !== self.location.origin) return;
   if (e.request.mode === "navigate") {
-    /* Navegación: red primero; sin internet, la copia guardada. */
-    e.respondWith(fetch(e.request).catch(function () {
+    /* Solo Reparto: nunca interceptar POS/menú de la misma carpeta. */
+    if (url.pathname.indexOf("repartidor.html") === -1) return;
+    e.respondWith(fetch(e.request).then(function (r) {
+      if (r && r.ok) { var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put("./repartidor.html", copy); }); return r; }
+      return caches.match("./repartidor.html").then(function(hit){ return hit || r; });
+    }).catch(function () {
       return caches.match("./repartidor.html");
     }));
     return;
