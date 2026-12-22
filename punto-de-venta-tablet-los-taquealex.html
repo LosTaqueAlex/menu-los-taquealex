@@ -1123,6 +1123,7 @@ body.lt-drawer-open #mobileNav{display:none!important}
       <div class="dw-group" id="dwg-gAdm">
       <button type="button" id="dwCorte">🧮 Corte</button>
       <button type="button" id="dwAnalisis">📊 Análisis</button>
+      <button type="button" id="dwNomina" style="display:none">💵 Nómina</button>
       <button type="button" id="dwCatalogo">📋 Catálogo</button>
       <button type="button" id="dwConfig">⚙️ Configuración</button>
       <button type="button" id="dwTestMode">🧪 Modo de pruebas</button>
@@ -1456,6 +1457,11 @@ body.lt-drawer-open #mobileNav{display:none!important}
     <div id="anResults" style="margin-top:12px"><p class="small">Elige un mes y toca “Ver análisis”.</p></div>
     <button class="adv green" id="anSend" type="button" style="margin-top:12px" disabled>📲 Enviar análisis a Ivan</button>
     <p class="small" id="anMsg"></p>
+  </section>
+
+  <section id="t-nomina" class="hidden">
+    <h3 style="margin-top:4px">💵 Nómina semanal</h3>
+    <div id="nominaBody"><p class="small">Cargando nómina…</p></div>
   </section>
 
   <!-- ===== CATÁLOGO ===== -->
@@ -3498,7 +3504,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-22-v47.24";
+var POS_VERSION="2026-12-22-v47.25";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -4931,9 +4937,9 @@ function loadPromo(){
    opción y un botón "← Regresar" que vuelve a la última vista
    operativa (lastMainView). Así nadie se confunde pensando que sigue
    en Venta o Corte. Análisis conserva su candado con PIN. */
-var VIEWS=["venta","espera","preparacion","listos","cobrar","corte","catalogo","analisis","config","ticket","insumos","consumo","compras","ruta","info","historial"];
+var VIEWS=["venta","espera","preparacion","listos","cobrar","corte","catalogo","analisis","nomina","config","ticket","insumos","consumo","compras","ruta","info","historial"];
 var MAIN_VIEWS=["venta","espera","preparacion","listos","cobrar"];
-var SUB_TITLES={corte:"🧮 Corte",catalogo:"📋 Catálogo",analisis:"📊 Análisis del mes",config:"⚙️ Configuración",compras:"🛒 Compras y gastos",ticket:"🎫 Leer ticket / nota",insumos:"🌽 Insumos y costos",consumo:"🍽️ Consumo del equipo",historial:"🧾 Comandas (historial)",ruta:"🗺️ Ruta de reparto",info:"ℹ️ Información"};
+var SUB_TITLES={corte:"🧮 Corte",catalogo:"📋 Catálogo",analisis:"📊 Análisis del mes",nomina:"💵 Nómina semanal",config:"⚙️ Configuración",compras:"🛒 Compras y gastos",ticket:"🎫 Leer ticket / nota",insumos:"🌽 Insumos y costos",consumo:"🍽️ Consumo del equipo",historial:"🧾 Comandas (historial)",ruta:"🗺️ Ruta de reparto",info:"ℹ️ Información"};
 var lastMainView="venta";
 function openViewReal(name){
   var isMain=MAIN_VIEWS.indexOf(name)>=0;
@@ -4951,6 +4957,7 @@ function openViewReal(name){
   if(name==="cobrar"){loadOrders();state._prevLoaded=false;loadPrevUnpaid();}
   if(name==="corte"){loadOrders();loadCajaShared();loadExpenses();loadAppsSettlement(true);loadLastFondo();}
   if(name==="analisis")loadAnalysis();
+  if(name==="nomina"&&typeof loadPayroll==="function")loadPayroll(true);
   if(name==="insumos"){loadSupplies();loadRecipes();loadSupplyPurchases().then(function(){renderSpMetrics()});renderSpMetrics()}
   if(name==="consumo"){loadStaffCons();loadSupplies();loadRecipes();fillConsSelects()}
   if(name==="compras")loadExpenses();
@@ -4998,6 +5005,7 @@ $("dwCompras").addEventListener("click",function(){closeDrawer();openViewReal("c
 $("dwSupplies").addEventListener("click",function(){closeDrawer();openViewReal("insumos")});
 $("dwConsumo").addEventListener("click",function(){closeDrawer();openViewReal("consumo")});
 $("dwAnalisis").addEventListener("click",function(){closeDrawer();openView("analisis")});
+$("dwNomina").addEventListener("click",function(){closeDrawer();openViewReal("nomina")});
 $("dwConfig").addEventListener("click",function(){closeDrawer();openView("config")});
 $("dwRuta").addEventListener("click",function(){closeDrawer();openViewReal("ruta")});
 $("dwHistorial").addEventListener("click",function(){closeDrawer();openViewReal("historial")});
@@ -8667,7 +8675,7 @@ function renderCorte(){
   });
   var apart=apart33Cents(appsCash); /* solo informativo: comisión contra depósito semanal */
   var appsSettleCalc=calcAppsSettlement(appsTodayByApp);
-  var exp=state.expenses.reduce(function(a,e){return a+(e.amount_cents||0)},0);
+  var exp=state.expenses.reduce(function(a,e){return a+(e.amount_cents||0)},0)+(window.__ltPayrollTodayCents||0); /* v47.25 nómina de hoy: suma al gasto para que caja cuadre, sin renglón visible */
   /* Efectivo/transferencia/tarjeta: con cuenta dividida suman solo
      las partes de cada método (las partes en efectivo ya cobradas
      cuentan aunque el ticket siga en espera); sin dividir, igual que
@@ -8974,7 +8982,7 @@ function renderCorte(){
   var cp=$("cPill");
   var corteWaitCount=mesaWait.length+todayUnpaid.length+prevUnpaid.length; /* v47.15: solo lo que vive en Corte (En el local + Por cobrar + Pendientes) */
   if(cp){cp.textContent=corteWaitCount;cp.classList.toggle("hidden",!corteWaitCount)}
-  state._corte={total:total,orders:sold.length,appsCash:appsCash,appsCard:appsCard,apps_card_cents:appsCard,apps_card_net_today_cents:net67Cents(appsCard),apps_net_today_cents:appsSettleCalc.todayNetCents,apps_receivable_cents:appsSettleCalc.totalReceivableCents,apps_cash_commission_cents:apart,apart:0,efectivo_no_apps_cents:nonAppsCash,appsTodayByApp:appsTodayByApp,appsSettlementByApp:Object.keys(appsSettleCalc.byApp).reduce(function(acc,k){var c=appsSettleCalc.byApp[k];acc[k]={cardCents:c.cardCents,cashCents:c.cashCents,expectedCents:c.expectedCents,ordersCount:c.ordersCount,periodStartTs:c.periodStartTs,nextPayDate:c.nextPayDate?dateKeyOfDate(c.nextPayDate):null};return acc},{}),expenses:exp,cash:cash,caja_inicial_cents:cajaIni,caja_inicial_set:!!state.cajaInicialSet,efectivo_cobrado:cash,expected:expected,efectivo_ventas:expected,propinas_cents:propinas,propinas_en_efectivo:propinasCash,total_caja_con_propinas:expected,discount:disc,byChannel:by,appsByApp:appsByApp,propinas_en_efectivo_cents:propinasCash,propinas_otros_cents:propinasOther,cobrado_total_cents:cobradoTotal,sin_metodo_cents:sinMetodo,expected_formula:expectedFormula,promoUsed:state.promoUsed,
+  state._corte={total:total,orders:sold.length,appsCash:appsCash,appsCard:appsCard,apps_card_cents:appsCard,apps_card_net_today_cents:net67Cents(appsCard),apps_net_today_cents:appsSettleCalc.todayNetCents,apps_receivable_cents:appsSettleCalc.totalReceivableCents,apps_cash_commission_cents:apart,apart:0,efectivo_no_apps_cents:nonAppsCash,appsTodayByApp:appsTodayByApp,appsSettlementByApp:Object.keys(appsSettleCalc.byApp).reduce(function(acc,k){var c=appsSettleCalc.byApp[k];acc[k]={cardCents:c.cardCents,cashCents:c.cashCents,expectedCents:c.expectedCents,ordersCount:c.ordersCount,periodStartTs:c.periodStartTs,nextPayDate:c.nextPayDate?dateKeyOfDate(c.nextPayDate):null};return acc},{}),expenses:exp,payroll_cents:(window.__ltPayrollTodayCents||0),cash:cash,caja_inicial_cents:cajaIni,caja_inicial_set:!!state.cajaInicialSet,efectivo_cobrado:cash,expected:expected,efectivo_ventas:expected,propinas_cents:propinas,propinas_en_efectivo:propinasCash,total_caja_con_propinas:expected,discount:disc,byChannel:by,appsByApp:appsByApp,propinas_en_efectivo_cents:propinasCash,propinas_otros_cents:propinasOther,cobrado_total_cents:cobradoTotal,sin_metodo_cents:sinMetodo,expected_formula:expectedFormula,promoUsed:state.promoUsed,
     contado_cents:(state.cierreLocal&&state.cierreLocal.contado_cents!=null?state.cierreLocal.contado_cents:null),diferencia_cents:(state.cierreLocal&&state.cierreLocal.diferencia_cents!=null?state.cierreLocal.diferencia_cents:null),
     hora_cierre:(state.cierreLocal?(state.cierreLocal.hora_cierre||null):null),cierre_con_pin:!!(state.cierreLocal&&state.cierreLocal.con_pin),apertura_hora:(state.cajaApertura&&state.cajaApertura.ts?fmtHora(state.cajaApertura.ts):null),apertura_con_pin:!!(state.cajaApertura&&state.cajaApertura.con_pin),
     unpaidCount:unpaidOrders.length,unpaidTotal:unpaidTotal,
@@ -9260,6 +9268,7 @@ $("csvBtn").addEventListener("click",function(){
   rows.push(["Apps por cobrar neto acumulado (no entra a caja)",dec2(c.apps_receivable_cents||0)]);
   rows.push(["Gastos del día","-"+dec2(c.expenses)]);
   state.expenses.forEach(function(e){rows.push(["Gasto: "+e.concept,dec2(e.amount_cents)])});
+  if(c.payroll_cents&&window.LT4718&&LT4718.current()&&LT4718.current().role==="dueno")rows.push(["Nómina pagada hoy",dec2(c.payroll_cents)]);
   rows.push(["Caja inicial (apertura)",dec2(c.caja_inicial_cents||0)]);
   if(c.apertura_hora)rows.push(["Hora de apertura",c.apertura_hora+(c.apertura_con_pin?" (fuera de horario, con PIN)":"")]);
   if(c.hora_cierre)rows.push(["Hora de cierre",c.hora_cierre+(c.cierre_con_pin?" (fuera de horario, con PIN)":"")]);
@@ -9611,7 +9620,8 @@ function fetchAnalysis(key){
      descarta nada — deja pasar todos los pedidos reales. */
   var runAnalysis=function(useFilter){
     var qo="orders?created_at=gte."+encodeURIComponent(r.start)+"&created_at=lt."+encodeURIComponent(r.end)+(useFilter?istestParam():"")+"&order=created_at.asc&select=id,folio,channel,status,customer_name,items,subtotal_cents,discount_cents,total_cents,payment_method,payment_detail,paid"+(useFilter?",is_test":"")+",created_at&limit=2000";
-    return Promise.all([sb(qo),sb(qe),sb(qc)]);
+    var qp="payroll_payments?paid_date=gte."+r.startD+"&paid_date=lt."+r.endD+"&select=client_key,total_cents&limit=500";
+    return Promise.all([sb(qo),sb(qe),sb(qc),sb(qp).catch(function(){return[]})]);
   };
   return runAnalysis(ISTEST_OK).catch(function(err){
     if(ISTEST_OK&&err&&/^Supabase 4/.test(String(err.message||""))){ISTEST_OK=false;return runAnalysis(false)}
@@ -9628,6 +9638,9 @@ function fetchAnalysis(key){
     var appsCash=paidO.reduce(function(a,o){return a+appsCashCents(o)},0);
     var apart=apart33Cents(appsCash);
     var gastos=exps.reduce(function(a,e){return a+(e.amount_cents||0)},0);
+    var _nomServer=res[3]||[],_nomKeys={};_nomServer.forEach(function(p){if(p&&p.client_key)_nomKeys[p.client_key]=1});
+    var _nomLocal=(window.__ltPayrollLocalPayments?window.__ltPayrollLocalPayments():[]).filter(function(p){return p&&p.paid_date>=r.startD&&p.paid_date<r.endD&&!_nomKeys[p.client_key]});
+    var nomina=_nomServer.concat(_nomLocal).reduce(function(a,p){return a+(+p.total_cents||0)},0);
     var propinas=paidO.reduce(function(a,o){return a+orderTipCents(o)},0); /* v45 (M11): propinas del mes desde los pedidos cobrados, no solo de los cierres */
     var unpaidTotal=unpaidO.reduce(function(a,o){return a+splitRemainingCents(o)},0);
     var prod={};
@@ -9671,9 +9684,9 @@ function fetchAnalysis(key){
     var totalNeto=total-appsCard+appsCardNet; /* ventas cobradas con apps-tarjeta a su neto */
     var isrPct=settings.taxIsrPct,ivaPct=settings.taxIvaPct;
     var isr=taxCents(appsNet,isrPct),iva=taxCents(appsNet,ivaPct);
-    var ganancia=totalNeto-gastos-apart-isr-iva;
+    var ganancia=totalNeto-gastos-nomina-apart-isr-iva;
     var rowLimitHit=(res[0]||[]).length>=2000||(res[1]||[]).length>=2000;
-    return{key:key,label:monthLabel(key),total:total,totalNeto:totalNeto,paidCount:paidO.length,ordersCount:orders.length,ticket:paidO.length?Math.round(total/paidO.length):0,by:by,apart:apart,gastos:gastos,propinas:propinas,unpaidCount:unpaidO.length,unpaidTotal:unpaidTotal,top:top,closures:closures.length,days:days,bestDay:bestDay,worstDay:worstDay,singleDay:singleDay,appsTotal:appsTotal,appsCard:appsCard,appsCardNet:appsCardNet,appsNet:appsNet,isrPct:isrPct,ivaPct:ivaPct,isr:isr,iva:iva,ganancia:ganancia,rowLimitHit:rowLimitHit};
+    return{key:key,label:monthLabel(key),total:total,totalNeto:totalNeto,paidCount:paidO.length,ordersCount:orders.length,ticket:paidO.length?Math.round(total/paidO.length):0,by:by,apart:apart,gastos:gastos,nomina:nomina,propinas:propinas,unpaidCount:unpaidO.length,unpaidTotal:unpaidTotal,top:top,closures:closures.length,days:days,bestDay:bestDay,worstDay:worstDay,singleDay:singleDay,appsTotal:appsTotal,appsCard:appsCard,appsCardNet:appsCardNet,appsNet:appsNet,isrPct:isrPct,ivaPct:ivaPct,isr:isr,iva:iva,ganancia:ganancia,rowLimitHit:rowLimitHit};
   });
 }
 function analysisText(a){
@@ -9695,6 +9708,7 @@ function analysisText(a){
   });
   L.push("Comisión 33% apps en efectivo (descontada del depósito semanal): "+money(a.apart));
   L.push("Gastos del mes: "+money(a.gastos));
+  L.push("Nómina del mes: "+money(a.nomina||0));
   L.push("Propinas (apartadas, no son venta): "+money(a.propinas));
   L.push("Sin cobrar: "+a.unpaidCount+" pedido(s) por "+money(a.unpaidTotal));
   if(a.top.length){
@@ -9710,7 +9724,7 @@ function analysisText(a){
   }else{
     L.push("• Sin ventas de plataformas registradas este mes: ISR e IVA estimados $0 (no se inventan ventas).");
   }
-  L.push("Ganancia estimada del mes: "+money(a.ganancia)+" (ventas netas − gastos − comisión 33% de apps en efectivo contra depósito − impuestos estimados; antes del costo de insumos).");
+  L.push("Ganancia estimada del mes: "+money(a.ganancia)+" (ventas netas − gastos − nómina − comisión 33% de apps en efectivo contra depósito − impuestos estimados; antes del costo de insumos).");
   if(a.rowLimitHit)L.push("⚠️ Se llegó al límite de 2000 filas en la consulta: el informe puede estar incompleto.");
   return L.join("\n");
 }
@@ -9745,7 +9759,7 @@ function renderAnalysis(a){
     "ISR "+(a.isrPct!=null?a.isrPct:settings.taxIsrPct)+"%: <b>"+money(a.isr||0)+"</b> · IVA "+(a.ivaPct!=null?a.ivaPct:settings.taxIvaPct)+"%: <b>"+money(a.iva||0)+"</b><br>"+
     "<span class='small'>Según los porcentajes indicados por Ivan — verificar con su contador. "+
     ((a.appsTotal||0)>0?"":"Sin ventas de plataformas registradas este mes: impuestos estimados $0 (no se inventan ventas).")+"</span><br>"+
-    "Ganancia estimada del mes: <b>"+money(a.ganancia||0)+"</b> <span class='small'>(ventas netas − gastos − comisión 33% de apps en efectivo contra depósito − impuestos estimados; antes del costo de insumos)</span></div>";
+    "Ganancia estimada del mes: <b>"+money(a.ganancia||0)+"</b> <span class='small'>(ventas netas − gastos − nómina − comisión 33% de apps en efectivo contra depósito − impuestos estimados; antes del costo de insumos)</span></div>";
   $("anResults").innerHTML=
     "<div class='kpi'>"+
     "<div>Ventas cobradas del mes (bruto)<b>"+money(a.total)+"</b></div>"+
@@ -9753,7 +9767,7 @@ function renderAnalysis(a){
     "<div>Pedidos cobrados<b>"+a.paidCount+"</b></div>"+
     "<div>Ticket promedio<b>"+money(a.ticket)+"</b></div>"+
     "<div>Comisión 33% apps efectivo vs depósito<b>−"+money(a.apart)+"</b></div>"+
-    "<div>Gastos del mes<b>−"+money(a.gastos)+"</b></div>"+
+    "<div>Gastos del mes<b>−"+money(a.gastos)+"</b></div>"+"<div>Nómina del mes<b>−"+money(a.nomina||0)+"</b></div>"+
     "<div>Propinas (apartadas)<b>"+money(a.propinas)+"</b></div>"+
     "<div>⏳ Sin cobrar ("+a.unpaidCount+")<b>"+money(a.unpaidTotal)+"</b></div>"+
     "<div>Ganancia estimada<b>"+money(a.ganancia||0)+"</b></div>"+
@@ -16234,7 +16248,7 @@ if('caches' in window){try{caches.open('lt-pos-v2').then(function(c){return c.ad
 var IS_TABLET=POS_VERSION.indexOf("movil")<0;
 var ROLE_LABEL={dueno:"",chef:"Chef",caja:"Caja"}; /* v47.22: Ivan solo con su nombre, sin «dueño» */
 var ROLE_VIEWS={
-  dueno:["inicio","venta","espera","preparacion","listos","cobrar","corte","catalogo","analisis","config","ticket","insumos","consumo","compras","ruta","info","historial"],
+  dueno:["inicio","venta","espera","preparacion","listos","cobrar","corte","catalogo","analisis","nomina","config","ticket","insumos","consumo","compras","ruta","info","historial"],
   chef:["venta","espera","preparacion","listos","catalogo","insumos","consumo","info"],
   caja:["venta","espera","preparacion","listos","cobrar","corte","catalogo","consumo","compras","info"]
 };
@@ -16486,7 +16500,7 @@ function applyRoleUI(){
   if(chip)chip.textContent=currentUser?(currentUser.name+(ROLE_LABEL[currentUser.role]?" · "+ROLE_LABEL[currentUser.role]:"")+" · Cambiar"):"Entrar con PIN";
   /* drawer por rol */
   var dw={chef:["dwSupplies","dwCatalogo","dwConsumo","dwInfo"],caja:["dwCorte","dwCatalogo","dwConsumo","dwCompras","dwInfo"]};
-  ["dwRuta","dwConsumo","dwHistorial","dwSupplies","dwCompras","dwTicket","dwAnalisis","dwCatalogo","dwCorte","dwConfig","dwTestMode","dwInfo"].forEach(function(id){
+  ["dwRuta","dwConsumo","dwHistorial","dwSupplies","dwCompras","dwTicket","dwAnalisis","dwNomina","dwCatalogo","dwCorte","dwConfig","dwTestMode","dwInfo"].forEach(function(id){
     var b=el(id);if(!b)return;
     b.style.display=(!currentUser||currentUser.role==="dueno"||(dw[currentUser.role]||[]).indexOf(id)>=0)?"":"none";
   });
@@ -17387,6 +17401,258 @@ img{max-width:100%}
     };
     wrapped.__ltWrapped=true;window[name]=wrapped;
   });
+})();
+</script>
+<script id="lt-nomina-v4725">
+/* ===== v47.25 · NÓMINA SEMANAL (solo Ivan) + APPS POR DEPOSITAR =====
+   Christov $1,500/semana, Midory $1,200/semana, pago los sábados,
+   extra/bono opcional. Vive en payroll_config/payroll_payments
+   (SQL paso 34), NO en expenses: Midory ve los gastos en Corte y
+   no debe ver salarios. El POS suma la nómina pagada hoy al total
+   de gastos del corte (caja cuadra) y la del mes al Análisis
+   (ganancia la resta una sola vez, sin doble conteo).
+   Sin SQL o sin conexión: queda en este aparato (cola local) y se
+   sube sola al volver. Christov y Midory no ven esta vista ni
+   montos de nómina en ninguna pantalla. Voz: nunca anuncia dinero. */
+(function(){
+"use strict";
+var WORKERS=[{key:"christov",name:"Christov"},{key:"midory",name:"Midory"}];
+var cfg={christov_cents:150000,midory_cents:120000,pay_day:6};
+var payments=[],loaded=false,missing=false,loading=false;
+var CACHE_KEY=TEST_MODE?"lt_test_payroll_cache":"lt_pos_payroll_cache";
+var PEND_KEY=TEST_MODE?"lt_test_payroll_pending":"lt_pos_payroll_pending";
+window.__ltPayrollTodayCents=0;
+function el(id){return document.getElementById(id)}
+function isIvan(){try{var u=window.LT4718&&LT4718.current?LT4718.current():null;return !!(u&&u.role==="dueno")}catch(e){return false}}
+function consulting(){try{return !!(window.LT4718&&LT4718.ownerConsulting&&LT4718.ownerConsulting())}catch(e){return false}}
+function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pesos(c){return money(c)}
+function parsePesos(v){var n=parseFloat(String(v||"").replace(/[^0-9.]/g,""));return isNaN(n)?0:Math.round(n*100)}
+function dkey(d){function p(n){return(n<10?"0":"")+n}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function parseKey(k){var m=String(k||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;return new Date(+m[1],+m[2]-1,+m[3])}
+function weekStartKey(dateKey){var d=parseKey(dateKey)||new Date();var delta=(d.getDay()+6)%7;d.setDate(d.getDate()-delta);return dkey(d)}
+function fmtKey(k){var d=parseKey(k);if(!d)return k;var dias=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];var mes=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return dias[d.getDay()]+" "+d.getDate()+" "+mes[d.getMonth()]+" "+d.getFullYear()}
+function salaryOf(key){return key==="christov"?cfg.christov_cents:cfg.midory_cents}
+function cacheSave(){try{localStorage.setItem(CACHE_KEY,JSON.stringify({cfg:cfg,payments:payments}))}catch(e){}}
+function cacheLoad(){try{var j=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(j){if(j.cfg)cfg=j.cfg;if(Array.isArray(j.payments))payments=j.payments}}catch(e){}}
+function pendLoad(){try{var a=JSON.parse(localStorage.getItem(PEND_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function pendSave(a){try{localStorage.setItem(PEND_KEY,JSON.stringify(a))}catch(e){}}
+window.__ltPayrollLocalPayments=function(){return pendLoad()};
+function mergePayments(server){
+  var byKey={};(server||[]).forEach(function(p){if(p)byKey[p.worker_key+"|"+p.week_start]=p});
+  pendLoad().forEach(function(p){var k=p.worker_key+"|"+p.week_start;if(!byKey[k])byKey[k]=p});
+  payments=Object.keys(byKey).map(function(k){return byKey[k]}).sort(function(a,b){return String(b.paid_date).localeCompare(String(a.paid_date))});
+}
+function syncToday(){
+  var today=dateKeyLocal();
+  window.__ltPayrollTodayCents=payments.filter(function(p){return p.paid_date===today}).reduce(function(a,p){return a+(+p.total_cents||0)},0);
+}
+function monthTotal(key){return payments.filter(function(p){return String(p.paid_date||"").slice(0,7)===key}).reduce(function(a,p){return a+(+p.total_cents||0)},0)}
+function currentWeekPayment(workerKey){
+  var ws=weekStartKey(dateKeyLocal());
+  return payments.filter(function(p){return p.worker_key===workerKey&&p.week_start===ws})[0]||null;
+}
+function pendingThisWeek(){
+  if(new Date().getDay()!==cfg.pay_day)return [];
+  return WORKERS.filter(function(w){return !currentWeekPayment(w.key)});
+}
+function auditNomina(detail){try{if(window.LT4718&&LT4718.auditLog)LT4718.auditLog("nomina",detail)}catch(e){}}
+function upsertRemote(p){
+  var body={client_key:p.client_key,worker_key:p.worker_key,worker_name:p.worker_name,week_start:p.week_start,paid_date:p.paid_date,salary_cents:p.salary_cents,extra_cents:p.extra_cents,total_cents:p.total_cents,note:p.note||null,updated_at:new Date().toISOString()};
+  return sb("payroll_payments?on_conflict=worker_key,week_start",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=representation"},body:JSON.stringify(body)});
+}
+function syncPending(){
+  if(TEST_MODE||missing)return Promise.resolve();
+  var pend=pendLoad();if(!pend.length)return Promise.resolve();
+  var chain=Promise.resolve(),left=[];
+  pend.forEach(function(p){chain=chain.then(function(){return upsertRemote(p).catch(function(){left.push(p)})})});
+  return chain.then(function(){pendSave(left)});
+}
+window.loadPayroll=function(force){
+  if(loading&&!force)return Promise.resolve();
+  loading=true;cacheLoad();syncToday();
+  if(TEST_MODE){mergePayments(payments);syncToday();loaded=true;loading=false;renderNomina();return Promise.resolve()}
+  return Promise.all([
+    sb("payroll_config?id=eq.1&select=*").catch(function(e){missing=true;return[]}),
+    sb("payroll_payments?select=*&order=paid_date.desc&limit=500").catch(function(e){missing=true;return null})
+  ]).then(function(res){
+    if(res[0]&&res[0][0]){cfg={christov_cents:+res[0][0].christov_cents||150000,midory_cents:+res[0][0].midory_cents||120000,pay_day:res[0][0].pay_day==null?6:+res[0][0].pay_day};missing=false}
+    if(res[1]){missing=false;mergePayments(res[1])}else{mergePayments(payments)}
+    return syncPending();
+  }).then(function(){
+    loaded=true;loading=false;cacheSave();syncToday();renderNomina();
+    if(typeof renderCorte==="function")renderCorte();
+  }).catch(function(){loaded=true;loading=false;syncToday();renderNomina()});
+};
+function savePayment(worker,extraCents,note,paidDate,existing){
+  var salary=existing?+existing.salary_cents:salaryOf(worker.key);
+  var p={client_key:existing?existing.client_key:("lt-nomina-"+worker.key+"-"+weekStartKey(paidDate)+"-"+Date.now().toString(36)),
+    worker_key:worker.key,worker_name:worker.name,week_start:weekStartKey(paidDate),paid_date:paidDate,
+    salary_cents:salary,extra_cents:extraCents,total_cents:salary+extraCents,note:note||null};
+  var applyLocal=function(){
+    payments=payments.filter(function(x){return !(x.worker_key===p.worker_key&&x.week_start===p.week_start)});
+    payments.push(p);payments.sort(function(a,b){return String(b.paid_date).localeCompare(String(a.paid_date))});
+    cacheSave();syncToday();renderNomina();if(typeof renderCorte==="function")renderCorte();
+  };
+  if(TEST_MODE){applyLocal();return Promise.resolve(true)}
+  if(consulting()){alert2("Solo consulta","Abre el turno para registrar el pago de nómina.");return Promise.resolve(false)}
+  return upsertRemote(p).then(function(){missing=false;applyLocal();return true})
+  .catch(function(err){
+    var pend=pendLoad().filter(function(x){return !(x.worker_key===p.worker_key&&x.week_start===p.week_start)});
+    pend.push(p);pendSave(pend);applyLocal();
+    var m=el("nominaMsg");if(m)m.innerHTML="<span class='err'>Quedó guardado en este aparato y se sube solo al volver la conexión"+(missing?" (revisa que el SQL paso 34 esté corrido)":"")+".</span>";
+    return true;
+  });
+}
+function payWorker(worker){
+  if(!isIvan())return;
+  var extraEl=el("nomExtra-"+worker.key),noteEl=el("nomNote-"+worker.key),dateEl=el("nomDate");
+  var extra=parsePesos(extraEl?extraEl.value:0),note=noteEl?noteEl.value.trim():"";
+  var paidDate=(dateEl&&dateEl.value)||dateKeyLocal();
+  var ws=weekStartKey(paidDate);
+  var existing=payments.filter(function(p){return p.worker_key===worker.key&&p.week_start===ws})[0]||null;
+  var doSave=function(){
+    savePayment(worker,extra,note,paidDate,existing).then(function(ok){
+      if(ok){auditNomina((existing?"Corrigió":"Registró")+" pago de nómina de "+worker.name+" (semana del "+ws+")");
+        var m=el("nominaMsg");if(m&&!m.innerHTML)m.innerHTML="<span class='ok'>✓ Pago de "+esc2(worker.name)+" registrado: "+pesos((existing?+existing.salary_cents:salaryOf(worker.key))+extra)+". Ya entró a los gastos de hoy y al resumen del mes.</span>";}
+    });
+  };
+  if(existing){
+    askConfirm("Ya se pagó esta semana",worker.name+" ya tiene pago registrado para la semana del "+fmtKey(ws)+" ("+pesos(existing.total_cents)+"). ¿Corregirlo con el extra/nota de arriba? Pide tu PIN.","Corregir",function(){
+      requireOwnerStrict(function(ok){if(ok)doSave()});
+    });
+  }else{
+    askConfirm("Registrar pago","Pagar a "+worker.name+" "+pesos(salaryOf(worker.key)+extra)+" (salario "+pesos(salaryOf(worker.key))+(extra?" + extra "+pesos(extra):"")+") el "+fmtKey(paidDate)+". Entra como gasto de ese día.","Registrar pago",doSave);
+  }
+}
+function saveConfig(){
+  if(!isIvan())return;
+  requireOwner(function(ok){
+    if(!ok)return;
+    cfg.christov_cents=parsePesos(el("nomCfgChristov").value);
+    cfg.midory_cents=parsePesos(el("nomCfgMidory").value);
+    cfg.pay_day=6; /* fijo sábado, como confirmó Ivan */
+    cacheSave();renderNomina();
+    if(TEST_MODE)return;
+    sb("payroll_config?on_conflict=id",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,christov_cents:cfg.christov_cents,midory_cents:cfg.midory_cents,pay_day:6,updated_at:new Date().toISOString()})})
+      .then(function(){var m=el("nominaMsg");if(m)m.innerHTML="<span class='ok'>✓ Salarios guardados.</span>";auditNomina("Actualizó salarios semanales")})
+      .catch(function(){var m=el("nominaMsg");if(m)m.innerHTML="<span class='err'>Guardado en este aparato; se sincroniza al volver la conexión (SQL paso 34).</span>"});
+  });
+}
+function renderNomina(){
+  var box=el("nominaBody");if(!box)return;
+  if(!isIvan()){box.innerHTML="";return}
+  var today=dateKeyLocal(),mk=today.slice(0,7);
+  var pend=pendingThisWeek();
+  var h="";
+  if(missing)h+="<div class='note red' style='margin:8px 0'>⚠️ Falta correr el <b>SQL paso 34 (nómina)</b> en Supabase para que se comparta entre aparatos. Mientras, queda guardado en este aparato.</div>";
+  if(pend.length)h+="<div class='note' style='margin:8px 0;background:#FFF4D6;border:1.5px solid #E7D9B8;border-radius:12px;padding:10px 12px'>💵 <b>Hoy es sábado, día de pago.</b> Falta registrar: "+pend.map(function(w){return esc2(w.name)}).join(" y ")+".</div>";
+  h+="<p class='small'>Pago semanal los <b>sábados</b>. Al registrar, entra como gasto de ese día en el corte y suma a la nómina del mes en Análisis. Solo tú ves esta pantalla.</p>";
+  h+="<div class='exp-row'><span>Fecha de pago <input type='date' id='nomDate' value='"+today+"' style='font-size:16px;padding:8px'></span></div>";
+  WORKERS.forEach(function(w){
+    var cur=currentWeekPayment(w.key);
+    h+="<div class='lt-card' style='margin:10px 0;padding:14px;border:1.5px solid #E7D9B8;border-radius:16px;background:#fff'>"+
+      "<div style='display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px'><b style='font-size:20px'>"+esc2(w.name)+"</b><b style='font-size:20px'>"+pesos(salaryOf(w.key))+" / semana</b></div>"+
+      (cur?"<p class='small' style='margin:6px 0'>✅ Esta semana ya pagado: <b>"+pesos(cur.total_cents)+"</b> el "+fmtKey(cur.paid_date)+(cur.extra_cents?" (extra "+pesos(cur.extra_cents)+")":"")+(cur.note?" · "+esc2(cur.note):"")+"</p>"
+          :"<p class='small' style='margin:6px 0'>Esta semana: sin registrar.</p>")+
+      "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px'>"+
+      "<label>Extra $ <input id='nomExtra-"+w.key+"' type='number' min='0' step='1' inputmode='numeric' placeholder='0' style='width:90px;font-size:17px;padding:10px'></label>"+
+      "<input id='nomNote-"+w.key+"' placeholder='Nota (opcional)' maxlength='80' style='flex:1;min-width:140px;font-size:16px;padding:10px'>"+
+      "<button class='adv green' type='button' data-pay='"+w.key+"' style='min-height:52px'>💵 "+(cur?"Corregir pago":"Registrar pago")+"</button></div></div>";
+  });
+  h+="<h3 style='margin:18px 0 6px'>Resumen del mes</h3>"+
+     "<div class='lt-audit-row'><span>Nómina pagada en el mes</span><b>"+pesos(monthTotal(mk))+"</b></div>"+
+     WORKERS.map(function(w){var t=payments.filter(function(p){return p.worker_key===w.key&&String(p.paid_date).slice(0,7)===mk}).reduce(function(a,p){return a+(+p.total_cents||0)},0);
+       return "<div class='lt-audit-row'><span>"+esc2(w.name)+" en el mes</span><b>"+pesos(t)+"</b></div>"}).join("");
+  var months={};payments.forEach(function(p){months[String(p.paid_date).slice(0,7)]=1});
+  h+="<h3 style='margin:18px 0 6px'>Historial</h3>";
+  if(!payments.length)h+="<p class='small'>Sin pagos registrados todavía. Si el sábado pasado les diste $100 más, regístralo con esa fecha y extra $100 para que el mes cuadre.</p>";
+  Object.keys(months).sort().reverse().forEach(function(m){
+    h+="<p class='small' style='margin:10px 0 4px'><b>"+m+" · total "+pesos(monthTotal(m))+"</b></p>";
+    payments.filter(function(p){return String(p.paid_date).slice(0,7)===m}).forEach(function(p){
+      h+="<div class='lt-audit-row'><span>"+esc2(p.worker_name)+" · semana del "+fmtKey(p.week_start)+" · pagado "+fmtKey(p.paid_date)+(p.extra_cents?" · extra "+pesos(p.extra_cents):"")+(p.note?" · "+esc2(p.note):"")+"</span><b>"+pesos(p.total_cents)+"</b></div>";
+    });
+  });
+  h+="<h3 style='margin:18px 0 6px'>Salarios semanales</h3>"+
+     "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"+
+     "<label>Christov $ <input id='nomCfgChristov' type='number' min='0' step='1' value='"+Math.round(cfg.christov_cents/100)+"' style='width:110px;font-size:17px;padding:10px'></label>"+
+     "<label>Midory $ <input id='nomCfgMidory' type='number' min='0' step='1' value='"+Math.round(cfg.midory_cents/100)+"' style='width:110px;font-size:17px;padding:10px'></label>"+
+     "<button class='add' type='button' id='nomCfgSave'>Guardar salarios</button></div>"+
+     "<p class='small'>Día de pago fijo: <b>sábado</b>. Cambiar salarios pide tu PIN.</p>"+
+     "<p class='small' id='nominaMsg'></p>";
+  box.innerHTML=h;
+  box.querySelectorAll("[data-pay]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var w=WORKERS.filter(function(x){return x.key===b.getAttribute("data-pay")})[0];payWorker(w);
+    });
+  });
+  var sv=el("nomCfgSave");if(sv)sv.addEventListener("click",saveConfig);
+}
+/* ----- Inicio de Ivan: recordatorio sábado + nómina del mes + apps por depositar ----- */
+function appsDepositHtml(){
+  if(typeof calcAppsSettlement!=="function")return "";
+  var calc;try{calc=calcAppsSettlement()}catch(e){return ""}
+  var rows=APP_SETTLE_APPS.map(function(a){
+    var c=calc.byApp[a.key]||{};
+    var overdue=c.overdueWeeks||[],cur=c.currentWeek||null;
+    var overdueTotal=overdue.reduce(function(s,w){return s+(+w.expectedCents||0)},0);
+    var line="<div class='lt-audit-row' style='align-items:flex-start'><span><b>"+esc2(a.label)+"</b>";
+    if(appPayDays[a.key]===null||appPayDays[a.key]===undefined){
+      line+="<br><span class='small'>Día de pago por configurar en Corte → Apps por cobrar · acumulado "+pesos(c.expectedCents||0)+"</span>";
+    }else{
+      line+="<br><span class='small'>Paga los "+APP_WEEKDAYS[appPayDays[a.key]]+"s</span>";
+      if(overdue.length){
+        line+="<br>⚠️ <b>Ya debió caer / vencido sin registrar: "+pesos(overdueTotal)+"</b>"+
+          overdue.map(function(w){return "<br><span class='small'>Semana "+fmtKey(w.startKey)+" a "+fmtKey(w.endKey)+" · depósito "+fmtTsDate(w.payTs)+" · "+pesos(w.expectedCents)+"</span>"}).join("");
+      }else{
+        line+="<br>Esta semana: sin depósito vencido";
+      }
+      if(cur){
+        line+="<br>Próximo depósito <b>"+fmtTsDate(cur.payTs)+"</b>: va acumulado <b>"+pesos(cur.expectedCents)+"</b>"+
+          "<br><span class='small'>Semana "+fmtKey(cur.startKey)+" a "+fmtKey(cur.endKey)+" · tarjeta neta "+pesos(cur.cardNetCents)+" − 33% efectivo "+pesos(cur.cashCommissionCents)+(cur.carryInCents?" · saldo en contra "+pesos(cur.carryInCents):"")+" · sigue sumando hasta el corte</span>";
+      }
+    }
+    return line+"</span></div>";
+  }).join("");
+  return "<h3 style='margin:22px 0 6px'>📱 Apps por depositar</h3>"+
+    "<p class='small' style='margin:0 0 6px'>Por cobrar neto = 67% tarjeta − 33% efectivo, por semana cerrada sin juntar semanas. Misma fuente que Corte → Apps por cobrar; registrar el pago se hace ahí.</p>"+rows;
+}
+var appsLoadAt=0;
+function syncInicioExtras(){
+  var btn=el("dwNomina");if(btn)btn.style.display=isIvan()?"":"none";
+  if(!isIvan()){
+    var old=el("ltNominaInicio");if(old)old.remove();
+    var oldA=el("ltAppsInicio");if(oldA)oldA.remove();
+    if(el("t-nomina")&&!el("t-nomina").classList.contains("hidden")&&typeof openViewReal==="function")openViewReal("venta");
+    return;
+  }
+  if(!loaded)loadPayroll();
+  if(Date.now()-appsLoadAt>60000&&typeof loadAppsSettlement==="function"){appsLoadAt=Date.now();loadAppsSettlement(true)}
+  var cards=el("ltOwnerCards");if(!cards||!cards.parentNode)return;
+  var pend=pendingThisWeek(),mk=dateKeyLocal().slice(0,7);
+  var sec=el("ltNominaInicio");
+  if(!sec){sec=document.createElement("div");sec.id="ltNominaInicio";cards.parentNode.insertBefore(sec,cards.nextSibling)}
+  var html="";
+  if(pend.length)html+="<div class='note' style='margin:10px 0;background:#FFF4D6;border:1.5px solid #E7D9B8;border-radius:12px;padding:10px 12px'>💵 <b>Hoy es sábado, día de pago.</b> Falta registrar nómina de "+pend.map(function(w){return esc2(w.name)}).join(" y ")+". <button class='add' type='button' id='ltNominaGo'>Registrar</button></div>";
+  html+="<div class='lt-audit-row'><span>Nómina pagada en el mes</span><b>"+pesos(monthTotal(mk))+"</b></div>";
+  if(sec.__html!==html){sec.innerHTML=html;sec.__html=html;
+    var go=el("ltNominaGo");if(go)go.addEventListener("click",function(){openViewReal("nomina")});}
+  var daily=el("ltDailySummary");
+  if(daily&&!el("ltNominaDaily")){
+    var r=document.createElement("div");r.id="ltNominaDaily";r.className="lt-audit-row";
+    r.innerHTML="<span>Nómina (hoy / mes)</span><b>"+pesos(window.__ltPayrollTodayCents||0)+" / "+pesos(monthTotal(mk))+"</b>";
+    daily.appendChild(r);
+  }
+  var asec=el("ltAppsInicio");
+  if(!asec){asec=document.createElement("div");asec.id="ltAppsInicio";
+    var anchor=el("ltDailySummary")||sec;anchor.parentNode.insertBefore(asec,anchor.nextSibling)}
+  var ahtml=appsDepositHtml();
+  if(asec.__html!==ahtml){asec.innerHTML=ahtml;asec.__html=ahtml}
+}
+cacheLoad();syncToday();
+setInterval(syncInicioExtras,2500);
+setTimeout(function(){loadPayroll();syncInicioExtras()},1500);
+window.addEventListener("online",function(){loadPayroll(true)});
 })();
 </script>
 </body>
