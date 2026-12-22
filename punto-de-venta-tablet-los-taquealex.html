@@ -1007,7 +1007,21 @@ body.lt-role-chef #mainTabs .tab[data-t='cobrar']{display:none!important}
 body.lt-role-chef #mobileNav [data-mt='cobrar']{display:none!important}
 @media(max-width:560px){#mainTabs .tab{font-size:15px;padding:10px 12px;min-height:56px}}
 </style>
-</head>
+<style id="ltV4724">
+/* v47.24 cajón deslizable completo y barra inferior sin encimar */
+#drawer{display:block!important;height:100dvh;max-height:100dvh;overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;box-sizing:border-box;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+#drawer>*{flex:none!important}
+#drawer nav,#drawer nav button,#drawer .dw-group{touch-action:pan-y}
+#drawer nav button{flex:none}
+body.lt-drawer-open #mobileNav{display:none!important}
+#mobileNav{gap:0!important;padding-left:2px!important;padding-right:2px!important}
+.mnav-btn{position:relative!important;flex:1 1 0!important;min-width:0!important;padding:6px 1px!important;gap:1px!important}
+.mnav-btn .ic{font-size:20px!important;line-height:1.1!important}
+.mnav-btn .lbl{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;letter-spacing:-.2px;line-height:1.15;font-weight:800}
+.mnav-btn .mbadge{position:absolute!important;top:2px!important;right:calc(50% - 24px)!important;min-width:18px!important;padding:0 5px!important;font-size:10.5px!important;line-height:18px!important;z-index:2}
+#mBadgeM{display:none!important}
+@media(max-width:380px){.mnav-btn .lbl{font-size:10.5px}.mnav-btn .ic{font-size:19px!important}}
+</style></head>
 <body>
 <div id="bgDecor" aria-hidden="true"></div>
 
@@ -2698,8 +2712,6 @@ var CAT=[
 {n:"Tacos",e:6,p:null,d:"Carne a elegir. Cebolla y cilantro son extras SIN costo: agrégalos si los quieres. Quesillo extra +$15.",vars:[["Pechuga",30],["Longaniza",30],["Chuleta",30],["Pastor",30],["Campechanos",32],["Suadero",32],["Bistec",32]],free:["Cebolla","Cilantro"],quesillo:1},
 {n:"Torta Básica",e:8,p:50,d:"Con chiles toreados. Quesillo extra +$15.",opts:["Pechuga","Chuleta","Longaniza","Bistec","Suadero","Pastor"],ol:"Carne",quesillo:1},
 {n:"Torta Especial",e:8,p:58,d:"La especial de la casa, con chiles toreados. Quesillo extra +$15.",opts:["Campechana","Arrachera"],ol:"A elegir",quesillo:1},
-{n:"Quesillo Extra (Tacos)",p:15,d:"Quesillo extra para tus tacos."},
-{n:"Agrega Quesillo Extra (Tortas)",p:15,d:"Quesillo extra para tu torta."},
 {n:"Orden de Cebollitas",p:55,d:"Para acompañar tus tacos."},
 {n:"Orden de Guacamole",p:60,d:"Recién hecho."},
 {n:"Orden de Papas a la Francesa",p:70,d:"Crujientes y doradas."}]},
@@ -3486,7 +3498,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-22-v47.23";
+var POS_VERSION="2026-12-22-v47.24";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
