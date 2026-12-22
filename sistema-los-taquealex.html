@@ -298,7 +298,7 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 .oksummary{background:#FAF3E3;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.6;text-align:left;overflow-wrap:break-word}
 .okwa{display:block;text-align:center;background:var(--green);color:#FFFFFF;border-radius:14px;font-weight:800;padding:13px 16px;margin:0 0 8px;text-decoration:none;min-height:48px;box-sizing:border-box}
 </style>
-<style id="ltV4724">/* v47.24 términos solo por enlace, diálogo deslizable */ #tcDlg{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y} #termsLink{font-size:13px;opacity:.85} </style></head>
+<style id="ltV4724">/* v47.24 términos solo por enlace, diálogo deslizable */ #tcDlg{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y} #termsLink{font-size:13px;opacity:.85} </style><style id="ltV47241">/* v47.24.1 dialogo de terminos: encabezado fijo, titulo completo */#tcDlg{padding:0;max-height:92dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable}#tcDlg form{margin:0;padding:0 0 calc(20px + env(safe-area-inset-bottom))}#tcDlg .tc-head{position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;gap:12px;background:#FFFFFF;padding:calc(16px + env(safe-area-inset-top)) 20px 12px;border-bottom:1.5px solid var(--line);border-radius:16px 16px 0 0}#tcDlg .tc-head h3{margin:0;flex:1;font-size:19px;line-height:1.3;color:var(--ink)}#tcDlg .tc-x{flex:none;width:44px;height:44px;min-width:44px;border:1.5px solid var(--line);border-radius:12px;background:#FFFFFF;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer}#tcDlg form>*:not(.tc-head){margin-left:20px;margin-right:20px}#tcDlg form>.tc-head+p{margin-top:14px}@media(max-width:480px){#tcDlg .tc-head{padding-left:16px;padding-right:16px}#tcDlg form>*:not(.tc-head){margin-left:16px;margin-right:16px}}</style></head>
 <body>
 <div class="bgdeco" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
 <defs>
@@ -435,7 +435,7 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 
 <dialog id="okDlg"><form method="dialog"><h3 style="margin:0" id="okTitle">🍳 ¡Pedido enviado! Ya entró a cocina</h3><p id="okTxt"></p><div id="okSummary" class="oksummary hidden"></div><a id="okWaBtn" class="okwa hidden" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a><button type="button" id="okSendBtn" class="adv hidden" style="background:var(--green);color:#fff;margin:0 0 8px">Enviar mi pedido</button><button type="button" class="adv" data-close>Entendido</button></form></dialog>
 
-<dialog id="tcDlg"><form method="dialog"><h3 style="margin:0">📋 Términos y Condiciones — Los Taquealex</h3>
+<dialog id="tcDlg"><form method="dialog"><div class="tc-head"><h3>📋 Términos y Condiciones — Los Taquealex</h3><button type="button" class="tc-x" data-close aria-label="Cerrar términos">✕</button></div>
 <p>Los presentes Términos y Condiciones rigen la venta de productos y la prestación del servicio de pedidos de Los Taquealex, en el local y a domicilio, a través de este menú digital. Al confirmar un pedido, el cliente acepta estas condiciones en su totalidad y se obliga a cumplirlas. Versión vigente a partir del 22 de diciembre de 2026.</p>
 <h4>Capítulo I. Disposiciones generales y aceptación</h4>
 <p><b>1.1. Identidad del negocio.</b> Los Taquealex es un establecimiento dedicado a la preparación y venta de alimentos, ubicado en Francisco Márquez, Alfredo del Mazo, 56577 Ixtapaluca, Méx.</p>
@@ -563,7 +563,7 @@ var WA = "5662695324";
 /* ===== Versión visible del menú (m8, v45; v46) =====
    Marcador único de versión: se muestra en el pie del menú y permite
    saber qué versión está sirviendo el navegador sin comparar md5. */
-var MENU_VERSION="2026-12-22-v47.24";
+var MENU_VERSION="2026-12-22-v47.24.1";
 /* ===== Transferencia (v47.20): DATO FALTANTE =====
    Ivan aún no ha dado la CLABE/cuenta. NO inventar ninguna: llenar estas
    tres constantes con el dato real y el menú la muestra sola en el
@@ -1686,7 +1686,7 @@ Promise.all([loadAvail(),loadDeliveryStatus(),loadPaused(),loadSlots(),loadNearZ
    el botón Agregar/Pedir de cada diálogo o la tecla Esc. */
 document.querySelectorAll("dialog form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault()})});
 document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){var d=b.closest("dialog");if(d)d.close()})});
-["termsLink","termsLink2"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){document.getElementById("tcDlg").showModal()})});
+["termsLink","termsLink2"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){var d=document.getElementById("tcDlg");d.showModal();d.scrollTop=0})});
 loadProfile();prefillFromProfile();segWire();wireSearch();initWelcome();applyPrep();loadPromo();loadQueue();var _gv1=loadAvail(),_gv2=loadDeliveryStatus(),_gv3=loadPaused(),_gv4=loadSlots(),_gv5=loadNearZone(),_gv6=loadClosed();Promise.all([_gv1,_gv2,_gv3,_gv4,_gv5,_gv6]).then(function(){state.guardsSettled=true;renderVerifyBar()},function(){state.guardsSettled=true;renderVerifyBar()});loadPrep();loadHeartbeat();renderCart();
 var _mv=document.getElementById("menuVer");if(_mv)_mv.textContent="Menú "+MENU_VERSION;setInterval(function(){loadQueue()},30000);setInterval(function(){if(!document.hidden)loadPromo()},30000);
 /* Disponibilidad CASI INMEDIATA: refresco cada 30 s (antes 2 min), al volver
