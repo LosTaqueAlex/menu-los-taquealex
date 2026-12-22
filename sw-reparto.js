@@ -1,5 +1,5 @@
 /* ============================================================
-   Los Taquealex · Reparto v16 (20-dic-2026) — Service Worker (sw-reparto.js)
+   Los Taquealex · Reparto v17 (20-dic-2026) — Service Worker (sw-reparto.js)
    ------------------------------------------------------------
    · Cachea el SHELL de la página (HTML, manifiesto e iconos)
      para que la app abra sin internet tras la primera visita.
@@ -8,7 +8,7 @@
    · Maneja el push (muestra la notificación) y el toque en la
      notificación (abre o enfoca la página de Reparto).
    ============================================================ */
-var CACHE = "taquealex-reparto-v16";
+var CACHE = "taquealex-reparto-v17";
 var SHELL = [
   "./repartidor.html",
   "./manifest.json",
@@ -98,4 +98,20 @@ self.addEventListener("notificationclick", function (e) {
     }
     return clients.openWindow(url);
   }));
+});
+
+/* v17: si el navegador rota/expira la suscripción push, se recrea
+   sola y se avisa a la página para que la re-guarde en la base. */
+self.addEventListener("pushsubscriptionchange", function (e) {
+  var opts = (e.oldSubscription && e.oldSubscription.options) || { userVisibleOnly: true };
+  e.waitUntil(
+    self.registration.pushManager.subscribe(opts).catch(function () { return null; })
+      .then(function () {
+        return clients.matchAll({ type: "window", includeUncontrolled: true });
+      }).then(function (list) {
+        list.forEach(function (c) {
+          if (c.postMessage) c.postMessage({ type: "lt-push-resubscribed" });
+        });
+      })
+  );
 });

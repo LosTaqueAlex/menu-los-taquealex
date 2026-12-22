@@ -3486,7 +3486,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-22-v47.22";
+var POS_VERSION="2026-12-22-v47.23";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -16589,7 +16589,7 @@ function renderMainScreen(){
     html+="<div class='lt-ms-group'>"+g[0]+" ("+g[1].length+")</div>"+
       (g[1].length?g[1].map(card).join(""):"<div class='lt-ms-empty'>Sin pedidos en esta etapa</div>");
   });
-  el("ltMsGrid").innerHTML=html;
+  if(window.__ltUserScrolling&&window.__ltUserScrolling()){setTimeout(renderMainScreen,800)}else if(el("ltMsGrid").__ltHtml!==html){var __st=ms.scrollTop;el("ltMsGrid").innerHTML=html;el("ltMsGrid").__ltHtml=html;ms.scrollTop=__st}
   renderUserChips(el("ltMsUsers"));
 }
 function renderUserChips(box){
@@ -17341,6 +17341,41 @@ window.LT4718={users:function(){return users},current:function(){return currentU
   roleViews:ROLE_VIEWS};
 })();
 
+</script>
+
+<style id="lt-scroll-v4723">
+/* v47.23 — deslizamiento suave: el dedo manda, nada se traba */
+html,body{overscroll-behavior-y:none}
+.view-scroll,#ltMainScreen,#ltPin,#ltGate,.login-wrap,.venta-scroll,.comanda-body,#drawer,dialog{
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+#ltMainScreen>*{flex:none}
+#ltMainScreen{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.view-scroll{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.cats,#mainTabs,.tabs{touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+img{max-width:100%}
+</style>
+<script id="lt-scroll-guard-v4723">
+/* v47.23: mientras el dedo desliza (y 700 ms de inercia), los
+   re-renders del sondeo se posponen para no matar el scroll. */
+(function(){
+  var touching=false,timer=null;
+  window.__ltUserScrolling=function(){return touching};
+  function on(){touching=true;if(timer)clearTimeout(timer)}
+  function off(){if(timer)clearTimeout(timer);timer=setTimeout(function(){touching=false},700)}
+  document.addEventListener("touchstart",on,{passive:true});
+  document.addEventListener("touchmove",on,{passive:true});
+  document.addEventListener("touchend",off,{passive:true});
+  document.addEventListener("touchcancel",off,{passive:true});
+  ["renderKitchen","renderCorte","renderOwnerHome"].forEach(function(name){
+    var orig=window[name];
+    if(typeof orig!=="function"||orig.__ltWrapped)return;
+    var wrapped=function(){
+      if(touching){setTimeout(function(){wrapped.apply(null,arguments)},750);return}
+      return orig.apply(this,arguments);
+    };
+    wrapped.__ltWrapped=true;window[name]=wrapped;
+  });
+})();
 </script>
 </body>
 </html>

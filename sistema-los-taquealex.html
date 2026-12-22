@@ -536,7 +536,7 @@ var WA = "5662695324";
 /* ===== Versión visible del menú (m8, v45; v46) =====
    Marcador único de versión: se muestra en el pie del menú y permite
    saber qué versión está sirviendo el navegador sin comparar md5. */
-var MENU_VERSION="2026-12-22-v47.22";
+var MENU_VERSION="2026-12-22-v47.23";
 /* ===== Transferencia (v47.20): DATO FALTANTE =====
    Ivan aún no ha dado la CLABE/cuenta. NO inventar ninguna: llenar estas
    tres constantes con el dato real y el menú la muestra sola en el
@@ -1687,5 +1687,15 @@ updateOnlineUI();updatePendingUI();
    está o el navegador no lo permite, el menú funciona igual que siempre. */
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw-menu.js").catch(function(){})}catch(e){}}
 </script>
+
+<style id="lt-scroll-v4723">
+/* v47.23 — deslizamiento suave en el menú */
+html{overflow-x:clip}
+body{overflow-x:clip;-webkit-overflow-scrolling:touch}
+.cats,.chips{touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:none}
+img{max-width:100%}
+footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+dialog{-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+</style>
 </body>
 </html>

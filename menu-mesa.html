@@ -459,5 +459,15 @@ qClear.addEventListener("click", function(){ q.value=""; applySearch(); q.focus(
 /* Sin internet: guarda el menú en el celular tras la primera visita */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw-mesa.js').catch(()=>{});
 </script>
+
+<style id="lt-scroll-v4723">
+/* v47.23 — deslizamiento suave en el menú */
+html{overflow-x:clip}
+body{overflow-x:clip;-webkit-overflow-scrolling:touch}
+.cats,.chips{touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:none}
+img{max-width:100%}
+footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+dialog{-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+</style>
 </body>
 </html>
