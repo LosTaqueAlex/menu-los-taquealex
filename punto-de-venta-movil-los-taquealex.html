@@ -3672,7 +3672,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-22-v47.25-movil";
+var POS_VERSION="2026-12-22-v47.26-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -6912,7 +6912,7 @@ function renderKitchen(){
 
       (o.promo_applied?" <span class='badge'>🎉 Promo "+promoPctOf(o)+"%</span>":"")+
       (hasTacoPromo(o)?" <span class='badge'>🌮 Tacos en promo</span>":"")+
-      (isUnpaid(o)?" <span class='badge unpaid'>⏳ Por cobrar</span>":"")+
+      (isUnpaid(o)&&o.status!=="nuevo"?" <span class='badge unpaid'>⏳ Por cobrar</span>":"")+
       (isPendingOrder(o)?" <span class='badge local'>📴 Local · por sincronizar</span>":"")+
       "<br><span class='small'>"+esc(o.customer_name||"")+" · "+esc(o.delivery_type||"")+" · Total <b>"+money(o.total_cents||0)+"</b> · "+esc(o.payment_method||"")+(o.payment_detail?" · "+esc(o.payment_detail):"")+"</span>"+promoBreakdownHtml(o)+
       " · <span class='elapsed"+(t.late?" late":"")+"'>hace "+mins+" min</span>"+
@@ -6928,6 +6928,30 @@ function renderKitchen(){
        la principal. Un pedido aceptado (confirmado) trae «👨‍🍳 PREPARA»:
        abre el mismo panel de siempre (openPrepStart) con su tiempo
        extra si hace falta. */
+    if(o.status==="nuevo"){
+      /* v47.26: tiempo extra ANTES de aceptar, en la misma tarjeta.
+         Al aceptar, el tiempo prometido = base (18 min o estimado)
+         + extra elegido aquí. */
+      window.__ltAcceptExtra=window.__ltAcceptExtra||{};
+      var _base=Math.max(18,(typeof effEta==="function"?effEta(o):18)||18);
+      var _sel=+window.__ltAcceptExtra[o.id]||0;
+      var tw=document.createElement("div");
+      tw.className="lt-wait-time";
+      tw.style.cssText="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 2px";
+      tw.innerHTML="<span style='font-weight:900'>⏱️ Tiempo al aceptar:</span>"+
+        [0,5,10,15].map(function(x){
+          return "<button type='button' class='btn-ghost lt-wait-chip' data-extra='"+x+"' style='min-height:48px;padding:10px 16px;font-size:16px;font-weight:900"+(x===_sel?";background:#171310;color:#F3D27A;border-color:#C9A227":"")+"'>"+(x===0?(_base+" min"):("+"+x+" min"))+"</button>";
+        }).join("")+
+        "<span class='small' style='font-weight:800'>Prometido: "+(_base+_sel)+" min</span>";
+      tw.querySelectorAll("[data-extra]").forEach(function(ch){
+        ch.addEventListener("click",function(ev){
+          ev.stopPropagation();
+          window.__ltAcceptExtra[o.id]=+ch.getAttribute("data-extra")||0;
+          renderKitchen();
+        });
+      });
+      d.appendChild(tw);
+    }
     if(NEXT[o.status]){
       var b=document.createElement("button");b.type="button";b.className="adv gold-main";b.textContent=NEXT[o.status];
       if(o.status==="nuevo"){
@@ -6972,7 +6996,9 @@ function renderKitchen(){
       });
       d.appendChild(b);
     }
-    if(isUnpaid(o)){
+    /* v47.26: en Pedidos en espera NO aparece cobro; Cobrar/Exacto
+       salen hasta Pedidos listos / Cobrar. */
+    if(isUnpaid(o)&&o.status!=="nuevo"){
       var pb=document.createElement("button");pb.type="button";pb.className="adv gold-main";pb.style.cssText="margin-top:8px";
       pb.textContent="💵 Cobrar "+money(splitRemainingCents(o));pb.style.cssText="padding:12px 20px;min-height:52px;font-size:17px;font-weight:900;flex:1 1 auto";
       pb.addEventListener("click",function(){openPay(o)});
@@ -7018,7 +7044,7 @@ function renderKitchen(){
       xb.textContent="➕ Agregar extra";
       xb.addEventListener("click",function(){openAddExtra(o)});
       more.appendChild(xb);
-      if(!isAppChannel(o.channel)){
+      if(o.status!=="nuevo"&&!isAppChannel(o.channel)){
         var spb=document.createElement("button");spb.type="button";spb.className="btn-ghost";
         spb.textContent="✂️ Dividir cuenta";
         spb.addEventListener("click",function(){openSplit(o)});
@@ -7603,7 +7629,7 @@ function syncAcceptUI(){
 }
 function openAccept(o){
   if(!o||o.status!=="nuevo")return;
-  acceptTarget=o;acceptExtra=0;
+  acceptTarget=o;acceptExtra=(window.__ltAcceptExtra&&+window.__ltAcceptExtra[o.id])||0;
   $("acceptTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · "+esc(o.delivery_type||"")+(o.scheduled_for?" · 🕐 Programado "+fmtTime(o.scheduled_for):"");
   var rev=isReviewOrder(o);
   $("acceptReviewNote").classList.toggle("hidden",!rev);
@@ -7633,7 +7659,7 @@ $("acceptYes").addEventListener("click",function(){
   btn.disabled=true;btn.textContent="Aceptando…";
   patchOrder(o,{status:"preparando",eta_minutes:newEta})
     .then(function(){
-      etaExtraSet(o,extra);
+      etaExtraSet(o,extra);if(window.__ltAcceptExtra)delete window.__ltAcceptExtra[o.id];
       cacheSave();
       $("acceptDlg").close();acceptTarget=null;
       loadOrders();
@@ -16575,7 +16601,7 @@ function scrubChefMoney(){
     var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(function(n){
-      if(n.parentElement&&n.parentElement.closest&&n.parentElement.closest("#t-insumos"))return; /* v47.22: Christov sí ve costos */
+      if(n.parentElement&&n.parentElement.closest&&n.parentElement.closest("#t-insumos,#t-venta,#t-catalogo"))return; /* v47.22: Christov sí ve costos */
       if(n.nodeValue&&/\$\s?[\d]/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\$\s?[\d][\d.,]*/g,"•••");
     });
     root.querySelectorAll("button").forEach(function(b){
@@ -16827,7 +16853,7 @@ function buildOwnerHome(){
   if(el("t-inicio"))return;
   var sec=document.createElement("section");sec.id="t-inicio";sec.className="hidden";
   sec.innerHTML="<h2 style='margin:6px 0'>Ventas de hoy</h2><div id='ltOwnerCards'></div>"+
-    "<h3>Quién hizo qué hoy</h3><div id='ltAuditList'><p class='small'>Cargando registro…</p></div>";
+    "<details data-fold='audit' style='border:1.5px solid #E7D9B8;border-radius:14px;padding:10px 12px;margin:14px 0;background:#FFFDF7'><summary style='font-size:18px;font-weight:900;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;color:#171310'><span>Quién hizo qué hoy</span><span>▾</span></summary><div id='ltAuditList'><p class='small'>Cargando registro…</p></div></details>";
   var vs=el("viewScroll");if(vs)vs.appendChild(sec);
   var tabs=el("mainTabs");
   if(tabs){
@@ -16883,7 +16909,7 @@ function buildUsersAdmin(){
   var cfg=el("t-config");if(!cfg||el("ltUsersAdmin"))return;
   var div=document.createElement("div");div.id="ltUsersAdmin";
   div.innerHTML="<h3 style='margin-top:22px'>Usuarios y roles</h3>"+
-    "<p class='small'>Cada quien entra con su PIN de 4 dígitos y ve solo lo suyo. El Chef ve el flujo y los costos, sin cobrar ni corte; Caja cobra, ve el corte sencillo y controla el cierre; tú, Ivan, ves todo. Al crear un usuario, esa persona elige su PIN la primera vez que entra.</p>"+
+    "<p class='small'>Cada quien entra con su PIN de 4 dígitos y ve solo lo suyo. El Chef ve el flujo, los precios al agregar productos y los costos, sin cobrar ni corte; Caja cobra, ve el corte sencillo y controla el cierre; tú, Ivan, ves todo. Al crear un usuario, esa persona elige su PIN la primera vez que entra.</p>"+
     "<div id='ltUsersList'></div>"+
     "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px'>"+
     "<input id='ltNewUserName' data-guard readonly placeholder='Nombre' maxlength='30' style='flex:1;min-width:140px;padding:12px;border-radius:10px;border:1.5px solid #E7D9B8'>"+
@@ -17285,8 +17311,9 @@ function dailySummaryHtml(){
   if(manualDisc.length)alerts.push(manualDisc.length+" descuento(s) manual(es) registrado(s) hoy.");
   if(reopen.length)alerts.push("La caja se reabrió "+reopen.length+" vez/veces hoy.");
   var row=function(k,v){return "<div class='lt-audit-row'><span>"+k+"</span><b>"+v+"</b></div>"};
-  var h="<h3 style='margin-top:22px'>Resumen del día</h3>";
+  var h="";
   if(alerts.length)h+="<div class='note red' style='margin:8px 0'><b>⚠️ Revisa esto:</b><br>"+alerts.map(esc).join("<br>")+"</div>";
+  h+="<details data-fold='resumen' style='border:1.5px solid #E7D9B8;border-radius:14px;padding:10px 12px;margin:14px 0;background:#FFFDF7'><summary style='font-size:18px;font-weight:900;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;color:#171310'><span>Resumen del día</span><span>▾</span></summary>";
   h+=row("Venta cobrada",money(total)+" · "+sold.length+" pedidos");
   h+=row("Diferencia de caja",dif==null?"Al cerrar se calcula":money(dif)+(corte.contado_cents!=null?" (contado "+money(corte.contado_cents)+" · esperado "+money(corte.expected||0)+")":""));
   h+=row("Cancelaciones",cancelled.length+(cancAudit.length?" · "+esc(cancAudit.map(function(r){return r.user_name}).join(", ")):""));
@@ -17294,6 +17321,7 @@ function dailySummaryHtml(){
   h+=row("Consumo del equipo",(consMatch?consMatch[1]:"0")+" registros (no es venta)");
   h+=row("Apps por cobrar",corte.apps_receivable_cents!=null?money(corte.apps_receivable_cents):"—");
   h+=row("Reaperturas de caja",String(reopen.length));
+  h+="</details>";
   return h;
 }
 var _renderOwnerHome4720=renderOwnerHome;
@@ -17303,7 +17331,10 @@ renderOwnerHome=function(){
   var box=el("ltOwnerCards");if(!box||!box.parentNode)return;
   var sec=el("ltDailySummary");
   if(!sec){sec=document.createElement("div");sec.id="ltDailySummary";box.parentNode.insertBefore(sec,box.nextSibling)}
+  var _open=sec.querySelector("details[data-fold='resumen']");
+  var _wasOpen=_open&&_open.open;
   sec.innerHTML=dailySummaryHtml();
+  if(_wasOpen){var _d=sec.querySelector("details[data-fold='resumen']");if(_d)_d.open=true}
 };
 
 /* ----- sábados solo envíos cercanos ----- */
@@ -17625,30 +17656,77 @@ function renderNomina(){
 function appsDepositHtml(){
   if(typeof calcAppsSettlement!=="function")return "";
   var calc;try{calc=calcAppsSettlement()}catch(e){return ""}
-  var rows=APP_SETTLE_APPS.map(function(a){
+  /* v47.26: apps POR SEMANA, de un vistazo. Resumen corto visible y
+     desglose semanal plegado: cada semana con fechas, tarjeta,
+     efectivo, 67%/−33% y depósito neto; estado pagada / vencida /
+     en curso. Misma fuente que Corte (calcAppsSettlement). */
+  var foldCss="border:1.5px solid #E7D9B8;border-radius:14px;padding:10px 12px;margin:10px 0;background:#FFFDF7";
+  var sumCss="font-size:17px;font-weight:900;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#171310";
+  var weekCard=function(title,estado,estadoColor,big,bigLabel,card,cash,extraRows){
+    return "<div style='border:1.5px solid #E7D9B8;border-radius:14px;padding:12px;margin:10px 0;background:#fff'>"+
+      "<div style='display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline'>"+
+      "<b style='font-size:17px'>"+title+"</b>"+
+      "<span style='font-weight:900;color:"+estadoColor+"'>"+estado+"</span></div>"+
+      "<div style='font-size:30px;font-weight:900;line-height:1.15;margin:4px 0'>"+pesos(big)+"</div>"+
+      "<div class='small' style='margin-bottom:6px'>"+bigLabel+"</div>"+
+      "<div class='lt-audit-row'><span>💳 Tarjeta (plataforma)</span><b>"+pesos(card)+"</b></div>"+
+      "<div class='lt-audit-row'><span>💵 Efectivo (queda en caja)</span><b>"+pesos(cash)+"</b></div>"+
+      "<div class='lt-audit-row'><span>67% de tarjeta</span><b>"+pesos(typeof net67Cents==="function"?net67Cents(card):Math.round(card*0.67))+"</b></div>"+
+      "<div class='lt-audit-row'><span>−33% de efectivo</span><b>−"+pesos(typeof apart33Cents==="function"?apart33Cents(cash):Math.round(cash*0.33))+"</b></div>"+
+      (extraRows||"")+"</div>";
+  };
+  var wkTitle=function(w){return "Semana "+fmtKey(w.startKey)+" → "+fmtKey(w.endKey)};
+  var sections=APP_SETTLE_APPS.map(function(a){
     var c=calc.byApp[a.key]||{};
+    var wd=appPayDays[a.key];
     var overdue=c.overdueWeeks||[],cur=c.currentWeek||null;
     var overdueTotal=overdue.reduce(function(s,w){return s+(+w.expectedCents||0)},0);
-    var line="<div class='lt-audit-row' style='align-items:flex-start'><span><b>"+esc2(a.label)+"</b>";
-    if(appPayDays[a.key]===null||appPayDays[a.key]===undefined){
-      line+="<br><span class='small'>Día de pago por configurar en Corte → Apps por cobrar · acumulado "+pesos(c.expectedCents||0)+"</span>";
+    var paid=(state.appPayouts||[]).filter(function(p){return p&&p.app===a.key})
+      .sort(function(x,y){return String(y.paid_on||"").localeCompare(String(x.paid_on||""))}).slice(0,4);
+    var summary="<b>"+esc2(a.label)+"</b>";
+    if(wd===null||wd===undefined){
+      summary+=" · acumulado <b>"+pesos(c.expectedCents||0)+"</b> · día de pago por configurar";
     }else{
-      line+="<br><span class='small'>Paga los "+APP_WEEKDAYS[appPayDays[a.key]]+"s</span>";
-      if(overdue.length){
-        line+="<br>⚠️ <b>Ya debió caer / vencido sin registrar: "+pesos(overdueTotal)+"</b>"+
-          overdue.map(function(w){return "<br><span class='small'>Semana "+fmtKey(w.startKey)+" a "+fmtKey(w.endKey)+" · depósito "+fmtTsDate(w.payTs)+" · "+pesos(w.expectedCents)+"</span>"}).join("");
-      }else{
-        line+="<br>Esta semana: sin depósito vencido";
-      }
-      if(cur){
-        line+="<br>Próximo depósito <b>"+fmtTsDate(cur.payTs)+"</b>: va acumulado <b>"+pesos(cur.expectedCents)+"</b>"+
-          "<br><span class='small'>Semana "+fmtKey(cur.startKey)+" a "+fmtKey(cur.endKey)+" · tarjeta neta "+pesos(cur.cardNetCents)+" − 33% efectivo "+pesos(cur.cashCommissionCents)+(cur.carryInCents?" · saldo en contra "+pesos(cur.carryInCents):"")+" · sigue sumando hasta el corte</span>";
-      }
+      summary+=" · paga "+APP_WEEKDAYS[wd];
+      if(cur)summary+=" · próximo depósito <b>"+fmtTsDate(cur.payTs)+": "+pesos(cur.expectedCents)+"</b> acumulado";
+      if(overdue.length)summary+=" · <span style='color:#B3261E;font-weight:900'>vencido sin registrar "+pesos(overdueTotal)+"</span>";
     }
-    return line+"</span></div>";
+    var detail="";
+    if(cur){
+      detail+=weekCard(wkTitle(cur),"🔄 En curso","#8C6228",cur.expectedCents,
+        "Va acumulado para el depósito del <b>"+fmtTsDate(cur.payTs)+"</b> · sigue sumando hasta el corte · "+cur.ordersCount+" pedidos",
+        cur.cardCents,cur.cashCents,
+        cur.carryInCents?"<div class='lt-audit-row'><span>Saldo en contra anterior</span><b>"+pesos(cur.carryInCents)+"</b></div>":"");
+    }
+    overdue.forEach(function(w){
+      detail+=weekCard(wkTitle(w),"⚠️ Debió caer "+fmtTsDate(w.payTs),"#B3261E",w.expectedCents,
+        "Depósito neto de esa semana · sin registrar · "+w.ordersCount+" pedidos",
+        w.cardCents,w.cashCents,
+        w.carryInCents?"<div class='lt-audit-row'><span>Saldo en contra anterior</span><b>"+pesos(w.carryInCents)+"</b></div>":"");
+    });
+    paid.forEach(function(p){
+      var wk=(typeof appPayoutWeekStartTs==="function")?appPayoutWeekStartTs(p):null;
+      var title=wk?("Semana "+fmtKey(dateKeyOfDate(new Date(wk)))+" → "+fmtKey(dateKeyOfDate(new Date(wk+6*86400000))))
+        :("Periodo "+(p.period_start?fmtTsDate(new Date(p.period_start).getTime()):"inicio")+" → "+fmtTsDate(new Date(p.period_end).getTime()));
+      var diff=+p.difference_cents||0;
+      detail+=weekCard(title,"✅ Pagada "+fmtKey(p.paid_on),"#2E7D32",+p.amount_cents||0,
+        "Depositaron eso · esperado "+pesos(p.expected_cents||0)+(diff?(" · diferencia "+(diff>0?"+":"")+pesos(diff)):""),
+        +p.card_cents||0,+p.cash_cents||0,
+        (+p.carry_cents)?"<div class='lt-audit-row'><span>Arrastra saldo en contra</span><b>"+pesos(p.carry_cents)+"</b></div>":"");
+    });
+    if(!cur&&!overdue.length&&!paid.length){
+      detail+="<p class='small'>Sin semanas con pedidos de "+esc2(a.label)+" todavía."+
+        (wd===null||wd===undefined?" Configura su día de pago en Corte → Apps por cobrar.":"")+"</p>";
+    }
+    if((wd===null||wd===undefined)&&!paid.length&&(c.cardCents||c.cashCents)){
+      detail=weekCard("Periodo acumulado","⏳ Sin día de pago","#8C6228",c.expectedCents||0,
+        "Depósito neto acumulado · configura el día de pago en Corte → Apps por cobrar",
+        c.cardCents||0,c.cashCents||0,"")+detail;
+    }
+    return "<div style='"+foldCss+"'><div style='font-size:16px;line-height:1.45'>"+summary+"</div>"+
+      "<details data-fold='apps-"+a.key+"'><summary style='"+sumCss+"'><span>Ver semana por semana</span><span>▾</span></summary>"+detail+"</details></div>";
   }).join("");
-  return "<h3 style='margin:22px 0 6px'>📱 Apps por depositar</h3>"+
-    "<p class='small' style='margin:0 0 6px'>Por cobrar neto = 67% tarjeta − 33% efectivo, por semana cerrada sin juntar semanas. Misma fuente que Corte → Apps por cobrar; registrar el pago se hace ahí.</p>"+rows;
+  return "<h3 style='margin:22px 0 6px'>📱 Apps por depositar</h3>"+sections;
 }
 var appsLoadAt=0;
 function syncInicioExtras(){
@@ -17680,7 +17758,12 @@ function syncInicioExtras(){
   if(!asec){asec=document.createElement("div");asec.id="ltAppsInicio";
     var anchor=el("ltDailySummary")||sec;anchor.parentNode.insertBefore(asec,anchor.nextSibling)}
   var ahtml=appsDepositHtml();
-  if(asec.__html!==ahtml){asec.innerHTML=ahtml;asec.__html=ahtml}
+  if(asec.__html!==ahtml){
+    var _openFolds={};
+    asec.querySelectorAll("details[data-fold]").forEach(function(d){if(d.open)_openFolds[d.getAttribute("data-fold")]=1});
+    asec.innerHTML=ahtml;asec.__html=ahtml;
+    asec.querySelectorAll("details[data-fold]").forEach(function(d){if(_openFolds[d.getAttribute("data-fold")])d.open=true});
+  }
 }
 cacheLoad();syncToday();
 setInterval(syncInicioExtras,2500);
