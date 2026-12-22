@@ -458,7 +458,7 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 <p><b>3.3. Finalidad de los datos del pedido.</b> El nombre y el número de WhatsApp se utilizan únicamente para identificar el pedido, confirmarlo y comunicarse con el cliente en relación con ese pedido. La dirección y las referencias se utilizan únicamente para preparar la entrega a domicilio.</p>
 <p><b>3.4. Confirmación del pedido.</b> El pedido se entiende realizado cuando el cliente lo confirma en la pantalla de revisión de este menú. A partir de ese momento, el pedido pasa a preparación conforme al horario elegido y a la carga de trabajo de la cocina.</p>
 <p><b>3.5. Verificación de disponibilidad al confirmar.</b> Al momento de confirmar, la disponibilidad se verifica de nuevo. Si una opción elegida se hubiera agotado en el ínterin, este menú lo avisará al cliente para que ajuste su pedido antes de enviarlo.</p>
-<p><b>3.6. Tiempo estándar de preparación.</b> Existe un tiempo estándar de preparación que sirve como referencia para estimar la entrega o la recolección. El tiempo estimado que se muestra en este menú es una aproximación y no constituye una hora exacta garantizada.</p>
+<p><b>3.6. Tiempo estándar de preparación.</b> Existe un tiempo estándar de preparación de 18 minutos como mínimo, que puede aumentar según la cantidad de pedidos en espera y en preparación, y sirve como referencia para estimar la entrega o la recolección. El tiempo estimado que se muestra en este menú es una aproximación y no constituye una hora exacta garantizada.</p>
 <p><b>3.7. Factores que pueden modificar el tiempo.</b> El tiempo de preparación puede variar por la cantidad de pedidos en espera, por el tamaño y la composición del pedido, por la disponibilidad de ingredientes y por las condiciones del reparto cuando el pedido es a domicilio.</p>
 <p><b>3.8. Pedidos programados.</b> El cliente puede programar su pedido en horarios cada 30 minutos. El primer horario disponible es a las 8:30 AM, tanto para pedidos a domicilio como para pedidos para recoger en el local.</p>
 <p><b>3.9. Últimos horarios programados.</b> El último horario programado para envío a domicilio es a las 2:30 PM. El último horario programado para recoger en el local es a las 3:00 PM.</p>
@@ -536,7 +536,7 @@ var WA = "5662695324";
 /* ===== Versión visible del menú (m8, v45; v46) =====
    Marcador único de versión: se muestra en el pie del menú y permite
    saber qué versión está sirviendo el navegador sin comparar md5. */
-var MENU_VERSION="2026-12-21-v47.21";
+var MENU_VERSION="2026-12-22-v47.22";
 /* ===== Transferencia (v47.20): DATO FALTANTE =====
    Ivan aún no ha dado la CLABE/cuenta. NO inventar ninguna: llenar estas
    tres constantes con el dato real y el menú la muestra sola en el
@@ -988,7 +988,7 @@ if(satBlockedKm(g.km)){el.innerHTML=head+"<br><b>"+SAT_TXT+"</b>";return}
 if(g.far){el.innerHTML=head+"<br><b>"+FAR_TXT+"</b>"+(g.fromLink?"<br><span class='small'>📍 Ubicación y envío según tu enlace de Maps, no tu dirección guardada.</span>":"");return}
 el.innerHTML=head+"<br>"+shipLineHtml(t)+(g.addrWarn?"<br><span class='small'>⚠️ No se pudo leer la dirección, revísala.</span>":"")+(g.fromLink?"<br><span class='small'>📍 Ubicación y envío según tu enlace de Maps, no tu dirección guardada.</span>":"")}
 
-function etaFor(items){var base=items.reduce(function(m,i){return Math.max(m,i.eta||10)},3);var q=Math.floor(state.active/2)*5;return{mins:base+q,busy:state.active>=4,queue:q,base:base,extra:0}}
+function etaFor(items){var base=Math.max(18,items.reduce(function(m,i){return Math.max(m,i.eta||10)},3));var q=Math.floor(state.active/2)*5;return{mins:base+q,busy:state.active>=4,queue:q,base:base,extra:0}} /* v47.22: preparación 18 min mínimo + cola (+5 por cada 2 pedidos en espera/preparación), igual que el POS */
 /* ===== Estado del repartidor (settings key='delivery_status') =====
    El dueño es también el repartidor. El equipo cambia el estado desde el
    punto de venta y este menú SOLO lo refleja: value JSON
