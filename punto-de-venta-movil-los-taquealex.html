@@ -1337,9 +1337,10 @@ body.lt-drawer-open #mobileNav{display:none!important}
           <h3 id="appFormTitle" style="margin:0 0 4px;font-size:21px">Pedido de Apps</h3>
           <p class="small" style="margin:0 0 6px">Toca los productos a preparar y captura el total tal cual lo marca la app.</p>
           <label>1 · ¿Cómo paga el cliente?</label>
-          <div class="app-picks c2" id="appCobroBtns">
-            <button type="button" class="app-pick" data-cobro="efectivo">💵 Efectivo<small>Se cobra al entregar (o ya pagó)</small></button>
-            <button type="button" class="app-pick" data-cobro="tarjeta">💳 Tarjeta<small>Se deposita en el corte semanal, ya menos 33%</small></button>
+          <div class="app-picks c3" id="appCobroBtns">
+            <button type="button" class="app-pick" data-cobro="efectivo">💵 Efectivo recibido en caja<small>El dinero queda en la caja del local</small></button>
+            <button type="button" class="app-pick" data-cobro="tarjeta">💳 Tarjeta de la app<small>No está en caja; se deposita ya menos la comisión de la app</small></button>
+            <button type="button" class="app-pick" data-cobro="repartidor">🛵 Lo cobra el repartidor/app<small>Efectivo que NO queda en caja</small></button>
           </div>
           <label>2 · ¿Qué app llegó?</label>
           <div class="app-picks c3" id="appWhichBtns">
@@ -1369,7 +1370,7 @@ body.lt-drawer-open #mobileNav{display:none!important}
               <div id="appChange" style="font-size:24px;font-weight:900;margin-top:6px"></div>
             </div>
           </div>
-          <div id="appCardNote" class="note hidden" style="margin-top:10px">💳 Pedido de app con tarjeta: queda <b>cobrado</b>, no entra a la caja de hoy y se deposita en el corte semanal ya menos 33%.</div>
+          <div id="appCardNote" class="note hidden" style="margin-top:10px">💳 Pedido de app con tarjeta: queda <b>cobrado</b>, no entra a la caja de hoy y se deposita en el corte semanal ya menos la comisión de la app.</div>
           <div class="tip-row">
             <span class="tip-lab">Propina (opcional)</span>
             <input class="tip-amt" id="appTipDisplay" type="number" min="0" step="0.5" inputmode="decimal" placeholder="$0" aria-label="Propina en pesos" readonly data-guard>
@@ -1865,7 +1866,7 @@ body.lt-drawer-open #mobileNav{display:none!important}
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN de Ivan, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>22 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>23 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -1890,7 +1891,7 @@ body.lt-drawer-open #mobileNav{display:none!important}
 <div class="acc info-topic" data-k="dias cerrados dia cerrado cerrar 25 diciembre navidad ano nuevo no se trabaja horario menu pedidos programados vacaciones"><button class="acc-h" type="button">📅 Días cerrados (25 de diciembre, etc.) <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para cerrar un día en que <b>no se trabaja</b> (ej. 25 de diciembre), <b>Ivan</b> entra a <b>☰ → Configuración → 🏪 Negocio y jornada → 📅 Días cerrados</b>, elige la fecha y toca <b>«Cerrar este día»</b> (pide el PIN de Ivan).</p><p>El <b>menú digital lo refleja solo en ~30 segundos</b>: ese día no recibe pedidos y los horarios programables lo saltan, igual que el domingo. No hay que actualizar el sistema cada vez.</p><p>Para volver a abrirlo, en la misma lista toca <b>«Quitar»</b> junto a la fecha y confirma. Si hoy está marcado como cerrado, al entrar el POS avisa «Hoy es día cerrado»; solo se abre el turno de todos modos si de verdad se va a trabajar.</p></div></div>
 <div class="acc info-topic" data-k="zona cercana envio gratis sin minimo radio lugares cercanos primaria polivalente"><button class="acc-h" type="button">📍 Zona cercana sin envío <span class="acc-ar">▾</span></button><div class="acc-b"><p>Los pedidos <b>a domicilio</b> muy cerca del local van con <b>envío $0 y sin mínimo</b>, en automático. En <b>⚙️ Configuración → 📍 Zona cercana sin envío</b> se cambia el <b>radio</b> (por defecto <b>200 m</b> por ruta) y se agregan <b>lugares cercanos</b> por nombre con su ubicación (la ubicación actual o pegando el enlace de Maps): esos lugares van gratis aunque el radio no los cubra.</p><p>El cliente cercano ve en el menú <b>«¡Tu envío es GRATIS! (zona cercana)»</b> y no le aparece mensaje de mínimo. En Cocina la comanda trae la marca <b>«🚶 Zona cercana · entrega el equipo · envío $0»</b>. El resto de las zonas sigue con su tarifa y su mínimo de siempre.</p><p><b>Entrega cercana (equipo):</b> al estar listo, el botón dice «🚶 Entrega cercana (equipo)»: un colaborador lo entrega caminando y se confirma completo y cobrado desde el POS. No va a la ruta ni a las notificaciones de Ivan.</p></div></div>
 <div class="acc info-topic" data-k="paquetes combo antojo pareja taquealazo familiar chilaquilero desayuno proteinas elegir exacto tacos repartir bloques bebida"><button class="acc-h" type="button">🎁 Paquetes: hay que elegir todo lo incluido <span class="acc-ar">▾</span></button><div class="acc-b"><p>En los paquetes con cosas a elegir, el diálogo <b>obliga a completar la selección exacta</b>: si falta o sobra algo, <b>no se agrega</b> y el aviso dice cuántos faltan o sobran.</p><p><b>Paquetes de tacos</b> (Antojo 3, Pareja Taquera 6, Taquealazo 12): reparte los tacos entre las carnes con <b>− / +</b>. La suma debe ser <b>exacta</b>: si capturas <b>2 paquetes</b>, se eligen el <b>doble</b> de tacos (2 Antojo = 6). El precio del paquete <b>no cambia</b> por las carnes elegidas.</p><p><b>Desayuno en Pareja</b>: un bloque por persona (<b>Desayuno 1</b>, <b>Desayuno 2</b>…). En cada bloque se elige <b>Huevos al Gusto</b> (con su proteína), <b>Hotcakes</b> o <b>Chilaquiles</b> (con su salsa y Con/Sin), y la <b>bebida de esa persona: Agua fresca o Café</b>. Sin bloque completo no se agrega, y el aviso indica qué bloque falta.</p><p><b>Familiar Chilaquilero</b>: sus <b>4 órdenes</b> se reparten entre las proteínas con − / +, suma exacta × cantidad; la salsa y el Con/Sin aplican a todo el paquete. En el <b>Paquete Huevos al Gusto</b>, el <b>Paquete Chilaquiles</b> y el <b>Chilaquilero Express</b> la proteína (y la salsa) se elige como siempre: una sola, obligatoria.</p><p>Los <b>Desayunos Completos</b> (Paquete Huevos al Gusto y Paquete Hotcakes Completo) y el <b>Paquete Chilaquiles</b> incluyen <b>bebida a elegir: Agua fresca o Café</b>. Es obligatoria, ya va incluida en el precio (no suma nada) y queda anotada en la comanda («Bebida: Café») para que cocina la prepare.</p><p>El desglose completo viaja en el renglón del paquete y <b>se lee en Cocina</b> tal como se eligió.</p></div></div>
-<div class="acc info-topic" data-k="apps didi uber rappi 33 comision descuento plataforma productos catalogo sin precios total"><button class="acc-h" type="button">📱 Pedidos de apps con productos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al elegir <b>Apps</b> en Venta, primero se elige el <b>cobro</b> (efectivo o tarjeta) y después <b>qué app llegó</b> (DiDi, Uber Eats o Rappi): el pedido guarda la app específica, por eso en Cocina, Corte y Análisis se ve como «Apps · DiDi», «Apps · Uber Eats» o «Apps · Rappi». Luego aparece un <b>catálogo sencillo SIN precios</b>: busca o filtra por categoría y toca los productos que se deben preparar, con sus opciones esenciales (salsa, proteína, Con/Sin).</p><p>El <b>total se captura tal cual lo marca la app</b>, sin cálculo automático. La comanda entra a Cocina como cualquier pedido y al marcarse <b>ENTREGADO</b> descuenta la <b>receta del almacén</b> (ingredientes y empaques), igual que los demás canales.</p><p>El pago se elige al inicio: en <b>efectivo</b>, si ya pagó, se captura con cuánto y el cambio (calculadora); con <b>tarjeta</b> el pedido nace cobrado, pero ese dinero <b>no está en la caja de hoy</b>: se deposita en el corte semanal.</p><p><b>Liquidación semanal:</b> DiDi paga cada <b>martes</b>, Uber Eats cada <b>lunes</b> y Rappi tiene día configurable en Corte → Apps por cobrar. La tarjeta del periodo se deposita ya menos 33% (67%). El efectivo de apps queda <b>completo en caja</b> y su 33% se descuenta del depósito. Cada app corta por su día de pago (DiDi martes→lunes, Uber lunes→domingo) y <b>las semanas no se juntan</b>: una semana sin registrar queda vencida y separada en Corte → Apps por cobrar, con su propio botón de registro. Por cobrar neto de cada semana = <b>67% tarjeta − 33% efectivo</b>. Ejemplo: tarjeta $1,000 y efectivo $300 → depósito calculado $571 ($670 − $99), y en caja quedan los $300 completos. Registrar el pago semanal pide el PIN de Ivan.</p></div></div>
+<div class="acc info-topic" data-k="apps didi uber rappi 33 comision descuento plataforma productos catalogo sin precios total"><button class="acc-h" type="button">📱 Pedidos de apps con productos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al elegir <b>Apps</b> en Venta, primero se elige el <b>cobro</b> (efectivo o tarjeta) y después <b>qué app llegó</b> (DiDi, Uber Eats o Rappi): el pedido guarda la app específica, por eso en Cocina, Corte y Análisis se ve como «Apps · DiDi», «Apps · Uber Eats» o «Apps · Rappi». Luego aparece un <b>catálogo sencillo SIN precios</b>: busca o filtra por categoría y toca los productos que se deben preparar, con sus opciones esenciales (salsa, proteína, Con/Sin).</p><p>El <b>total se captura tal cual lo marca la app</b>, sin cálculo automático. La comanda entra a Cocina como cualquier pedido y al marcarse <b>ENTREGADO</b> descuenta la <b>receta del almacén</b> (ingredientes y empaques), igual que los demás canales.</p><p>El pago se elige al inicio: en <b>efectivo</b>, si ya pagó, se captura con cuánto y el cambio (calculadora); con <b>tarjeta</b> el pedido nace cobrado, pero ese dinero <b>no está en la caja de hoy</b>: se deposita en el corte semanal.</p><p><b>Liquidación semanal:</b> DiDi paga cada <b>martes</b>, Uber Eats cada <b>lunes</b> y Rappi tiene día configurable en Corte → Apps por cobrar. La tarjeta del periodo se deposita ya menos la comisión de la app. El efectivo de apps queda <b>completo en caja</b> y su comisión se descuenta del depósito. Cada app corta por su día de pago (DiDi martes→lunes, Uber lunes→domingo) y <b>las semanas no se juntan</b>: una semana sin registrar queda vencida y separada en Corte → Apps por cobrar, con su propio botón de registro. Por cobrar neto de cada semana = <b>(100 − comisión)% digital − comisión% efectivo en caja</b>. La comisión es <b>configurable por app</b> en Corte → Apps por cobrar (33% por defecto, solo Ivan con PIN): si DiDi o Uber cobran menos, ajústala y el cálculo se acerca al depósito real; al registrar un pago, el sistema muestra la <b>comisión real implícita</b> de esa semana y ofrece usarla. Ejemplo con 33%: tarjeta $1,000 y efectivo $300 → depósito calculado $571 ($670 − $99), y en caja quedan los $300 completos. En Inicio, Apps por depositar muestra <b>hoy y ayer por app</b> (digital vs efectivo) y cada semana trae el desglose <b>pedido por pedido</b> para comparar contra la app. Registrar el pago semanal pide el PIN de Ivan.</p></div></div>
 <div class="acc info-topic" data-k="pago final cobrar por cobrar pendiente efectivo transferencia tarjeta entregar"><button class="acc-h" type="button">💵 Pago al final y «Marcar cobrado» <span class="acc-ar">▾</span></button><div class="acc-b"><p>En el local el cliente paga <b>al final</b>: la comanda va a cocina con la insignia <b>⏳ Por cobrar</b>. Igual a domicilio (al entregar) y en apps con efectivo.</p><p><b>Un solo lugar por comanda:</b> si está en <b>Cocina</b>, falta entregarlo; si está en <b>Corte</b>, falta cobrarlo. Mientras falta prepararlo o entregarlo vive solo en Cocina, donde también se puede cobrar antes, dividir la cuenta, agregar un extra o editarlo. Al entregarlo sin cobrar pasa solo a <b>Por cobrar</b> de Corte (o a <b>En el local</b> si es comer aquí).</p><p>Cuando pague, <b>Caja o Ivan</b> la marca con <b>«💵 Marcar cobrado»</b> donde viva la comanda y elige cómo pagó. El Chef no ve montos ni cobra.</p><p>El corte solo suma pedidos <b>ya cobrados</b>; los pendientes se listan aparte y no se pierden.</p></div></div>
 <div class="acc info-topic" data-k="cocina prepara preparar opciones quitar ocultar editar renglon tocar cambiar proteina salsa agregar extra producto libre"><button class="acc-h" type="button">🍳 Flujo de pedidos: aceptar, listo, opciones y Quitar <span class="acc-ar">▾</span></button><div class="acc-b"><p>El flujo va por pestañas: <b>⏳ Pedidos en espera → 🔥 En preparación → ✅ Pedidos listos → 💵 Cobrar</b>, cada una con su contador. En cada tarjeta el botón grande y dorado es la <b>acción principal</b>: <b>✅ Aceptar</b> en espera (pasa solo a En preparación, sin botón de iniciar), <b>✅ Marcar listo</b> en preparación y <b>Entregar</b> en listos. En preparación, «⏱️ + Tiempo» suma minutos si hace falta. Debajo, en una fila aparte y más pequeña, van las <b>opciones</b>: <b>➕ Agregar extra</b>, <b>✂️ Dividir cuenta</b>, <b>✏️ Editar</b>, <b>🚫 Cancelar pedido</b> y <b>🗑 Quitar</b>.</p><p><b>🗑 Quitar NO cancela ni borra:</b> solo oculta ese pedido de la lista de Cocina de este celular (por ejemplo, si ya se atendió por otro lado). El pedido sigue en la base y en <b>Cocina</b>, solo oculto en este celular, hasta entregarse; si se entrega sin cobrar pasará a <b>Corte</b>. Arriba de Cocina aparece «Mostrar pedidos ocultos» para volver a verlos todos.</p><p><b>➕ Agregar extra</b> tiene dos opciones: <b>Concepto libre</b> (algo fuera de catálogo con su monto, como el Extra libre de Venta) o <b>Producto del menú</b> (se busca en el catálogo y se elige con sus opciones normales; se suma con su precio real y al entregarse descuenta su receta del almacén, igual que cualquier producto).</p><p><b>Editar tocando el renglón:</b> en el editor de una comanda, toca cualquier renglón (ej. «1x Paquete Antojo Individual») y se abre su pantalla de opciones con los valores que ya tenía preseleccionados; al guardar se reemplaza solo ese renglón, con precio y especificaciones recalculados. Si el producto ya no está en el catálogo o su variante está agotada, el sistema avisa y no cambia nada.</p><p><b>En Corte</b>, lo que espera cobro (<b>🪑 En el local</b>, <b>⏳ Por cobrar</b> y <b>⏰ Pendientes de días anteriores</b>) está hasta arriba, antes del resumen y del cierre; al cobrar un ticket desaparece de ahí y pasa a <b>✅ Cobradas / terminadas</b>. Cada sección de Cocina y de Corte se puede plegar y desplegar tocando su encabezado (▸/▾).</p></div></div>
 <div class="acc info-topic" data-k="propinas comanda apartadas no son venta corte csv cobrar propina cobrar compacta fila"><button class="acc-h" type="button">💰 Propina al cobrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>La propina se captura <b>en cada comanda, al cobrarla</b>: en el panel de «Marcar cobrado» (y en el registro de apps) hay una <b>sola fila discreta «Propina (opcional)»</b> con un <b>campo chico</b> para escribir otro monto y los botones rápidos <b>$10 / $20 / $50</b> en tamaño reducido; el botón <b>$0</b> la deja en cero. Default: $0.</p><p>El <b>Corte suma solo</b> las propinas de las comandas cobradas del día en el renglón «Propinas (apartadas, no son venta)» y ese total es el que se guarda en el cierre y en el CSV. Ya no se captura un total a mano.</p><p>Las propinas <b>no son venta</b>: no suman a ventas, ni a canales, ni a métodos de pago. La voz nunca anuncia propinas ni dinero.</p></div></div>
@@ -1898,9 +1899,9 @@ body.lt-drawer-open #mobileNav{display:none!important}
 <div class="acc info-topic" data-k="borrar articulo vaciar comanda quitar renglon arrepentir antes registrar enviar cocina eliminar"><button class="acc-h" type="button">🗑 Borrar un artículo o vaciar la comanda <span class="acc-ar">▾</span></button><div class="acc-b"><p>Esto es solo para la comanda que se está armando en <b>Venta</b>, <b>antes</b> de registrarla y enviarla a cocina (barra expandida y modo revisión): todavía no hay nada guardado, por eso es simple y <b>no pide PIN</b>.</p><p><b>Borrar un artículo:</b> cada renglón trae su botón <b>«🗑 Quitar»</b>, además de los <b>− / +</b> de cantidad (con − hasta 0 también se quita). El renglón sale y los totales se recalculan solos.</p><p><b>Vaciar todo:</b> toca <b>«🗑 Vaciar comanda»</b>: el botón se convierte en <b>«¿Seguro? Vaciar / Cancelar»</b> por unos segundos. Con <b>Vaciar</b> se borran todos los artículos, la comanda queda vacía (totales en $0) y, si estabas en la revisión, sales de ella a la comanda vacía. Con <b>Cancelar</b> (o esperando unos segundos) no se borra nada.</p><p>Las comandas <b>ya registradas</b> no se tocan aquí: esas siguen con su flujo de <b>Editar</b> en Cocina (el PIN de Ivan solo se pide si ya está cobrada) o <b>Cancelar con PIN de Ivan</b>.</p></div></div>
 <div class="acc info-topic" data-k="extras sueltos venta rapida fuera de catalogo cigarro chicle monto teclado"><button class="acc-h" type="button">🧮 Extras sueltos / venta rápida <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para cobrar algo <b>fuera del menú</b> (un cigarro, un chicle): botón <b>«Extras sueltos — venta rápida»</b> en Venta.</p><p>Lo usa Caja o Ivan (al Chef no le aparece). Escribe el monto con el teclado en pantalla: suma al total del día y al corte , no pasa por cocina y no entra al catálogo.</p><p>A un pedido por cobrar también se le agrega un extra desde su <b>«Marcar cobrado»</b>.</p></div></div>
 <div class="acc info-topic" data-k="cocina estados nuevo confirmado preparando listo entregado tiempos por vencer retrasado barra proceso"><button class="acc-h" type="button">👨‍🍳 Cocina: estados y tiempos <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cada comanda avanza: <b>Pedidos en espera → En preparación → Pedidos listos → Cobrar</b>. Al <b>aceptar</b> pasa sola a En preparación (ya no hay botón de iniciar preparación); ahí el cocinero puede <b>agregar tiempo</b> (+5/+10/+15) con «⏱️ + Tiempo» y marcar <b>Listo</b> al terminar.</p><p>Trae cuenta regresiva: en <b>ámbar «por vencer»</b> cuando le quedan pocos minutos y en <b>rojo «¡RETRASADO!»</b> si se pasa del estimado; arriba se cuentan los retrasados.</p><p>Las del <b>menú digital (QR)</b> caen solas con sus especificaciones. La vista se actualiza cada 10 segundos y los pedidos nuevos suenan y se anuncian por voz. La voz nunca anuncia dinero.</p></div></div>
-<div class="acc info-topic" data-k="corte caja cierre 3 pm confirmacion gastos dia csv efectivo esperado descargar"><button class="acc-h" type="button">🧮 Corte de caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>El aviso de cierre sale a las <b>3:00 PM</b>; cerrar sin PIN es de <b>3:15 a 4:00 PM</b> y fuera de esa ventana pide PIN. Si desde las 3:15 PM ya no hay nada en espera ni pendientes en Corte y la caja sigue abierta, aparece <b>«✅ Todo confirmado. Es hora de cerrar caja»</b> con botón directo al cierre. El cierre pide <b>confirmación</b> por si llegan clientes de última hora.</p><p><b>Efectivo esperado (lo que debe haber físicamente en caja)</b> = fondo + efectivo no apps + <b>100% del efectivo de apps</b> + propinas en efectivo − gastos del día. El 33% de apps en efectivo ya no se aparta de la caja: se descuenta del depósito semanal. Las apps con tarjeta van separadas como por cobrar semanal y no bloquean el cierre. El cambio ya está descontado (lo cobrado en efectivo es el total del pedido). Lo no cobrado no suma. Las propinas de transferencia/tarjeta no están en caja.</p><p>El cobro vive en la pestaña <b>💵 Cobrar</b>; el <b>Corte</b> quedó en el menú ☰ para no estorbar. <b>Midory</b> ve el corte sencillo y claro; <b>Ivan</b> ve ventas y cuánto dinero queda en caja. <b>Christov</b> ve el flujo y los <b>costos</b> de los productos, sin cobrar ni corte. El cierre lo controla Caja (Ivan siempre puede) y vale para todos los aparatos.</p><p>Los gastos se registran en <b>☰ → Compras y gastos</b>: <b>Salió de caja</b> baja el efectivo esperado; <b>Lo pagó Ivan (fuera de caja)</b> no baja la caja y sí entra a gastos del mes y a su utilidad. Midory puede registrar la carne que Ivan pagó de su bolsa con categoría Carne y la fecha de la compra. El botón <b>«Descargar corte (CSV)»</b> guarda el resumen del día.</p></div></div>
+<div class="acc info-topic" data-k="corte caja cierre 3 pm confirmacion gastos dia csv efectivo esperado descargar"><button class="acc-h" type="button">🧮 Corte de caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>El aviso de cierre sale a las <b>3:00 PM</b>; cerrar sin PIN es de <b>3:15 a 4:00 PM</b> y fuera de esa ventana pide PIN. Si desde las 3:15 PM ya no hay nada en espera ni pendientes en Corte y la caja sigue abierta, aparece <b>«✅ Todo confirmado. Es hora de cerrar caja»</b> con botón directo al cierre. El cierre pide <b>confirmación</b> por si llegan clientes de última hora.</p><p><b>Efectivo esperado (lo que debe haber físicamente en caja)</b> = fondo + efectivo no apps + <b>100% del efectivo de apps</b> + propinas en efectivo − gastos del día. La comisión de apps en efectivo ya no se aparta de la caja: se descuenta del depósito semanal. Las apps con tarjeta van separadas como por cobrar semanal y no bloquean el cierre. El cambio ya está descontado (lo cobrado en efectivo es el total del pedido). Lo no cobrado no suma. Las propinas de transferencia/tarjeta no están en caja.</p><p>El cobro vive en la pestaña <b>💵 Cobrar</b>; el <b>Corte</b> quedó en el menú ☰ para no estorbar. <b>Midory</b> ve el corte sencillo y claro; <b>Ivan</b> ve ventas y cuánto dinero queda en caja. <b>Christov</b> ve el flujo y los <b>costos</b> de los productos, sin cobrar ni corte. El cierre lo controla Caja (Ivan siempre puede) y vale para todos los aparatos.</p><p>Los gastos se registran en <b>☰ → Compras y gastos</b>: <b>Salió de caja</b> baja el efectivo esperado; <b>Lo pagó Ivan (fuera de caja)</b> no baja la caja y sí entra a gastos del mes y a su utilidad. Midory puede registrar la carne que Ivan pagó de su bolsa con categoría Carne y la fecha de la compra. El botón <b>«Descargar corte (CSV)»</b> guarda el resumen del día.</p><p><b>Corregir pago (casos raros):</b> si una comanda cobrada quedó con el método equivocado (ej. se iba a pagar en tarjeta y fue efectivo en caja, o el efectivo lo cobró el repartidor de la app y no está en caja), <b>solo Ivan</b> puede corregirlo con el botón <b>🔧 Corregir pago</b> en Corte → Cobradas o en el Historial, con su PIN y un motivo corto. Midory y Christov no lo ven. No cambia el total; el efectivo esperado, el corte y las apps por semana se recalculan al instante, y queda en la auditoría. Si ese día ya se cerró, hay que volver a cerrar.</p></div></div>
 <div class="acc info-topic" data-k="abrir caja cerrar caja horario 8 am 3 pm ventana 15 minutos pin fuera horario anticipada tardia habilitar fondo apertura cierre reabrir reapertura segundo cierre reemplaza sesion automatica cliente tardio"><button class="acc-h" type="button">🔓 Abrir y cerrar la caja <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Corte → Caja del día</b> se ve siempre el estado: <b>🔒 Caja sin abrir</b>, <b>🟢 Caja abierta desde las HH:MM · Fondo $X</b> o <b>✅ Caja cerrada a las HH:MM</b>. Desde la v47.18 el turno es <b>bloqueante para operar</b>: si la caja no está abierta no se pueden meter pedidos, cobrar ni entregar en ningún aparato hasta abrirla (quien abre, abre para todos y ningún otro aparato vuelve a pedir abrirla). <b>Excepción solo de Ivan:</b> Ivan puede entrar con su PIN a <b>consultar todo sin abrir el turno</b> (ventas, resumen, Corte, historial y configuración) con el aviso «Turno sin abrir · solo consulta» y el botón «Abrir turno»; consultar no abre el turno. Christov y Midory siguen con la compuerta completa: sin turno abierto no entran a sus pantallas de trabajo.</p><p><b>Abrir caja:</b> al entrar Chef o Caja, si la caja de hoy no está abierta en ningún aparato, aparece la pantalla <b>«Abre el turno para empezar»</b> con el fondo prellenado: hasta abrirla <b>no se pueden meter pedidos, cobrar ni entregar en ningún aparato</b>. Ivan entra a consultar sin esa pantalla y abre el turno solo si toca «Abrir turno». Quien abre en un aparato <b>desbloquea todos en segundos</b>; si otro ya abrió, la compuerta desaparece sola sin pedir fondo otra vez y Corte muestra la caja abierta con su fondo. También se puede abrir en <b>Corte → Caja del día</b>.</p><p><b>Cerrar caja:</b> lo controla <b>Caja (Midory)</b>; Ivan siempre puede y el Chef no cierra. El aviso previo sale a las 3:00 PM y el cierre <b>sin PIN es de 3:15 a 4:00 PM</b> con el botón <b>«Cerrar caja de hoy»</b>: efectivo contado, diferencia en vivo, resumen, CSV y al final el reporte de insumos. El cierre es <b>una sola vez para todos los aparatos</b>. Si Corte queda vacío desde las 3:15 PM, aparece el aviso directo de cerrar caja. Queda registrada la <b>hora de cierre</b>. Si la caja no se abrió, el botón de cerrar te lleva primero a abrirla.</p><p><b>Al cerrar la caja, la sesión se cierra sola:</b> en cuanto el cierre queda guardado y el reporte de insumos se envía, se marca sin faltantes o se salta, el sistema se despide («¡Excelente trabajo, equipo de Los Taquealex!») y vuelve a la pantalla de inicio de sesión. El turno queda cerrado en todos los aparatos. Si el guardado del cierre <b>falla</b>, la sesión <b>no</b> se cierra: el equipo se queda dentro para reintentarlo.</p><p><b>¿Llega un cliente tardío después del cierre?</b> En la tarjeta de la caja aparece el botón <b>«🔓 Reabrir caja»</b>: pide <b>siempre el PIN de Ivan</b>, a cualquier hora, sin importar las ventanas normales. La caja vuelve a abrirse <b>con el mismo fondo del día</b> (no se recaptura), la reapertura queda registrada con su hora y la marca <b>«con PIN»</b> junto a la apertura del día, y se puede vender con normalidad: las ventas del día no se reinician, son los pedidos del día.</p><p><b>El segundo cierre también es solo con PIN de Ivan</b>, a cualquier hora, y al guardarse <b>reemplaza al cierre anterior de ese mismo día</b> con el corte completo y actualizado (ya no marca error por fecha duplicada). Tras guardarlo y pasar el reporte de insumos, la sesión se cierra sola otra vez.</p><p><b>¿Cuándo pide PIN?</b> Abrir entre 7:45 y 8:15 AM y cerrar entre 3:15 y 4:00 PM no pide PIN. Fuera de esas ventanas, <b>Caja mete su PIN de usuario</b> e Ivan el PIN de Ivan. Antes de la ventana, el botón muestra el candado con su explicación: no es un error, es el camino con PIN. La apertura o el cierre fuera de horario quedan marcados «con PIN» en el estado y en el corte. La reapertura y el segundo cierre son la excepción: <b>siempre PIN de Ivan</b>, a cualquier hora.</p><p>El aviso previo de cierre sale a las <b>3:00 PM</b>. Desde las <b>3:15 PM</b>, si En el local, Por cobrar y Pendientes están en cero y la caja sigue abierta, aparece <b>«✅ Todo confirmado. Es hora de cerrar caja»</b>; si entra un pedido nuevo, desaparece. Las horas se leen del reloj de este aparato.</p></div></div>
-<div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada en la base compartida por fecha, con su hora de apertura: si se abre en la tablet, este celular lo ve en segundos y ya no pide abrirla de nuevo. Quien abre, abre para todos; igual el cierre, una sola vez para todos.</p><p><b>Efectivo esperado</b> = fondo + efectivo no apps + <b>100% del efectivo de apps cobrado</b> + propinas en efectivo − gastos del día. El 33% de ese efectivo de apps se descuenta después del depósito semanal, no de la caja. Tarjeta y transferencia no entran al efectivo; las apps con tarjeta se ven aparte como por cobrar semanal. Las propinas van apartadas (las de transferencia/tarjeta no están en caja) y lo por cobrar queda fuera. En Corte cada cifra muestra su fórmula.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
+<div class="acc info-topic" data-k="caja inicial apertura fondo cuadre diferencia contado esperado sobrante faltante abrir"><button class="acc-h" type="button">💰 Caja inicial y cuadre del corte <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al abrir, captura la <b>caja inicial</b> en <b>Corte → Caja del día</b>: con cuánto dinero se abrió la caja (el fondo o cambio). Se captura con el botón <b>«🔓 Abrir caja»</b> (ver el tema «Abrir y cerrar la caja»: en la ventana sin PIN 7:45–8:15 AM no pide PIN; fuera de ella, sí) y queda registrada en la base compartida por fecha, con su hora de apertura: si se abre en la tablet, este celular lo ve en segundos y ya no pide abrirla de nuevo. Quien abre, abre para todos; igual el cierre, una sola vez para todos.</p><p><b>Efectivo esperado</b> = fondo + efectivo no apps + <b>100% del efectivo de apps cobrado</b> + propinas en efectivo − gastos del día. La comisión de ese efectivo de apps se descuenta después del depósito semanal, no de la caja. Tarjeta y transferencia no entran al efectivo; las apps con tarjeta se ven aparte como por cobrar semanal. Las propinas van apartadas (las de transferencia/tarjeta no están en caja) y lo por cobrar queda fuera. En Corte cada cifra muestra su fórmula.</p><p>Al cerrar, escribe el <b>efectivo contado</b> (lo que hay físicamente en caja) y el sistema marca la <b>diferencia</b>: «Cuadra ✅», sobra o falta. La caja inicial, el contado y la diferencia quedan en el corte del día y en el CSV.</p></div></div>
 <div class="acc info-topic" data-k="reporte insumos faltantes cerrar whatsapp ivan sin faltantes dictar voz"><button class="acc-h" type="button">🧾 Reporte de insumos al cerrar <span class="acc-ar">▾</span></button><div class="acc-b"><p>Al confirmar el cierre se abre solo el <b>reporte de insumos</b> faltantes o por terminarse.</p><p><b>Dicta por voz o escribe</b> la lista y envíala: llega por WhatsApp a Ivan y queda guardada en el corte de hoy.</p><p>Si no falta nada, toca <b>«Sin faltantes»</b>. También se puede abrir cuando quieras desde Corte.</p></div></div>
 <div class="acc info-topic" data-k="disponibilidad ingredientes agotado catalogo menu digital longaniza opcion apagar pin salsa roja verde divorciados campechano bistec dependencias"><button class="acc-h" type="button">🚫 Disponibilidad de ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Catálogo</b>: si un insumo se acaba, apágalo. Se quita <b>solo esa opción</b> (ej. longaniza) en tacos, tortas, chilaquiles, paquetes y extras; el producto sigue a la venta.</p><p>Las <b>salsas también tienen su interruptor</b>: <b>Salsa Roja</b> y <b>Salsa Verde</b>. Si se acaba la roja, se apagan los chilaquiles <b>Rojos</b>; si se acaba la verde, se apagan los <b>Verdes</b>. Los <b>Divorciados se apagan solos si se acaba cualquiera de las dos salsas</b>, porque llevan las dos. Y si se acaban <b>las dos salsas</b>, los <b>chilaquiles dejan de venderse por completo</b> (salen como agotados en la venta).</p><p>El <b>campechano se apaga solo si se acaba el bistec o la longaniza</b>, porque el campechano lleva los dos: no hace falta apagarlo a mano, se bloquea en tacos, tortas, huevos, paquetes y extras.</p><p>El cambio de ingrediente se refleja en seguida en el menú digital de los clientes y en Venta, donde la opción se ve como Agotado .</p><p>Cambiar un interruptor en Catálogo <b>no pide PIN de Ivan</b>: queda registrado con tu usuario (quién hizo qué). Desde el buscador o por voz sí pide el PIN de Ivan. El «Agotado» de producto completo vale solo en este celular; el de ingrediente sí se refleja en el menú digital.</p><p>Los <b>cereales</b> también tienen su interruptor, en su propio grupo <b>«Cereales»</b>: <b>Froot Loops</b>, <b>Zucaritas</b>, <b>Choco Krispis</b> y <b>Pop Corns</b>. Si se acaba uno, el <b>Cereal Preparado</b> ya no lo ofrece al elegir; si se acaban <b>los cuatro</b>, el Cereal Preparado deja de venderse por completo.</p></div></div>
 <div class="acc info-topic" data-k="buscar buscador lupa producto ingrediente salsa roja verde apaga prende agotado disponible longaniza bistec chilaquiles"><button class="acc-h" type="button">🔎 Buscar productos e ingredientes <span class="acc-ar">▾</span></button><div class="acc-b"><p>El botón <b>🔎 Buscar</b> (en Venta y en Catálogo) encuentra dos cosas escribiendo:</p><p><b>Productos:</b> escribe parte del nombre («chilaquiles», «torta», «cuernito») y toca el resultado para abrirlo en Venta y agregarlo.</p><p><b>Ingredientes:</b> escribe el ingrediente («salsa roja», «salsa verde», «longaniza», «bistec») y sale su tarjeta con su estado (<b>Disponible / Agotado</b>) y el botón para cambiarlo ahí mismo, con el PIN de Ivan. Al apagarlo se apaga esa opción en el menú digital de los clientes al momento.</p><p><b>También por voz:</b> el botón <b>🎤</b> junto a 🔎 Buscar (o dentro del buscador) enciende el micrófono y entiende lo mismo que escribiendo: «apaga la longaniza», «prende el zucaritas», «pausa pedidos», «reanuda pedidos», «marca listo el pedido 12», «mándalo a reparto el pedido 12», «entrega el pedido 12», «apágala longanisa» (entiende typos) y «busca chilaquiles». La confirmación se <b>escribe siempre</b> en el buscador y, si el teléfono la soporta, también se <b>escucha</b>. Ojo honesto: el dictado por voz depende del teléfono — en la APK usa el reconocimiento de voz de Android y en Chrome el del navegador; en Firefox no hay dictado. Si este teléfono no trae reconocimiento de voz, el botón 🎤 queda desactivado y el comando se escribe (o se dicta con el micrófono del propio teclado), que funciona igual. La voz hablada de los avisos también depende del motor TTS del teléfono: si no tiene voz es-MX instalada, suena con otro acento y Configuración lo dice claro.</p><p><b>Entregar por voz:</b> solo si el pedido ya está Listo <b>y cobrado</b>. Si falta cobrar, el asistente lo dice y hay que usar el botón «Entregar ✓» de Cocina, que primero confirma que va completo y luego cobra. <b>«Mándalo a reparto»</b> solo vale para domicilio y con el pedido Listo: abre la pregunta «¿va completo?» igual que el botón «Enviar» de Cocina.</p><p><b>🧠 Lo que ya aprendí:</b> cuando el asistente pregunta «¿Quisiste decir…?» y dices que sí, guarda tu frase en este celular y la próxima vez va directo. Las frases guardadas se ven en el propio buscador, con un botón para borrarlas (solo borra eso).</p></div></div>
@@ -1917,7 +1918,7 @@ body.lt-drawer-open #mobileNav{display:none!important}
 <div class="acc info-topic" data-k="recetas gramajes porcion costo almacen descuento entregado bistec 90 tortilla piezas"><button class="acc-h" type="button">📏 Recetas y gramajes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>Insumos y costos</b>, al final: la <b>receta</b> de cada producto, renglón por renglón: insumo, cantidad y unidad (<b>g, ml o piezas</b>). <b>Ej.: Taco de bistec → bistec 90 g · tortilla 2 piezas · papa 30 g.</b> Editar pide el PIN.</p><p>Cada renglón muestra su <b>costo en vivo</b> y el producto su <b>costo estimado por porción</b>; si un insumo no tiene costo, el renglón se marca <b>«sin costo registrado»</b>.</p><p>Al marcar un pedido <b>ENTREGADO</b>, el almacén descuenta la receta, <b>una sola vez</b> por pedido. Lo capturado <b>por piezas</b> se convierte con el peso por pieza del insumo; si falta ese peso, el renglón queda <b>pendiente</b> y no descuenta. Los pedidos de <b>apps también descuentan</b> su receta al entregarse, porque ya traen sus productos marcados desde el catálogo sin precios.</p></div></div>
 <div class="acc info-topic" data-k="historial precios ganancias dia margen costo insumo compra subio bajo"><button class="acc-h" type="button">📈 Historial de precios y ganancias por día <span class="acc-ar">▾</span></button><div class="acc-b"><p>Está en <b>☰ → 🌽 Insumos y costos → 📈 Precios y ganancias por día</b>. Cada vez que se confirma una compra — con <b>🎫 Leer ticket</b> o registrando la compra a mano en Insumos — el sistema guarda en el historial la <b>fecha, la cantidad comprada y el costo</b> de cada insumo. Editar el costo de un insumo a mano en su botón ✏️ <b>no</b> es una compra y no genera registro.</p><p>El <b>margen del día</b> se calcula costeando cada producto vendido con su <b>receta</b> y con el <b>precio de cada insumo vigente ese día</b> (el de su última compra en o antes de ese día): si el queso subió el jueves, las ventas del lunes se costean al precio del lunes y las del jueves al nuevo. <b>Ganancia bruta = venta del día − costo de insumos de lo vendido</b>, y el margen es esa ganancia como porcentaje de la venta. Si un insumo no tenía compra registrada en o antes de ese día, se usa su primer costo conocido o el actual y la pantalla lo marca como <b>estimado</b>.</p><p>Los productos <b>sin receta</b> no se pueden costear: quedan fuera del costo y la pantalla lo dice («N productos sin receta no están costeados»), para que la ganancia no parezca mayor de lo real. Para costearlos, captura su receta en <b>📏 Recetas y gramajes por producto</b>.</p><p>La lista de <b>movimiento de precios</b> compara el costo actual de cada insumo contra su compra anterior: <b>rojo ▲ si subió, verde ▼ si bajó</b>. Tocando un insumo se ven sus compras recientes con fecha, cantidad, total y costo unitario.</p><p>Si el historial se está guardando <b>solo en este celular</b>, la vista muestra un aviso para Ivan; nada se pierde: los registros se quedan en el celular y se suben cuando la tabla exista.</p></div></div>
 <div class="acc info-topic" data-k="consumo equipo colaboradores comida bebida no es venta almacen receta"><button class="acc-h" type="button">🍽️ Consumo del equipo <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si un colaborador <b>toma o se prepara</b> algo, regístralo en <b>☰ → Consumo del equipo</b>: producto del menú o insumo directo, con nota de quién.</p><p><b>No es venta</b>: no suma a ningún total del corte; solo <b>descuenta del almacén</b> al momento (el producto descuenta su receta).</p><p>En Corte aparece solo el <b>conteo del día</b>, como información.</p></div></div>
-<div class="acc info-topic" data-k="analisis mes resumen ivan whatsapp enviar pin resultados"><button class="acc-h" type="button">📊 Análisis del mes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Análisis</b> (pide el PIN): resumen del mes con pedidos cobrados, gastos, la comisión del 33% de apps liquidada contra el depósito semanal y las propinas apartadas.</p><p>Al <b>primer cierre del mes nuevo</b>, el resumen del mes anterior queda listo aquí para enviarse.</p><p>El envío necesita un toque: eliges el destino en el momento (WhatsApp de Ivan, otro número, correo o copiar).</p></div></div>
+<div class="acc info-topic" data-k="analisis mes resumen ivan whatsapp enviar pin resultados"><button class="acc-h" type="button">📊 Análisis del mes <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Análisis</b> (pide el PIN): resumen del mes con pedidos cobrados, gastos, la comisión de apps liquidada contra el depósito semanal y las propinas apartadas.</p><p>Al <b>primer cierre del mes nuevo</b>, el resumen del mes anterior queda listo aquí para enviarse.</p><p>El envío necesita un toque: eliges el destino en el momento (WhatsApp de Ivan, otro número, correo o copiar).</p></div></div>
 <div class="acc info-topic" data-k="configuracion pin dueno candado bloqueo seguridad ajustes letra voz tiempos"><button class="acc-h" type="button">⚙️ Configuración, usuarios y PIN de Ivan <span class="acc-ar">▾</span></button><div class="acc-b"><p>En <b>☰ → Configuración</b> (solo Ivan) se ajusta todo: negocio y jornada, apariencia, voz y avisos, tiempos de cocina, inventario, <b>usuarios y roles</b> y seguridad. Los ajustes de este celular se guardan aquí y aplican en vivo; días cerrados, estado de reparto y pausa de pedidos se comparten con el menú digital.</p><p>Cada quien entra con su <b>PIN de usuario de 4 dígitos</b> y ve solo lo suyo: <b>Ivan</b> todo, <b>Christov (Chef)</b> cocina y comandas sin dinero, <b>Midory (Caja)</b> cobros, corte sencillo, estado de reparto y el cierre. El <b>PIN de Ivan</b> (4 a 6 dígitos) es otro candado para acciones delicadas; solo se guarda su huella, nunca el número.</p><p>El bloqueo automático viene apagado por defecto ; si se enciende, se eligen los minutos (3 es el sugerido) y se desbloquea con el PIN de Ivan. Para cambiar de persona usa el botón con tu nombre y «Cambiar»: regresa a la pantalla principal.</p></div></div>
 <div class="acc info-topic" data-k="segundo plano notificaciones pantalla encendida cerrar app avisos wake lock volver"><button class="acc-h" type="button">📡 Segundo plano y notificaciones <span class="acc-ar">▾</span></button><div class="acc-b"><p>Deja la app <b>abierta e instalada</b>: con «Mantener pantalla encendida» el celular no se duerme y ningún pedido pasa desapercibido.</p><p>Si sales a otra app o el celular se bloquea, <b>al volver</b> el sistema se pone al corriente al instante y anuncia los pedidos que llegaron, <b>una sola vez</b>.</p><p>Si cierran la app <b>por completo</b>, los avisos vuelven al abrirla: por eso conviene dejarla abierta.</p></div></div>
 <div class="acc info-topic" data-k="cerrar sesion despedida bienvenida excelente trabajo animaciones sabado lunes"><button class="acc-h" type="button">👋 Cerrar sesión y animaciones <span class="acc-ar">▾</span></button><div class="acc-b"><p>Para <b>cambiar de persona</b>, toca el botón con tu nombre y «Cambiar»: en la tablet regresa a la <b>pantalla principal sin montos</b> y cada quien mete su PIN. Al <b>cerrar sesión</b> de la cuenta (encabezado o menú ☰) aparece la despedida: <b>«¡Excelente trabajo, equipo de Los Taquealex!»</b>.</p><p>El <b>sábado</b> dice «Nos vemos el lunes · ¡Bonito fin de semana!»; los demás días, «Nos vemos mañana». Al terminar o tocarla, aparece el inicio de sesión de la cuenta; después cada quien entra con su PIN.</p><p>La bienvenida y la despedida se apagan en <b>Configuración → Apariencia</b>.</p></div></div>
@@ -3040,11 +3041,248 @@ function payMethodKind(o){
   return m;
 }
 function appsCashCents(o){if(!o||!isAppChannel(o.channel))return 0;var sp=splitParts(o);if(sp.length)return splitMethodCents(o,"efectivo");return (isPaid(o)&&payMethodKind(o)==="efectivo")?(o.total_cents||0):0}
-function appsCardCents(o){if(!o||!isAppChannel(o.channel))return 0;var sp=splitParts(o);if(sp.length)return splitMethodCents(o,"tarjeta");return ((isPaid(o)||courierPendingOK(o))&&payMethodKind(o)==="tarjeta")?(o.total_cents||0):0}
+/* v47.30: en apps, lo DIGITAL ya lo cobró la plataforma: cuenta en la
+   liquidación si está pagado O entregado, aunque el equipo no haya
+   marcado paid. Antes un pedido tarjeta entregado sin marcar cobrado
+   no contaba y el depósito real llegaba mayor que el calculado. El
+   efectivo en caja sí exige paid: es dinero físico. */
+function appsCardCents(o){if(!o||!isAppChannel(o.channel))return 0;var sp=splitParts(o);if(sp.length)return splitMethodCents(o,"tarjeta");return ((isPaid(o)||o.status==="entregado"||courierPendingOK(o))&&payMethodKind(o)==="tarjeta")?(o.total_cents||0):0}
+function appOrderUnclassifiedCents(o){if(!o||!isAppChannel(o.channel)||splitParts(o).length)return 0;if(appsCardCents(o)||appsCashCents(o))return 0;return (isPaid(o)||o.status==="entregado")?(o.total_cents||0):0}
 /* Propina en efectivo de UN pedido: partes en efectivo de una cuenta
    dividida, o la propina solo si el pedido se cobro en efectivo. Las
    propinas de transferencia/tarjeta NO estan en caja. */
 function orderTipCashCents(o){if(!o)return 0;var sp=splitParts(o);if(sp.length)return sp.filter(function(p){return p.method==="efectivo"}).reduce(function(a,p){return a+(p.tip||0)},0);return (isPaid(o)&&payMethodKind(o)==="efectivo")?orderTipCents(o):0}
+
+/* ===== v47.29 · CORREGIR PAGO (casos raros) — SOLO IVAN =====
+   Caso real 23-dic-2026, comanda #227 DiDi $75: se iba a pagar en
+   tarjeta y al final el efectivo SÍ quedó en caja, pero el detalle
+   viejo decía «tarjeta» y el historial imprimía «efectivo ·
+   tarjeta». El efectivo esperado ya incluía los $75 (correcto) y
+   debe seguir incluyéndolos; solo había que limpiar la etiqueta.
+   Ivan: «solo yo lo corrigo como dueño». El botón solo lo ve Ivan
+   (Midory y Christov no) y confirmar pide SIEMPRE su PIN de dueño.
+   No cambia total, productos ni estado entregado; motivo corto
+   obligatorio y auditoría en pos_audit (quién, antes, después,
+   motivo). Opciones de apps:
+   - tarjeta_app: payment_method tarjeta (va al depósito semanal).
+   - efectivo_caja: payment_method efectivo (100% en caja; su 33%
+     se descuenta del depósito semanal).
+   - repartidor: el efectivo lo cobró el repartidor/app y NO está
+     en caja. Se guarda como tarjeta + marcador en el detalle, así
+     no suma al esperado y en la liquidación semanal entra como
+     tarjeta (neto 67%, igual que total − 33%), pero etiquetado
+     distinto y en su propio renglón del desglose, sin doble conteo.
+   Al corregir se limpia el payment_detail viejo que contradiga el
+   método nuevo (raíz del «efectivo · tarjeta»). */
+var COURIER_CASH_RE=/efectivo lo cobró el repartidor|lo cobró el repartidor\/app/i;
+var COURIER_CASH_TXT="Efectivo lo cobró el repartidor/app (NO está en caja)";
+function isCourierCash(o){return !!o&&isAppChannel(o.channel)&&COURIER_CASH_RE.test(String(o.payment_detail||""))}
+function appsCourierCents(o){return (isCourierCash(o)&&(isPaid(o)||o.status==="entregado"||courierPendingOK(o)))?(o.total_cents||0):0}
+function payChoiceOf(o){
+  if(!o)return "";
+  if(isCourierCash(o))return "repartidor";
+  var k=payMethodKind(o);
+  if(isAppChannel(o.channel)){
+    if(k==="efectivo")return "efectivo_caja";
+    if(k==="tarjeta")return "tarjeta_app";
+  }
+  return k;
+}
+function payChoiceLabel(choice){
+  return {
+    tarjeta_app:"💳 Tarjeta de la app (no está en caja, va al depósito)",
+    efectivo_caja:"💵 Efectivo recibido en caja",
+    repartidor:"🛵 "+COURIER_CASH_TXT,
+    efectivo:"💵 Efectivo",
+    transferencia:"🏦 Transferencia",
+    tarjeta:"💳 Tarjeta"
+  }[choice]||choice||"Sin método";
+}
+/* Extras del detalle que SÍ se conservan (propina, recibido/cambio
+   si sigue en efectivo). Fuera todo lo que nombre un método: eso es
+   lo que contradecía y ensuciaba la etiqueta. */
+function cleanPayExtras(o,choice){
+  var d=String((o&&o.payment_detail)||"").trim();
+  if(!d||d.indexOf("DIVIDIDO")===0)return [];
+  var keepCash=(choice==="efectivo_caja"||choice==="efectivo");
+  return d.split(" · ").map(function(s){return s.trim()}).filter(function(s){
+    if(!s)return false;
+    var low=s.toLowerCase();
+    if(/^(efectivo|tarjeta|transferencia|tarjeta\/app|mixto)$/.test(low))return false;
+    if(COURIER_CASH_RE.test(s))return false;
+    if(/efectivo recibido en caja|tarjeta de la app/.test(low))return false;
+    if(/confirmada en tienda|ok en tienda|pendiente de ok|pendiente de confirmar|confirmado al entregar|entregado por repartidor/.test(low))return false;
+    if(!keepCash&&/^(pagó con|cambio)\b/.test(low))return false;
+    if(choice!=="transferencia"&&/^transferencia (confirmada|sin confirmar)$/.test(low))return false;
+    return true;
+  });
+}
+/* Etiqueta de pago para historial/corte: UN solo método, claro, y
+   nunca dos contradictorios («efectivo · tarjeta» ya no sale). */
+function payLabelOf(o){
+  if(!o)return "";
+  if(splitParts(o).length){
+    return "✂️ Mixto · "+String(o.payment_detail||"").replace(/^DIVIDIDO \| /,"").replace(/ \| /g," · ");
+  }
+  var choice=payChoiceOf(o);
+  if(!choice)return "";
+  var base=payChoiceLabel(choice);
+  var extras=cleanPayExtras(o,choice).filter(function(s){
+    return base.toLowerCase().indexOf(s.toLowerCase())<0;
+  });
+  return base+(extras.length?" · "+extras.join(" · "):"");
+}
+function payFixRole(){
+  try{var u=window.LT4718&&window.LT4718.current?window.LT4718.current():null;return u?u.role:null}catch(e){return null}
+}
+/* SOLO Ivan: Midory (caja) y Christov (chef) ni ven el botón. */
+function canCorrectPay(o){
+  if(!o||o.status==="cancelado"||!isPaid(o))return false;
+  if(o.status!=="entregado"&&o.status!=="enviado")return false;
+  if(splitParts(o).length)return false; /* cuenta dividida: no se corrige aquí */
+  return payFixRole()==="dueno";
+}
+function payFixDayClosed(o){
+  var dk=(typeof serviceDayKey==="function")?serviceDayKey(o):"";
+  var today=(typeof dateKeyLocal==="function")?dateKeyLocal():"";
+  if(dk&&today&&dk<today)return true;
+  return !!(dk&&dk===today&&typeof cajaIsClosed==="function"&&cajaIsClosed());
+}
+function payCorrectionBody(o,choice){
+  var extras=cleanPayExtras(o,choice);
+  var method,head;
+  if(choice==="tarjeta_app"){method="tarjeta";head="Tarjeta de la app"}
+  else if(choice==="repartidor"){method="tarjeta";head=COURIER_CASH_TXT}
+  else if(choice==="efectivo_caja"){method="efectivo";head="Efectivo recibido en caja"}
+  else{method=choice;head=null}
+  var parts=head?[head].concat(extras):extras;
+  var fb={payment_method:method,payment_detail:parts.length?parts.join(" · "):null};
+  var full={payment_method:method,payment_detail:fb.payment_detail,payment_pending:false,
+    transfer_ok:(choice==="transferencia")};
+  if(method!=="efectivo"){full.pay_received_cents=null;full.pay_change_cents=null}
+  return{full:full,fb:fb};
+}
+function payFixBtn(o){
+  if(!canCorrectPay(o))return null;
+  var b=document.createElement("button");b.type="button";b.className="btn-ghost";
+  b.style.cssText="padding:9px 14px;min-height:48px;flex:0 0 auto;font-weight:800;color:#171310;background:#FFFDF7;border:1.5px solid #C9A227;border-radius:12px";
+  b.textContent="🔧 Corregir pago";
+  b.title="Solo Ivan, con su PIN: corrige el método de pago de una comanda cobrada";
+  b.addEventListener("click",function(){openPayCorrection(o)});
+  return b;
+}
+function openPayCorrection(o){
+  if(!canCorrectPay(o)){alert2("Solo Ivan","Corregir el pago de una comanda cobrada lo hace <b>solo Ivan</b>, con su PIN.");return}
+  var dlg=document.getElementById("ltPayFixDlg");
+  if(!dlg){
+    dlg=document.createElement("dialog");dlg.id="ltPayFixDlg";
+    dlg.style.cssText="border:2px solid #E7D9B8;border-radius:18px;padding:0;max-width:min(560px,94vw);width:560px;background:#FFFFFF;color:#171310;max-height:92vh";
+    dlg.innerHTML=
+      "<div style='display:flex;flex-direction:column;max-height:92vh'>"+
+      "<div style='flex:none;padding:18px 18px 10px;border-bottom:1.5px solid #E7D9B8;background:#FFFFFF;color:#171310'>"+
+      "<h3 style='margin:0;font-size:22px;line-height:1.3'>🔧 Corregir pago · solo Ivan</h3>"+
+      "<p id='ltPayFixSub' style='margin:6px 0 0;font-size:15px;line-height:1.45'></p></div>"+
+      "<div style='flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 18px;background:#FFFFFF;color:#171310'>"+
+      "<div id='ltPayFixOpts' style='display:flex;flex-direction:column;gap:10px'></div>"+
+      "<label for='ltPayFixMotivo' style='display:block;margin:16px 0 6px;font-weight:800'>Motivo corto (obligatorio)</label>"+
+      "<input id='ltPayFixMotivo' type='text' maxlength='120' placeholder='Ej. se iba a pagar en tarjeta y fue efectivo en caja' style='width:100%;box-sizing:border-box;min-height:52px;font-size:17px;padding:10px 12px;border:1.5px solid #C9A227;border-radius:12px;background:#FFFFFF;color:#171310'>"+
+      "<p id='ltPayFixWarn' style='margin:12px 0 0;font-size:15px;line-height:1.45'></p>"+
+      "<p id='ltPayFixMsg' style='margin:8px 0 0;font-size:15px;font-weight:800;color:#B3261E'></p></div>"+
+      "<div style='flex:none;display:flex;gap:10px;flex-wrap:wrap;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1.5px solid #E7D9B8;background:#FFFFFF'>"+
+      "<button type='button' id='ltPayFixNo' style='flex:1 1 140px;min-height:54px;font-size:17px;font-weight:800;border:1.5px solid #C9A227;border-radius:12px;background:#FFFDF7;color:#171310'>Cancelar</button>"+
+      "<button type='button' id='ltPayFixYes' style='flex:2 1 200px;min-height:54px;font-size:17px;font-weight:900;border:0;border-radius:12px;background:#2E7D32;color:#FFFFFF'>Corregir con mi PIN</button>"+
+      "</div></div>";
+    document.body.appendChild(dlg);
+    document.getElementById("ltPayFixNo").addEventListener("click",function(){dlg.close()});
+  }
+  var app=isAppChannel(o.channel);
+  var choices=app?["tarjeta_app","efectivo_caja","repartidor"]:["efectivo","transferencia","tarjeta"];
+  var current=payChoiceOf(o);
+  var selected=choices.indexOf(current)>=0?current:choices[0];
+  var closed=payFixDayClosed(o);
+  document.getElementById("ltPayFixSub").innerHTML=
+    "Comanda <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel||"")+" · Total <b>"+money(o.total_cents||0)+"</b><br>"+
+    "Ahora dice: <b>"+esc(payLabelOf(o)||"sin método")+"</b>. No cambia el total ni los productos; solo el método de pago.";
+  document.getElementById("ltPayFixWarn").innerHTML=closed
+    ?"⚠️ <b>Ese día ya se cerró:</b> la corrección cambia ese corte. Después hay que <b>volver a cerrar</b> (el segundo cierre reemplaza al anterior)."
+    :"El efectivo esperado, el corte y las apps por semana se recalculan al instante.";
+  document.getElementById("ltPayFixMsg").textContent="";
+  document.getElementById("ltPayFixMotivo").value="";
+  var box=document.getElementById("ltPayFixOpts");box.innerHTML="";
+  choices.forEach(function(ch){
+    var b=document.createElement("button");b.type="button";
+    b.setAttribute("data-payfix",ch);
+    b.textContent=payChoiceLabel(ch)+(ch===current?" · (así está ahora)":"");
+    b.style.cssText="min-height:56px;text-align:left;font-size:16.5px;font-weight:800;line-height:1.35;padding:12px 14px;border-radius:12px;border:2px solid #E7D9B8;background:#FFFDF7;color:#171310";
+    b.addEventListener("click",function(){
+      selected=ch;
+      box.querySelectorAll("[data-payfix]").forEach(function(x){
+        var on=x.getAttribute("data-payfix")===selected;
+        x.style.borderColor=on?"#8C6228":"#E7D9B8";
+        x.style.background=on?"#FFF1C9":"#FFFDF7";
+      });
+    });
+    if(ch===selected){b.style.borderColor="#8C6228";b.style.background="#FFF1C9"}
+    box.appendChild(b);
+  });
+  var yes=document.getElementById("ltPayFixYes");
+  yes.disabled=false;yes.textContent="Corregir con mi PIN";
+  yes.onclick=function(){
+    var motivo=document.getElementById("ltPayFixMotivo").value.trim();
+    if(!motivo){
+      document.getElementById("ltPayFixMsg").textContent="Escribe el motivo corto: queda en la auditoría.";
+      return;
+    }
+    /* SOLO Ivan y SIEMPRE con su PIN de dueño, día abierto o cerrado. */
+    requireOwnerStrict(function(ok){
+      if(!ok)return;
+      yes.disabled=true;yes.textContent="Guardando…";
+      applyPayCorrection(o,selected,motivo,closed).then(function(){
+        dlg.close();
+      }).catch(function(err){
+        yes.disabled=false;yes.textContent="Corregir con mi PIN";
+        document.getElementById("ltPayFixMsg").textContent="No se pudo corregir: "+String((err&&err.message)||err||"reintenta");
+      });
+    });
+  };
+  if(!dlg.open)dlg.showModal();
+}
+function applyPayCorrection(o,choice,motivo,closed){
+  var before=payLabelOf(o)||"sin método";
+  var after=payChoiceLabel(choice);
+  var body=payCorrectionBody(o,choice);
+  /* Con el día cerrado Ivan ya metió su PIN: esta escritura puntual
+     no la bloquea el candado de solo-consulta. */
+  window.__ltPayFix=true;
+  var done=function(){window.__ltPayFix=false};
+  return patchPayOrder(o,body.full,body.fb).then(function(){
+    o.payment_method=body.fb.payment_method;
+    o.payment_detail=body.fb.payment_detail;
+    o.payment_pending=false;
+    [state.orders||[],state.appOrdersHist||[],state.prevOrders||[]].forEach(function(list){
+      list.forEach(function(x){
+        if(x&&String(x.id)===String(o.id)){x.payment_method=o.payment_method;x.payment_detail=o.payment_detail;x.payment_pending=false}
+      });
+    });
+    posAudit("correccion_pago",
+      "Corrigió pago #"+(o.folio||o.id)+" ("+money(o.total_cents||0)+"): "+before+" → "+after+" · Motivo: "+motivo+(closed?" · día ya cerrado, falta volver a cerrar":""),
+      o.id);
+    done();
+    state._prevLoaded=false;
+    if(typeof renderCorte==="function")renderCorte();
+    if(typeof loadAppsSettlement==="function")loadAppsSettlement(true,true);
+    loadOrders();
+    var hv=document.getElementById("t-historial");
+    if(hv&&!hv.classList.contains("hidden")&&typeof loadHistorial==="function")loadHistorial();
+    alert2("✅ Pago corregido",
+      "La comanda <b>#"+esc(o.folio||o.id)+"</b> quedó como <b>"+esc(after)+"</b>."+
+      (choice==="efectivo_caja"?" El efectivo esperado sigue incluyendo ese dinero, porque sí está en caja; en la liquidación semanal cuenta como efectivo y su comisión se descuenta del depósito.":"")+
+      (choice==="repartidor"?" No suma al efectivo esperado y en la semana entra al depósito neto ya menos comisión, en su propio renglón.":"")+
+      (choice==="tarjeta_app"?" No está en caja: va al depósito semanal ya menos la comisión de la app.":"")+
+      (closed?"<br><br>⚠️ <b>Ese día ya estaba cerrado:</b> vuelve a cerrar para que el corte guardado quede actualizado (el segundo cierre reemplaza al anterior).":""));
+  }).catch(function(err){done();throw err});
+}
+
 var $=function(id){return document.getElementById(id)};
 function todayISO(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).toISOString()}
 function fmtTime(iso){try{return new Date(iso).toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
@@ -3695,7 +3933,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-22-v47.28-movil";
+var POS_VERSION="2026-12-23-v47.30-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -6339,22 +6577,29 @@ $("appSend").addEventListener("click",function(){
   if(!state.appCart.length){alert2("Faltan los productos","Toca los productos que se deben preparar: sin productos no hay control de cocina ni de almacén.");return}
   var amt=pc($("appTotal").value)/100;
   if(!amt||amt<=0){alert2("Falta el total","Captura el total tal cual lo marca la app (sin transformarlo).");return}
-  var cobro=appCobroSel; /* 'efectivo' o 'tarjeta', elegido en el paso 1 */
+  var cobro=appCobroSel; /* efectivo en caja / tarjeta de la app / lo cobra el repartidor (v47.29) */
   var note=$("appNote").value.trim();
   var cents=pc(amt);
   var tipC=appCalc.tip?pc(appCalc.tip):0;
-  var paidYa=(cobro==="tarjeta")||(cobro==="efectivo"&&appCalc.paid);
+  var paidYa=(cobro==="tarjeta")||(cobro==="repartidor")||(cobro==="efectivo"&&appCalc.paid);
   var recvC=null,changeC=null;
   if(cobro==="efectivo"&&appCalc.paid){
     if(appCalc.recv===""){alert2("Falta el recibido","Captura con cuánto pagó el cliente para calcular el cambio.");return}
     recvC=pc(appCalc.recv);changeC=recvC-cents-tipC;
     if(changeC<0){alert2("Falta dinero","El recibido es menor que el total a cobrar (pedido + propina).");return}
   }
+  if(cobro==="efectivo"&&appCalc.paid&&!this.dataset.cashOk){
+    var _selfBtn=this;
+    askConfirm("💵 Efectivo recibido en caja","¿El efectivo de este pedido de app <b>quedó en la caja</b> del local?<br>Si lo cobró el repartidor o la app, cancela y elige <b>«Lo cobra el repartidor/app»</b>.","Sí, quedó en caja",function(){
+      _selfBtn.dataset.cashOk="1";_selfBtn.click();delete _selfBtn.dataset.cashOk;
+    });
+    return;
+  }
   /* El detalle de pago arranca con el método ("efectivo"/"tarjeta"):
      de ahí depende la regla del 33% en el corte. Recibido, cambio y
      propina viajan en ese mismo texto (y en sus columnas cuando la
      base ya las tenga — SQL paso 10; si aún no, se tolera su ausencia). */
-  var parts=[cobro];
+  var parts=[cobro==="repartidor"?COURIER_CASH_TXT:(cobro==="tarjeta"?"Tarjeta de la app":"Efectivo recibido en caja")];
   if(recvC!=null)parts.push("pagó con "+money(recvC),"cambio "+money(changeC));
   if(tipC>0)parts.push("propina "+money(tipC));
   var label="Pedido "+(CH_LABEL[ch]||ch);
@@ -6365,7 +6610,7 @@ $("appSend").addEventListener("click",function(){
     delivery_type:"local",
     items:state.appCart.map(function(i){return{name:i.name,qty:i.qty,unit_price_cents:0,specs:i.specs}}),
     subtotal_cents:cents,discount_cents:0,promo_applied:false,shipping_cents:0,total_cents:cents,
-    payment_method:cobro,
+    payment_method:(cobro==="repartidor"?"tarjeta":cobro),
     payment_detail:parts.join(" · "),
     paid:paidYa,
     notes:note||null,
@@ -6396,8 +6641,8 @@ $("appSend").addEventListener("click",function(){
       var folio=r&&r[0]?(r[0].folio||r[0].id):"—";
       var localMsg=(r&&r[0]&&r[0]._local)?"<br>📴 <b>Sin internet:</b> se guardó <b>local</b> en este celular y se sincroniza solo al volver la conexión.":"";
       var payMsg=paidYa
-        ?(cobro==="tarjeta"?"<br>💵 <b>Cobrado:</b> queda cobrado por tarjeta/app; se deposita en el corte semanal ya menos 33% y no entra a la caja de hoy.":"<br>💵 <b>Ya pagó en efectivo:</b> pagó con "+money(recvC)+", cambio "+money(changeC)+". El efectivo completo queda en caja; su 33% se descontará del depósito semanal.")
-        :"<br>⏳ <b>Por cobrar:</b> el cliente paga en efectivo <b>al entregar</b>; al marcarlo cobrado, el efectivo completo quedará en caja y su 33% se descontará del depósito semanal.";
+        ?(cobro==="tarjeta"?"<br>💳 <b>Cobrado:</b> tarjeta de la app; se deposita en el corte semanal ya menos la comisión de la app y no entra a la caja de hoy.":cobro==="repartidor"?"<br>🛵 <b>Lo cobró el repartidor/app:</b> ese efectivo NO está en caja; entra al depósito semanal ya menos la comisión de la app, en su propio renglón.":"<br>💵 <b>Ya pagó, efectivo recibido en caja:</b> pagó con "+money(recvC)+", cambio "+money(changeC)+". El efectivo completo queda en caja; su comisión se descontará del depósito semanal.")
+        :"<br>⏳ <b>Por cobrar:</b> el cliente paga en efectivo <b>al entregar</b>; al marcarlo cobrado, el efectivo completo quedará en caja y su comisión se descontará del depósito semanal.";
       alert2("✅ Pedido de app registrado","Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · "+nProd+" producto(s) para preparar · Total <b>"+money(cents)+"</b> (tal cual la app)."+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> (el estándar de preparación).<br>La comanda ya está en Cocina; al entregarse descuenta su receta del almacén."+localMsg);
       loadOrders();
     })
@@ -6531,7 +6776,13 @@ function renderAppItems(){
 function syncAppPayUI(){
   var cobro=appCobroSel||"efectivo";
   var cashBox=$("appCashBox");if(cashBox)cashBox.classList.toggle("hidden",cobro!=="efectivo");
-  var cardNote=$("appCardNote");if(cardNote)cardNote.classList.toggle("hidden",cobro!=="tarjeta");
+  var cardNote=$("appCardNote");
+  if(cardNote){
+    cardNote.classList.toggle("hidden",cobro!=="tarjeta"&&cobro!=="repartidor");
+    cardNote.innerHTML=cobro==="repartidor"
+      ?"🛵 El efectivo lo cobra el repartidor/app: <b>no queda en caja</b> y entra al depósito semanal ya menos la comisión de la app."
+      :"💳 Tarjeta de la app: queda <b>cobrado</b>, no entra a la caja de hoy y se deposita en el corte semanal ya menos la comisión de la app.";
+  }
   var calc=$("appCashCalc");if(calc)calc.classList.toggle("hidden",!appCalc.paid);
   var tgl=$("appPaidToggle");
   if(tgl){tgl.textContent=appCalc.paid?"Sí, ya pagó":"No, paga al entregar";tgl.classList.toggle("on",appCalc.paid)}
@@ -6624,12 +6875,15 @@ function loadHistorial(){
         var li=document.createElement("li");
         if(i.r2)li.className="li-r2";
         if(i.ya&&!i.r2)li.style.opacity=".55";
-        li.innerHTML="<b>"+(+i.qty||1)+" × "+esc(i.name)+"</b>"+(i.r2?" <span class='badge-r2'>🆕 NUEVO · 2ª ronda</span>":"")+(i.ya?" <span class='small'>✓ ya entregado</span>":"")+" — "+money((+i.unit_price_cents||0)*(+i.qty||1))+(i.specs?"<br><span class='small'>"+esc(i.specs)+"</span>":"");
+        var _lineC=(+i.unit_price_cents||0)*(+i.qty||1);
+        var _amtTxt=isAppChannel(o.channel)&&!_lineC?("total de la app: <b>"+money(o.total_cents||0)+"</b>"):money(_lineC);
+        li.innerHTML="<b>"+(+i.qty||1)+" × "+esc(i.name)+"</b>"+(i.r2?" <span class='badge-r2'>🆕 NUEVO · 2ª ronda</span>":"")+(i.ya?" <span class='small'>✓ ya entregado</span>":"")+" — "+_amtTxt+(i.specs?"<br><span class='small'>"+esc(i.specs)+"</span>":"");
         ul.appendChild(li);
       });
       det.appendChild(ul);
       if(o.notes){var nt=document.createElement("p");nt.className="small";nt.textContent="📝 "+o.notes;det.appendChild(nt)}
-      if(o.payment_method){var pm=document.createElement("p");pm.className="small";pm.textContent="Pago: "+(o.payment_method==="mixto"?"Mixto":o.payment_method)+(o.payment_detail?" · "+o.payment_detail:"");det.appendChild(pm)}
+      if(o.payment_method){var pm=document.createElement("p");pm.className="small";pm.textContent="Pago: "+payLabelOf(o);det.appendChild(pm)}
+      var _pfb=payFixBtn(o);if(_pfb){var _pfr=document.createElement("p");_pfr.style.cssText="margin:8px 0 2px";_pfr.appendChild(_pfb);det.appendChild(_pfr)}
       list.appendChild(det);
     });
   }).catch(function(){
@@ -6840,8 +7094,8 @@ function cobrarExacto(o){
   if(!o||!isUnpaid(o))return;
   if(splitParts(o).length||courierPendingOK(o)){openPay(o);return}
   var total=o.total_cents||0;
-  askConfirm("💵 Cobrar exacto","¿Pagó en <b>efectivo exacto</b> el total <b>"+money(total)+"</b> del pedido <b>#"+esc(o.folio||o.id)+"</b>?<br>Sin cambio y sin propina registrada (la propina se captura en el panel normal).","Sí, exacto",function(){
-    var detail="efectivo · pagó con "+money(total)+" · cambio "+money(0);
+  askConfirm("💵 Cobrar exacto","¿Pagó en <b>efectivo exacto</b> el total <b>"+money(total)+"</b> del pedido <b>#"+esc(o.folio||o.id)+"</b>?"+(isAppChannel(o.channel)?"<br>Es <b>efectivo recibido en caja</b>: confirma solo si el dinero quedó en la caja del local.":"")+"<br>Sin cambio y sin propina registrada (la propina se captura en el panel normal).","Sí, exacto",function(){
+    var detail=(isAppChannel(o.channel)?"Efectivo recibido en caja":"efectivo")+" · pagó con "+money(total)+" · cambio "+money(0);
     var full={paid:true,payment_method:"efectivo",payment_detail:detail,pay_received_cents:total,pay_change_cents:0,tip_cents:(typeof o.tip_cents==="number"?o.tip_cents:0)};
     var after=(typeof pendingDeliverOrder!=="undefined"&&pendingDeliverOrder&&pendingDeliverOrder.id===o.id)?pendingDeliverOrder:null;
     if(typeof pendingDeliverOrder!=="undefined")pendingDeliverOrder=null;
@@ -7003,7 +7257,7 @@ function renderKitchen(){
       (hasTacoPromo(o)?" <span class='badge'>🌮 Tacos en promo</span>":"")+
       (isUnpaid(o)&&(o.status==="listo"||o.status==="enviado"||o.status==="entregado")?" <span class='badge unpaid'>⏳ Por cobrar</span>":"")+
       (isPendingOrder(o)?" <span class='badge local'>📴 Local · por sincronizar</span>":"")+
-      "<br><span class='small'>"+esc(o.customer_name||"")+" · "+esc(o.delivery_type||"")+" · Total <b>"+money(o.total_cents||0)+"</b> · "+esc(o.payment_method||"")+(o.payment_detail?" · "+esc(o.payment_detail):"")+"</span>"+promoBreakdownHtml(o)+
+      "<br><span class='small'>"+esc(o.customer_name||"")+" · "+esc(o.delivery_type||"")+" · Total <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · "+esc(payLabelOf(o)):"")+"</span>"+promoBreakdownHtml(o)+
       " · <span class='elapsed"+(t.late?" late":"")+"'>hace "+mins+" min</span>"+
       (t.late?" · <span class='tstatus late'>⏰ ¡RETRASADO! "+t.overdue+" min de más</span>":t.remaining!=null?" · <span class='tstatus"+(t.soon?" soon":"")+"'>"+(o.scheduled_for?"faltan ":"quedan ")+t.remaining+" min"+(o.scheduled_for?" para su hora programada":"")+"</span>":"")+
       (o.address_refs?"<br><span class='small'>📍 "+esc(o.address_refs)+"</span>":"")+(orderIsNearZone(o)?" <span class='badge near'>🚶 Zona cercana · entrega el equipo · envío $0</span>":"")+
@@ -8171,7 +8425,7 @@ var payTarget=null;
 /* Pedido que debe pasar a Entregado en automático al completarse su
    cobro desde la última barrera de Cocina («No, cobrar ahora»). */
 var pendingDeliverOrder=null;
-var PAY_LABEL={efectivo:"Efectivo",transferencia:"Transferencia",tarjeta:"Tarjeta"};
+var PAY_LABEL={efectivo:"Efectivo",transferencia:"Transferencia",tarjeta:"Tarjeta",repartidor:"🛵 Efectivo lo cobró el repartidor/app (NO está en caja)"};
 /* ===== CALCULADORA DE COBRO (dentro de «Marcar cobrado») =====
    Efectivo: total en grande, botones rápidos $50/$100/$200/$500 y
    «Exacto», teclado grande para la cantidad EXACTA recibida y cambio
@@ -8312,11 +8566,16 @@ function openPay(o,preset){
   $("payTxt").innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" · Total <b>"+money(o.total_cents||0)+"</b>";
   var sel=$("payMethod");sel.innerHTML="";sel.disabled=false;
   var eb=$("payExtraBlock");if(eb)eb.classList.remove("hidden");
-  var methods=isAppChannel(o.channel)?["efectivo","tarjeta"]:["efectivo","transferencia","tarjeta"];
+  var methods=isAppChannel(o.channel)?["efectivo","tarjeta","repartidor"]:["efectivo","transferencia","tarjeta"];
   methods.forEach(function(m){
-    var op=document.createElement("option");op.value=m;op.textContent=PAY_LABEL[m];sel.appendChild(op);
+    var op=document.createElement("option");op.value=m;
+    op.textContent=isAppChannel(o.channel)
+      ?(m==="efectivo"?"💵 Efectivo recibido en caja":m==="tarjeta"?"💳 Tarjeta de la app (va al depósito)":PAY_LABEL[m])
+      :PAY_LABEL[m];
+    sel.appendChild(op);
   });
-  if(methods.indexOf(o.payment_method)>=0)sel.value=o.payment_method;
+  if(isCourierCash(o))sel.value="repartidor";
+  else if(methods.indexOf(o.payment_method)>=0)sel.value=o.payment_method;
   $("payExtraConcept").value="";$("payExtraAmount").value="";updPayExtraNote();
   payCalc.recv="";payCalc.tip="";payCalc.transOk=false;
   if(preset){
@@ -8566,15 +8825,22 @@ $("payYes").addEventListener("click",function(){
     }
     return;
   }
+  if(isAppChannel(o.channel)&&m==="efectivo"&&!this.dataset.cashOk){
+    var _selfPay=this;
+    askConfirm("💵 Efectivo recibido en caja","¿El efectivo del pedido <b>#"+esc(o.folio||o.id)+"</b> <b>quedó en la caja</b> del local?<br>Si lo cobró el repartidor o la app, cancela y elige <b>«Lo cobró el repartidor/app»</b>.","Sí, quedó en caja",function(){
+      _selfPay.dataset.cashOk="1";_selfPay.click();delete _selfPay.dataset.cashOk;
+    });
+    return;
+  }
   /* Detalle de pago legible, guardado en el pedido. En apps arranca
      con el método ("efectivo"/"tarjeta") porque de ese texto depende
      la regla del 33% del corte. */
-  var parts=[m];
+  var parts=[isAppChannel(o.channel)?(m==="repartidor"?COURIER_CASH_TXT:m==="tarjeta"?"Tarjeta de la app":"Efectivo recibido en caja"):m];
   if(m==="efectivo")parts.push("pagó con "+money(recvC),"cambio "+money(changeC));
   if(m==="transferencia")parts.push(payCalc.transOk?"transferencia confirmada":"transferencia sin confirmar");
   if(tipC>0)parts.push("propina "+money(tipC));
   if(courierPendingOK(o))parts.push("entregado por repartidor, OK en tienda");
-  var body={paid:true,payment_method:m,payment_detail:parts.join(" · ")};
+  var body={paid:true,payment_method:(m==="repartidor"?"tarjeta":m),payment_detail:parts.join(" · ")};
   /* Extra anexado al pagar: se suma a ítems, subtotal y total del pedido
      en la misma actualización que confirma el cobro. */
   var exAmt=pc($("payExtraAmount").value)/100;
@@ -8785,13 +9051,14 @@ function renderCorte(){
   });
   Object.keys(appsByApp).forEach(function(k){
     var b=appsByApp[k];
-    b.apart=apart33Cents(b.cashCents); /* comisión que se descuenta del depósito, NO de caja */
+    b.apart=appCommCents(b.cashCents,k); /* comisión que se descuenta del depósito, NO de caja */
     b.neto=b.cashCents-b.apart;
-    b.cardNetCents=net67Cents(b.cardCents);
-    b.netTodayCents=appNetCents(b.cardCents,b.cashCents);
+    b.cardNetCents=appCardNetCents(b.cardCents,k);
+    b.netTodayCents=appNetCents(b.cardCents,b.cashCents,k);
     appsTodayByApp[k].netCents=b.netTodayCents;
   });
-  var apart=apart33Cents(appsCash); /* solo informativo: comisión contra depósito semanal */
+  var apart=Object.keys(appsByApp).reduce(function(a,k){return a+(appsByApp[k].apart||0)},0); /* solo informativo: comisión contra depósito semanal, por app */
+  var appsCardNetToday=Object.keys(appsByApp).reduce(function(a,k){return a+(appsByApp[k].cardNetCents||0)},0);
   var appsSettleCalc=calcAppsSettlement(appsTodayByApp);
   var expCaja=expCajaTodayCents();
   var expIvan=expIvanTodayCents();
@@ -8826,8 +9093,8 @@ function renderCorte(){
   var totalCajaConPropinas=expected; /* compat: el esperado YA incluye las propinas en efectivo; no se suman dos veces */
   var expectedFormula=money(cajaIni)+" + "+money(nonAppsCash)+" + "+money(appsCash)+" + "+money(propinasCash)+" − "+money(exp)+" = "+money(expected);
   var appsCashOrders=sold.filter(function(o){return appsCashCents(o)>0});
-  var appsRows=APP_SETTLE_APPS.map(function(a){var b=appsByApp[a.key];return "<div class='fr-sub'>"+esc(a.label)+": efectivo en caja "+money(b.cashCents)+" · tarjeta hoy "+money(b.cardCents)+" · hoy aporta al por cobrar "+money(b.netTodayCents)+" (67% tarjeta − 33% efectivo)</div>"}).join("");
-  var appsList=appsCashOrders.length?appsCashOrders.map(function(o){return "<div class='fr-sub'>#"+esc(o.folio||o.id)+" · "+esc(CH_LABEL[o.channel]||o.channel)+" · efectivo "+money(appsCashCents(o))+" completo en caja · su 33% ("+money(apart33Cents(appsCashCents(o)))+") se descuenta del depósito de "+esc(appSettleLabel(o.channel))+"</div>"}).join(""):"<div class='fr-sub'>Sin pedidos de apps en efectivo hoy.</div>";
+  var appsRows=APP_SETTLE_APPS.map(function(a){var b=appsByApp[a.key];return "<div class='fr-sub'>"+esc(a.label)+": efectivo en caja "+money(b.cashCents)+" · tarjeta hoy "+money(b.cardCents)+" · hoy aporta al por cobrar "+money(b.netTodayCents)+" ("+appKeepLabel(a.key)+" tarjeta − "+appCommLabel(a.key)+" efectivo)</div>"}).join("");
+  var appsList=appsCashOrders.length?appsCashOrders.map(function(o){return "<div class='fr-sub'>#"+esc(o.folio||o.id)+" · "+esc(CH_LABEL[o.channel]||o.channel)+" · efectivo "+money(appsCashCents(o))+" completo en caja · su comisión "+appCommLabel(o.channel)+" ("+money(appCommCents(appsCashCents(o),o.channel))+") se descuenta del depósito de "+esc(appSettleLabel(o.channel))+"</div>"}).join(""):"<div class='fr-sub'>Sin pedidos de apps en efectivo hoy.</div>";
   var propAuto=$("propAutoTxt");
   if(propAuto)propAuto.textContent=money(propinas);
   syncCajaCard();
@@ -8843,9 +9110,9 @@ function renderCorte(){
     "<div class='fr-sub'>Es el total de los pedidos en efectivo (recibido − cambio = total + propina en efectivo). El cambio ya está descontado: lo que se devolvió al cliente no está en caja.</div>"+
     "<div class='fr'><span>Efectivo no apps (mostrador/menú)</span><b>"+money(nonAppsCash)+"</b></div>"+
     "<div class='fr'><span>Apps en efectivo: $"+dec2(appsCash)+" en caja</span><b>"+money(appsCash)+"</b></div>"+
-    "<div class='fr-sub'>Su 33% ("+money(apart)+") se descuenta del depósito semanal de cada app, <b>no</b> de esta caja.</div>"+appsRows+appsList+
+    "<div class='fr-sub'>Su comisión ("+money(apart)+") se descuenta del depósito semanal de cada app, <b>no</b> de esta caja.</div>"+appsRows+appsList+
     "<div class='fr'><span>Apps tarjeta hoy (por cobrar semanal)</span><b>"+money(appsCard)+"</b></div>"+
-    "<div class='fr-sub'>Neto de tarjeta hoy "+money(net67Cents(appsCard))+" · acumulado por cobrar neto de apps: <b>"+money(appsSettleCalc.totalReceivableCents)+"</b>. No entra al efectivo esperado.</div>"+
+    "<div class='fr-sub'>Neto de tarjeta hoy "+money(appsCardNetToday)+" · acumulado por cobrar neto de apps: <b>"+money(appsSettleCalc.totalReceivableCents)+"</b>. No entra al efectivo esperado.</div>"+
     "<div class='fr'><span>Gastos de caja hoy ("+expTodayList().filter(function(e){return !expIsIvan(e)}).length+")</span><b>−"+money(exp)+"</b></div>"+
     (expIvan?"<div class='fr-sub'>👛 Lo pagó Ivan hoy (fuera de caja): <b>"+money(expIvan)+"</b> · no baja el efectivo esperado; sí entra a gastos del mes.</div>":"")+
     "<div class='fr'><span>Caja inicial (fondo de apertura)</span><b>"+(state.cajaInicialSet?money(cajaIni):"⚠️ Sin capturar ($0)")+"</b></div>"+
@@ -8873,7 +9140,7 @@ function renderCorte(){
       "<div><small>⏳ Sin cobrar hoy</small><b>"+money(unpaidTotal)+"</b><div class='n'>"+unpaidOrders.length+" pedido"+(unpaidOrders.length===1?"":"s")+" pendiente"+(unpaidOrders.length===1?"":"s")+"</div></div>"+
       "<div><small>🚫 Cancelado hoy</small><b>"+money(cancelledTotal)+"</b><div class='n'>"+cancelledOrders0.length+" pedido"+(cancelledOrders0.length===1?"":"s")+" (no suma)</div></div>"+
       "<div><small>🎁 Propinas (apartadas)</small><b>"+money(propinas)+"</b><div class='n'>En efectivo "+money(propinasCash)+" · resto "+money(propinasOther)+"</div></div>"+
-      "<div><small>🛒 Gastos de caja hoy</small><b>−"+money(exp)+"</b><div class='n'>"+(expIvan?("Ivan puso "+money(expIvan)+" fuera de caja"):"Compras y gastos")+"</div></div>"+"<div><small>📱 Apps en efectivo en caja</small><b>"+money(appsCash)+"</b><div class='n'>100% en caja · DiDi · Uber Eats · Rappi</div></div>"+"<div><small>33% apps efectivo vs depósito</small><b>"+money(apart)+"</b><div class='n'>Se descuenta del depósito semanal, no de caja</div></div>"+"<div><small>💳 Apps tarjeta hoy</small><b>"+money(appsCard)+"</b><div class='n'>Por cobrar semanal · neto "+money(net67Cents(appsCard))+"</div></div>";
+      "<div><small>🛒 Gastos de caja hoy</small><b>−"+money(exp)+"</b><div class='n'>"+(expIvan?("Ivan puso "+money(expIvan)+" fuera de caja"):"Compras y gastos")+"</div></div>"+"<div><small>📱 Apps en efectivo en caja</small><b>"+money(appsCash)+"</b><div class='n'>100% en caja · DiDi · Uber Eats · Rappi</div></div>"+"<div><small>Comisión apps efectivo vs depósito</small><b>"+money(apart)+"</b><div class='n'>Se descuenta del depósito semanal, no de caja</div></div>"+"<div><small>💳 Apps tarjeta hoy</small><b>"+money(appsCard)+"</b><div class='n'>Por cobrar semanal · neto "+money(appsCardNetToday)+"</div></div>";
   }
   var cn=$("corteNotice");
   if(cn){
@@ -9044,7 +9311,7 @@ function renderCorte(){
       paidDoneOrders.forEach(function(o){
         var row=document.createElement("div");row.className="ins-row";
         var its2=(o.items||[]).map(function(i){return i.qty+" × "+i.name}).join(", ");
-        row.innerHTML="<span><b>#"+esc(o.folio||o.id)+"</b> <span class='badge paidok'>✅ COBRADA</span> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · "+esc(o.payment_method):"")+(its2?"<br><span class='small'>"+esc(its2)+"</span>":"")+"</span>";
+        row.innerHTML="<span><b>#"+esc(o.folio||o.id)+"</b> <span class='badge paidok'>✅ COBRADA</span> · "+esc(CH_LABEL[o.channel]||o.channel)+" · "+esc(o.customer_name||"")+" — <b>"+money(o.total_cents||0)+"</b>"+(o.payment_method?" · "+esc(payLabelOf(o)):"")+(its2?"<br><span class='small'>"+esc(its2)+"</span>":"")+"</span>";
         /* v43: pedido ya pagado pero aún ENVIADO y confirmado por el
            repartidor: el OK cierra la entrega (pasa a Entregado). */
         if(o.status==="enviado"&&courierDelivered(o)){
@@ -9052,6 +9319,11 @@ function renderCorte(){
           var okb=document.createElement("button");okb.type="button";okb.className="add";okb.style.cssText="padding:9px 16px;min-height:44px;flex:0 0 auto";okb.textContent="✅ OK, cerrar entrega";
           okb.addEventListener("click",function(){confirmCourierOk(o)});
           acts.appendChild(okb);row.appendChild(acts);
+        }
+        var _pfb2=payFixBtn(o);
+        if(_pfb2){
+          var _pfa=document.createElement("div");_pfa.style.cssText="display:flex;gap:8px;flex:0 0 auto;flex-wrap:wrap";
+          _pfa.appendChild(_pfb2);row.appendChild(_pfa);
         }
         plist.appendChild(row);
       });
@@ -9095,7 +9367,7 @@ function renderCorte(){
   var cp=$("cPill");
   var corteWaitCount=mesaWait.length+todayUnpaid.length+prevUnpaid.length; /* v47.15: solo lo que vive en Corte (En el local + Por cobrar + Pendientes) */
   if(cp){cp.textContent=corteWaitCount;cp.classList.toggle("hidden",!corteWaitCount)}
-  state._corte={total:total,orders:sold.length,appsCash:appsCash,appsCard:appsCard,apps_card_cents:appsCard,apps_card_net_today_cents:net67Cents(appsCard),apps_net_today_cents:appsSettleCalc.todayNetCents,apps_receivable_cents:appsSettleCalc.totalReceivableCents,apps_cash_commission_cents:apart,apart:0,efectivo_no_apps_cents:nonAppsCash,appsTodayByApp:appsTodayByApp,appsSettlementByApp:Object.keys(appsSettleCalc.byApp).reduce(function(acc,k){var c=appsSettleCalc.byApp[k];acc[k]={cardCents:c.cardCents,cashCents:c.cashCents,expectedCents:c.expectedCents,ordersCount:c.ordersCount,periodStartTs:c.periodStartTs,nextPayDate:c.nextPayDate?dateKeyOfDate(c.nextPayDate):null};return acc},{}),expenses:exp,expenses_caja_cents:expCaja,expenses_ivan_cents:expIvan,payroll_cents:(window.__ltPayrollTodayCents||0),cash:cash,caja_inicial_cents:cajaIni,caja_inicial_set:!!state.cajaInicialSet,efectivo_cobrado:cash,expected:expected,efectivo_ventas:expected,propinas_cents:propinas,propinas_en_efectivo:propinasCash,total_caja_con_propinas:expected,discount:disc,byChannel:by,appsByApp:appsByApp,propinas_en_efectivo_cents:propinasCash,propinas_otros_cents:propinasOther,cobrado_total_cents:cobradoTotal,sin_metodo_cents:sinMetodo,expected_formula:expectedFormula,promoUsed:state.promoUsed,
+  state._corte={total:total,orders:sold.length,appsCash:appsCash,appsCard:appsCard,apps_card_cents:appsCard,apps_card_net_today_cents:appsCardNetToday,apps_net_today_cents:appsSettleCalc.todayNetCents,apps_receivable_cents:appsSettleCalc.totalReceivableCents,apps_cash_commission_cents:apart,apart:0,efectivo_no_apps_cents:nonAppsCash,appsTodayByApp:appsTodayByApp,appsSettlementByApp:Object.keys(appsSettleCalc.byApp).reduce(function(acc,k){var c=appsSettleCalc.byApp[k];acc[k]={cardCents:c.cardCents,cashCents:c.cashCents,expectedCents:c.expectedCents,ordersCount:c.ordersCount,periodStartTs:c.periodStartTs,nextPayDate:c.nextPayDate?dateKeyOfDate(c.nextPayDate):null};return acc},{}),expenses:exp,expenses_caja_cents:expCaja,expenses_ivan_cents:expIvan,payroll_cents:(window.__ltPayrollTodayCents||0),cash:cash,caja_inicial_cents:cajaIni,caja_inicial_set:!!state.cajaInicialSet,efectivo_cobrado:cash,expected:expected,efectivo_ventas:expected,propinas_cents:propinas,propinas_en_efectivo:propinasCash,total_caja_con_propinas:expected,discount:disc,byChannel:by,appsByApp:appsByApp,propinas_en_efectivo_cents:propinasCash,propinas_otros_cents:propinasOther,cobrado_total_cents:cobradoTotal,sin_metodo_cents:sinMetodo,expected_formula:expectedFormula,promoUsed:state.promoUsed,
     contado_cents:(state.cierreLocal&&state.cierreLocal.contado_cents!=null?state.cierreLocal.contado_cents:null),diferencia_cents:(state.cierreLocal&&state.cierreLocal.diferencia_cents!=null?state.cierreLocal.diferencia_cents:null),
     hora_cierre:(state.cierreLocal?(state.cierreLocal.hora_cierre||null):null),cierre_con_pin:!!(state.cierreLocal&&state.cierreLocal.con_pin),apertura_hora:(state.cajaApertura&&state.cajaApertura.ts?fmtHora(state.cajaApertura.ts):null),apertura_con_pin:!!(state.cajaApertura&&state.cajaApertura.con_pin),
     unpaidCount:unpaidOrders.length,unpaidTotal:unpaidTotal,
@@ -9405,7 +9677,7 @@ $("csvBtn").addEventListener("click",function(){
   rows.push(["Descuento promo menú digital","-"+dec2(c.discount)]);
   rows.push(["Apps en efectivo cobrado (100% en caja)",dec2(c.appsCash||0)]);
   Object.keys(c.appsByApp||{}).forEach(function(k){var b=c.appsByApp[k];var st=(c.appsSettlementByApp||{})[k]||{};rows.push(["App "+(CH_LABEL[k]||k)+" hoy",dec2((b.cashCents||0)+(b.cardCents||0))+" (efectivo en caja "+dec2(b.cashCents||0)+", tarjeta "+dec2(b.cardCents||0)+", aporta hoy al por cobrar "+dec2(b.netTodayCents||0)+", acumulado por cobrar "+dec2(st.expectedCents||0)+(st.nextPayDate?", próximo pago "+st.nextPayDate:"")+")"])});
-  rows.push(["33% apps en efectivo (se descuenta del depósito semanal, no de caja)",dec2(c.apps_cash_commission_cents||0)]);
+  rows.push(["Comisión apps en efectivo (se descuenta del depósito semanal, no de caja)",dec2(c.apps_cash_commission_cents||0)]);
   rows.push(["Apps tarjeta hoy (por cobrar semanal)",dec2(c.apps_card_cents||0)]);
   rows.push(["Apps por cobrar neto acumulado (no entra a caja)",dec2(c.apps_receivable_cents||0)]);
   rows.push(["Gastos de caja del día","-"+dec2(c.expenses)]);
@@ -9464,7 +9736,7 @@ $("closeBtn").addEventListener("click",function(){
     var uc=(state._corte||{}).unpaidCount||0,ut=(state._corte||{}).unpaidTotal||0;
     var propC=(state._corte||{}).propinas_cents||0;
     var c=state._corte||{};
-    $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(cajaFueReabierta()?"<br>🔒 <b>Segundo cierre del día:</b> al guardar, reemplaza al cierre anterior con el corte completo y actualizado.":"")+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Caja inicial: <b>"+(c.caja_inicial_set?money(c.caja_inicial_cents||0):"⚠️ sin capturar (cuenta como $0)")+"</b><br>Efectivo cobrado del día: <b>"+money(c.efectivo_cobrado||0)+"</b><br>Propinas en efectivo (ya en caja): <b>"+money(c.propinas_en_efectivo_cents!=null?c.propinas_en_efectivo_cents:(c.propinas_en_efectivo||0))+"</b><br>Apps en efectivo: <b>"+money(c.appsCash||0)+" en caja</b>; su 33% ("+money(c.apps_cash_commission_cents||0)+") se descuenta del depósito semanal, no de esta caja.<br>Apps por cobrar neto acumulado: <b>"+money(c.apps_receivable_cents||0)+"</b> (no entra a caja ni bloquea el cierre).<br>Gastos del día: <b>−"+money(c.expenses||0)+"</b><br>Efectivo esperado en caja: <b>"+money(c.expected||0)+"</b><br><span class='small'>"+esc(c.expected_formula||"")+"</span><br>Propinas apartadas (total, no son venta): <b>"+money(propC)+"</b><br><br>Cuenta el efectivo de la caja y escríbelo abajo para ver si cuadra:";
+    $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(cajaFueReabierta()?"<br>🔒 <b>Segundo cierre del día:</b> al guardar, reemplaza al cierre anterior con el corte completo y actualizado.":"")+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Caja inicial: <b>"+(c.caja_inicial_set?money(c.caja_inicial_cents||0):"⚠️ sin capturar (cuenta como $0)")+"</b><br>Efectivo cobrado del día: <b>"+money(c.efectivo_cobrado||0)+"</b><br>Propinas en efectivo (ya en caja): <b>"+money(c.propinas_en_efectivo_cents!=null?c.propinas_en_efectivo_cents:(c.propinas_en_efectivo||0))+"</b><br>Apps en efectivo: <b>"+money(c.appsCash||0)+" en caja</b>; su comisión ("+money(c.apps_cash_commission_cents||0)+") se descuenta del depósito semanal, no de esta caja.<br>Apps por cobrar neto acumulado: <b>"+money(c.apps_receivable_cents||0)+"</b> (no entra a caja ni bloquea el cierre).<br>Gastos del día: <b>−"+money(c.expenses||0)+"</b><br>Efectivo esperado en caja: <b>"+money(c.expected||0)+"</b><br><span class='small'>"+esc(c.expected_formula||"")+"</span><br>Propinas apartadas (total, no son venta): <b>"+money(propC)+"</b><br><br>Cuenta el efectivo de la caja y escríbelo abajo para ver si cuadra:";
     var cinp=$("cfCounted");if(cinp)cinp.value="";
     var cdf=$("cfDiff");if(cdf)cdf.innerHTML="";
     $("cfDlg").showModal();
@@ -9776,7 +10048,7 @@ function fetchAnalysis(key){
     var total=paidO.reduce(function(a,o){return a+(o.total_cents||0)},0);
     var by={};paidO.forEach(function(o){var ck=chKey(o.channel);by[ck]=by[ck]||{n:0,t:0};by[ck].n++;by[ck].t+=(o.total_cents||0)});
     var appsCash=paidO.reduce(function(a,o){return a+appsCashCents(o)},0);
-    var apart=apart33Cents(appsCash);
+    var apart=paidO.reduce(function(a,o){return a+appCommCents(appsCashCents(o),o.channel)},0);
     /* v47.28: gastos por fecha real del gasto; los de Ivan fuera de
        caja restan en utilidad igual que los de caja. Locales sin
        sincronizar se suman una vez (por id). */
@@ -9813,7 +10085,7 @@ function fetchAnalysis(key){
          claro (no se inventan ventas).
        · Propinas: desde los pedidos cobrados (tip_cents / detalle),
          no solo de los cierres de caja.
-       · Ganancia estimada: ventas netas − gastos − comisión 33% apps efectivo vs depósito −
+       · Ganancia estimada: ventas netas − gastos − comisión apps efectivo vs depósito −
          impuestos estimados. Es ANTES del costo de insumos (el
          costeo por receta vive en Insumos → Precios y ganancias
          por día).
@@ -9826,8 +10098,8 @@ function fetchAnalysis(key){
     var worstDay=days.slice().sort(function(a,b){return a.t-b.t})[0]||null;
     var singleDay=!!(bestDay&&worstDay&&bestDay.day===worstDay.day);
     var appsTotal=paidO.filter(function(o){return isAppChannel(o.channel)}).reduce(function(a,o){return a+(o.total_cents||0)},0);
-    var appsCard=appsTotal-appsCash; /* bruto de apps con tarjeta (el resto de apps es efectivo) */
-    var appsCardNet=net67Cents(appsCard); /* la app retuvo el 33%: esto es lo que Ivan recibe */
+    var appsCard=paidO.reduce(function(a,o){return a+appsCardCents(o)},0); /* digital real por método (antes: total−efectivo, metía sin-método como tarjeta) */
+    var appsCardNet=paidO.reduce(function(a,o){return a+appCardNetCents(appsCardCents(o),o.channel)},0); /* la app retuvo su comisión: esto es lo que Ivan recibe */
     var appsNet=appsCardNet+(appsCash-apart); /* neto recibido de apps */
     var totalNeto=total-appsCard+appsCardNet; /* ventas cobradas con apps-tarjeta a su neto */
     var isrPct=settings.taxIsrPct,ivaPct=settings.taxIvaPct;
@@ -9854,7 +10126,7 @@ function analysisText(a){
     if(b)L.push("• "+(CH_LABEL[k]||k)+": "+money(b.t)+" ("+b.n+" pedidos)");
     else L.push("• "+(CH_LABEL[k]||k)+": $0 — sin ventas registradas este mes");
   });
-  L.push("Comisión 33% apps en efectivo (descontada del depósito semanal): "+money(a.apart));
+  L.push("Comisión de apps en efectivo (descontada del depósito semanal): "+money(a.apart));
   L.push("Gastos del mes: "+money(a.gastos)+" (de caja "+money(a.gastosCaja||0)+" · puso Ivan de su bolsa "+money(a.gastosIvan||0)+")");
   L.push("Nómina del mes: "+money(a.nomina||0));
   L.push("Propinas (apartadas, no son venta): "+money(a.propinas));
@@ -9866,13 +10138,13 @@ function analysisText(a){
   L.push("Impuestos estimados — régimen de plataformas (según los porcentajes indicados por Ivan — verificar con su contador):");
   if(a.appsTotal>0){
     L.push("• Base (neto recibido de apps): "+money(a.appsNet));
-    if(a.appsCard>0)L.push("• Apps con tarjeta: bruto "+money(a.appsCard)+" → neto "+money(a.appsCardNet)+" (la app retuvo el 33%)");
+    if(a.appsCard>0)L.push("• Apps con tarjeta: bruto "+money(a.appsCard)+" → neto "+money(a.appsCardNet)+" (la app retuvo su comisión)");
     L.push("• ISR "+a.isrPct+"%: "+money(a.isr));
     L.push("• IVA "+a.ivaPct+"%: "+money(a.iva));
   }else{
     L.push("• Sin ventas de plataformas registradas este mes: ISR e IVA estimados $0 (no se inventan ventas).");
   }
-  L.push("Ganancia estimada del mes: "+money(a.ganancia)+" (ventas netas − gastos − nómina − comisión 33% de apps en efectivo contra depósito − impuestos estimados; antes del costo de insumos).");
+  L.push("Ganancia estimada del mes: "+money(a.ganancia)+" (ventas netas − gastos − nómina − comisión de apps en efectivo contra depósito − impuestos estimados; antes del costo de insumos).");
   if(a.rowLimitHit)L.push("⚠️ Se llegó al límite de 2000 filas en la consulta: el informe puede estar incompleto.");
   return L.join("\n");
 }
@@ -9903,18 +10175,18 @@ function renderAnalysis(a){
   }).join(""):"<p class='small'>Sin ventas cobradas en el mes.</p>";
   var taxHtml="<div class='an-tax'><b>Impuestos estimados — régimen de plataformas</b><br>"+
     "Base (neto recibido de apps): <b>"+money(a.appsNet!=null?a.appsNet:a.appsTotal||0)+"</b><br>"+
-    ((a.appsCard||0)>0?("Apps con tarjeta: bruto <b>"+money(a.appsCard)+"</b> → neto <b>"+money(a.appsCardNet||0)+"</b> (la app retuvo el 33%)<br>"):"")+
+    ((a.appsCard||0)>0?("Apps con tarjeta: bruto <b>"+money(a.appsCard)+"</b> → neto <b>"+money(a.appsCardNet||0)+"</b> (la app retuvo su comisión)<br>"):"")+
     "ISR "+(a.isrPct!=null?a.isrPct:settings.taxIsrPct)+"%: <b>"+money(a.isr||0)+"</b> · IVA "+(a.ivaPct!=null?a.ivaPct:settings.taxIvaPct)+"%: <b>"+money(a.iva||0)+"</b><br>"+
     "<span class='small'>Según los porcentajes indicados por Ivan — verificar con su contador. "+
     ((a.appsTotal||0)>0?"":"Sin ventas de plataformas registradas este mes: impuestos estimados $0 (no se inventan ventas).")+"</span><br>"+
-    "Ganancia estimada del mes: <b>"+money(a.ganancia||0)+"</b> <span class='small'>(ventas netas − gastos − nómina − comisión 33% de apps en efectivo contra depósito − impuestos estimados; antes del costo de insumos)</span></div>";
+    "Ganancia estimada del mes: <b>"+money(a.ganancia||0)+"</b> <span class='small'>(ventas netas − gastos − nómina − comisión de apps en efectivo contra depósito − impuestos estimados; antes del costo de insumos)</span></div>";
   $("anResults").innerHTML=
     "<div class='kpi'>"+
     "<div>Ventas cobradas del mes (bruto)<b>"+money(a.total)+"</b></div>"+
     "<div>Ventas netas recibidas<b>"+money(a.totalNeto!=null?a.totalNeto:a.total)+"</b></div>"+
     "<div>Pedidos cobrados<b>"+a.paidCount+"</b></div>"+
     "<div>Ticket promedio<b>"+money(a.ticket)+"</b></div>"+
-    "<div>Comisión 33% apps efectivo vs depósito<b>−"+money(a.apart)+"</b></div>"+
+    "<div>Comisión de apps en efectivo vs depósito<b>−"+money(a.apart)+"</b></div>"+
     "<div>Gastos del mes<b>−"+money(a.gastos)+"</b></div>"+"<div>👛 Puso Ivan de su bolsa<b>"+money(a.gastosIvan||0)+"</b></div>"+"<div>Nómina del mes<b>−"+money(a.nomina||0)+"</b></div>"+
     "<div>Propinas (apartadas)<b>"+money(a.propinas)+"</b></div>"+
     "<div>⏳ Sin cobrar ("+a.unpaidCount+")<b>"+money(a.unpaidTotal)+"</b></div>"+
@@ -12636,7 +12908,7 @@ syncDiasCerradosUI();
    Modelo real confirmado por Ivan:
    · DiDi deposita cada martes y Uber Eats cada lunes; Rappi queda
      configurable porque Ivan no dio su día.
-   · Tarjeta del periodo se deposita ya menos 33% (67%).
+   · Tarjeta del periodo se deposita ya menos la comisión de la app.
    · Efectivo de apps queda COMPLETO en la caja diaria; su 33% se
      descuenta del depósito semanal, no del corte diario.
    · Por cobrar neto = 67% tarjeta − 33% efectivo del periodo.
@@ -12652,7 +12924,8 @@ var APP_WEEKDAYS=["domingo","lunes","martes","miércoles","jueves","viernes","s�
 var APP_MONTHS_SHORT=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 function parseAppPayDays(v){
   if(!v||typeof v!=="object")return null;
-  var out={didi:2,uber:1,rappi:null},seen=false;
+  var out={didi:2,uber:1,rappi:null,commission:{didi:33,uber:33,rappi:33}},seen=false;
+  if(v.commission&&typeof v.commission==="object"){APP_SETTLE_APPS.forEach(function(a){var n=+v.commission[a.key];if(isFinite(n)&&n>=0&&n<=60)out.commission[a.key]=Math.round(n*10)/10})}
   APP_SETTLE_APPS.forEach(function(a){
     if(Object.prototype.hasOwnProperty.call(v,a.key)){
       seen=true;
@@ -12662,15 +12935,72 @@ function parseAppPayDays(v){
   });
   return seen?out:null;
 }
-var appPayDays={didi:2,uber:1,rappi:null};
+var appPayDays={didi:2,uber:1,rappi:null,commission:{didi:33,uber:33,rappi:33}};
+/* v47.30: comisión configurable por app (solo Ivan, con PIN), 33% por
+   defecto. Viaja dentro del mismo settings app_pay_days que ya se
+   comparte entre aparatos: sin SQL nuevo. Neto de la semana =
+   (100−c)% de lo digital (tarjeta + repartidor) − c% del efectivo
+   en caja. Si la comisión real es menor que 33%, el depósito real
+   llega mayor que el calculado: por eso ahora se ajusta por app. */
+var appCommission={didi:33,uber:33,rappi:33};
+function syncAppCommission(){if(appPayDays&&appPayDays.commission)APP_SETTLE_APPS.forEach(function(a){var n=+appPayDays.commission[a.key];if(isFinite(n)&&n>=0&&n<=60)appCommission[a.key]=Math.round(n*10)/10})}
 try{var _apd0=parseAppPayDays(JSON.parse(localStorage.getItem(APP_PAY_DAYS_KEY)||"null"));if(_apd0)appPayDays=_apd0}catch(e){}
+if(!appPayDays.commission)appPayDays.commission={didi:33,uber:33,rappi:33};syncAppCommission();
 var appPayDaysRemoteOk=true;
 var appPayoutCtx=null;
 var cajaOpenPromptPending=false,cajaOpenPromptDismissed=false,cajaOpenPromptChecking=false,cajaOpenPromptOpening=false;
 var cajaLastFondoCents=null,cajaLastFondoDay=null;
 function appSettleLabel(app){for(var i=0;i<APP_SETTLE_APPS.length;i++)if(APP_SETTLE_APPS[i].key===app)return APP_SETTLE_APPS[i].label;return app}
-function appOrderTs(o){var t=new Date((o&&(o.scheduled_for||o.created_at))||0).getTime();return isNaN(t)?0:t}
-function appNetCents(cardCents,cashCents){return net67Cents(cardCents||0)-apart33Cents(cashCents||0)}
+/* v47.30: la semana de un pedido de app la manda su fecha de CREACIÓN
+   (cuando entró a la plataforma), no scheduled_for: una hora
+   programada distinta movía el pedido de día/semana y el depósito
+   no cuadraba con el estado de la app. */
+function appOrderTs(o){var t=new Date((o&&(o.created_at||o.scheduled_for))||0).getTime();return isNaN(t)?0:t}
+function appCommPct(app){var n=+appCommission[app];return (isFinite(n)&&n>=0&&n<=60)?n:33}
+function appCommLabel(app){var n=appCommPct(app);return (Math.round(n*10)/10).toString().replace(/\.0$/,"")+"%"}
+function appKeepLabel(app){var n=Math.round((100-appCommPct(app))*10)/10;return n.toString().replace(/\.0$/,"")+"%"}
+function appCommCents(cents,app){return centsPct(cents||0,Math.round(appCommPct(app)*10),1000)}
+function appCardNetCents(cardCents,app){return (cardCents||0)-appCommCents(cardCents||0,app)}
+function appNetCents(cardCents,cashCents,app){return appCardNetCents(cardCents||0,app)-appCommCents(cashCents||0,app)}
+function appIsIvan(){try{var u=window.LT4718&&LT4718.current?LT4718.current():null;return !!(u&&u.role==="dueno")}catch(e){return false}}
+function saveAppCommission(app,pct){
+  pct=Math.round((+pct)*10)/10;
+  if(!isFinite(pct)||pct<0||pct>60)return Promise.resolve(false);
+  appCommission[app]=pct;
+  if(!appPayDays.commission)appPayDays.commission={didi:33,uber:33,rappi:33};
+  appPayDays.commission[app]=pct;
+  try{posAudit("comision_app","Comisión de "+appSettleLabel(app)+" ajustada a "+appCommLabel(app)+" por Ivan")}catch(e){}
+  return saveAppPayDaysShared().then(function(saved){renderAppsSettlement();if(typeof renderCorte==="function")renderCorte();return saved});
+}
+/* Comisión real implícita de una semana ya depositada:
+   c = (digital − recibido neto de saldo anterior) / (digital +
+   efectivo en caja), donde digital = tarjeta + repartidor. */
+function appImpliedCommPct(calc,amountCents){
+  if(!calc||amountCents===null||amountCents===undefined)return null;
+  var digital=calc.cardCents||0,cash=calc.cashCents||0,base=digital+cash;
+  if(base<=0)return null;
+  var received=amountCents-(calc.carryInCents||0);
+  var pct=(digital-received)/base*100;
+  pct=Math.round(pct*10)/10;
+  return (isFinite(pct)&&pct>=0&&pct<=60)?pct:null;
+}
+function appOrderMethodShort(o){
+  if(appOrderUnclassifiedCents(o))return "⚠️ sin método (no contado)";
+  if(isCourierCash(o))return "🛵 repartidor/app";
+  var k=payMethodKind(o);
+  if(k==="tarjeta")return "💳 digital";
+  if(k==="efectivo")return "💵 efectivo en caja";
+  if(splitParts(o).length)return "dividido";
+  return k||"sin método";
+}
+function appOrdersDetailHtml(orders){
+  if(!orders||!orders.length)return "";
+  var rows=orders.slice().sort(function(a,b){return appOrderTs(a)-appOrderTs(b)}).map(function(o){
+    var ts=appOrderTs(o);
+    return "<div class='fr-sub'>#"+esc(o.folio||o.id)+" · "+esc(fmtTsDate(ts))+" "+esc(fmtTime(new Date(ts).toISOString()))+" · "+esc(appOrderMethodShort(o))+" · <b>"+money(o.total_cents||0)+"</b></div>";
+  }).join("");
+  return "<details style='margin:6px 0'><summary style='cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center'>Ver pedido por pedido ("+orders.length+")</summary>"+rows+"</details>";
+}
 function appCarryCents(expectedCents,receivedCents){return (expectedCents<0&&receivedCents<=0)?Math.min(0,expectedCents-receivedCents):0}
 function dateKeyOfDate(d){function p(n){return (n<10?"0":"")+n}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
 function parseDateKey(key,endOfDay){
@@ -12777,7 +13107,7 @@ function calcAppWeeks(app,nowTs){
   var orders=mergedAppOrders().filter(function(o){
     if(o.channel!==app)return false;
     var ts=appOrderTs(o);
-    return ts&&ts<=now&&(appsCardCents(o)||appsCashCents(o))&&!appOrderCovered(app,ts);
+    return ts&&ts<=now&&(appsCardCents(o)||appsCashCents(o)||appOrderUnclassifiedCents(o))&&!appOrderCovered(app,ts);
   });
   var currentStart=appWeekStartTs(app,now);
   var start=currentStart;
@@ -12803,15 +13133,16 @@ function calcAppWeeks(app,nowTs){
     var inWeek=orders.filter(function(o){var ts=appOrderTs(o);return ts>=ws&&ts<we});
     var isCurrent=ws===currentStart;
     if(!inWeek.length&&!carryPending&&!isCurrent)continue;
-    var card=0,cash=0;
-    inWeek.forEach(function(o){card+=appsCardCents(o);cash+=appsCashCents(o)});
-    var net=appNetCents(card,cash);
+    var card=0,cash=0,courier=0,unclass=0,counted=0;
+    inWeek.forEach(function(o){card+=appsCardCents(o);cash+=appsCashCents(o);courier+=appsCourierCents(o);unclass+=appOrderUnclassifiedCents(o);if(appsCardCents(o)||appsCashCents(o))counted++});
+    var net=appNetCents(card,cash,app);
     var carryIn=carryPending;carryPending=0;carrySource=null;
     weeks.push({app:app,startTs:ws,endTs:we,startKey:key,
       endKey:dateKeyOfDate(new Date(appAddDaysTs(we,-1))),
       partialStartTs:(legacyEnd!==null&&legacyEnd>=ws&&legacyEnd<we)?legacyEnd+1:ws,
-      cardCents:card,cashCents:cash,ordersCount:inWeek.length,
-      cardNetCents:net67Cents(card),cashCommissionCents:apart33Cents(cash),
+      cardCents:card,cashCents:cash,courierCents:courier,ordersCount:counted,orders:inWeek,
+      unclassifiedCents:unclass,unclassifiedCount:inWeek.length-counted,commissionPct:appCommPct(app),
+      cardNetCents:appCardNetCents(card,app),cashCommissionCents:appCommCents(cash,app),
       netCents:net,carryInCents:carryIn,expectedCents:net+carryIn,
       isCurrent:isCurrent,overdue:we<=now,payTs:we,
       earliestTs:inWeek.length?appOrderTs(inWeek[0]):null});
@@ -12823,17 +13154,17 @@ function calcAppSettlement(app,cutoffTs,nowTs){
   if(!cutoffTs){
     var weeks=calcAppWeeks(app,now);
     if(weeks){
-      var card=0,cash=0,count=0,expected=0,earliest=null,current=null,overdue=[];
+      var card=0,cash=0,courier=0,count=0,expected=0,earliest=null,current=null,overdue=[],allOrders=[],unclass=0;
       weeks.forEach(function(w){
-        card+=w.cardCents;cash+=w.cashCents;count+=w.ordersCount;expected+=w.expectedCents;
+        card+=w.cardCents;cash+=w.cashCents;courier+=w.courierCents||0;count+=w.ordersCount;expected+=w.expectedCents;unclass+=w.unclassifiedCents||0;allOrders=allOrders.concat(w.orders||[]);
         if(w.earliestTs!==null&&(earliest===null||w.earliestTs<earliest))earliest=w.earliestTs;
         if(w.isCurrent)current=w;else overdue.push(w);
       });
       return{app:app,label:appSettleLabel(app),lastPayout:latestAppPayout(app),
         periodStartTs:weeks.length?weeks[0].startTs:null,carryInCents:current?current.carryInCents:0,
-        cardCents:card,cashCents:cash,ordersCount:count,earliestTs:earliest,latestTs:null,
-        cardNetCents:net67Cents(card),cashCommissionCents:apart33Cents(cash),
-        netCents:appNetCents(card,cash),expectedCents:expected,
+        cardCents:card,cashCents:cash,courierCents:courier,ordersCount:count,orders:allOrders,unclassifiedCents:unclass,commissionPct:appCommPct(app),earliestTs:earliest,latestTs:null,
+        cardNetCents:appCardNetCents(card,app),cashCommissionCents:appCommCents(cash,app),
+        netCents:appNetCents(card,cash,app),expectedCents:expected,
         weeks:weeks,currentWeek:current,overdueWeeks:overdue,
         nextPayDate:current?new Date(current.payTs):nextAppPayDate(app)};
     }
@@ -12842,22 +13173,22 @@ function calcAppSettlement(app,cutoffTs,nowTs){
   var startTs=last?new Date(last.period_end).getTime():null;
   if(startTs!==null&&isNaN(startTs))startTs=null;
   var carryIn=last?(+last.carry_cents||0):0;
-  var card2=0,cash2=0,count2=0,earliest2=null,latest2=null;
+  var card2=0,cash2=0,courier2=0,count2=0,earliest2=null,latest2=null,orders2=[],unclass2=0;
   mergedAppOrders().forEach(function(o){
     if(o.channel!==app)return;
     var ts=appOrderTs(o);if(!ts||ts>now)return;
     if(startTs!==null&&ts<=startTs)return;
     if(cutoffTs&&ts>cutoffTs)return;
-    var c=appsCardCents(o),e=appsCashCents(o);
-    if(!c&&!e)return;
-    card2+=c;cash2+=e;count2++;
+    var c=appsCardCents(o),e=appsCashCents(o),u=appOrderUnclassifiedCents(o);
+    if(!c&&!e&&!u)return;
+    card2+=c;cash2+=e;courier2+=appsCourierCents(o);unclass2+=u;orders2.push(o);if(c||e)count2++;
     if(earliest2===null||ts<earliest2)earliest2=ts;
     if(latest2===null||ts>latest2)latest2=ts;
   });
-  var net2=appNetCents(card2,cash2);
+  var net2=appNetCents(card2,cash2,app);
   return{app:app,label:appSettleLabel(app),lastPayout:last,periodStartTs:startTs,carryInCents:carryIn,
-    cardCents:card2,cashCents:cash2,ordersCount:count2,earliestTs:earliest2,latestTs:latest2,
-    cardNetCents:net67Cents(card2),cashCommissionCents:apart33Cents(cash2),netCents:net2,
+    cardCents:card2,cashCents:cash2,courierCents:courier2,ordersCount:count2,orders:orders2,unclassifiedCents:unclass2,commissionPct:appCommPct(app),earliestTs:earliest2,latestTs:latest2,
+    cardNetCents:appCardNetCents(card2,app),cashCommissionCents:appCommCents(cash2,app),netCents:net2,
     expectedCents:carryIn+net2,nextPayDate:nextAppPayDate(app)};
 }
 function calcAppsSettlement(todayByApp){
@@ -12901,7 +13232,7 @@ function loadAppsSettlement(includeOrders,force){
   jobs.push(sb("settings?key=eq.app_pay_days&select=value_json")
     .then(function(rows){
       var p=parseAppPayDays(rows&&rows[0]?rows[0].value_json:null);
-      if(p){appPayDays=p;saveAppPayDaysLocal();appPayDaysRemoteOk=true}
+      if(p){appPayDays=p;syncAppCommission();saveAppPayDaysLocal();appPayDaysRemoteOk=true}
       else saveAppPayDaysShared();
     })
     .catch(function(){}));
@@ -12946,12 +13277,12 @@ function appPayDayOptions(app){
 }
 function renderAppsSettlement(todayByApp,calc){
   var box=$("appsSettle");if(!box)return;
-  if(document.activeElement&&box.contains&&box.contains(document.activeElement)&&document.activeElement.tagName==="SELECT")return;
+  if(document.activeElement&&box.contains&&box.contains(document.activeElement)&&(document.activeElement.tagName==="SELECT"||document.activeElement.tagName==="INPUT"))return;
   calc=calc||calcAppsSettlement(todayByApp);
   var title=$("appsSettleH");
   if(title)title.textContent="📱 Apps por cobrar (liquidación semanal) · "+money(calc.totalReceivableCents);
   var html="";
-  html+="<p class='small' style='margin:0 0 8px'><b>Por cobrar neto = 67% de tarjeta − 33% de efectivo de cada semana.</b> Cada app corta por su día de pago y <b>las semanas no se juntan</b>: una semana sin registrar queda vencida y separada. El efectivo de apps queda completo en caja; su 33% se descuenta del depósito semanal. Esto <b>no entra</b> al efectivo esperado de hoy ni bloquea el cierre diario.</p>";
+  html+="<p class='small' style='margin:0 0 8px'><b>Por cobrar neto = (100 − comisión)% de lo digital − comisión% del efectivo en caja, por semana.</b> La comisión se ajusta por app (33% por defecto, solo Ivan con PIN): si la app cobra menos, el depósito real llega mayor que el calculado con 33%. Cada app corta por su día de pago y <b>las semanas no se juntan</b>. El efectivo de apps queda completo en caja; su comisión se descuenta del depósito semanal. Esto <b>no entra</b> al efectivo esperado de hoy ni bloquea el cierre diario.</p>";
   if(state.appPayoutsMissing)html+="<div class='note red' style='margin:0 0 10px'>⚠️ <b>Avísale a Ivan:</b> falta activar los <b>pagos semanales compartidos</b> de apps (SQL paso 31). El acumulado se calcula, pero todavía no se puede registrar el pago.</div>";
   if(!state.appOrdersLoaded)html+="<div class='note' style='margin:0 0 10px'>⏳ Cargando el acumulado de apps desde la base compartida…</div>";
   else if(state.appOrdersError)html+="<div class='note' style='margin:0 0 10px'>⚠️ No se pudo refrescar el historial de apps; se muestra la última foto cargada más los pedidos actuales.</div>";
@@ -12968,19 +13299,22 @@ function renderAppsSettlement(todayByApp,calc){
     var weekLines=function(w,label){
       return "<div class='app-settle-lines'>"+
       "<div><span>"+label+" · "+esc(fmtDateKey(w.startKey))+" → "+esc(fmtDateKey(w.endKey))+" ("+w.ordersCount+" pedidos)</span><b>"+money(w.expectedCents)+"</b></div>"+
-      "<div><span>Tarjeta</span><b>"+money(w.cardCents)+"</b></div>"+
+      "<div><span>Tarjeta de la app</span><b>"+money(w.cardCents-(w.courierCents||0))+"</b></div>"+
+      ((w.courierCents||0)?"<div><span>🛵 Efectivo lo cobró el repartidor/app (no está en caja)</span><b>"+money(w.courierCents)+"</b></div>":"")+
       "<div><span>Efectivo en caja</span><b>"+money(w.cashCents)+"</b></div>"+
-      "<div><span>67% tarjeta</span><b>"+money(w.cardNetCents)+"</b></div>"+
-      "<div><span>−33% efectivo</span><b>−"+money(w.cashCommissionCents)+"</b></div>"+
+      "<div><span>"+appKeepLabel(w.app)+" digital"+((w.courierCents||0)?" (tarjeta + repartidor)":"")+"</span><b>"+money(w.cardNetCents)+"</b></div>"+
+      "<div><span>−"+appCommLabel(w.app)+" efectivo en caja</span><b>−"+money(w.cashCommissionCents)+"</b></div>"+
+      (w.unclassifiedCents?"<div><span>⚠️ Sin método, no contado (corregir pago)</span><b>"+money(w.unclassifiedCents)+"</b></div>":"")+
       (w.carryInCents?("<div><span>Saldo en contra anterior</span><b class='diff-bad'>"+money(w.carryInCents)+"</b></div>"):"")+
       "<div class='hero'><span>Por cobrar neto de la semana</span><b class='"+(w.expectedCents<0?"diff-bad":"")+"'>"+money(w.expectedCents)+"</b></div>"+
-      "</div>"+
+      "</div>"+appOrdersDetailHtml(w.orders)+
       (w.expectedCents<0?"<p class='small diff-bad' style='margin:6px 0'>Saldo en contra de esta semana: la app lo descontará del siguiente depósito.</p>":"");
     };
     html+="<div class='app-settle-card'>"+
       "<div class='app-settle-head'><b>"+esc(a.label)+"</b><span>"+money(c.expectedCents)+"</span></div>"+
       "<div class='fr-sub'>"+anchorTxt+".</div>"+
       "<label class='small' style='display:block;margin:6px 0'>Día de pago <select data-app-payday='"+a.key+"' style='max-width:180px'>"+appPayDayOptions(a.key)+"</select></label>"+
+      "<div class='fr-sub'>Comisión de "+esc(a.label)+" usada en el cálculo: <b>"+appCommLabel(a.key)+"</b>"+(appIsIvan()?" <input data-app-comm='"+a.key+"' type='number' min='0' max='60' step='0.1' inputmode='decimal' value='"+appCommPct(a.key)+"' style='width:76px;font-size:16px;padding:8px' aria-label='Comisión % de "+esc(a.label)+"'> % <button type='button' class='add' data-app-comm-save='"+a.key+"'>Guardar comisión</button> <span class='small'>(solo Ivan, pide PIN)</span>":"")+"</div>"+
       "<div class='fr-sub'>"+nextTxt+". 🔒 Cambiar el día pide PIN.</div>"+
       "<div class='app-settle-lines'>"+
       "<div><span>Hoy · tarjeta</span><b>"+money(t.cardCents||0)+"</b></div>"+
@@ -13003,13 +13337,15 @@ function renderAppsSettlement(todayByApp,calc){
         :(c.earliestTs?("sin pago registrado todavía · desde el primer pedido cargado (<b>"+esc(fmtTsDate(c.earliestTs))+"</b>). Registra el último pago recibido para fijar el inicio real"):"sin pago registrado todavía");
       html+="<div class='fr-sub'>Periodo: "+periodTxt+".</div>"+
         "<div class='app-settle-lines'>"+
-        "<div><span>Periodo · tarjeta ("+c.ordersCount+" pedidos)</span><b>"+money(c.cardCents)+"</b></div>"+
-        "<div><span>Periodo · efectivo</span><b>"+money(c.cashCents)+"</b></div>"+
-        "<div><span>67% tarjeta</span><b>"+money(c.cardNetCents)+"</b></div>"+
-        "<div><span>−33% efectivo</span><b>−"+money(c.cashCommissionCents)+"</b></div>"+
+        "<div><span>Periodo · tarjeta de la app ("+c.ordersCount+" pedidos)</span><b>"+money(c.cardCents-(c.courierCents||0))+"</b></div>"+
+        ((c.courierCents||0)?"<div><span>Periodo · 🛵 efectivo lo cobró el repartidor/app (no está en caja)</span><b>"+money(c.courierCents)+"</b></div>":"")+
+        "<div><span>Periodo · efectivo en caja</span><b>"+money(c.cashCents)+"</b></div>"+
+        "<div><span>"+appKeepLabel(a.key)+" digital"+((c.courierCents||0)?" (tarjeta + repartidor)":"")+"</span><b>"+money(c.cardNetCents)+"</b></div>"+
+        "<div><span>−"+appCommLabel(a.key)+" efectivo en caja</span><b>−"+money(c.cashCommissionCents)+"</b></div>"+
+        (c.unclassifiedCents?"<div><span>⚠️ Sin método, no contado (corregir pago)</span><b>"+money(c.unclassifiedCents)+"</b></div>":"")+
         (c.carryInCents?("<div><span>Saldo en contra anterior</span><b class='diff-bad'>"+money(c.carryInCents)+"</b></div>"):"")+
         "<div class='hero'><span>Por cobrar neto</span><b class='"+(c.expectedCents<0?"diff-bad":"")+"'>"+money(c.expectedCents)+"</b></div>"+
-        "</div>"+
+        "</div>"+appOrdersDetailHtml(c.orders)+
         (c.expectedCents<0?"<p class='small diff-bad' style='margin:6px 0'>Saldo en contra: la app lo descontará del siguiente depósito.</p>":"")+
         "<button type='button' class='add' data-app-payout='"+a.key+"' style='width:100%'"+((!state.appOrdersLoaded||state.appPayoutsMissing)?" disabled":"")+">Registrar pago de "+esc(a.label)+"</button>";
     }
@@ -13041,6 +13377,20 @@ function renderAppsSettlement(todayByApp,calc){
         saveAppPayDaysShared().then(function(saved){
           renderAppsSettlement();
           if(!saved)alert2("Día de pago guardado en este aparato","No se pudo sincronizar todavía con la base compartida; se reintentará solo. En el otro aparato puede verse el día anterior mientras tanto.");
+        });
+      });
+    });
+  });
+  box.querySelectorAll("[data-app-comm-save]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var app=btn.getAttribute("data-app-comm-save");
+      var inp=box.querySelector("[data-app-comm='"+app+"']");
+      var pct=inp?parseFloat(String(inp.value).replace(",",".")):NaN;
+      if(!isFinite(pct)||pct<0||pct>60){alert2("Comisión no válida","Escribe un porcentaje entre 0 y 60, por ejemplo 30 o 28.5.");return}
+      requireOwnerStrict(function(ok){
+        if(!ok)return;
+        saveAppCommission(app,pct).then(function(saved){
+          alert2("✅ Comisión de "+appSettleLabel(app)+" en "+appCommLabel(app),"El por cobrar se recalculó con ese %. Las semanas ya registradas no cambian."+(saved?"":"<br><br>⏳ Quedó guardada en este aparato; se sincronizará con la base compartida al volver la conexión."));
         });
       });
     });
@@ -13105,7 +13455,7 @@ function appPayoutDialogCalc(){
     var wk=(totalCalc.weeks||[]).filter(function(w){return w.startKey===appPayoutCtx.weekKey})[0];
     if(!wk)return null;
     var wcalc={app:app,label:appSettleLabel(app),lastPayout:null,periodStartTs:wk.partialStartTs,
-      carryInCents:wk.carryInCents,cardCents:wk.cardCents,cashCents:wk.cashCents,ordersCount:wk.ordersCount,
+      carryInCents:wk.carryInCents,cardCents:wk.cardCents,cashCents:wk.cashCents,courierCents:wk.courierCents||0,ordersCount:wk.ordersCount,commissionPct:appCommPct(app),
       earliestTs:wk.earliestTs,cardNetCents:wk.cardNetCents,cashCommissionCents:wk.cashCommissionCents,
       netCents:wk.netCents,expectedCents:wk.expectedCents,week:wk};
     var wcarry=amount===null?0:appCarryCents(wcalc.expectedCents,amount);
@@ -13137,14 +13487,31 @@ function syncAppPayoutDialog(setAmount){
   $("appPayoutSummary").innerHTML=
     "<div class='app-settle-lines'>"+
     "<div><span>Periodo a cerrar</span><b>"+esc(periodTxt)+(d.week?"":" → "+esc(fmtDateKey(d.cutoffKey)))+"</b></div>"+
-    "<div><span>Tarjeta del periodo</span><b>"+money(c.cardCents)+"</b></div>"+
-    "<div><span>Efectivo del periodo</span><b>"+money(c.cashCents)+"</b></div>"+
-    "<div><span>67% tarjeta − 33% efectivo</span><b>"+money(c.netCents)+"</b></div>"+
+    "<div><span>Digital del periodo (tarjeta"+((c.courierCents||0)?" + repartidor":"")+")</span><b>"+money(c.cardCents)+"</b></div>"+
+    ((c.courierCents||0)?"<div><span>🛵 De eso, lo cobró el repartidor/app</span><b>"+money(c.courierCents)+"</b></div>":"")+
+    "<div><span>Efectivo en caja del periodo</span><b>"+money(c.cashCents)+"</b></div>"+
+    "<div><span>"+appKeepLabel(d.app)+" digital − "+appCommLabel(d.app)+" efectivo (comisión usada: "+appCommLabel(d.app)+")</span><b>"+money(c.netCents)+"</b></div>"+
     (c.carryInCents?"<div><span>Saldo en contra anterior</span><b class='diff-bad'>"+money(c.carryInCents)+"</b></div>":"")+
     "<div class='hero'><span>Por cobrar neto calculado</span><b>"+money(c.expectedCents)+"</b></div>"+
     "</div><p style='margin:8px 0'>"+diffTxt+"</p>"+
     "<p class='small' style='margin:0'>"+(d.week?"Al registrar, <b>solo se cierra esta semana</b>; las demás semanas quedan como están. ":"Al registrar, el acumulado reinicia desde el día siguiente al corte. ")+"Quedará por cobrar en las demás semanas: <b>"+money(d.remainingCents)+"</b>"+(d.carryCents?" (incluye saldo en contra arrastrado de "+money(d.carryCents)+")":"")+".</p>"+
     (!d.valid?"<p class='err' style='margin:8px 0 0'>Revisa las fechas: el corte no puede ser futuro ni anterior al último pago registrado.</p>":"");
+  var implied=appImpliedCommPct(c,d.amountCents);
+  if(implied!==null&&d.amountCents!==null){
+    var same=Math.abs(implied-appCommPct(d.app))<0.05;
+    $("appPayoutSummary").innerHTML+="<p style='margin:8px 0'>Comisión real implícita de esta semana: <b>"+implied.toString().replace(/\.0$/,"")+"%</b>"+(same?" (igual a la usada en el cálculo).":" (el cálculo usó "+appCommLabel(d.app)+").")+"</p>"+
+      (same?"":"<button type='button' class='add' id='appPayoutUseComm' style='width:100%;margin-bottom:8px'>Usar "+implied.toString().replace(/\.0$/,"")+"% para "+esc(appSettleLabel(d.app))+" (solo Ivan, PIN)</button>");
+    var ub=$("appPayoutUseComm");
+    if(ub)ub.addEventListener("click",function(){
+      requireOwnerStrict(function(ok){
+        if(!ok)return;
+        saveAppCommission(d.app,implied).then(function(saved){
+          syncAppPayoutDialog(false);
+          alert2("✅ Comisión de "+appSettleLabel(d.app)+" en "+appCommLabel(d.app),"Se usará en los próximos cálculos. Las semanas ya registradas no cambian."+(saved?"":"<br><br>⏳ Guardada en este aparato; se sincronizará al volver la conexión."));
+        });
+      });
+    });
+  }
   $("appPayoutYes").disabled=!d.valid||d.amountCents===null;
 }
 function finishAppPayout(row,pending){
@@ -13171,7 +13538,7 @@ function confirmAppPayout(){
     card_cents:c.cardCents,cash_cents:c.cashCents,orders_count:c.ordersCount,
     period_start:d.week?new Date(d.week.partialStartTs).toISOString():(c.periodStartTs?new Date(c.periodStartTs).toISOString():(c.earliestTs?new Date(c.earliestTs).toISOString():null)),
     period_end:new Date(d.cutoffTs).toISOString(),paid_on:d.paidKey,
-    note:String($("appPayoutNote").value||"").trim()||null
+    note:(String($("appPayoutNote").value||"").trim()?String($("appPayoutNote").value||"").trim()+" · ":"")+"comisión usada "+appCommLabel(d.app)
   };
   var btn=$("appPayoutYes");btn.disabled=true;btn.textContent="Registrando…";
   var doneBtn=function(){btn.disabled=false;btn.textContent="Registrar pago"};
@@ -17127,6 +17494,7 @@ insertOrder=function(order){
 };
 var _patchOrder=patchOrder;
 patchOrder=function(o,body){
+  if(window.__ltPayFix){return _patchOrder(o,body).then(function(r){ltRefreshSoon();return r})}
   if(currentUser&&!canOperate()&&body&&Object.keys(body).length){
     syncGate();consultBlockedNotice();return Promise.reject(consultError());
   }
@@ -17534,6 +17902,7 @@ setInterval(loadHelpVisible,30000);
    de salida tampoco encola operaciones nuevas en consulta; lo que
    ya estaba encolado de antes se sigue sincronizando. */
 function consultWriteAllowed(path,opts){
+  if(window.__ltPayFix)return true; /* corrección de pago de Ivan con su PIN (v47.29) */
   if(!ownerConsulting())return true;
   var method=String((opts&&opts.method)||"GET").toUpperCase();
   if(method==="GET"||method==="HEAD")return true;
@@ -17552,6 +17921,7 @@ sb=function(path,opts){
 };
 var _outboxAdd4722=outboxAdd;
 outboxAdd=function(entry){
+  if(window.__ltPayFix)return _outboxAdd4722(entry);
   if(ownerConsulting()){consultBlockedNotice();throw consultError()}
   return _outboxAdd4722(entry);
 };
@@ -17800,18 +18170,19 @@ function appsDepositHtml(){
      en curso. Misma fuente que Corte (calcAppsSettlement). */
   var foldCss="border:1.5px solid #E7D9B8;border-radius:14px;padding:10px 12px;margin:10px 0;background:#FFFDF7";
   var sumCss="font-size:17px;font-weight:900;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#171310";
-  var weekCard=function(title,estado,estadoColor,big,bigLabel,card,cash,extraRows){
+  var weekCard=function(title,estado,estadoColor,big,bigLabel,card,cash,extraRows,courier,appKey,orders,paidWeek){courier=courier||0;
     return "<div style='border:1.5px solid #E7D9B8;border-radius:14px;padding:12px;margin:10px 0;background:#fff'>"+
       "<div style='display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline'>"+
       "<b style='font-size:17px'>"+title+"</b>"+
       "<span style='font-weight:900;color:"+estadoColor+"'>"+estado+"</span></div>"+
       "<div style='font-size:30px;font-weight:900;line-height:1.15;margin:4px 0'>"+pesos(big)+"</div>"+
       "<div class='small' style='margin-bottom:6px'>"+bigLabel+"</div>"+
-      "<div class='lt-audit-row'><span>💳 Tarjeta (plataforma)</span><b>"+pesos(card)+"</b></div>"+
+      "<div class='lt-audit-row'><span>💳 Tarjeta (plataforma)</span><b>"+pesos(card-courier)+"</b></div>"+
+      (courier?"<div class='lt-audit-row'><span>🛵 Efectivo lo cobró el repartidor/app (no está en caja)</span><b>"+pesos(courier)+"</b></div>":"")+
       "<div class='lt-audit-row'><span>💵 Efectivo (queda en caja)</span><b>"+pesos(cash)+"</b></div>"+
-      "<div class='lt-audit-row'><span>67% de tarjeta</span><b>"+pesos(typeof net67Cents==="function"?net67Cents(card):Math.round(card*0.67))+"</b></div>"+
-      "<div class='lt-audit-row'><span>−33% de efectivo</span><b>−"+pesos(typeof apart33Cents==="function"?apart33Cents(cash):Math.round(cash*0.33))+"</b></div>"+
-      (extraRows||"")+"</div>";
+      (paidWeek?"":"<div class='lt-audit-row'><span>"+appKeepLabel(appKey)+" digital"+(courier?" (tarjeta + repartidor)":"")+"</span><b>"+pesos(appCardNetCents(card,appKey))+"</b></div>"+
+      "<div class='lt-audit-row'><span>−"+appCommLabel(appKey)+" de efectivo en caja</span><b>−"+pesos(appCommCents(cash,appKey))+"</b></div>")+
+      (extraRows||"")+(typeof appOrdersDetailHtml==="function"?appOrdersDetailHtml(orders):"")+"</div>";
   };
   var wkTitle=function(w){return "Semana "+fmtKey(w.startKey)+" → "+fmtKey(w.endKey)};
   var sections=APP_SETTLE_APPS.map(function(a){
@@ -17821,7 +18192,24 @@ function appsDepositHtml(){
     var overdueTotal=overdue.reduce(function(s,w){return s+(+w.expectedCents||0)},0);
     var paid=(state.appPayouts||[]).filter(function(p){return p&&p.app===a.key})
       .sort(function(x,y){return String(y.paid_on||"").localeCompare(String(x.paid_on||""))}).slice(0,4);
-    var summary="<b>"+esc2(a.label)+"</b>";
+    var summary="<b>"+esc2(a.label)+"</b> · comisión <b>"+appCommLabel(a.key)+"</b>";
+    /* v47.30: hoy y ayer exactos por app (digital vs efectivo en
+       caja), por fecha de creación, para ver cuánto llevamos. */
+    var daySub=function(offset){
+      var d=new Date();d.setDate(d.getDate()+offset);
+      var key=dateKeyOfDate(d),digital=0,cashD=0,n=0;
+      (typeof mergedAppOrders==="function"?mergedAppOrders():[]).forEach(function(o){
+        if(o.channel!==a.key)return;
+        if(dateKeyOfDate(new Date(appOrderTs(o)))!==key)return;
+        var cc=appsCardCents(o),ee=appsCashCents(o);
+        if(!cc&&!ee)return;
+        digital+=cc;cashD+=ee;n++;
+      });
+      return{digital:digital,cash:cashD,n:n,net:appNetCents(digital,cashD,a.key)};
+    };
+    var hoy=daySub(0),ayer=daySub(-1);
+    var hoyAyer="<div class='lt-audit-row'><span>Hoy · digital "+pesos(hoy.digital)+" · efectivo en caja "+pesos(hoy.cash)+" ("+hoy.n+" pedidos)</span><b>aporta "+pesos(hoy.net)+"</b></div>"+
+      "<div class='lt-audit-row'><span>Ayer · digital "+pesos(ayer.digital)+" · efectivo en caja "+pesos(ayer.cash)+" ("+ayer.n+" pedidos)</span><b>aportó "+pesos(ayer.net)+"</b></div>";
     if(wd===null||wd===undefined){
       summary+=" · acumulado <b>"+pesos(c.expectedCents||0)+"</b> · día de pago por configurar";
     }else{
@@ -17834,23 +18222,30 @@ function appsDepositHtml(){
       detail+=weekCard(wkTitle(cur),"🔄 En curso","#8C6228",cur.expectedCents,
         "Va acumulado para el depósito del <b>"+fmtTsDate(cur.payTs)+"</b> · sigue sumando hasta el corte · "+cur.ordersCount+" pedidos",
         cur.cardCents,cur.cashCents,
-        cur.carryInCents?"<div class='lt-audit-row'><span>Saldo en contra anterior</span><b>"+pesos(cur.carryInCents)+"</b></div>":"");
+        (cur.carryInCents?"<div class='lt-audit-row'><span>Saldo en contra anterior</span><b>"+pesos(cur.carryInCents)+"</b></div>":"")+(cur.unclassifiedCents?"<div class='lt-audit-row'><span>⚠️ Sin método, no contado</span><b>"+pesos(cur.unclassifiedCents)+"</b></div>":""),cur.courierCents||0,a.key,cur.orders,false);
     }
     overdue.forEach(function(w){
       detail+=weekCard(wkTitle(w),"⚠️ Debió caer "+fmtTsDate(w.payTs),"#B3261E",w.expectedCents,
         "Depósito neto de esa semana · sin registrar · "+w.ordersCount+" pedidos",
         w.cardCents,w.cashCents,
-        w.carryInCents?"<div class='lt-audit-row'><span>Saldo en contra anterior</span><b>"+pesos(w.carryInCents)+"</b></div>":"");
+        (w.carryInCents?"<div class='lt-audit-row'><span>Saldo en contra anterior</span><b>"+pesos(w.carryInCents)+"</b></div>":"")+(w.unclassifiedCents?"<div class='lt-audit-row'><span>⚠️ Sin método, no contado</span><b>"+pesos(w.unclassifiedCents)+"</b></div>":""),w.courierCents||0,a.key,w.orders,false);
     });
     paid.forEach(function(p){
       var wk=(typeof appPayoutWeekStartTs==="function")?appPayoutWeekStartTs(p):null;
       var title=wk?("Semana "+fmtKey(dateKeyOfDate(new Date(wk)))+" → "+fmtKey(dateKeyOfDate(new Date(wk+6*86400000))))
         :("Periodo "+(p.period_start?fmtTsDate(new Date(p.period_start).getTime()):"inicio")+" → "+fmtTsDate(new Date(p.period_end).getTime()));
       var diff=+p.difference_cents||0;
+      var paidOrders=(typeof mergedAppOrders==="function"?mergedAppOrders():[]).filter(function(o){
+        if(o.channel!==a.key)return false;
+        var ts=appOrderTs(o);
+        var from=p.period_start?new Date(p.period_start).getTime():0;
+        var to=new Date(p.period_end).getTime();
+        return ts>=from&&ts<=to&&(appsCardCents(o)||appsCashCents(o)||appOrderUnclassifiedCents(o));
+      });
       detail+=weekCard(title,"✅ Pagada "+fmtKey(p.paid_on),"#2E7D32",+p.amount_cents||0,
         "Depositaron eso · esperado "+pesos(p.expected_cents||0)+(diff?(" · diferencia "+(diff>0?"+":"")+pesos(diff)):""),
         +p.card_cents||0,+p.cash_cents||0,
-        (+p.carry_cents)?"<div class='lt-audit-row'><span>Arrastra saldo en contra</span><b>"+pesos(p.carry_cents)+"</b></div>":"");
+        (+p.carry_cents)?"<div class='lt-audit-row'><span>Arrastra saldo en contra</span><b>"+pesos(p.carry_cents)+"</b></div>":"",0,a.key,paidOrders,true);
     });
     if(!cur&&!overdue.length&&!paid.length){
       detail+="<p class='small'>Sin semanas con pedidos de "+esc2(a.label)+" todavía."+
@@ -17859,9 +18254,9 @@ function appsDepositHtml(){
     if((wd===null||wd===undefined)&&!paid.length&&(c.cardCents||c.cashCents)){
       detail=weekCard("Periodo acumulado","⏳ Sin día de pago","#8C6228",c.expectedCents||0,
         "Depósito neto acumulado · configura el día de pago en Corte → Apps por cobrar",
-        c.cardCents||0,c.cashCents||0,"")+detail;
+        c.cardCents||0,c.cashCents||0,c.unclassifiedCents?"<div class='lt-audit-row'><span>⚠️ Sin método, no contado</span><b>"+pesos(c.unclassifiedCents)+"</b></div>":"",c.courierCents||0,a.key,c.orders,false)+detail;
     }
-    return "<div style='"+foldCss+"'><div style='font-size:16px;line-height:1.45'>"+summary+"</div>"+
+    return "<div style='"+foldCss+"'><div style='font-size:16px;line-height:1.45'>"+summary+"</div>"+hoyAyer+
       "<details data-fold='apps-"+a.key+"'><summary style='"+sumCss+"'><span>Ver semana por semana</span><span>▾</span></summary>"+detail+"</details></div>";
   }).join("");
   return "<h3 style='margin:22px 0 6px'>📱 Apps por depositar</h3>"+sections;
