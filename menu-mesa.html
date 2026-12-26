@@ -394,6 +394,58 @@ function itemHTML(it){
 function itemsOf(cat){ var out=[]; if(cat.items) out=out.concat(cat.items); if(cat.groups) cat.groups.forEach(function(g){out=out.concat(g.items);}); return out; }
 
 var root = document.getElementById("menuRoot");
+
+/* ===== v47.33 (precios 2027 automáticos de v47.31) =====
+   Entran en vigor el 1-ene-2027 07:00 hora de México
+   (America/Mexico_City, UTC-6 = 13:00 UTC), sin importar la zona
+   del aparato. Antes de ese momento todo sigue con precios 2026.
+   El paquete se publica antes, fuera de horario; ese día no hay
+   que subir nada. Si la página está abierta al cruzar el momento,
+   se recarga sola una vez (la comanda del POS se conserva; en el
+   menú, un carrito sin confirmar se vuelve a armar ya con precios
+   2027). Un pedido programado antes para después: aplica el precio
+   vigente AL MOMENTO DE ORDENAR, congelado en la comanda. */
+var LT_PRECIOS_2027_DESDE=Date.UTC(2027,0,1,13,0,0);
+var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Básica":55,"Torta Especial":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
+var LT_VARS_2027={"Chilaquiles Solos":{"Chicos":29,"Grandes":52},"Tacos":{"Pechuga":33,"Longaniza":33,"Chuleta":33,"Pastor":33,"Campechanos":35,"Suadero":35,"Bistec":35},"Agua Fresca":{"1/2 Litro":28,"1 Litro":39}};
+var LT_EXTRA_2027={"Huevo":22,"Pollo":22,"Longaniza":22,"Chuleta":22,"Suadero":28,"Bistec":28,"Campechano":28,"Pastor":28};
+var QUESILLO_PRECIO=(Date.now()>=LT_PRECIOS_2027_DESDE)?17:15;
+function ltPrecios2027Activos(){return Date.now()>=LT_PRECIOS_2027_DESDE}
+function ltProgramarCambioPrecios(){
+  var falta=LT_PRECIOS_2027_DESDE-Date.now();
+  if(falta>0&&falta<20*24*3600*1000){
+    setTimeout(function(){try{location.reload()}catch(e){}},falta+600);
+  }
+}
+ltProgramarCambioPrecios();
+
+function ltAplicarPrecios2027Mesa(){
+  if(!ltPrecios2027Activos())return false;
+  function fix(it){
+    if(LT_PRECIOS_2027[it.n]!=null)it.p=LT_PRECIOS_2027[it.n];
+    if(it.v&&LT_VARS_2027[it.n]){
+      it.v=it.v.map(function(v){
+        var np=LT_VARS_2027[it.n][v[0]];
+        return [v[0],np!=null?("$"+np):v[1]];
+      });
+      var vals=it.v.map(function(v){return parseInt(String(v[1]).replace(/[^0-9]/g,""),10)});
+      if(it.n==="Tacos")it.pl="$"+Math.min.apply(null,vals)+" – $"+Math.max.apply(null,vals);
+      else if(it.n==="Agua Fresca")it.pl=it.v.map(function(v){return v[1]}).join(" / ");
+      else it.pl="desde $"+Math.min.apply(null,vals);
+    }
+    if(it.d)it.d=it.d.replace("quesillo extra por $15","quesillo extra por $17");
+    if(it.m)it.m=it.m.replace("Quesillo extra +$15","Quesillo extra +$17");
+  }
+  CATS.forEach(function(c){
+    (c.items||[]).forEach(fix);
+    (c.groups||[]).forEach(function(g){(g.items||[]).forEach(fix)});
+  });
+  if(typeof REC!=="undefined")REC.forEach(function(r){
+    if(LT_PRECIOS_2027[r.name]!=null)r.price="$"+LT_PRECIOS_2027[r.name];
+  });
+  return true;
+}
+ltAplicarPrecios2027Mesa();
 var html = "";
 /* Recomendados */
 html += '<section id="sec-recomendados"><div class="sec-head"><span class="mascot">'+mascot()+'</span><h2>⭐ Recomendados de la casa</h2></div>'

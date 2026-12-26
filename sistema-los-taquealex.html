@@ -298,7 +298,17 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 .oksummary{background:#FAF3E3;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.6;text-align:left;overflow-wrap:break-word}
 .okwa{display:block;text-align:center;background:var(--green);color:#FFFFFF;border-radius:14px;font-weight:800;padding:13px 16px;margin:0 0 8px;text-decoration:none;min-height:48px;box-sizing:border-box}
 </style>
-<style id="ltV4724">/* v47.24 términos solo por enlace, diálogo deslizable */ #tcDlg{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y} #termsLink{font-size:13px;opacity:.85} </style><style id="ltV47241">/* v47.24.1 dialogo de terminos: encabezado fijo, titulo completo */#tcDlg{padding:0;max-height:92dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable}#tcDlg form{margin:0;padding:0 0 calc(20px + env(safe-area-inset-bottom))}#tcDlg .tc-head{position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;gap:12px;background:#FFFFFF;padding:calc(16px + env(safe-area-inset-top)) 20px 12px;border-bottom:1.5px solid var(--line);border-radius:16px 16px 0 0}#tcDlg .tc-head h3{margin:0;flex:1;font-size:19px;line-height:1.3;color:var(--ink)}#tcDlg .tc-x{flex:none;width:44px;height:44px;min-width:44px;border:1.5px solid var(--line);border-radius:12px;background:#FFFFFF;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer}#tcDlg form>*:not(.tc-head){margin-left:20px;margin-right:20px}#tcDlg form>.tc-head+p{margin-top:14px}@media(max-width:480px){#tcDlg .tc-head{padding-left:16px;padding-right:16px}#tcDlg form>*:not(.tc-head){margin-left:16px;margin-right:16px}}</style></head>
+<style id="ltV4724">/* v47.24 términos solo por enlace, diálogo deslizable */ #tcDlg{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y} #termsLink{font-size:13px;opacity:.85} </style><style id="ltV47242">/* v47.24.2 terminos: encabezado fijo por flex, sin sticky (iOS recortaba el titulo) */
+#tcDlg{padding:0;overflow:hidden;height:92vh;height:min(92dvh,calc(100dvh - 24px));max-height:min(92dvh,calc(100dvh - 24px))}
+#tcDlg[open]{display:flex;flex-direction:column}
+#tcDlg form{margin:0;padding:0;display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+#tcDlg .tc-head{flex:none;position:static;display:flex;align-items:flex-start;gap:12px;background:#FFFFFF;padding:20px 20px 14px;border-bottom:1.5px solid var(--line);border-radius:16px 16px 0 0}
+#tcDlg .tc-head h3{margin:0;padding:2px 0;flex:1;min-width:0;font-size:19px;line-height:1.35;color:var(--ink);overflow:visible}
+#tcDlg .tc-x{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:#FFFFFF;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;line-height:1}
+#tcDlg .tc-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:14px 20px calc(20px + env(safe-area-inset-bottom))}
+#tcDlg .tc-body>*{margin-left:0;margin-right:0}
+@media(max-width:480px){#tcDlg .tc-head{padding:18px 16px 12px}#tcDlg .tc-body{padding-left:16px;padding-right:16px}}
+</style></head>
 <body>
 <div class="bgdeco" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
 <defs>
@@ -435,7 +445,7 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 
 <dialog id="okDlg"><form method="dialog"><h3 style="margin:0" id="okTitle">🍳 ¡Pedido enviado! Ya entró a cocina</h3><p id="okTxt"></p><div id="okSummary" class="oksummary hidden"></div><a id="okWaBtn" class="okwa hidden" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a><button type="button" id="okSendBtn" class="adv hidden" style="background:var(--green);color:#fff;margin:0 0 8px">Enviar mi pedido</button><button type="button" class="adv" data-close>Entendido</button></form></dialog>
 
-<dialog id="tcDlg"><form method="dialog"><div class="tc-head"><h3>📋 Términos y Condiciones — Los Taquealex</h3><button type="button" class="tc-x" data-close aria-label="Cerrar términos">✕</button></div>
+<dialog id="tcDlg"><form method="dialog"><div class="tc-head"><h3>📋 Términos y Condiciones — Los Taquealex</h3><button type="button" class="tc-x" data-close aria-label="Cerrar términos">✕</button></div><div class="tc-body">
 <p>Los presentes Términos y Condiciones rigen la venta de productos y la prestación del servicio de pedidos de Los Taquealex, en el local y a domicilio, a través de este menú digital. Al confirmar un pedido, el cliente acepta estas condiciones en su totalidad y se obliga a cumplirlas. Versión vigente a partir del 22 de diciembre de 2026.</p>
 <h4>Capítulo I. Disposiciones generales y aceptación</h4>
 <p><b>1.1. Identidad del negocio.</b> Los Taquealex es un establecimiento dedicado a la preparación y venta de alimentos, ubicado en Francisco Márquez, Alfredo del Mazo, 56577 Ixtapaluca, Méx.</p>
@@ -530,7 +540,7 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 <p><b>12.1. Contacto.</b> Para cualquier duda, aclaración o asunto relacionado con este documento o con un pedido, el cliente puede comunicarse por WhatsApp al número (56) 6269-5324, o acudir a Francisco Márquez, Alfredo del Mazo, 56577 Ixtapaluca, Méx., dentro del horario de atención señalado en la cláusula 1.2.</p>
 <p><b>12.2. Legislación aplicable.</b> Este documento y los pedidos que se realicen por este menú digital se rigen por las leyes de México que resulten aplicables.</p>
 <p><b>12.3. Aclaraciones.</b> Toda aclaración sobre un pedido deberá presentarse primero directamente a Los Taquealex por los medios de la cláusula 12.1, el mismo día de la entrega cuando se trate del producto recibido, para verificar el caso con la comanda correspondiente.</p>
-<div class="dlgfoot"><h4>Capítulo XIII. Precios, impuestos y comprobación de la operación</h4>
+<h4>Capítulo XIII. Precios, impuestos y comprobación de la operación</h4>
 <p><b>13.1. Precios finales e impuestos.</b> Los precios publicados en este menú se expresan en pesos mexicanos e incluyen los impuestos que, en su caso, correspondan a la venta al público, salvo que expresamente se indique otra cosa antes de confirmar el pedido. El cliente no pagará cargos adicionales no informados previamente en el resumen de su pedido.</p>
 <p><b>13.2. Error evidente de precio o descripción.</b> Si por un error material evidente un precio o descripción resultara manifiestamente incorrecto, Los Taquealex lo informará al cliente antes de preparar o entregar el pedido y le ofrecerá confirmarlo al precio correcto o cancelarlo sin costo. Ningún pedido se cobrará a un precio distinto del aceptado por el cliente en su resumen.</p>
 <p><b>13.3. Comprobante de la compra.</b> El folio o número de comanda generado al confirmar el pedido, junto con el resumen mostrado en pantalla, sirve como constancia de la operación para cualquier aclaración. Si el cliente requiere comprobante fiscal, deberá solicitarlo por WhatsApp al momento de su compra y proporcionar los datos fiscales necesarios; su emisión quedará sujeta a la normativa fiscal aplicable y a la información proporcionada por el cliente.</p>
@@ -563,7 +573,7 @@ var WA = "5662695324";
 /* ===== Versión visible del menú (m8, v45; v46) =====
    Marcador único de versión: se muestra en el pie del menú y permite
    saber qué versión está sirviendo el navegador sin comparar md5. */
-var MENU_VERSION="2026-12-22-v47.24.1";
+var MENU_VERSION="2026-12-26-v47.33";
 /* ===== Transferencia (v47.20): DATO FALTANTE =====
    Ivan aún no ha dado la CLABE/cuenta. NO inventar ninguna: llenar estas
    tres constantes con el dato real y el menú la muestra sola en el
@@ -632,6 +642,59 @@ var CAT=[
 ];
 /* v47.20: Tacos y Tortas arriba; el resto en su orden. Solo cambia el
    orden de vista (chips y secciones): ids, productos y precios intactos. */
+
+/* ===== v47.31 · Precios 2027 AUTOMÁTICOS =====
+   Entran en vigor el 1-ene-2027 07:00 hora de México
+   (America/Mexico_City, UTC-6 = 13:00 UTC), sin importar la zona
+   del aparato. Antes de ese momento todo sigue con precios 2026.
+   El paquete se publica antes, fuera de horario; ese día no hay
+   que subir nada. Si la página está abierta al cruzar el momento,
+   se recarga sola una vez (la comanda del POS se conserva; en el
+   menú, un carrito sin confirmar se vuelve a armar ya con precios
+   2027). Un pedido programado antes para después: aplica el precio
+   vigente AL MOMENTO DE ORDENAR, congelado en la comanda. */
+var LT_PRECIOS_2027_DESDE=Date.UTC(2027,0,1,13,0,0);
+var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Básica":55,"Torta Especial":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
+var LT_VARS_2027={"Chilaquiles Solos":{"Chicos":29,"Grandes":52},"Tacos":{"Pechuga":33,"Longaniza":33,"Chuleta":33,"Pastor":33,"Campechanos":35,"Suadero":35,"Bistec":35},"Agua Fresca":{"1/2 Litro":28,"1 Litro":39}};
+var LT_EXTRA_2027={"Huevo":22,"Pollo":22,"Longaniza":22,"Chuleta":22,"Suadero":28,"Bistec":28,"Campechano":28,"Pastor":28};
+var QUESILLO_PRECIO=(Date.now()>=LT_PRECIOS_2027_DESDE)?17:15;
+function ltPrecios2027Activos(){return Date.now()>=LT_PRECIOS_2027_DESDE}
+function ltProgramarCambioPrecios(){
+  var falta=LT_PRECIOS_2027_DESDE-Date.now();
+  if(falta>0&&falta<20*24*3600*1000){
+    setTimeout(function(){try{location.reload()}catch(e){}},falta+600);
+  }
+}
+ltProgramarCambioPrecios();
+
+function ltAplicarPrecios2027(cats){
+  if(!ltPrecios2027Activos())return false;
+  (cats||[]).forEach(function(c){
+    (c.items||[]).forEach(function(it){
+      if(LT_PRECIOS_2027[it.n]!=null)it.p=LT_PRECIOS_2027[it.n];
+      if(it.vars&&LT_VARS_2027[it.n])it.vars.forEach(function(v){
+        if(LT_VARS_2027[it.n][v[0]]!=null)v[1]=LT_VARS_2027[it.n][v[0]];
+      });
+      if(it.extra)it.extra.forEach(function(e){
+        if(LT_EXTRA_2027[e[0]]!=null)e[1]=LT_EXTRA_2027[e[0]];
+      });
+      if(it.d)it.d=it.d.replace("Quesillo extra +$"+QUESILLO_PRECIO,"Quesillo extra +$17");
+      if(it.m)it.m=it.m.replace("Quesillo extra +$"+QUESILLO_PRECIO,"Quesillo extra +$17");
+    });
+  });
+  return true;
+}
+ltAplicarPrecios2027(CAT);
+
+/* Textos fijos de quesillo (diálogo promo y Términos) al precio vigente. */
+if(ltPrecios2027Activos()){
+  ["tpDlg","tcDlg"].forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    el.innerHTML=el.innerHTML
+      .replace("Quesillo extra (+$15 c/u)","Quesillo extra (+$17 c/u)")
+      .replace("el quesillo extra se cobra a $15","el quesillo extra se cobra a $17");
+  });
+}
 var CAT_ORDER=["tacos-tortas","paquetes","chilaquiles","desayunos-completos","almuerzos","bebidas"];
 CAT.sort(function(a,b){return CAT_ORDER.indexOf(a.id)-CAT_ORDER.indexOf(b.id)});
 var ALL=[];CAT.forEach(function(c){c.items.forEach(function(it){it.cat=c.id;it.eta=c.eta;ALL.push(it)})});
@@ -1355,7 +1418,7 @@ w.refreshAvail=function(){rowRefs.forEach(function(r){var off=isOptOff(r.v);r.ro
 return w}
 /* Precio por taco de los extras elegidos en el diálogo (hoy: quesillo
    +$15 por taco), leído de los grupos abiertos, igual que curPrice(). */
-function libreUnitExtra(){var ex=0;if(typeof cur==="undefined"||!cur)return 0;cur.groups.forEach(function(g){if(g.k==="quesillo"&&g.el.getSel().length)ex+=15});return ex}
+function libreUnitExtra(){var ex=0;if(typeof cur==="undefined"||!cur)return 0;cur.groups.forEach(function(g){if(g.k==="quesillo"&&g.el.getSel().length)ex+=QUESILLO_PRECIO});return ex}
 function libreGroupEl(){var lg=null;if(typeof cur==="undefined"||!cur)return null;cur.groups.forEach(function(g){if(g.k==="repartoLibre")lg=g});return lg?lg.el:null}
 function libreCounts(){var el=libreGroupEl();return el?el.getCounts():{}}
 function libreTotalQty(){var el=libreGroupEl();return el?el.getTotalQty():0}
@@ -1380,7 +1443,7 @@ document.getElementById("pNotes").addEventListener("input",function(){syncMoreBt
 /* ===== v43: preselección al editar (Tarea 1) =====
    Las especificaciones guardadas en el renglón ("Salsa: Rojos · SIN: Crema")
    se vuelven a convertir en selecciones del diálogo. */
-function parseSpecs(specs){var out={plain:[],cereal:null,salsa:null,bebida:null,bebida1:null,bebida2:null,sin:[],free:[],extra:[],quesillo:false,notes:"",reparto:null,ordenes:[]};specs=specs||"";var ni=specs.indexOf("Nota: ");if(ni>=0){out.notes=specs.slice(ni+"Nota: ".length);specs=specs.slice(0,ni).replace(/ · $/,"")}var segs=specs?specs.split(" · "):[];for(var si=0;si<segs.length;si++){var seg=segs[si];if(!seg)continue;if(seg.indexOf("Órden ")===0){var m=seg.match(/^Órden (\d+): (.+)$/);var sal=segs[si+1]||null;if(m&&sal){out.ordenes.push({num:parseInt(m[1],10),protein:m[2],salsa:sal});si++}continue}if(seg.indexOf("Reparto: ")===0){out.reparto=seg.slice("Reparto: ".length);continue}if(seg.indexOf("Cereal: ")===0){out.cereal=seg.slice("Cereal: ".length);continue}if(seg.indexOf("Salsa: ")===0){out.salsa=seg.slice("Salsa: ".length);continue}if(seg.indexOf("Bebida Desayuno 1: ")===0){out.bebida1=seg.slice("Bebida Desayuno 1: ".length);continue}if(seg.indexOf("Bebida Desayuno 2: ")===0){out.bebida2=seg.slice("Bebida Desayuno 2: ".length);continue}if(seg.indexOf("Bebida: ")===0){out.bebida=seg.slice("Bebida: ".length);continue}if(seg.indexOf("SIN: ")===0){out.sin=seg.slice("SIN: ".length).split(", ");continue}if(seg.indexOf("Con: ")===0){out.free=seg.slice("Con: ".length).split(", ");continue}if(seg.indexOf("Extra: ")===0){out.extra=seg.slice("Extra: ".length).split(", ");continue}if(seg==="Quesillo extra +$15"){out.quesillo=true;continue}out.plain.push(seg)}return out}
+function parseSpecs(specs){var out={plain:[],cereal:null,salsa:null,bebida:null,bebida1:null,bebida2:null,sin:[],free:[],extra:[],quesillo:false,notes:"",reparto:null,ordenes:[]};specs=specs||"";var ni=specs.indexOf("Nota: ");if(ni>=0){out.notes=specs.slice(ni+"Nota: ".length);specs=specs.slice(0,ni).replace(/ · $/,"")}var segs=specs?specs.split(" · "):[];for(var si=0;si<segs.length;si++){var seg=segs[si];if(!seg)continue;if(seg.indexOf("Órden ")===0){var m=seg.match(/^Órden (\d+): (.+)$/);var sal=segs[si+1]||null;if(m&&sal){out.ordenes.push({num:parseInt(m[1],10),protein:m[2],salsa:sal});si++}continue}if(seg.indexOf("Reparto: ")===0){out.reparto=seg.slice("Reparto: ".length);continue}if(seg.indexOf("Cereal: ")===0){out.cereal=seg.slice("Cereal: ".length);continue}if(seg.indexOf("Salsa: ")===0){out.salsa=seg.slice("Salsa: ".length);continue}if(seg.indexOf("Bebida Desayuno 1: ")===0){out.bebida1=seg.slice("Bebida Desayuno 1: ".length);continue}if(seg.indexOf("Bebida Desayuno 2: ")===0){out.bebida2=seg.slice("Bebida Desayuno 2: ".length);continue}if(seg.indexOf("Bebida: ")===0){out.bebida=seg.slice("Bebida: ".length);continue}if(seg.indexOf("SIN: ")===0){out.sin=seg.slice("SIN: ".length).split(", ");continue}if(seg.indexOf("Con: ")===0){out.free=seg.slice("Con: ".length).split(", ");continue}if(seg.indexOf("Extra: ")===0){out.extra=seg.slice("Extra: ".length).split(", ");continue}if(seg==="Quesillo extra +$15"||seg==="Quesillo extra +$17"){out.quesillo=true;continue}out.plain.push(seg)}return out}
 function setChipSel(el,vals){if(!el||!vals)return;var want={};vals.forEach(function(v){want[v]=1});var offWant=[];el.querySelectorAll(".chip").forEach(function(ch){var v=ch.getAttribute("data-v")||ch.textContent;if(want[v]&&ch.disabled)offWant.push(v);if(want[v]&&!ch.disabled)ch.classList.add("on");else ch.classList.remove("on")});if(offWant.length)showPDlgErr("⚠️ «"+offWant.join("», «")+"» está agotado: elige otra opción.")}
 function parseRepartoTxt(txt){var c={};(txt||"").split(", ").forEach(function(part){var m=part.match(/^(\d+)×\s*(.+)$/);if(m)c[m[2]]=parseInt(m[1],10)});return c}
 function setCounts(el,counts){if(!el||!el._counts)return;Object.keys(el._counts).forEach(function(k){el._counts[k]=counts[k]||0});if(el._rows)el._rows.forEach(function(r){r.cnt.textContent=String(el._counts[r.v]||0)});if(el.sync)el.sync()}
@@ -1401,11 +1464,11 @@ if(it.bebidas){for(var bi=0;bi<it.bebidas;bi++){(function(idx){var gbd={k:"bebid
 if(it.consin){var g1={k:"sin",el:chipGroup("Quitar (SIN…)",it.consin,false,[])};cur.groups.push(g1);mbox.appendChild(g1.el)}
 if(it.free){var g2={k:"free",el:chipGroup("Extras SIN costo (agregar)",it.free,false,[])};cur.groups.push(g2);mbox.appendChild(g2.el)}
 if(it.extra){var g3={k:"extra",el:chipGroup("Proteína extra (+$)",it.extra.map(function(e){return e[0]+" +$"+e[1]}),false,[])};cur.groups.push(g3);mbox.appendChild(g3.el)}
-if(it.quesillo){var g4={k:"quesillo",el:chipGroup("Quesillo extra +$15",["Sí, agregar quesillo"],false,[])};cur.groups.push(g4);mbox.appendChild(g4.el)}
+if(it.quesillo){var g4={k:"quesillo",el:chipGroup("Quesillo extra +$"+QUESILLO_PRECIO,["Sí, agregar quesillo"],false,[])};cur.groups.push(g4);mbox.appendChild(g4.el)}
 if(prefill)applyPrefill(prefill);
 setMore(moreSelCount()>0);
 updPrice();cur.groups.forEach(function(g){if(g.k==="reparto"&&g.el.sync)g.el.sync()});document.getElementById("pDlg").showModal()}
-function curPrice(){var it=cur.it,base=it.p;if(it.vars){var vg=cur.groups.filter(function(g){return g.k==="var"})[0];var s=vg?vg.el.getSel()[0]:null;if(s==null){for(var vi=0;vi<it.vars.length;vi++){if(!isOptOff(it.vars[vi][0])){s=it.vars[vi][0];break}}if(s==null)s=it.vars[0][0]}it.vars.forEach(function(v){if(v[0]===s)base=v[1]})}var ex=0;cur.groups.forEach(function(g){if(g.k==="extra")g.el.getSel().forEach(function(s){it.extra.forEach(function(e){if(s.indexOf(e[0])===0)ex+=e[1]})});if(g.k==="quesillo"&&g.el.getSel().length)ex+=15});return((base||0)+ex)}
+function curPrice(){var it=cur.it,base=it.p;if(it.vars){var vg=cur.groups.filter(function(g){return g.k==="var"})[0];var s=vg?vg.el.getSel()[0]:null;if(s==null){for(var vi=0;vi<it.vars.length;vi++){if(!isOptOff(it.vars[vi][0])){s=it.vars[vi][0];break}}if(s==null)s=it.vars[0][0]}it.vars.forEach(function(v){if(v[0]===s)base=v[1]})}var ex=0;cur.groups.forEach(function(g){if(g.k==="extra")g.el.getSel().forEach(function(s){it.extra.forEach(function(e){if(s.indexOf(e[0])===0)ex+=e[1]})});if(g.k==="quesillo"&&g.el.getSel().length)ex+=QUESILLO_PRECIO});return((base||0)+ex)}
 function updPrice(){if(!cur)return;var vb=cur.edit?"Guardar cambios · ":"Agregar · ";if(libreGroupEl()){document.getElementById("pAdd").textContent=vb+money(pc(libreTotal()))}else{document.getElementById("pAdd").textContent=vb+money(pc(curPrice()*(+document.getElementById("pQty").value||1)))}cur.groups.forEach(function(g){if(g.k==="reparto"&&g.el.sync)g.el.sync()})}
 document.getElementById("pQty").addEventListener("input",updPrice);
 document.getElementById("qMinus").addEventListener("click",function(){var q=document.getElementById("pQty");q.value=Math.max(1,(+q.value||1)-1);updPrice()});
@@ -1420,14 +1483,14 @@ var ordenesG=null;cur.groups.forEach(function(g){if(g.k==="ordenes")ordenesG=g})
    en cada renglón, igual que hoy van en el renglón único. */
 var libreG=libreGroupEl()?{el:libreGroupEl()}:null;
 if(libreG){if(libreG.el.getTotalQty()===0){libreG.el.showErr();libreG.el.scrollIntoView({block:"center",behavior:"smooth"});return}
-var itL=cur.it,specsL=[];cur.groups.forEach(function(g){if(g.k==="free"){var sf=g.el.getSel();if(sf.length)specsL.push("Con: "+sf.join(", "))}if(g.k==="quesillo"&&g.el.getSel().length)specsL.push("Quesillo extra +$15")});
+var itL=cur.it,specsL=[];cur.groups.forEach(function(g){if(g.k==="free"){var sf=g.el.getSel();if(sf.length)specsL.push("Con: "+sf.join(", "))}if(g.k==="quesillo"&&g.el.getSel().length)specsL.push("Quesillo extra +$"+QUESILLO_PRECIO)});
 var notesL=document.getElementById("pNotes").value.trim();if(notesL)specsL.push("Nota: "+notesL);
 var countsL=libreG.el.getCounts(),exL=libreUnitExtra(),targetL=cur.target,afterL=cur.after;
 var rowsL=[];itL.vars.forEach(function(v){var c=countsL[v[0]]||0;if(c>0)rowsL.push({name:itL.n,qty:c,unit_price_cents:pc(v[1]+exL),specs:[v[0]].concat(specsL).join(" · "),eta:itL.eta})});
 if(cur.edit&&cur.edit.tacos&&cur.edit.tacos.length){var atL=cur.edit.tacos.slice().sort(function(a,b){return a-b});var posL=atL[0];for(var riL=atL.length-1;riL>=0;riL--)targetL.splice(atL[riL],1);for(var niL=rowsL.length-1;niL>=0;niL--)targetL.splice(posL,0,rowsL[niL])}else{rowsL.forEach(function(r){targetL.push(r)})}
 document.getElementById("pDlg").close();afterL();return}
 var bebMiss=null;cur.groups.forEach(function(g){if((g.k==="bebida"||g.k==="bebida1"||g.k==="bebida2")&&!g.el.getSel().length&&!bebMiss)bebMiss=g});if(bebMiss){if(bebMiss.el.showErr)bebMiss.el.showErr();bebMiss.el.scrollIntoView({block:"center",behavior:"smooth"});return}
-var blocked=false;cur.groups.forEach(function(g){if((g.k==="var"||g.k==="opt"||g.k==="salsa"||g.k==="cereal"||g.k==="bebida"||g.k==="bebida1"||g.k==="bebida2")&&!g.el.getSel().length)blocked=true});if(blocked){showPDlgErr("⚠️ Falta elegir una opción: revisa los grupos sin selección y elige una antes de guardar.");return}var it=cur.it,specs=[];cur.groups.forEach(function(g){if(g.k==="reparto"){var rt=g.el.getRepartoTxt();if(rt)specs.push(rt);return}if(g.k==="ordenes"){var ot=g.el.getOrdenesTxt();if(ot){ot.split(" · Órden ").forEach(function(part,ix){specs.push(ix===0?part:("Órden "+part))});}return}var s=g.el.getSel();if(!s.length)return;if(g.k==="var"||g.k==="opt")specs.push(s[0]);if(g.k==="cereal")specs.push("Cereal: "+s[0]);if(g.k==="salsa")specs.push("Salsa: "+s[0]);if(g.k==="bebida")specs.push("Bebida: "+s[0]);if(g.k==="bebida1")specs.push("Bebida Desayuno 1: "+s[0]);if(g.k==="bebida2")specs.push("Bebida Desayuno 2: "+s[0]);if(g.k==="sin")specs.push("SIN: "+s.join(", "));if(g.k==="free")specs.push("Con: "+s.join(", "));if(g.k==="extra")specs.push("Extra: "+s.join(", "));if(g.k==="quesillo")specs.push("Quesillo extra +$15")});
+var blocked=false;cur.groups.forEach(function(g){if((g.k==="var"||g.k==="opt"||g.k==="salsa"||g.k==="cereal"||g.k==="bebida"||g.k==="bebida1"||g.k==="bebida2")&&!g.el.getSel().length)blocked=true});if(blocked){showPDlgErr("⚠️ Falta elegir una opción: revisa los grupos sin selección y elige una antes de guardar.");return}var it=cur.it,specs=[];cur.groups.forEach(function(g){if(g.k==="reparto"){var rt=g.el.getRepartoTxt();if(rt)specs.push(rt);return}if(g.k==="ordenes"){var ot=g.el.getOrdenesTxt();if(ot){ot.split(" · Órden ").forEach(function(part,ix){specs.push(ix===0?part:("Órden "+part))});}return}var s=g.el.getSel();if(!s.length)return;if(g.k==="var"||g.k==="opt")specs.push(s[0]);if(g.k==="cereal")specs.push("Cereal: "+s[0]);if(g.k==="salsa")specs.push("Salsa: "+s[0]);if(g.k==="bebida")specs.push("Bebida: "+s[0]);if(g.k==="bebida1")specs.push("Bebida Desayuno 1: "+s[0]);if(g.k==="bebida2")specs.push("Bebida Desayuno 2: "+s[0]);if(g.k==="sin")specs.push("SIN: "+s.join(", "));if(g.k==="free")specs.push("Con: "+s.join(", "));if(g.k==="extra")specs.push("Extra: "+s.join(", "));if(g.k==="quesillo")specs.push("Quesillo extra +$"+QUESILLO_PRECIO)});
 var notes=document.getElementById("pNotes").value.trim();if(notes)specs.push("Nota: "+notes);
 var newItem={name:it.n,qty:+document.getElementById("pQty").value||1,unit_price_cents:pc(curPrice()),specs:specs.join(" · "),eta:it.eta};if(cur.edit&&cur.edit.index!=null)cur.target[cur.edit.index]=newItem;else cur.target.push(newItem);document.getElementById("pDlg").close();cur.after()});
 
@@ -1686,7 +1749,7 @@ Promise.all([loadAvail(),loadDeliveryStatus(),loadPaused(),loadSlots(),loadNearZ
    el botón Agregar/Pedir de cada diálogo o la tecla Esc. */
 document.querySelectorAll("dialog form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault()})});
 document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){var d=b.closest("dialog");if(d)d.close()})});
-["termsLink","termsLink2"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){var d=document.getElementById("tcDlg");d.showModal();d.scrollTop=0})});
+["termsLink","termsLink2"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){var d=document.getElementById("tcDlg");if(!d.open)d.showModal();var bd=d.querySelector(".tc-body");if(bd)bd.scrollTop=0;d.scrollTop=0;try{var x=d.querySelector(".tc-x");if(x)x.focus({preventScroll:true})}catch(e){}requestAnimationFrame(function(){if(bd)bd.scrollTop=0})})});
 loadProfile();prefillFromProfile();segWire();wireSearch();initWelcome();applyPrep();loadPromo();loadQueue();var _gv1=loadAvail(),_gv2=loadDeliveryStatus(),_gv3=loadPaused(),_gv4=loadSlots(),_gv5=loadNearZone(),_gv6=loadClosed();Promise.all([_gv1,_gv2,_gv3,_gv4,_gv5,_gv6]).then(function(){state.guardsSettled=true;renderVerifyBar()},function(){state.guardsSettled=true;renderVerifyBar()});loadPrep();loadHeartbeat();renderCart();
 var _mv=document.getElementById("menuVer");if(_mv)_mv.textContent="Menú "+MENU_VERSION;setInterval(function(){loadQueue()},30000);setInterval(function(){if(!document.hidden)loadPromo()},30000);
 /* Disponibilidad CASI INMEDIATA: refresco cada 30 s (antes 2 min), al volver
