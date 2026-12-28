@@ -308,6 +308,18 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 #tcDlg .tc-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:14px 20px calc(20px + env(safe-area-inset-bottom))}
 #tcDlg .tc-body>*{margin-left:0;margin-right:0}
 @media(max-width:480px){#tcDlg .tc-head{padding:18px 16px 12px}#tcDlg .tc-body{padding-left:16px;padding-right:16px}}
+</style><style id="ltV4738">/* v47.38 promos configurables + lealtad informativa (apagada = invisible). Sencillez operativa: una sola seccion limpia tipo lista, sin tarjetas compitiendo; bronce marca, verde aplicada/confirmar, rojo alerta, ambar espera. */
+.pv2sec{margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.pv2sec h2{margin:0 0 2px;font-size:18px;color:var(--ink)}.pv2sec .pv2sub{margin:0 0 6px}
+.pv2card{padding:10px 0;border-top:1px solid var(--line);line-height:1.5;color:var(--ink)}
+.pv2card:first-of-type{border-top:0}.pv2card.applied{box-shadow:inset 3px 0 0 var(--green);padding-left:10px}
+.pv2card.blocked{box-shadow:inset 3px 0 0 var(--red);padding-left:10px}
+.pv2row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pv2row>div{min-width:0}
+.pv2name{font-weight:800}.pv2tag{color:var(--gold);font-weight:700}
+.pv2btn{flex:none;border:0;border-radius:12px;font-weight:800;padding:10px 14px;min-height:44px;background:var(--gold);color:#fff;cursor:pointer}
+.pv2btn.quit{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.pv2benefit{font-weight:800;color:var(--green)}.pv2warn{color:var(--red);font-weight:700}.pv2wait{color:#9A6B00;font-weight:700}
+.loyaltybox{margin:10px 0;line-height:1.55}.loyaltybox .small{opacity:.85}
 </style></head>
 <body>
 <div class="bgdeco" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
@@ -362,6 +374,7 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 <button type="button" id="repeatBtn" class="repeat hidden">🔁 Repetir mi último pedido</button>
 <div class="cats" id="cats"></div>
 <div id="tacoPromoSec" class="hidden"></div>
+<div id="promoV2Sec" class="pv2sec hidden"></div>
 <div id="menuSecs"></div>
 <div class="cartbar hidden" id="cartBar"><span><b id="cartCount">0</b> · <b id="cartTotal">$0</b></span><button id="openCart">Ver pedido (0)</button></div>
 <p class="small hidden" id="noResults" style="text-align:center;padding:16px 0">No encontramos eso en el menú. Prueba con «tacos», «chilaquiles» o «agua fresca».</p>
@@ -386,9 +399,10 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 <p class="field-err hidden" id="tpErr" role="alert"></p>
 <div class="dlgfoot"><div class="qty"><button type="button" id="tpMinus" aria-label="Quitar una promoción">−</button><input type="number" id="tpQty" value="1" min="1" max="20" inputmode="numeric" aria-label="Cantidad de promociones"><button type="button" id="tpPlus" aria-label="Agregar una promoción">+</button></div><button type="button" id="tpAdd" class="adv" style="flex:1">Agregar · $50</button><button type="button" class="cancelx" data-close>Cancelar</button></div></form></dialog>
 
-<dialog id="cDlg"><form method="dialog"><h3 style="margin:0">Tu pedido</h3><div id="pausedNotice" class="note hidden" role="alert" style="margin:8px 0 0;font-weight:600">⏸️ Por el momento no estamos recibiendo pedidos en línea. Estamos saturados en cocina; por favor pídenos en el local o inténtalo en un momento.</div><div id="closedNotice" class="note hidden" role="alert" style="margin:8px 0 0;font-weight:600"></div><div id="cItems"></div>
+<dialog id="cDlg"><form method="dialog"><h3 style="margin:0">Tu pedido</h3><div id="pausedNotice" class="note hidden" role="alert" style="margin:8px 0 0;font-weight:600">⏸️ Por el momento no estamos recibiendo pedidos en línea. Estamos saturados en cocina; por favor pídenos en el local o inténtalo en un momento.</div><div id="closedNotice" class="note hidden" role="alert" style="margin:8px 0 0;font-weight:600"></div><div id="cItems"></div><div id="promoV2Box" class="pv2sec hidden"></div>
 <div id="cTotals" style="margin:10px 0"></div>
 <div id="shipMsg" class="shipmsg hidden" role="status"></div>
+<div id="loyaltyBox" class="note loyaltybox hidden" role="status"></div>
 <div id="sumBox" class="hidden"><div class="sumline" id="sumLine"></div><p class="small" id="sumSub" style="margin:4px 0 0"></p><button type="button" id="chgBtn" class="linkbtn">Cambiar mis datos</button></div>
 <div id="formBox">
 <p class="small" style="margin:2px 0 0">Te pedimos tu nombre y tu WhatsApp para confirmar tu pedido.</p>
@@ -497,7 +511,7 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 <p><b>5.6. Propina.</b> La propina es voluntaria y no forma parte de los precios mostrados en este menú.</p>
 <p><b>5.7. Pago íntegro y sin crédito.</b> El total del pedido deberá pagarse íntegramente al recibir los alimentos, o antes por transferencia confirmada. Los Taquealex no otorga crédito ni fiado. Si el cliente no realiza el pago al momento de la entrega, el local podrá retener la entrega y cancelar el pedido, sin perjuicio de lo dispuesto en la cláusula 16.3.</p>
 <h4>Capítulo VI. Promociones</h4>
-<p><b>6.1. Regla general.</b> Ninguna promoción se combina ni se suma con otra. En particular, el descuento de primeros pedidos de la cláusula 6.2 no se aplica sobre los tacos en promoción de la cláusula 6.3, ni sobre la promoción 2x1 de molletes de la cláusula 6.8, ni sobre sus extras: se calcula únicamente sobre el resto del pedido. Cuando el pedido consista solo en productos en promoción, el descuento resultante será de $0 y no se consumirá ningún lugar. La Cuponera tampoco se combina con productos con descuento ni con otras promociones, conforme a la cláusula 7.11.</p>
+<p><b>6.1. Regla general.</b> Ninguna promoción se combina ni se suma con otra. En particular, el descuento de primeros pedidos de la cláusula 6.2 no se aplica sobre los tacos en promoción de la cláusula 6.3, ni sobre la promoción 2x1 de molletes de la cláusula 6.8, ni sobre sus extras: se calcula únicamente sobre el resto del pedido. Cuando el pedido consista solo en productos en promoción, el descuento resultante será de $0 y no se consumirá ningún lugar. Las promociones configurables de la cláusula 6.9 son una sola por pedido y no se combinan entre sí ni con los tacos en promoción ni con la promoción 2x1 de molletes; el descuento de primeros pedidos, cuando aplique, se calculará únicamente sobre el resto del pedido sin la promoción configurable aplicada. La Cuponera tampoco se combina con productos con descuento ni con otras promociones, conforme a la cláusula 7.11.</p>
 <p><b>6.2. Descuento de primeros pedidos.</b> Como promoción de este menú digital, se otorga un descuento por lugares limitados, según la forma de entrega que elija el cliente: en pedidos para recoger en tienda, del 10% en los primeros 10 lugares y del 5% en los 10 lugares siguientes; en pedidos a domicilio, del 5% en 10 lugares. Este menú muestra el porcentaje vigente según la forma de entrega elegida, sin indicar los lugares restantes. Cuando el descuento resultante de un pedido sea de $0, no se consume ningún lugar.</p>
 <p><b>6.3. Tacos en promoción.</b> En pedidos para recoger en tienda realizados por este menú, el cliente puede pedir 2 tacos de suadero por $50 y 2 tacos de longaniza por $50, hasta agotar 20 promociones de cada proteína. Esta promoción no aplica a domicilio. Los extras con costo que el cliente agregue a los tacos en promoción, como el quesillo extra, se cobran a su precio normal además de los $50; la cebolla y el cilantro siguen siendo extras opcionales sin costo. La promoción está sujeta a la disponibilidad de cada proteína.</p>
 <p><b>6.4. Redondeo y base del descuento de primeros pedidos.</b> El descuento de primeros pedidos, en cualquiera de sus niveles, se redondea hacia abajo a pesos enteros, de manera que su importe sea siempre una cantidad cerrada en pesos, y se calcula sobre el importe del pedido sin contar los tacos en promoción ni sus extras.</p>
@@ -506,6 +520,8 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 <p><b>6.8. Promoción 2x1 en Molletes Especiales.</b> Promoción válida únicamente el lunes 28 de diciembre de 2026. En pedidos para recoger en tienda, el cliente recibe 2 órdenes de Molletes Especiales por $90 en total por ambas órdenes. La promoción aplica únicamente cuando la recogida del pedido sea antes de la 1:00 PM, hora de México, según la hora programada o, en pedidos «lo antes posible», según la hora estimada de recogida mostrada por este menú; después de esa hora, o en cualquier otra fecha, la promoción no se ofrece ni se aplica, aunque el pedido se haya iniciado antes. No aplica a domicilio ni por aplicaciones de terceros. No se combina con el descuento de primeros pedidos ni con ninguna otra promoción: dicho descuento se calcula solo sobre el resto del pedido. La segunda orden se muestra en el desglose en $0. Promoción sujeta a disponibilidad; Los Taquealex podrá suspenderla o modificarla en cualquier momento, sin afectar pedidos ya confirmados.</p>
 <p><b>6.6 bis. Aviso.</b> Mientras se encuentren vigentes, este menú muestra un aviso general sobre su existencia y avisa cuando estén a punto de agotarse; al agotarse o vencer, el aviso deja de mostrarse y las promociones dejan de aplicarse.</p>
 <p><b>6.7. Promociones futuras.</b> Las promociones futuras se anunciarán en este menú y en las redes sociales del local. Cada promoción tendrá sus propias condiciones, su vigencia y su alcance, estará sujeta a disponibilidad y se regirá además por la regla general de la cláusula 6.1.</p>
+<p><b>6.9. Promociones configurables de este menú.</b> Los Taquealex podrá ofrecer en este menú promociones especiales (por ejemplo 2x1, 3x1, dos piezas por un precio fijo, porcentaje de descuento, envío gratis al pedir cierto producto, o un ahorro al alcanzar una compra mínima), cada una con el producto, canal (recoger en tienda, a domicilio o ambos), fechas, horario, cupo y demás condiciones que se muestren en este menú al momento de pedir. Solo podrá aplicarse una de estas promociones por pedido: la de mayor beneficio para el cliente entre las elegibles, o la que el cliente elija con el botón «Aplicar». La vigencia se determina por la fecha y la hora prometida del pedido (la programada o, en pedidos «lo antes posible», la estimada), hora de México, y por el canal elegido; si el cliente cambia de canal u horario y la promoción ya no aplica, deberá quitarla o volver al canal u horario válido para poder confirmar. El cupo, cuando exista, se reclama al confirmar el pedido: si al confirmar la promoción ya se agotó, no se aplicará, se avisará al cliente y el pedido solo continuará con el total corregido que el cliente vuelva a revisar y confirmar. La compra mínima se calcula sobre el subtotal de productos antes de descuentos y envío. El envío gratis no amplía la zona de reparto ni exime de las demás condiciones de envío. Todo descuento se redondea a favor de Los Taquealex conforme a las reglas mostradas, no podrá exceder el importe del pedido y no se aplicará sobre productos ya en otra promoción. Los Taquealex podrá modificar, suspender o dar por terminada cualquier promoción en cualquier momento, sin afectar pedidos ya confirmados, y podrá cancelar el beneficio en caso de error evidente, abuso, fraude o pedidos falsos.</p>
+<p><b>6.10. Desglose.</b> Cuando una promoción configurable se aplique, este menú mostrará su nombre y el importe ahorrado en el desglose del pedido antes de confirmar; ese desglose es la referencia del beneficio otorgado.</p>
 <h4>Capítulo VII. Cuponera — Tarjeta de Lealtad</h4>
 <p><b>7.1. Descripción de la tarjeta.</b> La Cuponera o Tarjeta de Lealtad es una tarjeta física que contiene 5 círculos destinados a recibir sellos conforme a las reglas de este capítulo.</p>
 <p><b>7.2. Obtención de sellos por monto de compra.</b> El cliente obtiene 1 sello por cada $85 de compra. Cuando el monto de una compra sea múltiplo de $85, el cliente obtiene el número de sellos que corresponda a ese múltiplo.</p>
@@ -519,6 +535,10 @@ footer{padding:22px 16px calc(26px + env(safe-area-inset-bottom));color:var(--mu
 <p><b>7.10. Vigencia del canje.</b> El canje de la tarjeta es válido hasta el 24 de diciembre de 2026.</p>
 <p><b>7.11. Incompatibilidad.</b> La Cuponera no se combina con productos con descuento ni con otras promociones, de conformidad con la regla general establecida en la cláusula 6.1.</p>
 <p><b>7.12. Presentación de la tarjeta física.</b> Es necesario presentar la tarjeta física tanto para recibir sellos como para realizar el canje. Sin la presentación de la tarjeta física no podrán agregarse sellos ni efectuarse el canje.</p>
+<p><b>7.13. Programa digital de cashback y puntos.</b> Cuando Los Taquealex lo active, podrá operar además un programa digital de cashback y/o puntos asociado al número de WhatsApp del cliente, con el porcentaje, la equivalencia de puntos, el monto mínimo de canje y la vigencia que se muestren en este menú o se informen en el local. Mientras el programa no esté activo, no se generará cashback ni puntos ni se mostrará saldo alguno en este menú.</p>
+<p><b>7.14. Generación y saldo.</b> El cashback o los puntos, cuando el programa esté activo, se generarán únicamente por pedidos efectivamente pagados y no cancelados, sobre el importe neto de productos efectivamente pagado, sin contar el envío, y se revertirán si el pedido se cancela, no se paga o se devuelve. El saldo que este menú muestre al identificarse con su número es informativo; el saldo válido es el registrado en el sistema de Los Taquealex.</p>
+<p><b>7.15. Canje solo en el local.</b> El canje de cashback o puntos se realiza únicamente en el local, en caja, previa identificación del cliente con su número de WhatsApp y sujeto al monto mínimo y la vigencia vigentes; no puede canjearse en este menú digital ni en aplicaciones de terceros. El cashback y los puntos no son dinero en efectivo, no son transferibles, no generan intereses y no podrán canjearse por efectivo.</p>
+<p><b>7.16. Ajustes del programa.</b> Los Taquealex podrá modificar, suspender o terminar el programa, así como ajustar o anular saldos generados por error, abuso, fraude o pedidos falsos, sin afectar canjes ya realizados en caja.</p>
 <h4>Capítulo VIII. Cambios y cancelaciones</h4>
 <p><b>8.1. Aviso oportuno.</b> Si el cliente necesita cambiar o cancelar su pedido, debe avisarlo lo antes posible por WhatsApp, al número (56) 6269-5324.</p>
 <p><b>8.2. Pedido en preparación.</b> Si el pedido ya se encuentra en preparación, el cambio o la cancelación quedará sujeto a la confirmación del local, en atención al avance de su preparación al momento del aviso.</p>
@@ -575,7 +595,7 @@ var WA = "5662695324";
 /* ===== Versión visible del menú (m8, v45; v46) =====
    Marcador único de versión: se muestra en el pie del menú y permite
    saber qué versión está sirviendo el navegador sin comparar md5. */
-var MENU_VERSION="2026-12-28-v47.37";
+var MENU_VERSION="2026-12-28-v47.38";
 /* ===== Transferencia (v47.20): DATO FALTANTE =====
    Ivan aún no ha dado la CLABE/cuenta. NO inventar ninguna: llenar estas
    tres constantes con el dato real y el menú la muestra sola en el
@@ -746,6 +766,395 @@ function promoPctFor(deliv){if(IS_TEST||!promosVigentes())return 0;var p=state.p
 function promoPlacesLeft(){var p=state.promo;if(p.rec10===null||p.rec5===null||p.dom5===null)return null;return{rec:Math.max(0,10-p.rec10)+Math.max(0,10-p.rec5),dom:Math.max(0,10-p.dom5)}}
 function tacoPromoLeft(tp){var used=state.promo[tp.counter];return used===null?null:Math.max(0,20-used)}
 function tacoPromoOffered(tp){if(IS_TEST||!promosVigentes())return false;if(isOptOff(tp.label))return false;var left=tacoPromoLeft(tp);return left===null||left>0}
+
+/* ===== v47.38 · Promos configurables (settings key='promos_v2') + lealtad =====
+   Contrato común con POS/SQL: value_json {promos:[{id,name,product,type,value,
+   minBuy,dateFrom,dateTo,timeFrom,timeTo,channel,cupo,used,active}],
+   loyalty:{enabled,percent,minRedeem,validDays,pointsPerPeso}}.
+   type: 2x1|3x1|2xprecio|pct|envio_gratis|compra_ahorra. value: 2xprecio =
+   precio fijo por 2 (pesos); pct = %; compra_ahorra = pesos que ahorra y
+   minBuy = compra mínima (pesos, sobre subtotal). channel recoger|tienda
+   (ambos = recoger en tienda en este menú) | envio (= domicilio) | todos.
+   cupo 0 = sin límite; used = contador. Sin promos sembradas: las crea Ivan
+   desde el POS; si la llave no existe o viene vacía, no se muestra nada.
+   UNA sola promo v2 por pedido: la mejor elegible (menor total) o la que el
+   cliente toque «Aplicar». Su descuento va en discount_cents SUMADO al de
+   primeros pedidos (folio), y el folio se calcula solo sobre el resto sin
+   promo (sin el renglón del producto en promo; en compra_ahorra sin producto,
+   sobre el resto tras el ahorro). Marcador en specs del renglón del producto:
+   'PROMO_V2:<id> · <name>'. Al confirmar se reclama el cupo con RPC
+   lt_redeem_promo(p_promo_id,p_order_key) ANTES de create_order; si devuelve
+   false, la promo se quitó/agotó y no se envía hasta revisar de nuevo.
+   Vigencia: fecha México y hora PROMETIDA (programada o estimada) entre
+   dateFrom/dateTo y timeFrom/timeTo (inclusive), canal coincide y cupo libre.
+   Redondeo a favor del local (floor). En modo prueba no hay promo v2.
+   LEALTAD: nace APAGADA. Mientras loyalty.enabled sea false NO se muestra
+   nada de lealtad ni saldo y NO se llama ningún RPC. Si Ivan la activa, aquí
+   solo se informa saldo (RPC lt_loyalty_balance(p_phone) al identificarse con
+   el teléfono) y el cashback que ganará; el canje es SOLO en el POS/local. */
+var PROMO_V2_TYPES=["2x1","3x1","2xprecio","pct","envio_gratis","compra_ahorra"];
+function promoV2Num(v){var n=parseFloat(v);return isNaN(n)?0:n}
+function parsePromosV2(v){
+  var out={promos:[],loyalty:{enabled:false,percent:0,minRedeem:0,validDays:0,pointsPerPeso:0}};
+  if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){return out}}
+  if(!v||typeof v!=="object")return out;
+  var list=Array.isArray(v.promos)?v.promos:[];
+  list.forEach(function(x){
+    if(!x||typeof x!=="object"||x.id==null||x.id===""||!x.name)return;
+    var type=String(x.type||"").trim();
+    if(PROMO_V2_TYPES.indexOf(type)<0)return;
+    out.promos.push({
+      id:x.id,name:String(x.name).trim().slice(0,80),
+      product:x.product==null?"":String(x.product).trim(),
+      type:type,value:promoV2Num(x.value),minBuy:promoV2Num(x.minBuy),
+      dateFrom:x.dateFrom?String(x.dateFrom).trim().slice(0,10):"",
+      dateTo:x.dateTo?String(x.dateTo).trim().slice(0,10):"",
+      timeFrom:x.timeFrom?String(x.timeFrom).trim().slice(0,5):"",
+      timeTo:x.timeTo?String(x.timeTo).trim().slice(0,5):"",
+      channel:["recoger","tienda","envio","todos"].indexOf(String(x.channel||"todos").trim())>=0?String(x.channel||"todos").trim():"todos",
+      cupo:Math.max(0,Math.floor(promoV2Num(x.cupo))),
+      used:Math.max(0,Math.floor(promoV2Num(x.used))),
+      active:!(x.active===false||x.active===0||x.active==="false"||x.active==="0")
+    });
+  });
+  var L=(v.loyalty&&typeof v.loyalty==="object")?v.loyalty:{};
+  out.loyalty={
+    enabled:(L.enabled===true||L.enabled===1||L.enabled==="true"||L.enabled==="1"),
+    percent:Math.max(0,promoV2Num(L.percent)),
+    minRedeem:Math.max(0,promoV2Num(L.minRedeem)),
+    validDays:Math.max(0,Math.floor(promoV2Num(L.validDays))),
+    pointsPerPeso:Math.max(0,promoV2Num(L.pointsPerPeso))
+  };
+  return out;
+}
+function promoV2State(){
+  if(!state.promosV2)state.promosV2={list:[],loyalty:{enabled:false,percent:0,minRedeem:0,validDays:0,pointsPerPeso:0},fresh:false,selId:null,manual:false,off:false,exhaustedIds:[]};
+  return state.promosV2;
+}
+function promoV2ById(id){
+  var list=promoV2State().list;
+  for(var i=0;i<list.length;i++)if(String(list[i].id)===String(id))return list[i];
+  return null;
+}
+function promoV2ChannelOk(p,deliv){
+  if(p.channel==="todos")return true;
+  if(p.channel==="envio")return deliv==="domicilio";
+  return deliv!=="domicilio"; /* recoger y tienda = recoger en tienda */
+}
+function promoV2ChannelTxt(p){
+  if(p.channel==="envio")return "Solo a domicilio";
+  if(p.channel==="todos")return "Recoger o domicilio";
+  return "Solo recoger en tienda";
+}
+function promoV2TimeMins(txt){
+  var m=String(txt||"").match(/^(\d{1,2}):(\d{2})/);
+  if(!m)return null;
+  var h=parseInt(m[1],10),mi=parseInt(m[2],10);
+  if(h>23||mi>59)return null;
+  return h*60+mi;
+}
+/* Hora prometida: programada (ctx o formulario) o estimada (ahora + ETA).
+   Si eligió programar pero aún no elige hora, devuelve null y la vigencia de
+   fecha/hora se difiere hasta que elija (el bloqueo final es al revisar). */
+function promoV2PromisedDate(cart,deliv,ctx){
+  ctx=ctx||{};
+  var sched=ctx.sched||ctx.schedIso||null;
+  if(sched){var d=new Date(sched);if(!isNaN(d))return d}
+  try{
+    var w=document.getElementById("fWhen"),t=document.getElementById("fTime");
+    if(w&&w.value==="prog"){
+      if(t&&t.value){var d2=new Date(t.value);if(!isNaN(d2))return d2}
+      return null;
+    }
+  }catch(e){}
+  var mins=(ctx.etaMins!=null)?ctx.etaMins:null;
+  if(mins==null){
+    mins=etaFor((cart&&cart.length)?cart:ALL.slice(0,1)).mins+deliveryExtra(deliv);
+    if(typeof satExtra==="function"){try{mins+=satExtra(deliv)}catch(e2){}}
+  }
+  return new Date(Date.now()+mins*60000);
+}
+function promoV2Vigencia(p,deliv,promised){
+  if(!p.active)return {ok:false,reason:"inactiva"};
+  if(promoV2State().exhaustedIds.indexOf(String(p.id))>=0)return {ok:false,reason:"cupo"};
+  if(p.cupo>0&&p.used>=p.cupo)return {ok:false,reason:"cupo"};
+  if(!promoV2ChannelOk(p,deliv))return {ok:false,reason:"canal"};
+  if(promised){
+    var ds=mxDateStrOf(promised);
+    if(ds){
+      if(p.dateFrom&&ds<p.dateFrom)return {ok:false,reason:"fecha"};
+      if(p.dateTo&&ds>p.dateTo)return {ok:false,reason:"fecha"};
+    }
+    var from=promoV2TimeMins(p.timeFrom),to=promoV2TimeMins(p.timeTo);
+    if(from!=null||to!=null){
+      var mins=mxMinutesOf(promised);
+      if(from!=null&&to!=null){
+        if(from<=to){if(mins<from||mins>to)return {ok:false,reason:"hora"}}
+        else if(mins<from&&mins>to)return {ok:false,reason:"hora"};
+      }else if(from!=null&&mins<from)return {ok:false,reason:"hora"};
+      else if(to!=null&&mins>to)return {ok:false,reason:"hora"};
+    }
+  }
+  return {ok:true,reason:""};
+}
+function promoV2ReasonTxt(reason){
+  if(reason==="canal")return "no aplica con la forma de entrega elegida";
+  if(reason==="hora")return "no aplica en el horario elegido";
+  if(reason==="fecha")return "no aplica en la fecha elegida";
+  if(reason==="cupo")return "ya se agotó";
+  return "ya no está vigente";
+}
+/* Renglones del producto en promo. No cuentan renglones ya en otra promo
+   (tacos 2x$50, molletes 2x1 y su segunda orden $0): nunca se apilan. */
+function promoV2Lines(cart,p){
+  var out=[];
+  if(!p.product)return out;
+  var want=normTxt(p.product).trim();
+  (cart||[]).forEach(function(i,ix){
+    if(tacoPromoByName(i.name))return;
+    if(i.name===PROMO_MOLLETES_NAME||i.name===PROMO_MOLLETES_FREE)return;
+    if(normTxt(i.name).trim()===want)out.push({item:i,ix:ix});
+  });
+  return out;
+}
+/* Cálculo del descuento v2 (centavos, floor a favor del local).
+   qty/unit salen de los renglones del producto; si hay varios precios
+   unitarios (extras/variantes), unit = el menor (a favor del local) y pct
+   se calcula sobre el importe real de esos renglones. */
+function promoV2Calc(cart,p,sub){
+  var lines=promoV2Lines(cart,p);
+  var qty=0,lineCents=0,unit=null;
+  lines.forEach(function(en){
+    qty+=(en.item.qty||0);
+    lineCents+=en.item.unit_price_cents*(en.item.qty||0);
+    if(unit===null||en.item.unit_price_cents<unit)unit=en.item.unit_price_cents;
+  });
+  if(unit===null)unit=0;
+  var inCart=qty>0,disc=0;
+  if(p.type==="2x1"&&inCart)disc=Math.floor(qty/2)*unit;
+  else if(p.type==="3x1"&&inCart)disc=Math.floor(qty/3)*2*unit;
+  else if(p.type==="2xprecio"&&inCart)disc=Math.floor(qty/2)*Math.max(0,2*unit-Math.round(p.value*100));
+  else if(p.type==="pct"&&inCart)disc=Math.floor(lineCents*p.value/100);
+  else if(p.type==="compra_ahorra"){
+    if(sub>=Math.round(p.minBuy*100)&&(!p.product||inCart))disc=Math.min(Math.floor(p.value*100),sub);
+  }
+  /* envio_gratis: descuento 0; el envío queda $0 si el producto va en el carrito */
+  disc=Math.max(0,Math.min(Math.floor(disc),sub));
+  var folioExclude=(p.type==="compra_ahorra"&&!p.product)?disc:lineCents;
+  return {
+    disc:disc,qty:qty,unit:unit,lineCents:lineCents,lines:lines,
+    productInCart:inCart,folioExclude:folioExclude,
+    lineIx:lines.length?lines[0].ix:-1,
+    claimable:(disc>0||(p.type==="envio_gratis"&&inCart))
+  };
+}
+function promoV2Desc(p){
+  var prod=p.product||"tu pedido",d="";
+  if(p.type==="2x1")d="2x1 en "+prod;
+  else if(p.type==="3x1")d="3x1 en "+prod+" (pagas 1 de cada 3)";
+  else if(p.type==="2xprecio")d="2 × "+prod+" por "+money(Math.round(p.value*100));
+  else if(p.type==="pct")d=p.value+"% de descuento en "+prod;
+  else if(p.type==="envio_gratis")d="Envío gratis al pedir "+prod;
+  else if(p.type==="compra_ahorra")d="Compra "+money(Math.round(p.minBuy*100))+" y ahorra "+money(Math.floor(p.value*100))+(p.product?" con "+prod:"");
+  d+=" · "+promoV2ChannelTxt(p);
+  if(p.timeFrom||p.timeTo)d+=" · "+(p.timeFrom||"")+(p.timeFrom&&p.timeTo?" a ":"")+(p.timeTo||"");
+  if(p.dateFrom||p.dateTo)d+=" · "+(p.dateFrom||"")+(p.dateFrom&&p.dateTo?" al ":"")+(p.dateTo||"");
+  return d;
+}
+function promoV2Marker(p){return "PROMO_V2:"+p.id+" · "+p.name}
+function promoV2FromItems(items){
+  var found=null;
+  (items||[]).forEach(function(i){
+    if(found||!i.specs)return;
+    /* El marcador va al final de specs y contiene " · ": no partir por segmentos. */
+    var m=String(i.specs).match(/PROMO_V2:([^\s·]+)\s+·\s+(.+)$/);
+    if(m)found={id:m[1].trim(),name:m[2].trim()};
+  });
+  return found;
+}
+/* Reclamo de cupo ANTES de create_order. p_order_key = idempotency_key del
+   pedido (reintentar con la misma llave no debe gastar otro cupo). Solo un
+   false explícito significa agotada; error de red/HTTP rechaza la promesa. */
+function claimPromoV2(promoId,orderKey){
+  return sb("rpc/lt_redeem_promo",{method:"POST",body:JSON.stringify({p_promo_id:promoId,p_order_key:orderKey})}).then(function(r){
+    if(r===false)return false;
+    if(Array.isArray(r)){
+      if(r.length===1&&r[0]===false)return false;
+      if(r.length&&r[0]&&typeof r[0]==="object"){
+        var o=r[0];
+        if(o.ok===false||o.redeemed===false||o.success===false)return false;
+      }
+      return true;
+    }
+    if(r&&typeof r==="object"&&(r.ok===false||r.redeemed===false||r.success===false))return false;
+    return true;
+  });
+}
+/* Promo manual que ya no aplica por canal/horario/fecha/cupo: bloqueo al
+   revisar/confirmar hasta quitarla o volver al canal/horario válido. */
+function promoV2BlockedInfo(cart,deliv,ctx){
+  var st=promoV2State();
+  if(IS_TEST||!st.manual||st.selId==null)return null;
+  var p=promoV2ById(st.selId);
+  if(!p)return {p:{id:st.selId,name:"Promoción"},reason:"inactiva"};
+  var v=promoV2Vigencia(p,deliv,promoV2PromisedDate(cart,deliv,ctx));
+  return v.ok?null:{p:p,reason:v.reason};
+}
+function loadPromosV2(){
+  return sb("settings?key=eq.promos_v2&select=value_json").then(function(r){
+    var v=(Array.isArray(r)&&r.length)?r[0].value_json:null;
+    var parsed=parsePromosV2(v);
+    var st=promoV2State();
+    st.list=parsed.promos;st.loyalty=parsed.loyalty;st.fresh=true;
+    renderPromosV2();renderCart();
+    try{updTotals()}catch(e){}
+    return st;
+  }).catch(function(){
+    promoV2State().fresh=false;
+    return promoV2State();
+  });
+}
+/* Sección limpia tipo lista (portada y checkout, mismo contenido según
+   canal/hora actuales): una acción principal por promo, Aplicar/Quitar. */
+function renderPromosV2(){
+  var boxes=[document.getElementById("promoV2Sec"),document.getElementById("promoV2Box")];
+  var st=promoV2State();
+  var delivEl=document.getElementById("fDeliv");
+  var deliv=delivEl?delivEl.value:"recoger";
+  if(IS_TEST||!st.list.length){
+    boxes.forEach(function(b){if(b){b.innerHTML="";b.classList.add("hidden")}});
+    return;
+  }
+  var promised=promoV2PromisedDate(state.cart,deliv,null);
+  var t=totals(state.cart,deliv);
+  var sub=state.cart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);
+  var rows=[];
+  st.list.forEach(function(p){
+    var v=promoV2Vigencia(p,deliv,promised);
+    var isManual=st.manual&&String(st.selId)===String(p.id);
+    if(!v.ok&&!isManual)return;
+    var calc=promoV2Calc(state.cart,p,sub);
+    var applied=!!(t.promoV2&&String(t.promoV2.id)===String(p.id)&&t.promoV2.claimable);
+    var benefit="";
+    if(!v.ok)benefit="<span class='pv2warn'>Esta promo "+esc(promoV2ReasonTxt(v.reason))+": quítala o cambia el canal/horario.</span>";
+    else if(applied&&p.type==="envio_gratis")benefit="<span class='pv2benefit'>Aplicada: tu envío es GRATIS</span>";
+    else if(applied)benefit="<span class='pv2benefit'>Aplicada: Promo "+esc(p.name)+": −"+money(t.promoV2.disc)+"</span>";
+    else if(calc.disc>0)benefit="<span class='pv2benefit'>En tu pedido ahorras −"+money(calc.disc)+"</span>";
+    else if(p.type==="envio_gratis"&&calc.productInCart&&deliv==="domicilio")benefit="<span class='pv2benefit'>Tu envío queda GRATIS</span>";
+    else if(p.type==="envio_gratis"&&calc.productInCart)benefit="<span class='small'>Aplica en pedidos a domicilio</span>";
+    else if(p.type==="compra_ahorra"&&sub<Math.round(p.minBuy*100))benefit="<span class='small'>Te faltan "+money(Math.round(p.minBuy*100)-sub)+" para activarla</span>";
+    else if(p.product&&!calc.productInCart)benefit="<span class='small'>Agrega "+esc(p.product)+" para activarla</span>";
+    else if(p.product&&calc.productInCart)benefit="<span class='small'>Agrega otra pieza de "+esc(p.product)+" para activarla</span>";
+    var showQuit=isManual||applied;
+    rows.push("<div class='pv2card"+(applied?" applied":"")+(!v.ok?" blocked":"")+"'><div class='pv2row'><div>"
+      +"<span class='pv2tag'>🎉 Promo</span> <span class='pv2name'>"+esc(p.name)+"</span><br>"
+      +"<span class='small'>"+esc(promoV2Desc(p))+"</span>"
+      +(benefit?"<br>"+benefit:"")
+      +"</div><button type='button' class='pv2btn"+(showQuit?" quit":"")+"' data-pv2='"+esc(String(p.id))+"' data-pv2-act='"+(showQuit?"quit":"apply")+"'>"+(showQuit?"Quitar":"Aplicar")+"</button></div></div>");
+  });
+  var html=rows.length?("<h2>🎉 Promociones</h2><p class='small pv2sub'>Una sola por pedido · no se juntan con otra promo</p>"+rows.join("")):"";
+  boxes.forEach(function(b){
+    if(!b)return;
+    b.innerHTML=html;
+    b.classList.toggle("hidden",!rows.length);
+    b.querySelectorAll("[data-pv2]").forEach(function(btn){
+      btn.onclick=function(){
+        var st2=promoV2State();
+        if(btn.getAttribute("data-pv2-act")==="quit"){
+          st2.selId=null;st2.manual=false;st2.off=true;
+        }else{
+          st2.selId=btn.getAttribute("data-pv2");st2.manual=true;st2.off=false;
+        }
+        renderPromosV2();renderCart();
+        try{updTotals()}catch(e){}
+      };
+    });
+  });
+}
+/* ===== Lealtad informativa (solo si Ivan la activa; apagada = invisible) ===== */
+function loyaltyCfg(){return promoV2State().loyalty||{enabled:false}}
+function loyaltyEarnCents(t){
+  var cfg=loyaltyCfg();
+  if(!cfg.enabled||!(cfg.percent>0))return 0;
+  return Math.floor(Math.max(0,t.sub-t.disc)*cfg.percent/100);
+}
+function loyaltyEarnPoints(t){
+  var cfg=loyaltyCfg();
+  if(!cfg.enabled||!(cfg.pointsPerPeso>0))return 0;
+  return Math.floor(Math.max(0,t.sub-t.disc)/100*cfg.pointsPerPeso);
+}
+/* Saldo RPC: se acepta número (pesos), {balance_cents|saldo_cents},
+   {points|puntos} o {balance|saldo} en pesos. */
+function parseLoyaltyBalance(r){
+  if(Array.isArray(r))r=r.length?r[0]:null;
+  if(r==null)return "";
+  if(typeof r==="number")return money(Math.round(r*100));
+  if(typeof r==="object"){
+    if(r.balance_cents!=null)return money(+r.balance_cents||0);
+    if(r.saldo_cents!=null)return money(+r.saldo_cents||0);
+    if(r.points!=null)return (+r.points||0)+" puntos";
+    if(r.puntos!=null)return (+r.puntos||0)+" puntos";
+    if(r.balance!=null)return money(Math.round((+r.balance||0)*100));
+    if(r.saldo!=null)return money(Math.round((+r.saldo||0)*100));
+    if(r.cashback_cents!=null)return money(+r.cashback_cents||0);
+    if(r.cashback!=null)return money(Math.round((+r.cashback||0)*100));
+  }
+  return "";
+}
+function loadLoyaltyBalance(phone){
+  var cfg=loyaltyCfg();
+  if(IS_TEST||!cfg.enabled||!phone)return Promise.resolve("");
+  if(!state.loyalty)state.loyalty={phone:"",txt:"",loading:false,seq:0};
+  var ly=state.loyalty;
+  if(ly.phone===phone&&(ly.loading||ly.txt))return Promise.resolve(ly.txt);
+  ly.phone=phone;ly.txt="";ly.loading=true;
+  var seq=++ly.seq;
+  return sb("rpc/lt_loyalty_balance",{method:"POST",body:JSON.stringify({p_phone:phone})}).then(function(r){
+    if(ly.seq!==seq)return "";
+    ly.loading=false;
+    ly.txt=parseLoyaltyBalance(r)||money(0);
+    renderLoyalty();
+    return ly.txt;
+  }).catch(function(){
+    if(ly.seq!==seq)return "";
+    ly.loading=false;
+    ly.txt="no disponible ahorita";
+    renderLoyalty();
+    return ly.txt;
+  });
+}
+function renderLoyalty(t){
+  var box=document.getElementById("loyaltyBox");
+  if(!box)return;
+  var cfg=loyaltyCfg();
+  if(IS_TEST||!cfg.enabled){box.innerHTML="";box.classList.add("hidden");return}
+  var delivEl=document.getElementById("fDeliv");
+  t=t||totals(state.cart,delivEl?delivEl.value:"recoger");
+  var earn=loyaltyEarnCents(t),pts=loyaltyEarnPoints(t);
+  var phoneEl=document.getElementById("fPhone");
+  var phone=phoneEl?normalizeMxPhone(phoneEl.value.trim()):null;
+  var saldo;
+  if(!phone)saldo="Escribe tu WhatsApp para ver tu saldo.";
+  else{
+    if(!state.loyalty)state.loyalty={phone:"",txt:"",loading:false,seq:0};
+    if(state.loyalty.phone!==phone||(!state.loyalty.loading&&!state.loyalty.txt))loadLoyaltyBalance(phone);
+    saldo=state.loyalty.loading?"Consultando tu saldo…":("Tu saldo: <b>"+esc(state.loyalty.txt||money(0))+"</b>");
+  }
+  var ganara="";
+  if(earn>0||pts>0){
+    ganara="Con este pedido ganarás aprox. "
+      +(earn>0?"<b>"+money(earn)+"</b> de cashback":"")
+      +(earn>0&&pts>0?" y ":"")
+      +(pts>0?"<b>"+pts+" puntos</b>":"")+". ";
+  }
+  var extra="";
+  if(cfg.minRedeem>0)extra+=" Canje desde "+money(Math.round(cfg.minRedeem*100))+".";
+  if(cfg.validDays>0)extra+=" Vigencia: "+cfg.validDays+" días.";
+  box.innerHTML="⭐ <b>Cashback Los Taquealex</b><br>"+saldo+"<br>"+ganara
+    +"<span class='small'>El canje es solo en el local, en caja; en este menú no se canjea."+extra+"</span>";
+  box.classList.remove("hidden");
+}
+
 /* ===== Validación de contacto (nombre y WhatsApp OBLIGATORIOS) =====
    Para TODOS los pedidos (recoger y domicilio): sin nombre válido y sin
    WhatsApp válido el pedido NO sale, ni por la ruta normal ni por la de
@@ -787,7 +1196,7 @@ function pendingContactOk(p){if(IS_TEST)return true;if(!p||!p.order)return false
    (9) SELECT en settings key='orders_paused' (pausa de pedidos que pone el equipo en el POS).
    Esta página NUNCA lee la tabla orders. */
 function sb(path,opts){opts=opts||{};opts.headers=Object.assign({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},opts.headers||{});return fetch(SUPABASE_URL+"/rest/v1/"+path,opts).then(function(r){if(!r.ok){return r.text().then(function(t){var e=new Error("Supabase "+r.status);e.status=r.status;e.body=t||"";throw e})}return r.status===204?null:r.json().catch(function(){return null})})}
-var state={cart:[],active:0,promoUsed:null,promo:{rec10:null,rec5:null,dom5:null,tacS:null,tacL:null},promoFresh:false,off:[],availFresh:false,deliveryStatus:"disponible",paused:false,pausedFresh:false,closedDays:[],closedFresh:false,deliveryFresh:false,nearZone:{radius_m:200,places:[{name:"Primaria Andrés Quintana Roo",lat:19.29652,lng:-98.90366}]},nearZoneFresh:false,satNear:{enabled:true,radius_km:1},satNearFresh:false,guardsSettled:false,mapLink:null,posStale:false,geo:{lat:null,lng:null,km:null,colonia:null,far:false,fromLink:false},geoPending:null,addrs:[],addrSel:{mode:"new",id:null},whenChosen:false,slotChosen:false};
+var state={cart:[],active:0,promoUsed:null,promo:{rec10:null,rec5:null,dom5:null,tacS:null,tacL:null},promoFresh:false,off:[],availFresh:false,deliveryStatus:"disponible",paused:false,pausedFresh:false,closedDays:[],closedFresh:false,deliveryFresh:false,nearZone:{radius_m:200,places:[{name:"Primaria Andrés Quintana Roo",lat:19.29652,lng:-98.90366}]},nearZoneFresh:false,satNear:{enabled:true,radius_km:1},satNearFresh:false,guardsSettled:false,mapLink:null,posStale:false,geo:{lat:null,lng:null,km:null,colonia:null,far:false,fromLink:false},geoPending:null,addrs:[],addrSel:{mode:"new",id:null},whenChosen:false,slotChosen:false,promosV2:{list:[],loyalty:{enabled:false,percent:0,minRedeem:0,validDays:0,pointsPerPeso:0},fresh:false,selId:null,manual:false,off:false,exhaustedIds:[]},loyalty:{phone:"",txt:"",loading:false,seq:0}};
 
 /* ===== Llave de idempotencia por intento de pedido (M4, v45) =====
    Cada intento de pedido (confirmar en revisión, o reenviar un pendiente)
@@ -808,11 +1217,12 @@ var state={cart:[],active:0,promoUsed:null,promo:{rec10:null,rec5:null,dom5:null
    cliente y equipo hablen del mismo pedido. Ej. LT-3F9A1C2B. */
 function folioOf(order){var k=String((order&&order.idempotency_key)||"").replace(/[^a-zA-Z0-9]/g,"");return k?("LT-"+k.slice(0,8).toUpperCase()):""}
 function clearOkSummary(){var b=document.getElementById("okSummary");if(b){b.innerHTML="";b.classList.add("hidden")}var w=document.getElementById("okWaBtn");if(w){w.classList.add("hidden");w.removeAttribute("href")}}
-function showOkSummary(order,mins,waUrl){var b=document.getElementById("okSummary"),w=document.getElementById("okWaBtn");if(!b||!order)return;var folio=folioOf(order);
+function showOkSummary(order,mins,waUrl,promoInfo){var b=document.getElementById("okSummary"),w=document.getElementById("okWaBtn");if(!b||!order)return;var folio=folioOf(order);
 var hora;if(order.scheduled_for){var d=new Date(order.scheduled_for);hora="Programado · "+d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})+" · "+d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})}else{var eta=new Date(Date.now()+(mins||0)*60000);hora="Lo antes posible · hora estimada ≈ "+eta.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})+" ("+(mins||0)+" min)"}
 var items=(order.items||[]).map(function(i){return "<div>"+i.qty+" × "+esc(i.name)+" — "+money(i.unit_price_cents*i.qty)+(i.specs?"<br><span class='specdetail'>"+esc(i.specs)+"</span>":"")+"</div>"}).join("");
 b.innerHTML=(folio?"<div>Folio de tu pedido: <b>"+esc(folio)+"</b></div>":"")+"<div>🕐 "+esc(hora)+"</div><div>📦 "+(order.delivery_type==="domicilio"?"A domicilio":"Para recoger en el local")+"</div>"+items
- +(order.discount_cents?"<div>🎉 Descuento promo: <b>−"+money(order.discount_cents)+"</b></div>":"")
+ +(promoInfo&&promoInfo.claimable?(promoInfo.type==="envio_gratis"?"<div>🎉 Promo "+esc(promoInfo.name)+": <b>envío GRATIS</b></div>":"<div>🎉 Promo "+esc(promoInfo.name)+": <b>−"+money(promoInfo.disc)+"</b></div>"):"")
+ +((order.discount_cents-(promoInfo&&promoInfo.claimable?promoInfo.disc:0))>0?"<div>🎉 Descuento promo: <b>−"+money(order.discount_cents-(promoInfo&&promoInfo.claimable?promoInfo.disc:0))+"</b></div>":"")
  +(order.delivery_type==="domicilio"?"<div>Envío: <b>"+(order.shipping_cents?money(order.shipping_cents):"GRATIS")+"</b></div>":"")
  +"<div>Total: <b>"+money(order.total_cents)+"</b> · Pago: "+esc(order.payment_method||"")+"</div>"
  +(order.payment_method==="transferencia"?"<div class='transferinfo'>"+transferHtml()+"</div>":"");
@@ -826,7 +1236,7 @@ function insertDirect(order){return sb("orders",{method:"POST",body:JSON.stringi
    misma llave; si el RPC falla por red/timeout, se verifica por llave antes
    de insertar. Resuelve true si quedó registrado; rechaza si no se pudo
    verificar o el insert falló (el pendiente se conserva para reintentar). */
-function registerPending(p){var order=p.order;if(!order.idempotency_key)order.idempotency_key=newIdemKey();var hasPromo=!order.is_test&&((order.discount_cents||0)>0||cartTacoPromoQty(order.items)>0);return sb("rpc/create_order",{method:"POST",body:JSON.stringify({p_order:order})}).then(function(){return true}).catch(function(err){if(hasPromo){if(err&&err.status)throw err;return orderExistsByKey(order.idempotency_key).then(function(exists){if(exists)return true;throw err})}if(err&&err.status)return insertDirect(order).then(function(){return true});return orderExistsByKey(order.idempotency_key).then(function(exists){if(exists)return true;return insertDirect(order).then(function(){return true})})})}
+function registerPending(p){var order=p.order;if(!order.idempotency_key)order.idempotency_key=newIdemKey();var pv2=order.is_test?null:promoV2FromItems(order.items);var hasPromo=!order.is_test&&((order.discount_cents||0)>0||cartTacoPromoQty(order.items)>0||!!pv2);var pv2Obj=pv2?promoV2ById(pv2.id):null;var claimStep=pv2?claimPromoV2(pv2Obj?pv2Obj.id:pv2.id,order.idempotency_key).then(function(ok){if(!ok){var e=new Error("promo_v2_agotada");e.promoV2Exhausted=true;throw e}return true}):Promise.resolve(true);return claimStep.then(function(){return sb("rpc/create_order",{method:"POST",body:JSON.stringify({p_order:order})}).then(function(){return true}).catch(function(err){if(hasPromo){if(err&&err.status)throw err;return orderExistsByKey(order.idempotency_key).then(function(exists){if(exists)return true;throw err})}if(err&&err.status)return insertDirect(order).then(function(){return true});return orderExistsByKey(order.idempotency_key).then(function(exists){if(exists)return true;return insertDirect(order).then(function(){return true})})})})}
 /* Diálogo de pedido NO registrado (M5, v45): el pedido falló con error del
    servidor (no de red) y NO quedó en cocina. Se guarda como pendiente
    reintentable y se ofrece reintentar; WhatsApp queda solo como aviso con
@@ -949,13 +1359,13 @@ if(!navigator.onLine){if(t)t.textContent="📴 Sigues sin conexión: tu pedido s
 if(!IS_TEST){for(var _pi=0;_pi<sendable.length;_pi++){if(!pendingContactOk(sendable[_pi])){if(t)t.textContent="⚠️ A tu pedido guardado le falta un nombre válido o un WhatsApp válido de 10 dígitos. Ábrelo en «Tu pedido», corrige tus datos y vuelve a confirmar.";return}}}
 var btn=document.getElementById("pendingSend");if(btn){btn.disabled=true;btn.textContent="Enviando…"}
 var chain=Promise.resolve(),sentUrls=[];
-sendable.forEach(function(p){chain=chain.then(function(){return registerPending(p).then(function(){p._done=true;sentUrls.push(p.waUrl)}).catch(function(){})})});
+sendable.forEach(function(p){chain=chain.then(function(){return registerPending(p).then(function(){p._done=true;sentUrls.push(p.waUrl)}).catch(function(err){if(err&&err.promoV2Exhausted)p._promoV2Exhausted=true})})});
 chain.then(function(){var left=l.filter(function(p){return !p._done});if(left.length)lsSet("lt_pending",left);else{try{localStorage.removeItem("lt_pending")}catch(e){}}
 if(btn){btn.disabled=false;btn.textContent="Enviar mi pedido"}
 updatePendingUI();var osb=document.getElementById("okSendBtn");if(osb)osb.classList.toggle("hidden",!!left.length);
 if(sentUrls.length&&IS_TEST){clearOkSummary();document.getElementById("okTitle").textContent="🧪 ¡Pedido de prueba enviado!";document.getElementById("okTxt").innerHTML="🧪 ¡Pedido de prueba enviado! Llegó a la cocina de pruebas del punto de venta. No es un pedido real.";var dlgT2=document.getElementById("okDlg");if(!dlgT2.open)dlgT2.showModal();loadQueue()}
-else if(sentUrls.length){window.open(sentUrls[0],"_blank");document.getElementById("okTitle").textContent="🍳 ¡Pedido enviado! Ya entró a cocina";var _sentP=sendable.filter(function(p){return p._done})[0];if(_sentP&&_sentP.order)showOkSummary(_sentP.order,_sentP.mins,sentUrls[0]);var extra=sentUrls.slice(1).map(function(u){return "<br><span class='small'>Otro pedido guardado también se registró: <a href='"+u+"' target='_blank' rel='noopener'>envía su comanda por WhatsApp</a></span>"}).join("");document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado</b> y va directo a cocina. 🍳<br>Si WhatsApp se abrió, es <b>solo el aviso</b> para el equipo: aunque no envíes ese mensaje, tu pedido ya está registrado."+extra+(window._ltAdjNote||"")+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+sentUrls[0]+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";var dlg=document.getElementById("okDlg");if(!dlg.open)dlg.showModal();loadPromo();loadQueue()}
-else if(t){t.textContent="⚠️ No se pudo registrar todavía: tu pedido sigue guardado en tu teléfono y NO está en cocina. Inténtalo de nuevo en un momento."}})}
+else if(sentUrls.length){window.open(sentUrls[0],"_blank");document.getElementById("okTitle").textContent="🍳 ¡Pedido enviado! Ya entró a cocina";var _sentP=sendable.filter(function(p){return p._done})[0];if(_sentP&&_sentP.order)showOkSummary(_sentP.order,_sentP.mins,sentUrls[0],_sentP.promoV2);var extra=sentUrls.slice(1).map(function(u){return "<br><span class='small'>Otro pedido guardado también se registró: <a href='"+u+"' target='_blank' rel='noopener'>envía su comanda por WhatsApp</a></span>"}).join("");document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado</b> y va directo a cocina. 🍳<br>Si WhatsApp se abrió, es <b>solo el aviso</b> para el equipo: aunque no envíes ese mensaje, tu pedido ya está registrado."+extra+(window._ltAdjNote||"")+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+sentUrls[0]+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";var dlg=document.getElementById("okDlg");if(!dlg.open)dlg.showModal();loadPromo();loadQueue()}
+else if(t){t.textContent=sendable.some(function(p){return p._promoV2Exhausted})?"🎉 La promoción de tu pedido guardado ya se agotó y ese pedido no se envió con descuento. Haz un pedido nuevo desde el menú para ver tu total actualizado.":"⚠️ No se pudo registrar todavía: tu pedido sigue guardado en tu teléfono y NO está en cocina. Inténtalo de nuevo en un momento."}})}
 /* Aviso discreto de sin conexión (línea bajo el aviso principal) y oferta
    inmediata del envío pendiente cuando la conexión regresa. */
 function updateOnlineUI(){var ob=document.getElementById("offlineBar");if(ob)ob.classList.toggle("hidden",!!navigator.onLine);if(navigator.onLine)updatePendingUI();renderNotice()}
@@ -985,7 +1395,7 @@ document.getElementById("chgToggle").onclick=function(){document.getElementById(
 document.getElementById("detToggle").onclick=function(){var b=document.getElementById("detBox");var nowHidden=b.classList.toggle("hidden");this.textContent=nowHidden?"Detalles (opcional) ▾":"Detalles (opcional) ▴"};
 document.getElementById("chgBtn").onclick=function(){document.getElementById("sumBox").classList.add("hidden");document.getElementById("formBox").classList.remove("hidden");syncSegUI()};
 document.getElementById("repeatBtn").onclick=function(){repeatLast()};document.getElementById("thanksSplash").addEventListener("click",hideThanks);
-var fnEl=document.getElementById("fName"),fpEl=document.getElementById("fPhone");if(fnEl)fnEl.addEventListener("input",function(){showFieldErr("fName","fNameErr","")});if(fpEl)fpEl.addEventListener("input",function(){showFieldErr("fPhone","fPhoneErr","")})}
+var fnEl=document.getElementById("fName"),fpEl=document.getElementById("fPhone");if(fnEl)fnEl.addEventListener("input",function(){showFieldErr("fName","fNameErr","")});if(fpEl){fpEl.addEventListener("input",function(){showFieldErr("fPhone","fPhoneErr","");if(loyaltyCfg().enabled){var _ph=normalizeMxPhone(this.value.trim());if(_ph&&(!state.loyalty||state.loyalty.phone!==_ph)){clearTimeout(window._ltLoyaltyT);window._ltLoyaltyT=setTimeout(function(){renderLoyalty()},600)}}});fpEl.addEventListener("change",function(){if(loyaltyCfg().enabled)renderLoyalty()})}}
 function wireSearch(){var sx=document.getElementById("searchBox");if(!sx)return;sx.addEventListener("input",function(){var q=normTxt(this.value).trim();var any=false;document.querySelectorAll("#menuSecs section").forEach(function(sec){var vis=0;sec.querySelectorAll(".card").forEach(function(cd){var hit=!q||(cd.getAttribute("data-q")||"").indexOf(q)>=0;cd.classList.toggle("hidden",!hit);if(hit)vis++});sec.classList.toggle("hidden",!vis);if(vis)any=true});var nr=document.getElementById("noResults");if(nr)nr.classList.toggle("hidden",any||!q)})}
 function repeatLast(){var lo=state.lastOrder;if(!lo||!lo.items||!lo.items.length)return;var items=[];lo.items.forEach(function(si){if(tacoPromoByName(si.name)){items.push({name:si.name,qty:si.qty||1,unit_price_cents:si.unit_price_cents,specs:si.specs||"",eta:10});return}for(var i=0;i<ALL.length;i++){if(ALL[i].n===si.name){items.push({name:si.name,qty:si.qty||1,unit_price_cents:si.unit_price_cents,specs:si.specs||"",eta:ALL[i].eta});break}}});if(!items.length)return;state.cart=items;renderCart();document.getElementById("openCart").click()}
 
@@ -1075,7 +1485,7 @@ function shipMsgHtml(t){if(t.far)return"<b>"+FAR_TXT+"</b>";var S=t.sub-t.disc;i
    WhatsApp» (el total sigue incluyendo el envío base de siempre y se
    marca estimado; la matemática del pedido/servidor no cambia). */
 function shipLineHtml(t){if(t.satFar)return"Envío: <b>"+SAT_TXT+"</b>";if(t.far)return"Envío: <b>no disponible a tu ubicación (más de 10 km)</b>";if(state.geo.lat==null)return"Envío: <b>se confirma por WhatsApp</b>";if(state.geo.km==null)return"Envío: <b>calculando…</b>";if(t.ship===0)return"🎉 <b>¡Tu envío es GRATIS!</b>";return"Envío: <b>"+money(t.ship)+"</b> · "+shipMsgHtml(t)}
-function promoNoteHtml(t){return t.disc?"<br><span class='small'>Promo sujeta a lugares disponibles · no se junta con otra promo</span>":""}
+function promoNoteHtml(t){return t.discFolio?"<br><span class='small'>Descuento de primeros pedidos sujeto a lugares disponibles</span>":""}
 function enforceFarZone(){if(!state.geo.far)return;var sel=document.getElementById("fDeliv");if(sel&&sel.value==="domicilio"){sel.value="recoger";if(sel.onchange)sel.onchange.call(sel);if(typeof syncSegUI==="function")syncSegUI()}}
 function parseCoords(txt){if(!txt)return null;var s=String(txt);var m=s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/[?&](?:query|destination|daddr|ll|q)=(-?\d+\.\d+)%2C(-?\d+\.\d+)/i)||s.match(/[?&](?:query|destination|daddr|ll|q)=(-?\d+\.\d+),(-?\d+\.\d+)/i)||s.match(/(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{2,3}\.\d{4,})/);if(!m)return null;var la=parseFloat(m[1]),lo=parseFloat(m[2]);if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180)return null;return{lat:la,lng:lo}}
 /* ===== v43: la ubicación actual llena la dirección (Tarea 2) =====
@@ -1524,16 +1934,52 @@ var newItem={name:it.n,qty:+document.getElementById("pQty").value||1,unit_price_
    se usa para extraer coordenadas. */
 function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream}
 function routeLink(lat,lng){return isIOS()?"https://maps.apple.com/?daddr="+lat+","+lng:"https://www.google.com/maps/dir/?api=1&origin=19.29639,-98.90277&destination="+lat+","+lng}
-function waText(order,e,g){var L=[];L.push("🧾 *NUEVO PEDIDO — Los Taquealex*");var _folio=folioOf(order);if(_folio)L.push("Folio: "+_folio);if(e&&e.review)L.push("⚠️ SOLICITUD DE REVISIÓN DE ENVÍO (horario saturado) — revisen la ubicación y confirmen si pueden entregarlo");L.push("Nombre: "+order.customer_name);if(e&&e.clientPhone)L.push("Teléfono: "+e.clientPhone);L.push("Entrega: "+(order.delivery_type==="domicilio"?"A domicilio":"Recoger en el local"));if(order.delivery_type==="domicilio"&&e&&e.extra)L.push("🛵 Repartidor en camino con otros pedidos: estimado con +"+e.extra+" min extra.");if(order.delivery_type==="domicilio"&&e&&e.sat)L.push("🛵 Hay saturación de envíos en este momento: estimado con +"+e.sat+" min extra.");if(order.address_refs)L.push("Dirección y referencias: "+order.address_refs);if(e&&e.clientNote)L.push("📝 Nota del cliente: "+e.clientNote);
+function waText(order,e,g,promoInfo){var L=[];L.push("🧾 *NUEVO PEDIDO — Los Taquealex*");var _folio=folioOf(order);if(_folio)L.push("Folio: "+_folio);if(e&&e.review)L.push("⚠️ SOLICITUD DE REVISIÓN DE ENVÍO (horario saturado) — revisen la ubicación y confirmen si pueden entregarlo");L.push("Nombre: "+order.customer_name);if(e&&e.clientPhone)L.push("Teléfono: "+e.clientPhone);L.push("Entrega: "+(order.delivery_type==="domicilio"?"A domicilio":"Recoger en el local"));if(order.delivery_type==="domicilio"&&e&&e.extra)L.push("🛵 Repartidor en camino con otros pedidos: estimado con +"+e.extra+" min extra.");if(order.delivery_type==="domicilio"&&e&&e.sat)L.push("🛵 Hay saturación de envíos en este momento: estimado con +"+e.sat+" min extra.");if(order.address_refs)L.push("Dirección y referencias: "+order.address_refs);if(e&&e.clientNote)L.push("📝 Nota del cliente: "+e.clientNote);
 if(g&&order.delivery_type==="domicilio"){if(g.colonia)L.push("Colonia: "+g.colonia);if(g.km!=null)L.push("Distancia aprox.: "+g.km.toFixed(1)+" km");if(g.far)L.push("⚠️ FUERA DE ZONA DE REPARTO (más de 10 km)");if(g.lat!=null)L.push("🗺️ Ruta más rápida: "+routeLink(g.lat,g.lng))}
-L.push("Para: "+(order.scheduled_for?("Programado "+(function(){var d=new Date(order.scheduled_for);var same=d.toDateString()===new Date().toDateString();return (same?"":d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})+" · ")+d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})})()):"Lo antes posible"));L.push("——————————");order.items.forEach(function(i,ix){L.push((ix+1)+") "+i.qty+" × "+i.name+" — "+money(i.unit_price_cents*i.qty));if(i.specs)i.specs.split(" · ").forEach(function(s){L.push("    • "+s)})});L.push("——————————");L.push("Subtotal: "+money(order.subtotal_cents));if(order.discount_cents){var _elig=order.subtotal_cents-cartPromoTacosCents(order.items)-cartPromoMolletesCents(order.items);var _pct=(order.discount_cents===promoDiscountCents(_elig,5)&&order.discount_cents!==promoDiscountCents(_elig,10))?5:10;L.push("🎉 Descuento promo "+_pct+"%: −"+money(order.discount_cents))}if(order.delivery_type==="domicilio"){var _z=g?shipZone(g.km):null;var _fee=order.shipping_cents?money(order.shipping_cents):"GRATIS";if(g&&isNearZone(g.lat,g.lng,g.km))_fee="GRATIS (zona cercana)";if(_z&&!_z.far&&order.shipping_cents>0&&order.shipping_cents<_z.F)_fee+=" (tarifa de tu zona "+money(_z.F)+")";L.push("Envío: "+_fee)}L.push("*Total: "+money(order.total_cents)+"*");L.push("Pago: "+order.payment_method+(order.payment_detail?" — paga con: "+order.payment_detail:""));L.push("⏱️ Tiempo estimado: ≈ "+e.mins+" min");return L.join("\n")}
+L.push("Para: "+(order.scheduled_for?("Programado "+(function(){var d=new Date(order.scheduled_for);var same=d.toDateString()===new Date().toDateString();return (same?"":d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})+" · ")+d.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"})})()):"Lo antes posible"));L.push("——————————");order.items.forEach(function(i,ix){L.push((ix+1)+") "+i.qty+" × "+i.name+" — "+money(i.unit_price_cents*i.qty));if(i.specs){var _mk=String(i.specs).match(/PROMO_V2:[^\s·]+\s+·\s+.+$/);var _rest=_mk?String(i.specs).slice(0,_mk.index).replace(/\s+·\s+$/,""):i.specs;if(_rest)_rest.split(" · ").forEach(function(s){if(s)L.push("    • "+s)});if(_mk)L.push("    • "+_mk[0])}});L.push("——————————");L.push("Subtotal: "+money(order.subtotal_cents));var _pv2=promoInfo&&promoInfo.claimable?promoInfo:null;var _pv2Mark=_pv2?null:promoV2FromItems(order.items);if(_pv2){if(_pv2.type==="envio_gratis")L.push("🎉 Promo "+_pv2.name+": envío GRATIS"+(_pv2.shipSaved?" (ahorras "+money(_pv2.shipSaved)+")":""));else L.push("🎉 Promo "+_pv2.name+": −"+money(_pv2.disc))}else if(_pv2Mark)L.push("🎉 Promo "+_pv2Mark.name);var _folioDisc=(order.discount_cents||0)-(_pv2?_pv2.disc:0);if(_folioDisc>0){var _elig=order.subtotal_cents-cartPromoTacosCents(order.items)-cartPromoMolletesCents(order.items);var _pct=(promoInfo&&promoInfo.pct)?promoInfo.pct:((_folioDisc===promoDiscountCents(_elig,5)&&_folioDisc!==promoDiscountCents(_elig,10))?5:10);L.push("🎉 Descuento promo "+_pct+"%: −"+money(_folioDisc))}if(order.delivery_type==="domicilio"){var _z=g?shipZone(g.km):null;var _fee=order.shipping_cents?money(order.shipping_cents):"GRATIS";if(g&&isNearZone(g.lat,g.lng,g.km))_fee="GRATIS (zona cercana)";if(_z&&!_z.far&&order.shipping_cents>0&&order.shipping_cents<_z.F)_fee+=" (tarifa de tu zona "+money(_z.F)+")";L.push("Envío: "+_fee)}L.push("*Total: "+money(order.total_cents)+"*");L.push("Pago: "+order.payment_method+(order.payment_detail?" — paga con: "+order.payment_detail:""));L.push("⏱️ Tiempo estimado: ≈ "+e.mins+" min");return L.join("\n")}
 /* Base del envío con promo (C2, v45): el envío se calcula sobre el subtotal
    NETO (tras el descuento de lanzamiento), como siempre. DECISIÓN v45: el
    servidor debe usar la MISMA base neta en lt_ship_for/lt_check_order (o
    ampliar la tolerancia para el caso con promo); si el SQL usa el bruto,
    los domicilios con promo cerca del envío gratis se rechazan. */
-function totals(cart,deliv){syncPromoMolletes(cart);var sub=cart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);var promoCents=cartPromoTacosCents(cart)+cartPromoMolletesCents(cart);var eligible=sub-promoCents;var pct=promoPctFor(deliv);var disc=pct?promoDiscountCents(eligible,pct):0;var band=deliv==="domicilio"?shipBand(sub-disc,state.geo.km):{ship:0,far:false,F:0,M:0,near:false};return{sub:sub,eligible:eligible,promoCents:promoCents,tacoQty:cartTacoPromoQty(cart),molletesQty:cartPromoMolletesQty(cart),disc:disc,ship:band.ship,far:band.far,F:band.F,M:band.M,near:!!band.near,satFar:!!band.satFar,total:sub-disc+band.ship,promoOn:disc>0,pct:pct}}
-function renderCart(){var n=state.cart.reduce(function(a,i){return a+i.qty},0);var dv=document.getElementById("fDeliv");var t=totals(state.cart,dv?dv.value:"recoger");var bar=document.getElementById("cartBar");bar.classList.toggle("hidden",!n);document.getElementById("cartCount").textContent=n;document.getElementById("cartTotal").textContent=money(t.total)+(t.disc?" · −"+t.pct+"%":"");document.getElementById("openCart").textContent="Ver pedido ("+n+")";document.body.classList.toggle("hascart",n>0);refreshEta()}
+function totalsWithPromoV2(cart,deliv,promo,ctx){
+syncPromoMolletes(cart);
+var sub=cart.reduce(function(a,i){return a+i.unit_price_cents*i.qty},0);
+var promoCents=cartPromoTacosCents(cart)+cartPromoMolletesCents(cart);
+var calc=promo?promoV2Calc(cart,promo,sub):null;
+var eligible=Math.max(0,sub-promoCents-(calc?calc.folioExclude:0));
+var pct=promoPctFor(deliv);
+var discV2=calc?calc.disc:0;
+var discFolio=pct?promoDiscountCents(eligible,pct):0;
+if(discFolio+discV2>sub)discFolio=Math.max(0,sub-discV2);
+var disc=discFolio+discV2;
+var band=deliv==="domicilio"?shipBand(sub-disc,state.geo.km):{ship:0,far:false,F:0,M:0,near:false};
+var ship=band.ship,shipSaved=0;
+if(promo&&promo.type==="envio_gratis"&&calc.productInCart&&deliv==="domicilio"&&!band.far&&!band.satFar){shipSaved=ship;ship=0}
+return{sub:sub,eligible:eligible,promoCents:promoCents,tacoQty:cartTacoPromoQty(cart),molletesQty:cartPromoMolletesQty(cart),disc:disc,discFolio:discFolio,discV2:discV2,ship:ship,shipSaved:shipSaved,far:band.far,F:band.F,M:band.M,near:!!band.near,satFar:!!band.satFar,total:sub-disc+ship,promoOn:disc>0||shipSaved>0,pct:pct,
+promoV2:promo?{id:promo.id,name:promo.name,type:promo.type,product:promo.product,disc:discV2,shipSaved:shipSaved,claimable:calc.claimable&&(promo.type!=="envio_gratis"||deliv==="domicilio"),lineIx:calc.lineIx}:null}}
+function totals(cart,deliv,ctx){
+var base=totalsWithPromoV2(cart,deliv,null,ctx);
+if(IS_TEST)return base;
+var st=promoV2State();
+if(!st.list.length||st.off)return base;
+var promised=promoV2PromisedDate(cart,deliv,ctx);
+if(st.manual&&st.selId!=null){
+  var mp=promoV2ById(st.selId);
+  if(mp&&promoV2Vigencia(mp,deliv,promised).ok)return totalsWithPromoV2(cart,deliv,mp,ctx);
+  return base;
+}
+var best=null,bestBenefit=0,bestTie=-1;
+st.list.forEach(function(promo){
+  if(!promoV2Vigencia(promo,deliv,promised).ok)return;
+  var cand=totalsWithPromoV2(cart,deliv,promo,ctx);
+  if(!cand.promoV2||!cand.promoV2.claimable)return;
+  var benefit=base.total-cand.total;
+  var tie=cand.discV2+cand.shipSaved;
+  if(benefit>bestBenefit||(benefit===bestBenefit&&benefit>0&&tie>bestTie)){best=cand;bestBenefit=benefit;bestTie=tie}
+});
+return best||base}
+function renderCart(){var n=state.cart.reduce(function(a,i){return a+i.qty},0);var dv=document.getElementById("fDeliv");var t=totals(state.cart,dv?dv.value:"recoger");var bar=document.getElementById("cartBar");bar.classList.toggle("hidden",!n);document.getElementById("cartCount").textContent=n;document.getElementById("cartTotal").textContent=money(t.total)+(t.discFolio?" · −"+t.pct+"%":"")+(t.discV2?" · promo −"+money(t.discV2):"");document.getElementById("openCart").textContent="Ver pedido ("+n+")";document.body.classList.toggle("hascart",n>0);refreshEta();if(typeof renderPromosV2==="function")renderPromosV2()}
 function renderCartList(){var box=document.getElementById("cItems");box.innerHTML="";if(!state.cart.length){box.innerHTML="<p class='small'>Tu pedido está vacío.</p>";return}
 var line=function(i,ix){var d=document.createElement("div");d.innerHTML="<b>"+i.qty+" × "+esc(i.name)+"</b> — "+money(i.unit_price_cents*i.qty)+(i.specs?"<br><span class='specdetail'></span>":"");if(i.specs)d.querySelector(".specdetail").textContent=i.specs;var rm=document.createElement("button");rm.type="button";rm.className="cartquit";rm.textContent=/^(Paquete|Combo|Desayuno en Pareja|Familiar)/.test(i.name)?"Quitar combo":"Quitar";rm.setAttribute("aria-label",rm.textContent+" "+i.name);rm.onclick=function(ev){ev.preventDefault();state.cart.splice(ix,1);renderCart();renderCartList();updTotals();refreshCheckoutEta()};d.appendChild(rm);return d};
 /* Los tacos mezclados se muestran AGRUPADOS como «Tacos» con su desglose
@@ -1542,27 +1988,28 @@ var line=function(i,ix){var d=document.createElement("div");d.innerHTML="<b>"+i.
 var tacosDone=false;
 state.cart.forEach(function(i,ix){if(i.name==="Tacos"){if(tacosDone)return;tacosDone=true;var entries=[];state.cart.forEach(function(x,jx){if(x.name==="Tacos")entries.push({i:x,ix:jx})});var tq=0,tp=0,bd=[];entries.forEach(function(en){tq+=en.i.qty;tp+=en.i.unit_price_cents*en.i.qty;bd.push(en.i.qty+"× "+(en.i.specs||"").split(" · ")[0])});var g=document.createElement("div");var hd=document.createElement("div");hd.innerHTML="<b>"+tq+" × Tacos</b> — "+money(tp)+"<br><span class='specdetail'></span>";hd.querySelector(".specdetail").textContent=bd.join(", ");g.appendChild(hd);entries.forEach(function(en){g.appendChild(line(en.i,en.ix))});box.appendChild(g);return}
 box.appendChild(line(i,ix))})}
-document.getElementById("openCart").onclick=function(){loadQueue();loadDeliveryStatus();loadSatNear();loadPaused();loadClosed();loadNearZone();loadSlots();ensureWhenDefault();prefillFromProfile();initAddrSelection();renderCartList();
+document.getElementById("openCart").onclick=function(){loadQueue();loadPromosV2();loadDeliveryStatus();loadSatNear();loadPaused();loadClosed();loadNearZone();loadSlots();ensureWhenDefault();prefillFromProfile();initAddrSelection();renderCartList();
 applyDeliveryStatus();syncSegUI();buildSummary();if(document.getElementById("fDeliv").value==="domicilio"&&state.geo.lat!=null&&state.geo.km==null&&!state.geoPending)calcGeo(state.geo.lat,state.geo.lng);updTotals();refreshCheckoutEta();document.getElementById("cDlg").showModal()};
 function updTotals(){var deliv=document.getElementById("fDeliv").value;var t=totals(state.cart,deliv);var dom=deliv==="domicilio";
 var shipTxt=dom?"<br>"+shipLineHtml(t):"";
 var totalLbl=(dom&&state.geo.lat==null&&!t.far)?"Total estimado":"Total";
 var totalNote=(dom&&state.geo.lat==null&&!t.far)?" <span class='small'>(incluye envío base "+money(t.ship)+", por confirmar)</span>":"";
 document.getElementById("cTotals").innerHTML="Subtotal: <b>"+money(t.sub)+"</b>"
- +(t.disc?"<br>🎉 Descuento promo "+t.pct+"%"+(t.promoCents?" (sobre el resto de tu pedido; las promos no llevan descuento)":"")+": <b>−"+money(t.disc)+"</b>"+promoNoteHtml(t):(t.pct&&t.promoCents&&!t.eligible?"<br><span class='small'>🎉 Tu descuento de primeros pedidos se guarda: las promos no llevan descuento extra.</span>":""))
+ +(t.promoV2&&t.promoV2.claimable?(t.promoV2.type==="envio_gratis"?"<br>🎉 Promo "+esc(t.promoV2.name)+": <b>envío GRATIS</b>":"<br>🎉 Promo "+esc(t.promoV2.name)+": <b>−"+money(t.discV2)+"</b>"):"")
+ +(t.discFolio?"<br>🎉 Descuento promo "+t.pct+"%"+((t.promoCents||t.discV2)?" (sobre el resto de tu pedido; las promos no llevan descuento)":"")+": <b>−"+money(t.discFolio)+"</b>"+promoNoteHtml(t):(t.pct&&(t.promoCents||t.discV2)&&!t.eligible?"<br><span class='small'>🎉 Tu descuento de primeros pedidos se guarda: las promos no llevan descuento extra.</span>":""))
  +(dom&&t.tacoQty?"<br><span class='small' style='color:var(--red);font-weight:700'>🌮 La promo de tacos 2×$50 es solo recogiendo en tienda: quítala de tu pedido o cambia a «Para recoger».</span>":"")
  +(t.molletesQty?"<br><span class='small' style='font-weight:700'>🥖 Promo 2x1 molletes: segunda orden $0 · solo hoy 28-dic, recogida antes de 1:00 PM · no se junta con otra promo.</span>":"")
  +(dom&&t.molletesQty?"<br><span class='small' style='color:var(--red);font-weight:700'>La promo 2x1 de molletes no aplica a domicilio: quítala o cambia a «Para recoger».</span>":"")
  +shipTxt+"<br>"+totalLbl+": <b style='font-size:20px'>"+money(t.total)+"</b>"+totalNote;
 var sm=document.getElementById("shipMsg");if(sm){sm.classList.add("hidden");sm.innerHTML=""}
-var ct=document.getElementById("cartTotal");if(ct)ct.textContent=money(t.total)+(t.disc?" · −"+t.pct+"%":"")}
+var ct=document.getElementById("cartTotal");if(ct)ct.textContent=money(t.total)+(t.discFolio?" · −"+t.pct+"%":"")+(t.discV2?" · promo −"+money(t.discV2):"");renderPromosV2();renderLoyalty(t)}
 document.getElementById("fDeliv").onchange=function(){if(this.value!=="domicilio")state.review=false;document.getElementById("addrBox").classList.toggle("hidden",this.value!=="domicilio");renderAddrChips();renderGeo();updTotals();applyDeliveryStatus();ensureWhenDefault();refreshCheckoutEta();renderSlots()};
 function requestGeo(){state.geo.fromLink=false;state.mapLink=null;var el=document.getElementById("geoInfo");el.classList.remove("hidden");if(!navigator.geolocation){el.innerHTML="Tu navegador no puede compartir ubicación; pega tu enlace de Google Maps en los detalles del pedido.";return}el.innerHTML="📍 Obteniendo tu ubicación…";navigator.geolocation.getCurrentPosition(function(p){calcGeo(p.coords.latitude,p.coords.longitude)},function(){el.innerHTML="No pudimos obtener tu ubicación. Pega tu enlace de Google Maps o escribe tu dirección y referencias: tu pedido sigue con la tarifa base."},{enableHighAccuracy:true,timeout:15000})}
 document.getElementById("geoBtn").addEventListener("click",function(){if(state.addrSel&&state.addrSel.mode==="new"){state.addrSel={mode:"current",id:null};renderAddrChips()}requestGeo()});
 document.getElementById("fMapLink").addEventListener("change",function(){if(!this.value.trim()){state.mapLink=null;state.geo.fromLink=false;renderGeo();return}var c=parseCoords(this.value);if(c){state.mapLink=this.value.trim();state.geo.fromLink=true;if(state.addrSel&&state.addrSel.mode==="saved"){state.addrSel={mode:"new",id:null};document.getElementById("fAddr").value="";document.getElementById("fRefs").value="";document.getElementById("addrNewBox").classList.remove("hidden");document.getElementById("addrSel").classList.add("hidden");document.getElementById("saveAddrBox").classList.toggle("hidden",state.addrs.length>=ADDR_MAX);renderAddrChips()}calcGeo(c.lat,c.lng)}else if(this.value.trim()){var el=document.getElementById("geoInfo");el.classList.remove("hidden");el.innerHTML="No reconocimos coordenadas en ese enlace. En Google Maps usa «Compartir» para copiarlo, o toca el botón «Compartir mi ubicación»."}});
 document.getElementById("fAddr").addEventListener("change",function(){if(state.geo.lat==null){var c=parseCoords(this.value);if(c)calcGeo(c.lat,c.lng)}});
-document.getElementById("fWhen").onchange=function(){document.getElementById("timeBox").classList.toggle("hidden",this.value!=="prog");if(this.value==="prog"){loadSlots()}renderSlots();refreshCheckoutEta()};
-document.getElementById("fTime").addEventListener("change",function(){state.slotChosen=!!this.value});
+document.getElementById("fWhen").onchange=function(){document.getElementById("timeBox").classList.toggle("hidden",this.value!=="prog");if(this.value==="prog"){loadSlots()}renderSlots();refreshCheckoutEta();updTotals()};
+document.getElementById("fTime").addEventListener("change",function(){state.slotChosen=!!this.value;updTotals()});
 /* ===== Programación de horarios (reglas del dueño) =====
    Rejilla cada 30 min: primer horario 8:30 AM para AMBOS tipos; último a
    domicilio 2:30 PM; último para recoger 3:00 PM. Un horario solo se puede
@@ -1661,10 +2108,11 @@ function reviewItemsHtml(){var html="",tacosDone=false;
 state.cart.forEach(function(i,ix){if(i.name==="Tacos"){if(tacosDone)return;tacosDone=true;var tl=[],tq=0,tp=0,bd=[],extras=[];state.cart.forEach(function(x,jx){if(x.name!=="Tacos")return;tl.push(jx);tq+=x.qty;tp+=x.unit_price_cents*x.qty;var segs=(x.specs||"").split(" · ");bd.push(x.qty+"× "+segs[0]);segs.slice(1).forEach(function(s){if(s&&extras.indexOf(s)<0)extras.push(s)})});html+="<div class='ritem' data-tacos='"+tl.join(",")+"' tabindex='0' role='button' aria-label='Editar Tacos'><b>"+tq+" × Tacos</b> — "+money(tp)+"<br><span class='specdetail'>"+esc(bd.join(", "))+"</span>"+(extras.length?"<br><span class='specdetail'>"+esc(extras.join(" · "))+"</span>":"")+"<br><span class='small redit'>✏️ Toca para editar</span> <button type='button' class='rquit' data-tacos='"+tl.join(",")+"'>Quitar tacos</button></div>";return}
 html+="<div class='ritem' data-ix='"+ix+"' tabindex='0' role='button' aria-label='Editar "+esc(i.name)+"'><b>"+i.qty+" × "+esc(i.name)+"</b> — "+money(i.unit_price_cents*i.qty)+(i.specs?"<br><span class='specdetail'>"+esc(i.specs)+"</span>":"")+"<br><span class='small redit'>✏️ Toca para editar</span> <button type='button' class='rquit' data-ix='"+ix+"'>"+(/^(Paquete|Combo|Desayuno en Pareja|Familiar)/.test(i.name)?"Quitar combo":"Quitar")+"</button></div>"});
 return html}
-function buildReview(ctx){var t=totals(state.cart,ctx.deliv);var dom=ctx.deliv==="domicilio";var h="";
+function buildReview(ctx){var t=totals(state.cart,ctx.deliv,{sched:ctx.sched});var dom=ctx.deliv==="domicilio";var h="";
 h+=reviewItemsHtml();
 h+="<div style='border-top:1px solid var(--line);padding-top:8px;margin-top:4px'>Subtotal: <b>"+money(t.sub)+"</b>";
-if(t.disc)h+="<br>🎉 Descuento promo "+t.pct+"%"+(t.promoCents?" (sobre el resto de tu pedido; las promos no llevan descuento)":"")+": <b>−"+money(t.disc)+"</b>"+promoNoteHtml(t);else if(t.pct&&t.promoCents&&!t.eligible)h+="<br><span class='small'>🎉 Tu descuento de primeros pedidos se guarda: las promos no llevan descuento extra.</span>";if(dom&&t.tacoQty)h+="<br><span class='small' style='color:var(--red);font-weight:700'>🌮 La promo de tacos 2×$50 es solo recogiendo en tienda.</span>";
+if(t.promoV2&&t.promoV2.claimable)h+=t.promoV2.type==="envio_gratis"?"<br>🎉 Promo "+esc(t.promoV2.name)+": <b>envío GRATIS</b>":"<br>🎉 Promo "+esc(t.promoV2.name)+": <b>−"+money(t.discV2)+"</b>";
+if(t.discFolio)h+="<br>🎉 Descuento promo "+t.pct+"%"+((t.promoCents||t.discV2)?" (sobre el resto de tu pedido; las promos no llevan descuento)":"")+": <b>−"+money(t.discFolio)+"</b>"+promoNoteHtml(t);else if(t.pct&&(t.promoCents||t.discV2)&&!t.eligible)h+="<br><span class='small'>🎉 Tu descuento de primeros pedidos se guarda: las promos no llevan descuento extra.</span>";if(dom&&t.tacoQty)h+="<br><span class='small' style='color:var(--red);font-weight:700'>🌮 La promo de tacos 2×$50 es solo recogiendo en tienda.</span>";
 if(dom){h+="<br>"+shipLineHtml(t)+(state.geo.km!=null&&!t.far?" <span class='small'>("+state.geo.km.toFixed(1)+" km)</span>":"")}
 h+="<br>"+((dom&&state.geo.lat==null&&!t.far)?"Total estimado":"Total")+": <b style='font-size:20px'>"+money(t.total)+"</b>"+((dom&&state.geo.lat==null&&!t.far)?" <span class='small'>(incluye envío base "+money(t.ship)+", por confirmar)</span>":"")+"</div>";
 h+="<div style='margin-top:10px;line-height:1.65'>";
@@ -1700,6 +2148,7 @@ if(deliv==="domicilio"&&state.geo.far){enforceFarZone();msg.textContent=FAR_TXT+
 if(deliv==="domicilio"&&!addr){msg.textContent="⚠️ Escribe tu dirección y referencias.";return}
 var sched=null,schedInfo=null;if(document.getElementById("fWhen").value==="prog"){var tv=document.getElementById("fTime").value;if(!tv){msg.textContent="⚠️ Elige la hora de tu pedido programado para continuar.";var _ft=document.getElementById("fTime");if(_ft)_ft.focus();return}var now=new Date(),dt=new Date(tv);if(isNaN(dt)||dt-now<SLOT_MIN_AHEAD*60000){msg.textContent="⚠️ La hora programada debe ser al menos 30 min después de ahorita.";return}if(isClosedDateStr(tv.split("T")[0])){msg.textContent="🔒 Ese día estamos cerrados. Elige otro día de servicio para tu pedido programado.";renderSlots();return}sched=dt.toISOString();var _dd=Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);schedInfo={ds:tv.split("T")[0],hhmm:(tv.split("T")[1]||""),tipo:deliv,label:slotDayLabel(dt,_dd)+" · "+slotFmt(dt.getHours()*60+dt.getMinutes())}}
 if(cartPromoMolletesQty(state.cart)>0&&!promoMolletesPickupOk(sched,etaFor(state.cart).mins)){msg.textContent="🥖 La promo 2x1 de molletes es solo hoy 28 de diciembre con recogida antes de la 1:00 PM. Elige un horario de hoy antes de la 1:00 PM o quita la promo de tu pedido.";return}
+var _pv2Block=promoV2BlockedInfo(state.cart,deliv,{sched:sched,etaMins:etaFor(state.cart).mins+deliveryExtra(deliv)+(typeof satExtra==="function"?satExtra(deliv):0)});if(_pv2Block){msg.textContent="🎉 La promo «"+_pv2Block.p.name+"» "+promoV2ReasonTxt(_pv2Block.reason)+". Quítala en la sección de promociones o cambia el canal/horario para continuar.";renderPromosV2();updTotals();return}
 openReview({name:name,deliv:deliv,sched:sched,schedInfo:schedInfo})});
 /* El envío REAL: solo se llega aquí desde «Confirmar pedido» de la
    pantalla de revisión. Todo lo de adentro es el flujo de siempre
@@ -1711,14 +2160,14 @@ msg.textContent="Revisando disponibilidad…";
 var begin=function(){loadQueue().then(function(){
 var eBase=refreshEta();var exDel=deliveryExtra(deliv);var exSat=satExtra(deliv);var isReview=!!(state.review&&deliv==="domicilio"&&state.deliveryStatus!=="sin_repartidor"&&((schedInfo&&slotClosed(schedInfo.ds,schedInfo.hhmm,"domicilio"))||(!schedInfo&&asapSaturated())));var e={mins:eBase.mins+exDel+exSat,busy:eBase.busy,queue:eBase.queue,base:eBase.base,extra:exDel,sat:exSat,review:isReview};e.clientNote=document.getElementById("fNote").value.trim();e.clientPhone=document.getElementById("fPhone").value.trim();
 var _cs=checkoutSig(deliv,sched);if(!checkoutIdemKey||checkoutCartSig!==_cs){checkoutIdemKey=newIdemKey();checkoutCartSig=_cs}var idemKey=checkoutIdemKey;
-var capRefs400=function(refs){refs=String(refs||"");if(refs.length<=400)return refs;var m=refs.match(/(-?\d+\.\d{4,})\s*,\s*(-?\d+\.\d{4,})/);var tail=m?(" | "+m[1]+", "+m[2]):"";return refs.slice(0,400-tail.length).trim()+tail};var buildOrder=function(promoClaimed){saveProfileFromForm();saveLastOrder(state.cart);var t=totals(state.cart,deliv);if(!promoClaimed){t.disc=0;var _rb=deliv==="domicilio"?shipBand(t.sub,state.geo.km):{ship:0,far:false,F:0,M:0,near:false};t.ship=_rb.ship;t.far=_rb.far;t.F=_rb.F;t.M=_rb.M;t.near=!!_rb.near;t.total=t.sub+t.ship;/* v46 (D4): sin promo el envío se recalcula con el NETO FINAL (subtotal, disc=0), no con el neto con promo: si no, el cliente pagaba de más (ej. sub $900 zona 10 km: $53 debiendo $0). */}
+var capRefs400=function(refs){refs=String(refs||"");if(refs.length<=400)return refs;var m=refs.match(/(-?\d+\.\d{4,})\s*,\s*(-?\d+\.\d{4,})/);var tail=m?(" | "+m[1]+", "+m[2]):"";return refs.slice(0,400-tail.length).trim()+tail};var buildOrder=function(promoClaimed){saveProfileFromForm();saveLastOrder(state.cart);var t=totals(state.cart,deliv,{sched:sched,etaMins:e.mins});if(!promoClaimed){t.disc=0;t.discFolio=0;t.discV2=0;t.promoV2=null;t.shipSaved=0;var _rb=deliv==="domicilio"?shipBand(t.sub,state.geo.km):{ship:0,far:false,F:0,M:0,near:false};t.ship=_rb.ship;t.far=_rb.far;t.F=_rb.F;t.M=_rb.M;t.near=!!_rb.near;t.total=t.sub+t.ship;/* v46 (D4): sin promo el envío se recalcula con el NETO FINAL (subtotal, disc=0), no con el neto con promo: si no, el cliente pagaba de más (ej. sub $900 zona 10 km: $53 debiendo $0). */}
 var g=state.geo,refs=addr||"";if(deliv==="domicilio"&&state.addrSel&&state.addrSel.mode==="saved"){var _la=findAddr(state.addrSel.id);if(_la&&refs)refs=_la.label+" — "+refs}var refsTxt=document.getElementById("fRefs").value.trim();if(refsTxt)refs=(refs?refs+" | ":"")+"Referencias: "+refsTxt;if(deliv==="domicilio"){var anx=[];if(g.colonia)anx.push("Colonia: "+g.colonia);if(g.km!=null)anx.push("Distancia aprox: "+g.km.toFixed(1)+" km");if(t.near)anx.push("ZONA CERCANA (envío gratis, sin mínimo)");if(g.far)anx.push("FUERA DE ZONA DE REPARTO (más de 10 km)");if(g.lat!=null){anx.push(g.lat.toFixed(5)+", "+g.lng.toFixed(5));anx.push("Mapa: https://www.google.com/maps/@"+g.lat.toFixed(5)+","+g.lng.toFixed(5)+",18z")}if(state.mapLink)anx.push("Enlace Maps: "+state.mapLink);if(g.lat==null)anx.push("Distancia por confirmar");if(anx.length)refs=(refs?refs+" | ":"")+anx.join(" · ")}
-var order={idempotency_key:idemKey,channel:"menu",status:"nuevo",customer_name:name,delivery_type:deliv,address_refs:capRefs400(refs)||null,items:state.cart.map(function(i){return{name:i.name,qty:i.qty,unit_price_cents:i.unit_price_cents,specs:i.specs}}),subtotal_cents:t.sub,discount_cents:t.disc,promo_applied:!!t.disc,shipping_cents:t.ship,total_cents:t.total,payment_method:document.getElementById("fPay").value,payment_detail:document.getElementById("fChange").value.trim()||null,scheduled_for:sched,eta_minutes:e.mins,notes:(function(){var np=[];if(deliv==="domicilio"&&!(state.geo&&state.geo.lat))np.push("⚠️ ENVÍO POR CONFIRMAR: el cliente no compartió ubicación; confirmar zona y costo antes de preparar");if(e.busy)np.push("Aviso automático: cocina con varios pedidos, posible demora.");if(e.extra)np.push("Repartidor en camino: +"+e.extra+" min estimados en la entrega a domicilio.");if(e.sat)np.push("Aviso automático: saturación de envíos a domicilio, posible demora extra.");var ns=np.join(" ");if(e.review)ns=("SOLICITUD DE REVISIÓN: "+ns).trim();var cn=document.getElementById("fNote").value.trim();if(cn)ns=(ns?ns+" ":"")+"Nota del cliente: "+cn;var ph=document.getElementById("fPhone").value.trim();if(ph)ns=(ns?ns+" ":"")+"Tel: "+ph;return ns.slice(0,400)})()};
+var order={idempotency_key:idemKey,channel:"menu",status:"nuevo",customer_name:name,delivery_type:deliv,address_refs:capRefs400(refs)||null,items:state.cart.map(function(i,ix){var specs=i.specs;if(promoClaimed&&t.promoV2&&t.promoV2.claimable&&ix===(t.promoV2.lineIx>=0?t.promoV2.lineIx:0)){var _mk=promoV2Marker(t.promoV2);if(!specs||specs.indexOf(_mk)<0)specs=specs?(specs+" · "+_mk):_mk}return{name:i.name,qty:i.qty,unit_price_cents:i.unit_price_cents,specs:specs}}),subtotal_cents:t.sub,discount_cents:t.disc,promo_applied:!!t.disc||!!(t.promoV2&&t.promoV2.claimable),shipping_cents:t.ship,total_cents:t.total,payment_method:document.getElementById("fPay").value,payment_detail:document.getElementById("fChange").value.trim()||null,scheduled_for:sched,eta_minutes:e.mins,notes:(function(){var np=[];if(deliv==="domicilio"&&!(state.geo&&state.geo.lat))np.push("⚠️ ENVÍO POR CONFIRMAR: el cliente no compartió ubicación; confirmar zona y costo antes de preparar");if(e.busy)np.push("Aviso automático: cocina con varios pedidos, posible demora.");if(e.extra)np.push("Repartidor en camino: +"+e.extra+" min estimados en la entrega a domicilio.");if(e.sat)np.push("Aviso automático: saturación de envíos a domicilio, posible demora extra.");var ns=np.join(" ");if(e.review)ns=("SOLICITUD DE REVISIÓN: "+ns).trim();var cn=document.getElementById("fNote").value.trim();if(cn)ns=(ns?ns+" ":"")+"Nota del cliente: "+cn;var ph=document.getElementById("fPhone").value.trim();if(ph)ns=(ns?ns+" ":"")+"Tel: "+ph;return ns.slice(0,400)})()};
 if(IS_TEST){order.is_test=true;order.discount_cents=0;order.promo_applied=false;order.total_cents=order.subtotal_cents+order.shipping_cents}
-var waUrl="https://wa.me/52"+WA+"?text="+encodeURIComponent(waText(order,e,g));
-var pendPayload={order:order,waUrl:waUrl,mins:e.mins,busy:!!e.busy,extra:e.extra||0,review:!!e.review,phone:e.clientPhone||"",savedAt:Date.now()};
-return{order:order,waUrl:waUrl,pendPayload:pendPayload}};
-var registeredOK=function(waUrl,built){checkoutIdemKey=null;checkoutCartSig="";if(IS_TEST){clearOkSummary();state.cart=[];renderCart();document.getElementById("cDlg").close();document.getElementById("okTitle").textContent="🧪 ¡Pedido de prueba enviado!";document.getElementById("okTxt").innerHTML="🧪 ¡Pedido de prueba enviado! Llegó a la cocina de pruebas del punto de venta. No es un pedido real.<br><span class='small'>Tiempo estimado de prueba: ≈ "+e.mins+" min · Sin WhatsApp · Sin promoción</span>";var _osbT=document.getElementById("okSendBtn");if(_osbT)_osbT.classList.add("hidden");showThanks(function(){document.getElementById("okDlg").showModal()});loadQueue();return}window.open(waUrl,"_blank");state.cart=[];renderCart();document.getElementById("cDlg").close();if(built&&built.order)showOkSummary(built.order,e.mins,waUrl);document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado</b> y va directo a cocina. 🍳<br>Si WhatsApp se abrió, es <b>solo el aviso</b> para el equipo: aunque no envíes ese mensaje, tu pedido ya está registrado.<br>Tiempo estimado: <b>≈ "+e.mins+" min</b>"+(e.busy?"<br>⚠️ Tenemos varios pedidos antes que el tuyo, puede tardar un poco más de lo esperado.":"")+(e.extra?"<br>🛵 "+DELIVERY_CAM_TXT+".":"")+(e.review?"<br>⚠️ Tu pedido va como <b>solicitud de revisión</b>: el equipo revisará tu ubicación y te confirmará por WhatsApp si puede entregarlo, <b>sin garantía de horario</b>.":"")+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";showThanks(function(){document.getElementById("okDlg").showModal()});loadPromo();loadQueue()};
+var promoInfo=(promoClaimed&&t.promoV2&&t.promoV2.claimable)?{id:t.promoV2.id,name:t.promoV2.name,type:t.promoV2.type,disc:t.discV2,shipSaved:t.shipSaved,claimable:true,pct:t.pct,folioDisc:t.discFolio}:null;var waUrl="https://wa.me/52"+WA+"?text="+encodeURIComponent(waText(order,e,g,promoInfo));
+var pendPayload={order:order,waUrl:waUrl,mins:e.mins,busy:!!e.busy,extra:e.extra||0,review:!!e.review,phone:e.clientPhone||"",savedAt:Date.now(),promoV2:promoInfo};
+return{order:order,waUrl:waUrl,pendPayload:pendPayload,promoV2:promoInfo}};
+var registeredOK=function(waUrl,built){checkoutIdemKey=null;checkoutCartSig="";if(IS_TEST){clearOkSummary();state.cart=[];renderCart();document.getElementById("cDlg").close();document.getElementById("okTitle").textContent="🧪 ¡Pedido de prueba enviado!";document.getElementById("okTxt").innerHTML="🧪 ¡Pedido de prueba enviado! Llegó a la cocina de pruebas del punto de venta. No es un pedido real.<br><span class='small'>Tiempo estimado de prueba: ≈ "+e.mins+" min · Sin WhatsApp · Sin promoción</span>";var _osbT=document.getElementById("okSendBtn");if(_osbT)_osbT.classList.add("hidden");showThanks(function(){document.getElementById("okDlg").showModal()});loadQueue();return}window.open(waUrl,"_blank");state.cart=[];renderCart();document.getElementById("cDlg").close();if(built&&built.order)showOkSummary(built.order,e.mins,waUrl,built.promoV2);document.getElementById("okTxt").innerHTML="Tu pedido <b>ya quedó registrado</b> y va directo a cocina. 🍳<br>Si WhatsApp se abrió, es <b>solo el aviso</b> para el equipo: aunque no envíes ese mensaje, tu pedido ya está registrado.<br>Tiempo estimado: <b>≈ "+e.mins+" min</b>"+(e.busy?"<br>⚠️ Tenemos varios pedidos antes que el tuyo, puede tardar un poco más de lo esperado.":"")+(e.extra?"<br>🛵 "+DELIVERY_CAM_TXT+".":"")+(e.review?"<br>⚠️ Tu pedido va como <b>solicitud de revisión</b>: el equipo revisará tu ubicación y te confirmará por WhatsApp si puede entregarlo, <b>sin garantía de horario</b>.":"")+"<br><span class='small'>¿No se abrió WhatsApp? <a href='"+waUrl+"' target='_blank' rel='noopener'>Toca aquí para enviarlo</a></span>";showThanks(function(){document.getElementById("okDlg").showModal()});loadPromo();loadPromosV2();loadQueue()};
 var deliverBuilt=function(built){if(!navigator.onLine){savePending(built.pendPayload);offlineSavedUI();return}
 document.getElementById("okTitle").textContent=IS_TEST?"🧪 ¡Pedido de prueba enviado!":"🍳 ¡Pedido enviado! Ya entró a cocina";var _osb=document.getElementById("okSendBtn");if(_osb)_osb.classList.add("hidden");
 insertDirect(built.order).then(function(){registeredOK(built.waUrl,built)}).catch(function(err){if(!navigator.onLine){savePending(built.pendPayload);offlineSavedUI();return}if(!err||!err.status){savePending(built.pendPayload);showAmbiguous(built);return}if(IS_TEST){document.getElementById("cDlg").close();document.getElementById("okTitle").textContent="🧪 Pedido de prueba no registrado";document.getElementById("okTxt").innerHTML="No pudimos registrar tu pedido de prueba en el sistema. No se envió WhatsApp ni es un pedido real. Inténtalo de nuevo.";document.getElementById("okDlg").showModal();return}savePending(built.pendPayload);showNotRegistered(built,err)})};
@@ -1738,19 +2187,37 @@ var finish=function(promoClaimed){deliverBuilt(buildOrder(promoClaimed))};
 var firstBuilt=buildOrder(true);
 if(!navigator.onLine){savePending(firstBuilt.pendPayload);offlineSavedUI()}
 else{document.getElementById("okTitle").textContent=IS_TEST?"🧪 ¡Pedido de prueba enviado!":"🍳 ¡Pedido enviado! Ya entró a cocina";var _osbF=document.getElementById("okSendBtn");if(_osbF)_osbF.classList.add("hidden");
-var rpcFallback=function(){var hasPromo=!IS_TEST&&(firstBuilt.order.discount_cents>0||cartTacoPromoQty(state.cart)>0);if(hasPromo){savePending(firstBuilt.pendPayload);showNotRegistered(firstBuilt,{body:JSON.stringify({message:"No pudimos confirmar tu promoción con el servidor. Tu pedido quedó guardado en tu teléfono: reintenta en un momento."})});return}finish(false)};
-sb("rpc/create_order",{method:"POST",body:JSON.stringify({p_order:firstBuilt.order})}).then(function(r){
+var rpcFallback=function(){var hasPromo=!IS_TEST&&(firstBuilt.order.discount_cents>0||cartTacoPromoQty(state.cart)>0||!!firstBuilt.promoV2);if(hasPromo){savePending(firstBuilt.pendPayload);showNotRegistered(firstBuilt,{body:JSON.stringify({message:"No pudimos confirmar tu promoción con el servidor. Tu pedido quedó guardado en tu teléfono: reintenta en un momento."})});return}finish(false)};
+var startCreate=function(){sb("rpc/create_order",{method:"POST",body:JSON.stringify({p_order:firstBuilt.order})}).then(function(r){
 var row=Array.isArray(r)?r[0]:r;
 if(row&&typeof row==="object"&&(row.discount_cents!=null||row.total_cents!=null)){
   var o=firstBuilt.order,adj=false;
   if(row.discount_cents!=null&&+row.discount_cents!==+(o.discount_cents||0)){o.discount_cents=+row.discount_cents;adj=true}
   if(row.shipping_cents!=null&&+row.shipping_cents!==+(o.shipping_cents||0)){o.shipping_cents=+row.shipping_cents;adj=true}
   if(row.total_cents!=null&&+row.total_cents!==+(o.total_cents||0)){o.total_cents=+row.total_cents;adj=true}
-  if(adj){firstBuilt.waUrl="https://wa.me/52"+WA+"?text="+encodeURIComponent(waText(o,e,state.geo));firstBuilt.pendPayload.waUrl=firstBuilt.waUrl;firstBuilt.pendPayload.order=o;window._ltAdjNote="<br>⚠️ Tu descuento/envío se ajustó al registrar: tu total final es <b>$"+Math.round(o.total_cents/100)+"</b>."}
+  if(adj){firstBuilt.waUrl="https://wa.me/52"+WA+"?text="+encodeURIComponent(waText(o,e,state.geo,firstBuilt.promoV2));firstBuilt.pendPayload.waUrl=firstBuilt.waUrl;firstBuilt.pendPayload.order=o;window._ltAdjNote="<br>⚠️ Tu descuento/envío se ajustó al registrar: tu total final es <b>$"+Math.round(o.total_cents/100)+"</b>."}
 }
 registeredOK(firstBuilt.waUrl,firstBuilt)}).catch(function(err){
 if(err&&err.status&&err.body&&/23514/.test(err.body)){showNotRegistered(firstBuilt,err,true);return}if(err&&err.status){rpcFallback();return}
-orderExistsByKey(firstBuilt.order.idempotency_key).then(function(exists){if(exists){registeredOK(firstBuilt.waUrl,firstBuilt)}else{rpcFallback()}}).catch(function(err){savePending(firstBuilt.pendPayload);showNotRegistered(firstBuilt,err)})})}
+orderExistsByKey(firstBuilt.order.idempotency_key).then(function(exists){if(exists){registeredOK(firstBuilt.waUrl,firstBuilt)}else{rpcFallback()}}).catch(function(err){savePending(firstBuilt.pendPayload);showNotRegistered(firstBuilt,err)})})};
+if(firstBuilt.promoV2&&firstBuilt.promoV2.claimable&&!IS_TEST){
+  msg.textContent="Revisando tu promoción…";
+  claimPromoV2(firstBuilt.promoV2.id,firstBuilt.order.idempotency_key).then(function(ok){
+    if(!ok){
+      var st=promoV2State();
+      if(st.exhaustedIds.indexOf(String(firstBuilt.promoV2.id))<0)st.exhaustedIds.push(String(firstBuilt.promoV2.id));
+      if(st.manual&&String(st.selId)===String(firstBuilt.promoV2.id)){st.selId=null;st.manual=false}
+      renderPromosV2();renderCart();updTotals();
+      msg.textContent="🎉 La promo «"+firstBuilt.promoV2.name+"» se acaba de agotar y se quitó de tu pedido. Revisa tu total actualizado y vuelve a confirmar.";
+      loadPromosV2();
+      return;
+    }
+    startCreate();
+  }).catch(function(){
+    msg.textContent="🎉 No pudimos confirmar tu promoción con el servidor y tu pedido todavía no se envió. Revisa tu conexión e inténtalo de nuevo en un momento.";
+  });
+}else{startCreate()}
+}
 });
 };
 var dispatch=function(){msg.textContent="Enviando a cocina…";if(state.geoPending){msg.textContent="Calculando tu envío…";state.geoPending.then(begin,begin)}else{begin()}};
@@ -1763,7 +2230,8 @@ var dispatch=function(){msg.textContent="Enviando a cocina…";if(state.geoPendi
    SIN CONEXIÓN no se bloquea: el pedido se guarda pendiente en el teléfono
    como siempre (no entra al sistema hasta volver en línea y reenviarse). */
 var guardsFailTxt="⚠️ No pudimos verificar disponibilidad, horarios ni el estado del local en este momento. Tu pedido todavía no se envió y tu carrito sigue aquí. Revisa tu conexión e inténtalo de nuevo en un momento.";
-Promise.all([loadAvail(),loadDeliveryStatus(),loadPaused(),loadSlots(),loadNearZone(),loadPromo(),loadClosed()]).then(function(){if(!navigator.onLine){dispatch();return}if(!state.availFresh||!state.slotsFresh||!state.pausedFresh||!state.deliveryFresh){msg.textContent=guardsFailTxt;return}if(!schedInfo&&closedToday()){applyClosed();msg.textContent=closedTxt();return}if(ordersPaused()){applyPaused();msg.textContent=PAUSED_TXT;return}if(schedInfo&&isClosedDateStr(schedInfo.ds)){renderSlots();msg.textContent="🔒 Ese día estamos cerrados. Elige otro día de servicio para tu pedido programado.";return}if(state.deliveryStatus==="sin_repartidor"&&deliv==="domicilio"&&!isNearZone(state.geo.lat,state.geo.lng,state.geo.km)){applyDeliveryStatus();refreshCheckoutEta();msg.textContent=DELIVERY_SIN_TXT+" Tu pedido quedó en «Para recoger»: revísalo y vuelve a enviarlo.";return}if(state.availFresh){var offNow=cartOffOptions();if(offNow.length){msg.textContent="⚠️ Se acaba de agotar: "+offNow.map(function(k){var lbl=k.replace(/_/g," ");return lbl.charAt(0).toUpperCase()+lbl.slice(1)}).join(", ")+". Quítalo o cámbialo de tu pedido para continuar.";return}}if(schedInfo&&state.slotsFresh&&slotClosed(schedInfo.ds,schedInfo.hhmm,schedInfo.tipo)){var revOk=!!state.review&&schedInfo.tipo==="domicilio"&&state.deliveryStatus!=="sin_repartidor";if(!revOk){renderSlots();msg.textContent="⚠️ Ese horario se acaba de llenar. Elige otro horario para continuar.";return}}if(!IS_TEST&&cartTacoPromoQty(state.cart)>0){if(deliv!=="recoger"){msg.textContent="🌮 La promo de tacos 2×$50 es solo recogiendo en tienda: quítala de tu pedido o cambia a «Para recoger».";return}if(!promosVigentes()){msg.textContent="🌮 La promo de tacos venció el 24 de diciembre a las 2:00 PM: quítala de tu pedido para continuar.";renderTacoPromos();return}var _tpBad=null;TACO_PROMOS.forEach(function(tp){var left=tacoPromoLeft(tp);if(left!==null&&cartTacoPromoQty(state.cart,tp.key)>left)_tpBad=tp});if(_tpBad){msg.textContent="🌮 Se acaba de agotar la promo de tacos de "+_tpBad.label.toLowerCase()+": quítala de tu pedido para continuar.";renderTacoPromos();return}}dispatch()},function(){if(!navigator.onLine){dispatch();return}msg.textContent=guardsFailTxt});
+Promise.all([loadAvail(),loadDeliveryStatus(),loadPaused(),loadSlots(),loadNearZone(),loadPromo(),loadClosed(),loadPromosV2()]).then(function(){if(!navigator.onLine){dispatch();return}if(!state.availFresh||!state.slotsFresh||!state.pausedFresh||!state.deliveryFresh){msg.textContent=guardsFailTxt;return}var _pv2Block2=promoV2BlockedInfo(state.cart,deliv,{sched:sched});if(_pv2Block2){msg.textContent="🎉 La promo «"+_pv2Block2.p.name+"» "+promoV2ReasonTxt(_pv2Block2.reason)+". Quítala en la sección de promociones o cambia el canal/horario para continuar.";renderPromosV2();updTotals();return}
+if(!schedInfo&&closedToday()){applyClosed();msg.textContent=closedTxt();return}if(ordersPaused()){applyPaused();msg.textContent=PAUSED_TXT;return}if(schedInfo&&isClosedDateStr(schedInfo.ds)){renderSlots();msg.textContent="🔒 Ese día estamos cerrados. Elige otro día de servicio para tu pedido programado.";return}if(state.deliveryStatus==="sin_repartidor"&&deliv==="domicilio"&&!isNearZone(state.geo.lat,state.geo.lng,state.geo.km)){applyDeliveryStatus();refreshCheckoutEta();msg.textContent=DELIVERY_SIN_TXT+" Tu pedido quedó en «Para recoger»: revísalo y vuelve a enviarlo.";return}if(state.availFresh){var offNow=cartOffOptions();if(offNow.length){msg.textContent="⚠️ Se acaba de agotar: "+offNow.map(function(k){var lbl=k.replace(/_/g," ");return lbl.charAt(0).toUpperCase()+lbl.slice(1)}).join(", ")+". Quítalo o cámbialo de tu pedido para continuar.";return}}if(schedInfo&&state.slotsFresh&&slotClosed(schedInfo.ds,schedInfo.hhmm,schedInfo.tipo)){var revOk=!!state.review&&schedInfo.tipo==="domicilio"&&state.deliveryStatus!=="sin_repartidor";if(!revOk){renderSlots();msg.textContent="⚠️ Ese horario se acaba de llenar. Elige otro horario para continuar.";return}}if(!IS_TEST&&cartTacoPromoQty(state.cart)>0){if(deliv!=="recoger"){msg.textContent="🌮 La promo de tacos 2×$50 es solo recogiendo en tienda: quítala de tu pedido o cambia a «Para recoger».";return}if(!promosVigentes()){msg.textContent="🌮 La promo de tacos venció el 24 de diciembre a las 2:00 PM: quítala de tu pedido para continuar.";renderTacoPromos();return}var _tpBad=null;TACO_PROMOS.forEach(function(tp){var left=tacoPromoLeft(tp);if(left!==null&&cartTacoPromoQty(state.cart,tp.key)>left)_tpBad=tp});if(_tpBad){msg.textContent="🌮 Se acaba de agotar la promo de tacos de "+_tpBad.label.toLowerCase()+": quítala de tu pedido para continuar.";renderTacoPromos();return}}dispatch()},function(){if(!navigator.onLine){dispatch();return}msg.textContent=guardsFailTxt});
 }
 
 /* Blindaje de diálogos: ningún <form method="dialog"> se envía solo.
@@ -1777,8 +2245,8 @@ Promise.all([loadAvail(),loadDeliveryStatus(),loadPaused(),loadSlots(),loadNearZ
 document.querySelectorAll("dialog form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault()})});
 document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){var d=b.closest("dialog");if(d)d.close()})});
 ["termsLink","termsLink2"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){var d=document.getElementById("tcDlg");if(!d.open)d.showModal();var bd=d.querySelector(".tc-body");if(bd)bd.scrollTop=0;d.scrollTop=0;try{var x=d.querySelector(".tc-x");if(x)x.focus({preventScroll:true})}catch(e){}requestAnimationFrame(function(){if(bd)bd.scrollTop=0})})});
-loadProfile();prefillFromProfile();segWire();wireSearch();initWelcome();applyPrep();loadPromo();loadQueue();var _gv1=loadAvail(),_gv2=loadDeliveryStatus(),_gv3=loadPaused(),_gv4=loadSlots(),_gv5=loadNearZone(),_gv6=loadClosed();Promise.all([_gv1,_gv2,_gv3,_gv4,_gv5,_gv6]).then(function(){state.guardsSettled=true;renderVerifyBar()},function(){state.guardsSettled=true;renderVerifyBar()});loadPrep();loadHeartbeat();renderCart();
-var _mv=document.getElementById("menuVer");if(_mv)_mv.textContent="Menú "+MENU_VERSION;setInterval(function(){loadQueue()},30000);setInterval(function(){if(!document.hidden)loadPromo()},30000);
+loadProfile();prefillFromProfile();segWire();wireSearch();initWelcome();applyPrep();loadPromo();loadPromosV2();loadQueue();var _gv1=loadAvail(),_gv2=loadDeliveryStatus(),_gv3=loadPaused(),_gv4=loadSlots(),_gv5=loadNearZone(),_gv6=loadClosed();Promise.all([_gv1,_gv2,_gv3,_gv4,_gv5,_gv6]).then(function(){state.guardsSettled=true;renderVerifyBar()},function(){state.guardsSettled=true;renderVerifyBar()});loadPrep();loadHeartbeat();renderCart();
+var _mv=document.getElementById("menuVer");if(_mv)_mv.textContent="Menú "+MENU_VERSION;setInterval(function(){loadQueue()},30000);setInterval(function(){if(!document.hidden){loadPromo();loadPromosV2()}},30000);
 /* Disponibilidad CASI INMEDIATA: refresco cada 30 s (antes 2 min), al volver
    la página a primer plano y al recuperar el foco, para que el cliente no se
    tope con una opción que el equipo acaba de apagar en el POS. El estado

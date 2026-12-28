@@ -1178,7 +1178,113 @@ body.lt-drawer-open #mobileNav{display:none!important}
 .mnav-btn .mbadge{position:absolute!important;top:2px!important;right:calc(50% - 24px)!important;min-width:18px!important;padding:0 5px!important;font-size:10.5px!important;line-height:18px!important;z-index:2}
 #mBadgeM{display:none!important}
 @media(max-width:380px){.mnav-btn .lbl{font-size:10.5px}.mnav-btn .ic{font-size:19px!important}}
-</style></head>
+</style><style id="ltV4738">
+/* ===== v47.38 · Lenguaje operativo sobrio (inspirado en POS conocidos,
+   sin copiar): una acción principal por pantalla, jerarquía clara y
+   pocos colores con significado fijo. Neutro blanco/negro/bronce de
+   marca; verde SOLO confirmar/OK; rojo SOLO alerta/borrar; ámbar SOLO
+   espera. Sin arcoíris: los canales ya no traen color propio, se leen
+   por su nombre. SOLO vista Ivan administrador (body.lt-role-dueno):
+   Christov, Midory y la tablet principal quedan como están, sin
+   cambios de diseño ni flujo. Nombres de pestañas y pasos intactos. */
+body.lt-role-dueno {--amber-bg:#FFF1C9;--amber-ink:#7A5200;--amber-line:#C98F04}
+body.lt-role-dueno {font-size:16.5px}
+body.lt-role-dueno h3 {font-size:20px;margin:18px 0 8px}
+body.lt-role-dueno .small {font-size:14px}
+/* Contadores claros: ámbar = esperando, número grande y legible */
+body.lt-role-dueno .tab .pill,
+body.lt-role-dueno .mnav-btn .mbadge {background:var(--amber-bg);color:var(--amber-ink);
+  border:1.5px solid var(--amber-line);font-size:13px;font-weight:900;
+  padding:2px 9px;font-variant-numeric:tabular-nums}
+body.lt-role-dueno .tab .pill.gold,
+body.lt-role-dueno .mnav-btn .mbadge.gold {background:var(--amber-bg);
+  color:var(--amber-ink);border-color:var(--amber-line)}
+body.lt-role-dueno .dw-pill {background:var(--amber-bg);color:var(--amber-ink);
+  border:1.5px solid var(--amber-line);font-weight:900}
+/* Canales neutros: se distinguen por texto, no por color */
+body.lt-role-dueno .badge.ch,
+body.lt-role-dueno .badge.ch-menu,
+body.lt-role-dueno .badge.ch-mostrador,
+body.lt-role-dueno .badge.ch-whatsapp,
+body.lt-role-dueno .badge.ch-didi,
+body.lt-role-dueno .badge.ch-uber,
+body.lt-role-dueno .badge.ch-rappi {background:#FFFFFF;
+  color:var(--ink);border:1.5px solid var(--gold)}
+body.lt-role-dueno .badge.menutest {background:#FFFFFF;color:var(--ink);border:1.5px solid var(--ink)}
+body.lt-role-dueno .badge.sent {background:#FFFFFF;color:var(--ink);border:1.5px solid var(--gold)}
+body.lt-role-dueno .badge-r2 {background:var(--ink);color:#F5C86B}
+body.lt-role-dueno .badge.nearz,
+body.lt-role-dueno .badge.courierok,
+body.lt-role-dueno .badge.paidok {background:#EAF4EC;
+  color:#1E6B1A;border:1.5px solid var(--green)}
+body.lt-role-dueno .badge.wait,
+body.lt-role-dueno .badge.unpaid,
+body.lt-role-dueno .badge.review,
+body.lt-role-dueno .badge.local,
+body.lt-role-dueno .badge.soon {
+  background:var(--amber-bg);color:var(--amber-ink);
+  border:1.5px solid var(--amber-line)}
+body.lt-role-dueno .badge.lateb {background:var(--red);color:#FFFFFF;border:1.5px solid var(--red)}
+body.lt-role-dueno .badge.cancelled {background:#FFFFFF;color:var(--red);border:1.5px solid var(--red)}
+/* Estados de comanda: borde sobrio, palabra manda */
+body.lt-role-dueno .order.st-enviado,
+body.lt-role-dueno .lt-kds.enviado {border-top-color:var(--gold2);
+  border-left-color:var(--gold2)}
+body.lt-role-dueno .order.warn-soon {border-color:var(--amber-line);background:#FFFBEB}
+/* Una acción principal: bronce; confirmar/OK verde; borrar rojo */
+body.lt-role-dueno .adv,
+body.lt-role-dueno .add,
+body.lt-role-dueno .btn-main,
+body.lt-role-dueno .prep-main {background:var(--gold2);color:#FFFFFF}
+body.lt-role-dueno .adv.green,
+body.lt-role-dueno .close-ready .add,
+body.lt-role-dueno .lt-big-btn {background:var(--green);color:#FFFFFF}
+body.lt-role-dueno .btn-ghost.danger,
+body.lt-role-dueno .citem .rm.del,
+body.lt-role-dueno .edit-row .rm.del,
+body.lt-role-dueno .clear-confirm .cy {
+  color:var(--red);border-color:var(--red);background:#FFFFFF}
+body.lt-role-dueno .clear-confirm .cy {background:var(--red);color:#FFFFFF}
+body.lt-role-dueno button:disabled {opacity:.55}
+/* Drawer por grupos: encabezado claro, botones grandes neutros */
+body.lt-role-dueno #drawer nav .dw-group-h {background:var(--ink);color:#F5C86B;min-height:56px;
+  font-size:17px;border-radius:14px}
+body.lt-role-dueno #drawer nav .dw-group-h .dw-ar {color:#F5C86B}
+body.lt-role-dueno #drawer nav button {min-height:56px;font-size:16.5px}
+/* Información secundaria plegada */
+body.lt-role-dueno details.lt-fold {border:1px solid var(--line);border-radius:14px;
+  padding:6px 14px;margin:10px 0;background:#FFFFFF}
+body.lt-role-dueno details.lt-fold>summary {min-height:52px;display:flex;align-items:center;
+  font-weight:800;font-size:17px;cursor:pointer;color:var(--ink)}
+/* Apartado Promociones / lealtad */
+body.lt-role-dueno .lt-promo-card {border:1px solid var(--line);border-radius:16px;background:#FFFFFF;
+  padding:14px 16px;margin:10px 0;box-shadow:0 2px 10px rgba(28,23,16,.06)}
+body.lt-role-dueno .lt-promo-card h4 {margin:0 0 4px;font-size:19px}
+body.lt-role-dueno .lt-promo-meta {color:var(--mut);font-size:14.5px;line-height:1.5}
+body.lt-role-dueno .lt-promo-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+body.lt-role-dueno .lt-promo-actions button {flex:1 1 130px;min-height:52px}
+body.lt-role-dueno .lt-state {display:inline-block;border-radius:999px;padding:3px 11px;
+  font-size:13px;font-weight:900;border:1.5px solid var(--line);
+  background:#FFFFFF;color:var(--ink)}
+body.lt-role-dueno .lt-state.on {background:#EAF4EC;color:#1E6B1A;border-color:var(--green)}
+body.lt-role-dueno .lt-state.wait {background:var(--amber-bg);color:var(--amber-ink);
+  border-color:var(--amber-line)}
+body.lt-role-dueno .lt-state.off {background:#FFFFFF;color:var(--mut)}
+body.lt-role-dueno .lt-form-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:4px 14px}
+body.lt-role-dueno .lt-rec-row {display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding:10px 2px}
+body.lt-role-dueno .lt-rec-row .grow {flex:1 1 240px;min-width:0}
+body.lt-role-dueno .lt-rec-row button {min-height:52px;flex:0 0 auto}
+body.lt-role-dueno #promoV2Box {border:1.5px solid var(--gold);border-radius:14px;
+  padding:10px 12px;margin-top:10px;background:#FFFFFF}
+body.lt-role-dueno #promoV2Box .adv {min-height:52px}
+body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  font-weight:800;font-size:16.5px}
+body.lt-role-dueno #loyBox {border:1.5px solid var(--gold);border-radius:14px;padding:12px;
+  margin-top:12px;background:#FFFFFF}
+</style>
+</head>
 <body>
 <div id="bgDecor" aria-hidden="true"></div>
 
@@ -1281,6 +1387,8 @@ body.lt-drawer-open #mobileNav{display:none!important}
       <button type="button" id="dwCorte">🧮 Corte</button>
       <button type="button" id="dwAnalisis">📊 Análisis</button>
       <button type="button" id="dwNomina" style="display:none">💵 Nómina</button>
+      <button type="button" id="dwApps" style="display:none">📱 Apps por cobrar</button>
+      <button type="button" id="dwPromos" style="display:none">🎟️ Promociones</button>
       <button type="button" id="dwCatalogo">📋 Catálogo</button>
       <button type="button" id="dwConfig">⚙️ Configuración</button>
       <button type="button" id="dwTestMode">🧪 Modo de pruebas</button>
@@ -1398,7 +1506,9 @@ body.lt-drawer-open #mobileNav{display:none!important}
         </div>
         <div class="comanda-sec-row">
           <div id="ctrlName"><label for="vName">Nombre (opcional)</label>
-            <input id="vName" placeholder="Ej. Juan, familia Pérez…"></div>
+            <input id="vName" placeholder="Ej. Juan, familia Pérez…">
+            <label for="vPhone">Teléfono cliente (opcional, para lealtad)</label>
+            <input id="vPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 dígitos"></div>
           <button class="btn-ghost" id="freeExtraOpenBtn" type="button">➕ Extra libre (a esta comanda)</button>
         </div>
         <div id="tipoBox" style="border:1.5px solid var(--gold);border-radius:12px;padding:12px;margin-top:10px">
@@ -1430,6 +1540,7 @@ body.lt-drawer-open #mobileNav{display:none!important}
             <option value="tarjeta">Tarjeta</option>
           </select>
         </div>
+        <div id="promoV2Box" class="hidden" style="border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px;margin-top:10px"></div>
         <div id="vCart" style="margin-top:8px"><p class="small">Sin productos todavía. Toca “+ Agregar” en el catálogo.</p></div>
         <div class="ctotal" id="vTotal"></div>
         <p class="small" id="vEta"></p>
@@ -1634,6 +1745,12 @@ body.lt-drawer-open #mobileNav{display:none!important}
   <section id="t-nomina" class="hidden">
     <h3 style="margin-top:4px">💵 Nómina semanal</h3>
     <div id="nominaBody"><p class="small">Cargando nómina…</p></div>
+  </section>
+
+  <!-- ===== PROMOCIONES + LEALTAD (solo Ivan, PIN de dueño) ===== -->
+  <section id="t-promos" class="hidden">
+    <h3 style="margin-top:4px">🎟️ Promociones</h3>
+    <div id="promosBody"><p class="small">Cargando promociones…</p></div>
   </section>
 
   <!-- ===== CATÁLOGO ===== -->
@@ -1866,7 +1983,7 @@ body.lt-drawer-open #mobileNav{display:none!important}
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN de Ivan, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema · Última actualización: <b>28 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.38</b> · Última actualización: <b>28 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -1879,6 +1996,7 @@ body.lt-drawer-open #mobileNav{display:none!important}
       <button class="btn-ghost" id="infoShowAll" type="button">Ver todos los temas</button>
     </div>
     <div id="infoList">
+<div class="acc info-topic" data-k="promociones promo 2x1 3x1 envio gratis compra ahorra cupo lealtad cashback puntos saldo canje colores verde rojo ambar administracion ivan"><button class="acc-h" type="button">🎟️ Promociones, lealtad y colores (solo Ivan) <span class="acc-ar">▾</span></button><div class="acc-b"><p><b>Promociones (☰ → 🎟️ Promociones, solo Ivan con su PIN; Midory y Christov ni ven el botón).</b> Sin promos sembradas: Ivan crea las suyas (nombre, producto, tipo 2x1 / 3x1 / 2 por $ / % / envío gratis / compra y ahorra, valor, compra mínima, fechas, horarios, canal recoger/tienda/envío/todos, cupo y activa). Se guardan en el servidor (settings <b>promos_v2</b>) y se reflejan al instante. En <b>Venta</b>, la comanda trae «🎟️ Aplicar promoción» solo si alguna aplica; una promo por pedido, nunca se junta con otra ni con la de molletes, y el descuento va en el total y en el desglose de Cobrar. El cupo se reclama al registrar; sin conexión el reclamo queda en cola y se reintenta solo. «Qué conviene promocionar» usa el margen precio vs costo de receta registrado; sin costo completo dice «sin costo registrado» y nada se activa solo.</p><p><b>Lealtad apagada por defecto:</b> no acumula ni se muestra en Cobrar hasta que Ivan la prenda en el mismo apartado con su PIN (% de cashback, mínimo de canje, vigencia en días y puntos por peso). Encendida: al cobrar, si hay teléfono del cliente (del menú o capturado en Venta), acumula sobre lo pagado; en «Marcar cobrado» se consulta el saldo y el canje se aplica como descuento. <b>El canje no se junta con una promoción</b> y no aplica en apps ni en cuenta dividida. Límites: sin el SQL/RPC de lealtad y cupo en Supabase, el saldo/canje avisa que no se pudo y el reclamo de cupo queda en cola; el teléfono debe ser de 10 dígitos.</p><p><b>Colores (solo vista Ivan administrador; el equipo y la tablet principal quedan como están):</b> blanco/negro/bronce de marca es lo neutro; <b>verde solo confirmar/OK</b>; <b>rojo solo alerta o borrar</b>; <b>ámbar solo espera</b> (contadores y por cobrar). El menú ☰ de Ivan se ordena en <b>Dinero</b> (Corte, Nómina, Apps, Gastos/Compras), <b>Ventas</b> (Análisis, Historial) y <b>Operación</b> (Promociones, Disponibilidad/Catálogo, Configuración, Insumos). La pantalla principal sigue sin montos.</p></div></div>
 <div class="acc info-topic" data-k="modo pruebas practica practicar ensayo simulacro no se guarda borrar terminar pruebas datos reales separar contaminar cierre prueba"><button class="acc-h" type="button">🧪 Modo de pruebas <span class="acc-ar">▾</span></button><div class="acc-b"><p>El <b>Modo de pruebas</b> es una ejecución separada y desechable para <b>practicar</b> sin contaminar los datos reales: está en <b>☰ → 📊 Administración → 🧪 Modo de pruebas</b> (solo Ivan lo abre). Sirve para ensayar el sistema, capacitar a alguien o probar un cierre de caja sin miedo.</p><p><b>Qué NO se guarda:</b> nada de lo que hagas adentro llega a la base de datos — ni ventas, ni estados de Cocina, ni cobros, ni gastos, ni compras, ni la caja (abrir, cerrar o reabrir), ni cierres, ni insumos, recetas, disponibilidad o historial de precios. Todo vive solo en un almacén de práctica de este celular (claves <b>lt_test_</b>) que <b>arranca vacío</b> cada vez; el único dato compartido es el catálogo de productos, que es el mismo.</p><p>Mientras está activo se ve la franja permanente <b>«🧪 MODO PRUEBAS · Nada de esto se guarda»</b> en todas las pantallas. Los <b>pedidos reales del menú digital NO aparecen</b> adentro: siguen llegando a la base con normalidad y los verás al salir; el sondeo y la sincronización reales quedan en pausa y la bandeja de salida real no se toca. El <b>cierre de caja de prueba no cierra la sesión</b>: simula el flujo completo, incluido el reporte de insumos, y termina con el aviso «Cierre de prueba terminado» quedándote dentro de las pruebas.</p><p><b>Cómo se sale:</b> la ÚNICA salida es el botón <b>«Terminar pruebas»</b> de la franja (o el de Cerrar sesión, que en pruebas lleva al mismo lugar). Al confirmar, <b>todo lo de práctica se borra por completo</b> y vuelves al sistema real, con tus datos reales intactos. Cerrar sesión normal no está disponible dentro de pruebas.</p><p><b>Si la app se cierra o el celular se reinicia</b> con el modo activo, al abrir <b>sigues en modo pruebas</b>, con tu práctica intacta: nadie cae al sistema real por accidente. Y cada entrada nueva empieza de cero, sin arrastrar restos de una práctica anterior.</p><p><b>📱 Menú de prueba:</b> también puedes probar el menú digital de punta a punta con este enlace: <b>https://lostaquealex.github.io/menu-los-taquealex/sistema-los-taquealex.html?prueba=1</b> <button type="button" class="btn-ghost" id="testMenuCopyBtn2" style="min-height:34px;padding:2px 10px">📋 Copiar enlace</button> <button type="button" class="btn-ghost" id="testMenuShareBtn2" style="min-height:34px;padding:2px 10px">📤 Compartir</button> <span id="testMenuCopyMsg2" class="small" role="status"></span><span class="test-qr"><canvas id="testMenuQr2" width="264" height="264" role="img" aria-label="Código QR del enlace del menú de prueba"></canvas><span class="qr-cap small">Escanea este código con la cámara de tu celular para abrir el menú de prueba ahí.</span></span>Abre este enlace en un celular para hacer pedidos de prueba: llegan aquí, a la cocina de pruebas, y no son reales. Se trabajan en Cocina como cualquier comanda (aceptar con su tiempo, preparar, entregar con la barrera de cobro), pero <b>no descuentan almacén</b>; al <b>Terminar pruebas</b> se borran también de la nube, y en el sistema real <b>nunca aparecen</b>.</p></div></div>
 <div class="acc info-topic" data-k="sin internet offline local sincronizar luz conexion pendientes folio local trabajar sin internet senal de vida heartbeat celular comunicada"><button class="acc-h" type="button">📴 Trabajar sin internet <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si se va la <b>luz o el internet</b> y el turno ya está abierto, sigue trabajando <b>normal</b>: Venta, Cocina, cobros, gastos, insumos y consumo funcionan con los datos <b>guardados en este celular</b>. Si el turno no está abierto, ábrelo con el fondo: queda guardado en este celular y se sincroniza al volver internet.</p><p>Arriba verás la barra ámbar <b>«📴 Sin internet — trabajando local»</b> con el conteo de <b>pendientes por sincronizar</b>. Los pedidos que crees sin conexión nacen con folio local <b>L-1, L-2…</b> y la insignia <b>«📴 Local · por sincronizar»</b>.</p><p>Todo cambio queda en la <b>bandeja de salida</b> del celular. Al volver el internet, el sistema <b>sincroniza todo solo, en orden y sin duplicar</b>, los folios locales se cambian por los folios normales, las insignias se quitan y aparece el aviso <b>«✅ Ya se sincronizó todo»</b>. Los pedidos del menú digital que hayan entrado mientras tanto <b>aparecen solos</b> al reconectar.</p><p>Para que la app <b>abra sin conexión</b> debe haber entrado <b>al menos una vez con internet</b> en este celular (la sesión y la app quedan guardadas). Si el celular se apaga, al prenderla abre la app como siempre: entrará en modo local.</p><p>Mientras hay internet, el celular deja una <b>señal de vida</b> automática cada minuto: así el menú de clientes puede detectar si el celular está comunicada y avisar a los clientes si se cae la comunicación.</p></div></div>
 <div class="acc info-topic" data-k="actualizar sistema version nueva boton recargar sin cerrar sesion ultima version publicada refrescar"><button class="acc-h" type="button">↻ Actualizar el sistema <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cuando se publica una mejora, <b>NO hay que cerrar sesión</b> para tomarla: toca el botón <b>«↻ Actualizar»</b> de la barra de arriba y el sistema carga la última versión publicada, volviendo a entrar <b>con la misma sesión</b>.</p><p>Tu sesión, tu usuario y tu PIN se quedan tal cual: actualizar solo refresca la pantalla del sistema; no borra pedidos, gastos, cortes ni ningún dato del negocio.</p><p>Si hay <b>pedidos registrados sin internet</b> pendientes de sincronizar, <b>se conservan</b> en este celular y se sincronizan solos cuando vuelva la conexión: actualizar no los pierde.</p><p>Cuando hay una versión nueva esperando, el botón lo avisa con un <b>punto dorado y el texto «Nueva versión»</b>: tócalo cuando puedas, entre pedidos.</p></div></div>
@@ -2242,6 +2360,21 @@ body.lt-drawer-open #mobileNav{display:none!important}
       <button type="button" class="chip" id="payTransNo" style="flex:1;min-height:52px;font-size:16px">No, todavía no</button>
     </div>
     <p class="small" style="margin:8px 0 0">Solo con «✅ Sí, ya llegó» se marca como cobrada. Con «No, todavía no» el cobro no se cierra.</p>
+  </div>
+  <div id="loyBox" class="hidden" style="border:1.5px solid var(--gold);border-radius:14px;padding:12px;margin-top:12px">
+    <b>⭐ Lealtad</b>
+    <label for="loyPhone">Teléfono del cliente</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="loyPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 dígitos" style="flex:1 1 170px">
+      <button type="button" class="btn-ghost" id="loyBalanceBtn" style="min-height:52px">Consultar saldo</button>
+    </div>
+    <p class="small" id="loyBalTxt" style="margin:6px 0"></p>
+    <label for="loyRedeemAmt">Canjear saldo ($, descuento; no se junta con promoción)</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="loyRedeemAmt" type="number" min="0" step="1" inputmode="numeric" placeholder="0" style="flex:1 1 130px">
+      <button type="button" class="btn-ghost" id="loyRedeemBtn" style="min-height:52px;font-weight:800">Aplicar canje</button>
+    </div>
+    <p class="small" id="loyMsg" style="margin:6px 0 0"></p>
   </div>
   <div class="tip-row">
     <span class="tip-lab">Propina (opcional)</span>
@@ -3060,11 +3193,17 @@ var hasTacoPromo=function(o){return !!(o&&(o.items||[]).some(isTacoPromoLine))};
 /* Desglose claro para Cocina/Por cobrar: subtotal − descuento de
    folio (solo sobre el resto, sin tacos en promo) + envío = total.
    Solo se pinta si hay descuento, envío o tacos en promo. */
+var promoV2NameOf=function(o){var m=null;(o&&o.items||[]).forEach(function(i){var x=String(i.specs||"").match(/PROMO_V2:[^·]+·\s*([^·]+)/);if(x)m=x[1].trim()});return m};
+var loyaltyRedeemOf=function(o){var m=null;(o&&o.items||[]).forEach(function(i){var x=String(i.specs||"").match(/LEALTAD: canje ([^·]+)/);if(x)m=x[1].trim()});return m};
 var promoBreakdownHtml=function(o){
   var disc=+o.discount_cents||0,ship=+o.shipping_cents||0;
   if(!disc&&!ship&&!hasTacoPromo(o))return "";
   var parts=["Subtotal <b>"+money(o.subtotal_cents||0)+"</b>"];
-  if(disc)parts.push("Promo "+promoPctOf(o)+"%"+(hasTacoPromo(o)?" (solo sobre el resto, sin las promos)":"")+": <b>−"+money(disc)+"</b>");
+  var pv2=promoV2NameOf(o),loyR=loyaltyRedeemOf(o);
+  if(disc&&pv2)parts.push("🎟️ "+esc(pv2)+": <b>−"+money(disc)+"</b>");
+  else if(disc&&loyR)parts.push("⭐ Lealtad (canje "+esc(loyR)+"): <b>−"+money(disc)+"</b>");
+  else if(disc)parts.push("Promo "+promoPctOf(o)+"%"+(hasTacoPromo(o)?" (solo sobre el resto, sin las promos)":"")+": <b>−"+money(disc)+"</b>");
+  if(!disc&&pv2)parts.push("🎟️ "+esc(pv2)+": <b>envío $0</b>");
   if((o.items||[]).some(isPromoMolletesLine))parts.push("🥖 2x1 Molletes: segunda orden <b>$0</b>");
   if(ship)parts.push("Envío: <b>"+money(ship)+"</b>");
   parts.push("Total <b>"+money(o.total_cents||0)+"</b>");
@@ -3990,7 +4129,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-28-v47.37-movil";
+var POS_VERSION="2026-12-28-v47.38-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -5487,9 +5626,9 @@ function loadPromo(){
    opción y un botón "← Regresar" que vuelve a la última vista
    operativa (lastMainView). Así nadie se confunde pensando que sigue
    en Venta o Corte. Análisis conserva su candado con PIN. */
-var VIEWS=["venta","espera","preparacion","listos","cobrar","corte","catalogo","analisis","nomina","config","ticket","insumos","consumo","compras","ruta","info","historial"];
+var VIEWS=["venta","espera","preparacion","listos","cobrar","corte","catalogo","analisis","nomina","promos","config","ticket","insumos","consumo","compras","ruta","info","historial"];
 var MAIN_VIEWS=["venta","espera","preparacion","listos","cobrar"];
-var SUB_TITLES={corte:"🧮 Corte",catalogo:"📋 Catálogo",analisis:"📊 Análisis del mes",nomina:"💵 Nómina semanal",config:"⚙️ Configuración",compras:"🛒 Compras y gastos",ticket:"🎫 Leer ticket / nota",insumos:"🌽 Insumos y costos",consumo:"🍽️ Consumo del equipo",historial:"🧾 Comandas (historial)",ruta:"🗺️ Ruta de reparto",info:"ℹ️ Información"};
+var SUB_TITLES={corte:"🧮 Corte",catalogo:"📋 Catálogo",analisis:"📊 Análisis del mes",nomina:"💵 Nómina semanal",promos:"🎟️ Promociones",config:"⚙️ Configuración",compras:"🛒 Compras y gastos",ticket:"🎫 Leer ticket / nota",insumos:"🌽 Insumos y costos",consumo:"🍽️ Consumo del equipo",historial:"🧾 Comandas (historial)",ruta:"🗺️ Ruta de reparto",info:"ℹ️ Información"};
 var lastMainView="venta";
 function openViewReal(name){
   var isMain=MAIN_VIEWS.indexOf(name)>=0;
@@ -6494,7 +6633,7 @@ $("vSendFinal").addEventListener("click",function(){
         ?"💵 <b>Ya pagó</b> ("+esc(order.payment_method)+")."
         :"⏳ <b>Paga al final:</b> la comanda queda marcada <b>Por cobrar</b> hasta que el cliente pague (se cobra donde viva la comanda: en Cocina antes de entregar o en Corte después).";
       var domMsg=isDom?"<br>🛵 <b>A domicilio:</b> quedó conectado a la <b>Ruta de reparto</b> y a los tiempos de Cocina, igual que los del menú digital."+(nearDom?" <b>📍 Zona cercana: envío $0, sin mínimo.</b>":""):"";
-      var okTxt="Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(sub)+"</b>.<br>"+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> (el estándar) — díselo al cliente.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo."+domMsg+localMsg+"<br><span class='small'>Se cierra solo en unos segundos; puedes seguir vendiendo.</span>";
+      var okTxt="Folio <b>#"+esc(folio)+"</b> · "+esc(CH_LABEL[ch]||ch)+" · Total <b>"+money(order.total_cents)+"</b>.<br>"+payMsg+"<br>⏱️ <b>Tiempo estimado: "+e.mins+" min</b> (el estándar) — díselo al cliente.<br>La comanda ya está en Cocina, con su cuenta de tiempo corriendo."+domMsg+localMsg+"<br><span class='small'>Se cierra solo en unos segundos; puedes seguir vendiendo.</span>";
       if(isDom){
         var dc0b=dc0||parseCoordsTxt(domLoc);
         var waTxt=domWaMsg(folio,name,domAddr,domLoc,dc0b,dk0,dm0);
@@ -7318,7 +7457,7 @@ function renderKitchen(){
 
       (etaExtraOf(o)>0?" <span class='badge etaadd'>+"+etaExtraOf(o)+" min extra</span>":"")+
 
-      (o.promo_applied?" <span class='badge'>🎉 Promo "+promoPctOf(o)+"%</span>":"")+
+      (o.promo_applied?" <span class='badge'>🎉 Promo "+promoPctOf(o)+"%</span>":"")+(promoV2NameOf(o)?" <span class='badge'>🎟️ "+esc(promoV2NameOf(o))+"</span>":"")+(loyaltyRedeemOf(o)?" <span class='badge'>⭐ Lealtad</span>":"")+
       (hasTacoPromo(o)?" <span class='badge'>🌮 Tacos en promo</span>":"")+
       (isUnpaid(o)&&(o.status==="listo"||o.status==="enviado"||o.status==="entregado")?" <span class='badge unpaid'>⏳ Por cobrar</span>":"")+
       (isPendingOrder(o)?" <span class='badge local'>📴 Local · por sincronizar</span>":"")+
@@ -16919,7 +17058,7 @@ if('caches' in window){try{caches.open('lt-pos-movil-v2').then(function(c){retur
 var IS_TABLET=POS_VERSION.indexOf("movil")<0;
 var ROLE_LABEL={dueno:"",chef:"Chef",caja:"Caja"}; /* v47.22: Ivan solo con su nombre, sin «dueño» */
 var ROLE_VIEWS={
-  dueno:["inicio","venta","espera","preparacion","listos","cobrar","corte","catalogo","analisis","nomina","config","ticket","insumos","consumo","compras","ruta","info","historial"],
+  dueno:["inicio","venta","espera","preparacion","listos","cobrar","corte","catalogo","analisis","nomina","promos","config","ticket","insumos","consumo","compras","ruta","info","historial"],
   chef:["venta","espera","preparacion","listos","catalogo","insumos","consumo","info"],
   caja:["venta","espera","preparacion","listos","cobrar","corte","catalogo","consumo","compras","info"]
 };
@@ -18118,10 +18257,49 @@ function pendLoad(){try{var a=JSON.parse(localStorage.getItem(PEND_KEY)||"[]");r
 function pendSave(a){try{localStorage.setItem(PEND_KEY,JSON.stringify(a))}catch(e){}}
 window.__ltPayrollLocalPayments=function(){return pendLoad()};
 function mergePayments(server){
-  var byKey={};(server||[]).forEach(function(p){if(p)byKey[p.worker_key+"|"+p.week_start]=p});
-  pendLoad().forEach(function(p){var k=p.worker_key+"|"+p.week_start;if(!byKey[k])byKey[k]=p});
-  payments=Object.keys(byKey).map(function(k){return byKey[k]}).sort(function(a,b){return String(b.paid_date).localeCompare(String(a.paid_date))});
-}
+    /* v47.38: se conservan TODOS los renglones del servidor, también
+       un posible duplicado misma semana+monto+trabajador, para
+       marcarlo en el historial en vez de esconderlo. La cola local
+       solo se suma si ese pago aún no subió (client_key distinto). */
+    payments=(server||[]).filter(function(p){return !!p}).slice();
+    pendLoad().forEach(function(p){
+      if(!payments.some(function(x){return x.client_key&&p.client_key&&x.client_key===p.client_key}))payments.push(p);
+    });
+    payments.sort(function(a,b){return String(b.paid_date).localeCompare(String(a.paid_date))||String(b.week_start).localeCompare(String(a.week_start))});
+  }
+function dupCount(p){
+    return payments.filter(function(x){return x.worker_key===p.worker_key&&x.week_start===p.week_start&&(+x.total_cents||0)===(+p.total_cents||0)}).length;
+  }
+function deletePayment(p){
+    if(!isIvan()||!p)return;
+    if(consulting()){alert2("Solo consulta","Abre el turno para eliminar un pago de nómina.");return}
+    var motivo=window.prompt("Motivo para eliminar este pago de nómina de "+p.worker_name+" ("+pesos(p.total_cents)+", semana del "+fmtKey(p.week_start)+"):");
+    if(motivo==null)return;
+    motivo=String(motivo).trim();
+    if(!motivo){alert2("Falta el motivo","Escribe el motivo: queda en la auditoría (pos_audit). No se borró nada.");return}
+    askConfirm("🗑 Eliminar pago de nómina","Eliminar el pago de <b>"+esc2(p.worker_name)+"</b> por <b>"+pesos(p.total_cents)+"</b> (semana del "+fmtKey(p.week_start)+", pagado "+fmtKey(p.paid_date)+").<br>Motivo: "+esc2(motivo)+"<br>Los totales de nómina, corte y mes se recalculan. Pide tu PIN.","Eliminar pago",function(){
+      requireOwnerStrict(function(ok){
+        if(!ok)return;
+        var localOnly=!p.id&&pendLoad().some(function(x){return x.client_key===p.client_key});
+        var doLocal=function(){
+          pendSave(pendLoad().filter(function(x){return x.client_key!==p.client_key}));
+          var ix=payments.indexOf(p);if(ix>=0)payments.splice(ix,1);
+          cacheSave();syncToday();renderNomina();
+          if(typeof renderCorte==="function")renderCorte();
+          auditNomina("Eliminó pago de nómina de "+p.worker_name+" "+pesos(p.total_cents)+" semana del "+p.week_start+" · motivo: "+motivo);
+          var m=el("nominaMsg");if(m)m.innerHTML="<span class='ok'>✓ Pago eliminado y totales recalculados. Quedó en auditoría.</span>";
+        };
+        if(TEST_MODE||localOnly){doLocal();return}
+        var path=p.id?("payroll_payments?id=eq."+encodeURIComponent(p.id)):("payroll_payments?client_key=eq."+encodeURIComponent(p.client_key||""));
+        sb(path,{method:"DELETE",headers:{"Prefer":"return=minimal"}})
+          .then(doLocal)
+          .catch(function(err){
+            var m=el("nominaMsg");
+            if(m)m.innerHTML="<span class='err'>No se eliminó: "+(typeof errMsg==="function"?errMsg(err,"no se pudo eliminar en el servidor"):"error")+"</span>";
+          });
+      });
+    });
+  }
 function syncToday(){
   var today=dateKeyLocal();
   window.__ltPayrollTodayCents=payments.filter(function(p){return p.paid_date===today}).reduce(function(a,p){return a+(+p.total_cents||0)},0);
@@ -18249,7 +18427,8 @@ function renderNomina(){
   Object.keys(months).sort().reverse().forEach(function(m){
     h+="<p class='small' style='margin:10px 0 4px'><b>"+m+" · total "+pesos(monthTotal(m))+"</b></p>";
     payments.filter(function(p){return String(p.paid_date).slice(0,7)===m}).forEach(function(p){
-      h+="<div class='lt-audit-row'><span>"+esc2(p.worker_name)+" · semana del "+fmtKey(p.week_start)+" · pagado "+fmtKey(p.paid_date)+(p.extra_cents?" · extra "+pesos(p.extra_cents):"")+(p.note?" · "+esc2(p.note):"")+"</span><b>"+pesos(p.total_cents)+"</b></div>";
+      var dup=dupCount(p)>1;
+      h+="<div class='lt-audit-row'><span>"+esc2(p.worker_name)+" · semana del "+fmtKey(p.week_start)+" · pagado "+fmtKey(p.paid_date)+(p.extra_cents?" · extra "+pesos(p.extra_cents):"")+(p.note?" · "+esc2(p.note):"")+(dup?" <b style='color:var(--red)'>⚠️ posible duplicado (misma semana, monto y trabajador)</b>":"")+"</span><span><b>"+pesos(p.total_cents)+"</b> <button class='btn-ghost danger' type='button' data-delpay='"+payments.indexOf(p)+"' style='min-height:44px'>🗑 Eliminar pago</button></span></div>";
     });
   });
   h+="<h3 style='margin:18px 0 6px'>Salarios semanales</h3>"+
@@ -18265,7 +18444,10 @@ function renderNomina(){
       var w=WORKERS.filter(function(x){return x.key===b.getAttribute("data-pay")})[0];payWorker(w);
     });
   });
-  var sv=el("nomCfgSave");if(sv)sv.addEventListener("click",saveConfig);
+    box.querySelectorAll("[data-delpay]").forEach(function(b){
+      b.addEventListener("click",function(){deletePayment(payments[+b.getAttribute("data-delpay")])});
+    });
+    var sv=el("nomCfgSave");if(sv)sv.addEventListener("click",saveConfig);
 }
 /* ----- Inicio de Ivan: recordatorio sábado + nómina del mes + apps por depositar ----- */
 function appsDepositHtml(){
@@ -18432,6 +18614,737 @@ cacheLoad();syncToday();
 setInterval(syncInicioExtras,2500);
 setTimeout(function(){loadPayroll();syncInicioExtras()},1500);
 window.addEventListener("online",function(){loadPayroll(true)});
+})();
+
+/* ===== v47.38 · PROMOCIONES + LEALTAD (solo Ivan) + ADMINISTRACIÓN =====
+   Contrato común: settings key='promos_v2', value_json
+   {promos:[{id,name,product,type,value,minBuy,dateFrom,dateTo,
+   timeFrom,timeTo,channel,cupo,used,active}],
+   loyalty:{enabled,percent,minRedeem,validDays,pointsPerPeso}}.
+   type: 2x1|3x1|2xprecio|pct|envio_gratis|compra_ahorra.
+   channel: recoger|tienda|envio|todos.
+   Sin promos sembradas: Ivan crea las suyas desde este apartado.
+   Lealtad nace APAGADA (enabled:false): no acumula ni se muestra en
+   Cobrar hasta que Ivan la prenda manualmente con su PIN aquí.
+   Una promo por pedido; marcador en specs 'PROMO_V2:<id> · <name>';
+   descuento en discount_cents; el folio (si lo hubiera) solo sobre
+   el resto. La promo de molletes queda intacta y no se junta.
+   Rediseño/reorganización administrativa SOLO vista Ivan (rol
+   dueno): Christov, Midory y la tablet principal quedan como están. */
+(function(){
+"use strict";
+function el(id){return document.getElementById(id)}
+function isIvan(){try{var u=window.LT4718&&LT4718.current?LT4718.current():null;return !!(u&&u.role==="dueno")}catch(e){return false}}
+function roleNow(){try{var u=window.LT4718&&LT4718.current?LT4718.current():null;return u?u.role:null}catch(e){return null}}
+var TYPE_LABEL={"2x1":"2x1","3x1":"3x1","2xprecio":"2 por $","pct":"% de descuento","envio_gratis":"Envío gratis","compra_ahorra":"Compra y ahorra"};
+var CH_LABEL2={recoger:"Para recoger",tienda:"En tienda",envio:"A domicilio",todos:"Todos los canales"};
+var CACHE_KEY=(typeof TEST_MODE!=="undefined"&&TEST_MODE)?"lt_test_promos_v2":"lt_pos_promos_v2";
+var PEND_CLAIM_KEY=(typeof TEST_MODE!=="undefined"&&TEST_MODE)?"lt_test_promo_claims":"lt_pos_promo_claims";
+var EARNED_KEY=(typeof TEST_MODE!=="undefined"&&TEST_MODE)?"lt_test_loyalty_earned":"lt_pos_loyalty_earned";
+function defCfg(){return{promos:[],loyalty:{enabled:false,percent:1,minRedeem:0,validDays:0,pointsPerPeso:1}}}
+var cfg=defCfg(),cfgLoaded=false,editingId=null,appliedId=null,formOpen=false;
+function num(v,d){var n=parseFloat(v);return isNaN(n)?(d||0):n}
+function normCfg(j){
+  var c=defCfg();
+  if(!j||typeof j!=="object")return c;
+  if(Array.isArray(j.promos))c.promos=j.promos.filter(function(p){return p&&p.id}).map(function(p){
+    return{id:String(p.id),name:String(p.name||"Promoción"),product:String(p.product||""),
+      type:TYPE_LABEL[p.type]?p.type:"pct",value:num(p.value,0),minBuy:num(p.minBuy,0),
+      dateFrom:String(p.dateFrom||""),dateTo:String(p.dateTo||""),
+      timeFrom:String(p.timeFrom||""),timeTo:String(p.timeTo||""),
+      channel:CH_LABEL2[p.channel]?p.channel:"todos",
+      cupo:Math.max(0,Math.round(num(p.cupo,0))),used:Math.max(0,Math.round(num(p.used,0))),
+      active:p.active===true};
+  });
+  if(j.loyalty&&typeof j.loyalty==="object"){
+    c.loyalty={enabled:j.loyalty.enabled===true,percent:num(j.loyalty.percent,1),
+      minRedeem:num(j.loyalty.minRedeem,0),validDays:Math.max(0,Math.round(num(j.loyalty.validDays,0))),
+      pointsPerPeso:num(j.loyalty.pointsPerPeso,1)};
+  }
+  return c;
+}
+function cacheSave(){try{localStorage.setItem(CACHE_KEY,JSON.stringify(cfg))}catch(e){}}
+function cacheLoad(){try{var j=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(j)cfg=normCfg(j)}catch(e){}}
+function loadCfg(){
+  cacheLoad();
+  if(typeof session==="undefined"||!session.token)return Promise.resolve(cfg);
+  return sb("settings?key=eq.promos_v2&select=value_json,value").then(function(r){
+    if(r&&r[0]){
+      var v=r[0].value_json!=null?r[0].value_json:r[0].value;
+      if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){v=null}}
+      if(v){cfg=normCfg(v);cacheSave()}
+    }
+    cfgLoaded=true;renderPromoBox();if(el("t-promos")&&!el("t-promos").classList.contains("hidden"))renderAdmin();
+    return cfg;
+  }).catch(function(){cfgLoaded=true;renderPromoBox();return cfg});
+}
+var savePending=false;
+function saveCfg(silent){
+  cacheSave();
+  if(typeof TEST_MODE!=="undefined"&&TEST_MODE)return Promise.resolve(true);
+  var body=JSON.stringify({key:"promos_v2",value_json:cfg});
+  return sb("settings",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},body:body})
+    .catch(function(){return sb("settings?key=eq.promos_v2",{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({value_json:cfg})})})
+    .then(function(){savePending=false;if(!silent)adminMsg("✓ Guardado en el servidor y reflejado aquí al instante.","ok");return true})
+    .catch(function(err){
+      savePending=true;
+      if(!silent)adminMsg("⚠️ Quedó guardado en este aparato; se reintenta solo al volver la conexión. "+(typeof errMsg==="function"?errMsg(err,"no se pudo guardar en el servidor"):""),"err");
+      return false;
+    });
+}
+window.addEventListener("online",function(){if(savePending)saveCfg(true);retryClaims();retryEarns()});
+function guardOwner(cb){
+  if(!isIvan()){alert2("Solo Ivan","Este apartado es solo para Ivan como dueño. Midory y Christov no lo ven ni lo editan.");return}
+  requireOwnerStrict(function(ok){if(ok)cb()});
+}
+function adminMsg(txt,kind){var m=el("promosMsg");if(m)m.innerHTML="<span class='"+(kind||"")+"'>"+txt+"</span>"}
+/* ---------- vigencia / elegibilidad / cálculo (fórmula exacta) ---------- */
+function mxToday(){return typeof mxDateStrOf==="function"?mxDateStrOf(new Date()):dateKeyLocal()}
+function mxNowMin(){return typeof mxMinutesOf==="function"?mxMinutesOf(new Date()):(new Date().getHours()*60+new Date().getMinutes())}
+function timeMin(t){var m=String(t||"").match(/^(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null}
+function promoState(p){
+  if(!p.active)return{key:"off",label:"Pausada"};
+  var today=mxToday();
+  if(p.dateFrom&&today<p.dateFrom)return{key:"wait",label:"Programada"};
+  if(p.dateTo&&today>p.dateTo)return{key:"off",label:"Vencida"};
+  if(p.cupo>0&&p.used>=p.cupo)return{key:"wait",label:"Cupo agotado"};
+  return{key:"on",label:"Activa"};
+}
+function channelOfTipo(tipo){return tipo==="recoger"?"recoger":(tipo==="domicilio"?"envio":"tienda")}
+function channelOfOrder(o){return o&&o.delivery_type==="recoger"?"recoger":(o&&o.delivery_type==="domicilio"?"envio":"tienda")}
+function cartSubtotal(items){return (items||[]).reduce(function(a,i){return a+(+i.unit_price_cents||0)*(+i.qty||1)},0)}
+function calcPromo(p,items,channelKey){
+  var sub=cartSubtotal(items);
+  var fail=function(reason){return{eligible:false,reason:reason,discount:0,subtotal:sub,qty:0,unit:0}};
+  if(!p.active)return fail("La promoción está pausada.");
+  var today=mxToday();
+  if(p.dateFrom&&today<p.dateFrom)return fail("Todavía no empieza (desde el "+p.dateFrom+").");
+  if(p.dateTo&&today>p.dateTo)return fail("Ya venció (hasta el "+p.dateTo+").");
+  var tf=timeMin(p.timeFrom),tt=timeMin(p.timeTo),now=mxNowMin();
+  if(tf!=null&&tt!=null){
+    var inTime=tf<=tt?(now>=tf&&now<=tt):(now>=tf||now<=tt);
+    if(!inTime)return fail("Fuera de horario ("+p.timeFrom+"–"+p.timeTo+").");
+  }else if(tf!=null&&now<tf)return fail("Empieza a las "+p.timeFrom+".");
+  else if(tt!=null&&now>tt)return fail("Era hasta las "+p.timeTo+".");
+  if(p.cupo>0&&p.used>=p.cupo)return fail("Cupo agotado ("+p.used+" de "+p.cupo+").");
+  if(p.channel!=="todos"&&p.channel!==channelKey)return fail("Solo aplica "+(CH_LABEL2[p.channel]||p.channel).toLowerCase()+".");
+  if(p.type==="envio_gratis"&&channelKey!=="envio")return fail("El envío gratis solo aplica a domicilio.");
+  if((items||[]).some(function(i){return typeof isPromoMolletesLine==="function"&&isPromoMolletesLine(i)}))
+    return fail("Ya trae la promo 2x1 de molletes: ninguna promo se junta con otra.");
+  if(p.minBuy>0&&sub<p.minBuy*100)return fail("Compra mínima "+money(Math.round(p.minBuy*100))+": faltan "+money(Math.round(p.minBuy*100)-sub)+".");
+  var qty=0,unit=null;
+  if(p.product){
+    (items||[]).forEach(function(i){
+      if(i.name===p.product&&!i.free){qty+=(+i.qty||1);var u=+i.unit_price_cents||0;if(unit==null||u<unit)unit=u}
+    });
+    if(!qty)return fail("Falta el producto: "+p.product+".");
+  }
+  unit=unit||0;
+  var discount=0;
+  if(p.type==="2x1"){if(qty<2)return fail("Faltan "+(2-qty)+" de "+p.product+" para el 2x1.");discount=Math.floor(qty/2)*unit}
+  else if(p.type==="3x1"){if(qty<3)return fail("Faltan "+(3-qty)+" de "+p.product+" para el 3x1.");discount=Math.floor(qty/3)*2*unit}
+  else if(p.type==="2xprecio"){if(qty<2)return fail("Faltan "+(2-qty)+" de "+p.product+" para el 2 por "+money(Math.round(p.value*100))+".");discount=Math.floor(qty/2)*Math.max(0,2*unit-Math.round(p.value*100))}
+  else if(p.type==="pct"){discount=Math.floor(qty*unit*p.value/100)}
+  else if(p.type==="envio_gratis"){discount=0}
+  else if(p.type==="compra_ahorra"){
+    if(sub<p.minBuy*100)return fail("Compra mínima "+money(Math.round(p.minBuy*100))+".");
+    discount=Math.min(Math.round(p.value*100),sub);
+  }
+  discount=Math.max(0,Math.min(discount,sub));
+  if(p.type!=="envio_gratis"&&discount<=0)return fail("Con esta comanda el descuento sale en $0.");
+  return{eligible:true,reason:"",discount:discount,subtotal:sub,qty:qty,unit:unit};
+}
+function promoById(id){return cfg.promos.filter(function(p){return p.id===id})[0]||null}
+/* ---------- apartado Promociones (solo Ivan) ---------- */
+function productOptions(sel){
+  var h="<option value=''>— Sin producto específico —</option>";
+  (typeof ALL!=="undefined"?ALL:[]).forEach(function(it){
+    if(it.promoMolletes)return;
+    h+="<option value='"+esc(it.n)+"'"+(it.n===sel?" selected":"")+">"+esc(it.n)+"</option>";
+  });
+  return h;
+}
+function typeOptions(sel){return Object.keys(TYPE_LABEL).map(function(k){return "<option value='"+k+"'"+(k===sel?" selected":"")+">"+TYPE_LABEL[k]+"</option>"}).join("")}
+function channelOptions(sel){return Object.keys(CH_LABEL2).map(function(k){return "<option value='"+k+"'"+(k===sel?" selected":"")+">"+CH_LABEL2[k]+"</option>"}).join("")}
+function valueHint(type){
+  return{"2x1":"Sin valor: la segunda pieza sale gratis.","3x1":"Sin valor: pagas 1 y llevas 3.",
+    "2xprecio":"Precio total por las 2 piezas, en $ (ej. 50).","pct":"Porcentaje de descuento (ej. 10 = 10%).",
+    "envio_gratis":"Sin valor: el envío queda en $0.","compra_ahorra":"Descuento en $ al llegar a la compra mínima."}[type]||"";
+}
+function promoSummary(p){
+  var bits=[TYPE_LABEL[p.type]||p.type];
+  if(p.product)bits.push(p.product);
+  if(p.type==="2xprecio")bits.push("2 por "+money(Math.round(p.value*100)));
+  if(p.type==="pct")bits.push(p.value+"%");
+  if(p.type==="compra_ahorra")bits.push("ahorra "+money(Math.round(p.value*100)));
+  if(p.minBuy>0)bits.push("compra mínima "+money(Math.round(p.minBuy*100)));
+  bits.push(CH_LABEL2[p.channel]||p.channel);
+  var vig=(p.dateFrom||"")+(p.dateTo?(" → "+p.dateTo):"");
+  if(vig.trim())bits.push("vigencia "+vig);
+  if(p.timeFrom||p.timeTo)bits.push("horario "+(p.timeFrom||"")+"–"+(p.timeTo||""));
+  bits.push(p.cupo>0?("cupo "+p.used+" usados · quedan "+Math.max(0,p.cupo-p.used)+" de "+p.cupo):("usados "+p.used+" · sin límite de cupo"));
+  return bits.join(" · ");
+}
+function renderAdmin(){
+  var box=el("promosBody");if(!box)return;
+  if(!isIvan()){box.innerHTML="";return}
+  var h="";
+  h+="<p class='small'>Solo tú ves este apartado. <b>Sin promociones sembradas:</b> crea las tuyas cuando decidas productos. Una promo por pedido, nunca se junta con otra (tampoco con la de molletes). Guardar pide tu PIN.</p>";
+  h+="<button class='adv green' type='button' id='promoNewBtn' style='min-height:56px;font-size:17px'>🎟️ Crear promoción</button>";
+  h+="<div id='promoFormBox'></div>";
+  if(!cfg.promos.length){
+    h+="<div class='lt-promo-card'><h4>Sin promociones todavía</h4><p class='lt-promo-meta'>Toca «Crear promoción», elige producto y tipo (2x1, 3x1, 2 por $, %, envío gratis o compra y ahorra), vigencia, canal y cupo. Abajo, «Qué conviene promocionar» te sugiere por margen; nada se activa solo.</p></div>";
+  }else{
+    cfg.promos.forEach(function(p){
+      var st=promoState(p);
+      h+="<div class='lt-promo-card'><div style='display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between'><h4>🎟️ "+esc(p.name)+"</h4><span class='lt-state "+st.key+"'>"+st.label+"</span></div>"+
+        "<p class='lt-promo-meta'>"+esc(promoSummary(p))+"</p>"+
+        "<div class='lt-promo-actions'>"+
+        "<button class='btn-ghost' type='button' data-pedit='"+esc(p.id)+"'>✏️ Editar</button>"+
+        "<button class='btn-ghost' type='button' data-ptoggle='"+esc(p.id)+"'>"+(p.active?"⏸️ Pausar":"▶️ Activar")+"</button>"+
+        "<button class='btn-ghost danger' type='button' data-pdel='"+esc(p.id)+"'>🗑 Borrar</button>"+
+        "</div></div>";
+    });
+  }
+  h+="<details class='lt-fold' open><summary>💡 Qué conviene promocionar</summary><div id='promoRecBox'><p class='small'>Calculando margen precio vs costo de receta…</p></div></details>";
+  var loy=cfg.loyalty;
+  h+="<details class='lt-fold'"+(loy.enabled?" open":"")+"><summary>⭐ Lealtad / cashback — "+(loy.enabled?"encendida":"apagada")+"</summary>"+
+    "<p class='small'>Nace <b>apagada</b>: sin acumular ni mostrarse en Cobrar hasta que tú la prendas aquí con tu PIN. Al cobrar, si hay teléfono del cliente, acumula el % sobre lo pagado; el canje es descuento en Cobrar y <b>no se junta con una promoción</b>.</p>"+
+    "<label style='display:flex;gap:10px;align-items:center;font-size:16px'><input type='checkbox' id='loyEnabled' style='width:24px;height:24px;flex:0 0 auto'"+(loy.enabled?" checked":"")+"> Encender lealtad</label>"+
+    "<div class='lt-form-grid'>"+
+    "<div><label for='loyPercent'>% de cashback</label><input id='loyPercent' type='number' min='0' max='50' step='0.5' inputmode='decimal' value='"+loy.percent+"'></div>"+
+    "<div><label for='loyMinRedeem'>Mínimo para canjear ($)</label><input id='loyMinRedeem' type='number' min='0' step='1' inputmode='numeric' value='"+loy.minRedeem+"'></div>"+
+    "<div><label for='loyValidDays'>Vigencia del saldo (días, 0 = sin vencimiento)</label><input id='loyValidDays' type='number' min='0' step='1' inputmode='numeric' value='"+loy.validDays+"'></div>"+
+    "<div><label for='loyPoints'>Puntos por peso</label><input id='loyPoints' type='number' min='0' step='0.5' inputmode='decimal' value='"+loy.pointsPerPeso+"'></div>"+
+    "</div>"+
+    "<button class='adv' type='button' id='loySaveBtn' style='margin-top:12px;min-height:54px'>Guardar lealtad (PIN)</button></details>";
+  h+="<p class='small' id='promosMsg' style='margin-top:10px'></p>";
+  box.innerHTML=h;
+  el("promoNewBtn").addEventListener("click",function(){openForm(null)});
+  box.querySelectorAll("[data-pedit]").forEach(function(b){b.addEventListener("click",function(){openForm(promoById(b.getAttribute("data-pedit")))})});
+  box.querySelectorAll("[data-ptoggle]").forEach(function(b){b.addEventListener("click",function(){
+    var p=promoById(b.getAttribute("data-ptoggle"));if(!p)return;
+    guardOwner(function(){p.active=!p.active;cacheSave();renderAdmin();renderPromoBox();saveCfg()});
+  })});
+  box.querySelectorAll("[data-pdel]").forEach(function(b){b.addEventListener("click",function(){
+    var p=promoById(b.getAttribute("data-pdel"));if(!p)return;
+    askConfirm("🗑 Borrar promoción","Borrar <b>"+esc(p.name)+"</b> para siempre. Los pedidos ya registrados no cambian. Pide tu PIN.","Borrar",function(){
+      guardOwner(function(){
+        cfg.promos=cfg.promos.filter(function(x){return x.id!==p.id});
+        if(appliedId===p.id)appliedId=null;
+        cacheSave();renderAdmin();renderPromoBox();saveCfg();
+      });
+    });
+  })});
+  el("loySaveBtn").addEventListener("click",function(){
+    guardOwner(function(){
+      cfg.loyalty={enabled:el("loyEnabled").checked,
+        percent:Math.max(0,num(el("loyPercent").value,1)),
+        minRedeem:Math.max(0,num(el("loyMinRedeem").value,0)),
+        validDays:Math.max(0,Math.round(num(el("loyValidDays").value,0))),
+        pointsPerPeso:Math.max(0,num(el("loyPoints").value,1))};
+      cacheSave();renderAdmin();syncLoyBox();saveCfg();
+    });
+  });
+  if(formOpen)drawForm();
+  renderRecommendations();
+}
+function openForm(p,prefill){
+  editingId=p?p.id:null;formOpen=true;
+  drawForm(p||prefill||null);
+  var f=el("promoFormBox");if(f&&f.scrollIntoView)f.scrollIntoView({block:"nearest"});
+}
+function drawForm(p){
+  var box=el("promoFormBox");if(!box)return;
+  p=p||{name:"",product:"",type:"2x1",value:0,minBuy:0,dateFrom:mxToday(),dateTo:"",timeFrom:"",timeTo:"",channel:"todos",cupo:0,used:0,active:true};
+  box.innerHTML="<div class='lt-promo-card'><h4>"+(editingId?"✏️ Editar promoción":"🎟️ Nueva promoción")+"</h4>"+
+    "<div class='lt-form-grid'>"+
+    "<div><label for='pfName'>Nombre</label><input id='pfName' maxlength='60' placeholder='Ej. 2x1 en tacos de suadero' value='"+esc(p.name)+"'></div>"+
+    "<div><label for='pfProduct'>Producto</label><select id='pfProduct'>"+productOptions(p.product)+"</select></div>"+
+    "<div><label for='pfType'>Tipo</label><select id='pfType'>"+typeOptions(p.type)+"</select></div>"+
+    "<div><label for='pfValue'>Valor</label><input id='pfValue' type='number' min='0' step='0.5' inputmode='decimal' value='"+(p.value||0)+"'><p class='small' id='pfValueHint' style='margin:4px 0 0'>"+esc(valueHint(p.type))+"</p></div>"+
+    "<div><label for='pfMinBuy'>Compra mínima $ (si aplica)</label><input id='pfMinBuy' type='number' min='0' step='1' inputmode='numeric' value='"+(p.minBuy||0)+"'></div>"+
+    "<div><label for='pfChannel'>Canal</label><select id='pfChannel'>"+channelOptions(p.channel)+"</select></div>"+
+    "<div><label for='pfDateFrom'>Desde</label><input id='pfDateFrom' type='date' value='"+esc(p.dateFrom||"")+"'></div>"+
+    "<div><label for='pfDateTo'>Hasta</label><input id='pfDateTo' type='date' value='"+esc(p.dateTo||"")+"'></div>"+
+    "<div><label for='pfTimeFrom'>Hora desde</label><input id='pfTimeFrom' type='time' value='"+esc(p.timeFrom||"")+"'></div>"+
+    "<div><label for='pfTimeTo'>Hora hasta</label><input id='pfTimeTo' type='time' value='"+esc(p.timeTo||"")+"'></div>"+
+    "<div><label for='pfCupo'>Cupo total (0 = sin límite)</label><input id='pfCupo' type='number' min='0' step='1' inputmode='numeric' value='"+(p.cupo||0)+"'></div>"+
+    "<div><label style='display:flex;gap:10px;align-items:center;font-size:16px;margin-top:34px'><input type='checkbox' id='pfActive' style='width:24px;height:24px;flex:0 0 auto'"+(p.active?" checked":"")+"> Activa</label></div>"+
+    "</div>"+
+    "<div class='lt-promo-actions'><button class='adv green' type='button' id='pfSave'>Guardar promoción (PIN)</button>"+
+    "<button class='btn-ghost' type='button' id='pfCancel'>Cancelar</button></div></div>";
+  el("pfType").addEventListener("change",function(){el("pfValueHint").textContent=valueHint(el("pfType").value)});
+  el("pfCancel").addEventListener("click",function(){formOpen=false;editingId=null;box.innerHTML=""});
+  el("pfSave").addEventListener("click",function(){
+    var name=el("pfName").value.trim(),type=el("pfType").value,product=el("pfProduct").value;
+    if(!name){adminMsg("Ponle nombre a la promoción.","err");return}
+    if((type==="2x1"||type==="3x1"||type==="2xprecio"||type==="pct")&&!product){adminMsg("Ese tipo necesita producto.","err");return}
+    if(type==="compra_ahorra"&&num(el("pfMinBuy").value,0)<=0){adminMsg("«Compra y ahorra» necesita compra mínima.","err");return}
+    if(el("pfDateFrom").value&&el("pfDateTo").value&&el("pfDateTo").value<el("pfDateFrom").value){adminMsg("La fecha «hasta» es antes que «desde».","err");return}
+    guardOwner(function(){
+      var old=editingId?promoById(editingId):null;
+      var np={id:old?old.id:("promo-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)),
+        name:name,product:product,type:type,value:Math.max(0,num(el("pfValue").value,0)),
+        minBuy:Math.max(0,num(el("pfMinBuy").value,0)),
+        dateFrom:el("pfDateFrom").value,dateTo:el("pfDateTo").value,
+        timeFrom:el("pfTimeFrom").value,timeTo:el("pfTimeTo").value,
+        channel:el("pfChannel").value,cupo:Math.max(0,Math.round(num(el("pfCupo").value,0))),
+        used:old?old.used:0,active:el("pfActive").checked};
+      if(old){cfg.promos=cfg.promos.map(function(x){return x.id===old.id?np:x})}
+      else cfg.promos.push(np);
+      formOpen=false;editingId=null;
+      cacheSave();renderAdmin();renderPromoBox();saveCfg();
+    });
+  });
+}
+/* ---------- qué conviene promocionar (margen real, sin inventar) ---------- */
+function stockPortions(rec){
+  if(!rec||!rec.items||!rec.items.length)return null;
+  var min=null;
+  for(var i=0;i<rec.items.length;i++){
+    var r=rec.items[i];
+    var s=(typeof supplyByNorm==="function"&&supplyByNorm(r.supply_norm))||(typeof findSupply==="function"?findSupply(r.supply_name||""):null);
+    var g=typeof rowGrams==="function"?rowGrams(r):null;
+    if(!s||s.stock_grams==null||!g||g<=0)return null;
+    var por=Math.floor((+s.stock_grams||0)/g);
+    if(min==null||por<min)min=por;
+  }
+  return min;
+}
+function renderRecommendations(){
+  var box=el("promoRecBox");if(!box)return;
+  var rows=(typeof ALL!=="undefined"?ALL:[]).filter(function(it){return !it.promoMolletes}).map(function(it){
+    var price=null,desde=false;
+    if(it.p!=null)price=Math.round(it.p*100);
+    else if(it.vars&&it.vars.length){price=Math.round(Math.min.apply(null,it.vars.map(function(v){return +v[1]}))*100);desde=true}
+    var rec=(typeof state!=="undefined"&&state.recipes)?state.recipes[normName(it.n)]:null;
+    var cost=(rec&&rec.items&&rec.items.length&&typeof recipeCost==="function")?recipeCost(rec):null;
+    var fullCost=(cost&&!cost.partial&&cost.cents>0)?cost.cents:null;
+    var margin=(price&&fullCost!=null)?Math.round((price-fullCost)/price*1000)/10:null;
+    return{n:it.n,price:price,desde:desde,cost:fullCost,partial:!!(cost&&cost.partial),margin:margin,stock:stockPortions(rec)};
+  });
+  rows.sort(function(a,b){
+    if(a.margin==null&&b.margin==null)return a.n.localeCompare(b.n);
+    if(a.margin==null)return 1;if(b.margin==null)return -1;
+    return b.margin-a.margin;
+  });
+  if(!rows.length){box.innerHTML="<p class='small'>Sin catálogo cargado todavía.</p>";return}
+  box.innerHTML="<p class='small'>Margen = precio vs costo de receta registrado. Sin receta/costo completo dice «sin costo registrado» y no se inventa recomendación. Nada se activa solo: el botón solo prellena el formulario, apagada.</p>"+
+    rows.map(function(r){
+      var recTxt,recType,recVal=0;
+      if(r.margin==null){recTxt="sin costo registrado"+(r.partial?" (costo parcial)":"")+" · captura receta/costo para recomendar";recType="pct"}
+      else if(r.margin>=70){recTxt="margen alto · conviene 3x1 o 2x1";recType="3x1"}
+      else if(r.margin>=55){recTxt="margen alto · conviene 2x1";recType="2x1"}
+      else if(r.margin>=35){recTxt="margen medio · conviene 2 por $ o % de descuento";recType="pct";recVal=10}
+      else{recTxt="margen bajo · conviene envío gratis o compra y ahorra";recType="compra_ahorra"}
+      return "<div class='lt-rec-row'><div class='grow'><b>"+esc(r.n)+"</b>"+
+        "<div class='lt-promo-meta'>Precio "+(r.price!=null?((r.desde?"desde ":"")+money(r.price)):"—")+
+        (r.cost!=null?(" · costo receta "+money(r.cost)+" · margen <b>"+r.margin.toFixed(1)+"%</b>"):" · sin costo registrado")+
+        (r.stock!=null?(" · existencia ≈ "+r.stock+" porciones"):"")+
+        "<br>"+esc(recTxt)+"</div></div>"+
+        "<button class='btn-ghost' type='button' data-rec='"+esc(r.n)+"' data-rectype='"+recType+"' data-recval='"+recVal+"'>Crear promo con este producto</button></div>";
+    }).join("");
+  box.querySelectorAll("[data-rec]").forEach(function(b){b.addEventListener("click",function(){
+    var type=b.getAttribute("data-rectype"),prod=b.getAttribute("data-rec");
+    openForm(null,{name:(TYPE_LABEL[type]||type)+" en "+prod,product:prod,type:type,
+      value:num(b.getAttribute("data-recval"),0),minBuy:type==="compra_ahorra"?150:0,
+      dateFrom:mxToday(),dateTo:"",timeFrom:"",timeTo:"",channel:"todos",cupo:0,used:0,active:false});
+    adminMsg("Formulario prellenado y <b>apagado</b>: revísalo, ajusta vigencia/cupo y guárdalo con tu PIN si te conviene.","");
+  })});
+}
+/* ---------- Venta: aplicar promo elegible en la comanda ---------- */
+function renderPromoBox(){
+  var box=el("promoV2Box");if(!box)return;
+  var items=(typeof state!=="undefined"?state.vcart:[])||[];
+  if(!items.length||!cfg.promos.length){box.classList.add("hidden");box.innerHTML="";appliedId=null;return}
+  box.classList.remove("hidden");
+  var chKey=channelOfTipo(typeof pedTipo!=="undefined"?pedTipo:"aqui");
+  var applied=appliedId?promoById(appliedId):null;
+  var calc=applied?calcPromo(applied,items,chKey):null;
+  if(applied&&!calc.eligible){appliedId=null;applied=null;calc=null}
+  if(applied){
+    box.innerHTML="<div class='lt-promo-applied'><span class='lt-state on'>🎟️ "+esc(applied.name)+"</span>"+
+      "<span>"+(applied.type==="envio_gratis"?"Envío $0":"Descuento −"+money(calc.discount))+"</span>"+
+      "<button class='btn-ghost' type='button' id='promoV2Clear' style='min-height:48px'>Quitar promo</button></div>"+
+      "<p class='small' style='margin:6px 0 0'>Una promo por pedido. El total de abajo ya trae el descuento.</p>";
+    el("promoV2Clear").addEventListener("click",function(){appliedId=null;renderVCart()});
+    return;
+  }
+  var eligible=cfg.promos.map(function(p){return{p:p,c:calcPromo(p,items,chKey)}}).filter(function(x){return x.c.eligible});
+  if(!eligible.length){
+    box.innerHTML="<button class='btn-ghost' type='button' id='promoV2Btn' style='width:100%;min-height:52px;font-weight:800'>🎟️ Promociones</button>"+
+      "<div id='promoV2List' class='hidden'><p class='small' style='margin:8px 0 0'>Ninguna promoción aplica a esta comanda todavía (producto, canal, horario, compra mínima o cupo).</p></div>";
+  }else{
+    box.innerHTML="<button class='adv' type='button' id='promoV2Btn'>🎟️ Aplicar promoción ("+eligible.length+")</button>"+
+      "<div id='promoV2List' class='hidden'>"+eligible.map(function(x){
+        return "<button class='btn-ghost' type='button' data-apply-promo='"+esc(x.p.id)+"' style='width:100%;min-height:54px;margin-top:8px;text-align:left;font-weight:800'>🎟️ "+esc(x.p.name)+" — "+(x.p.type==="envio_gratis"?"envío $0":"−"+money(x.c.discount))+"</button>";
+      }).join("")+"</div>";
+  }
+  el("promoV2Btn").addEventListener("click",function(){el("promoV2List").classList.toggle("hidden")});
+  box.querySelectorAll("[data-apply-promo]").forEach(function(b){b.addEventListener("click",function(){
+    appliedId=b.getAttribute("data-apply-promo");renderVCart();
+  })});
+}
+var _renderVCart=renderVCart;
+renderVCart=function(){
+  _renderVCart();
+  var items=(typeof state!=="undefined"?state.vcart:[])||[];
+  renderPromoBox();
+  if(appliedId&&items.length){
+    var p=promoById(appliedId);
+    if(p){
+      var calc=calcPromo(p,items,channelOfTipo(typeof pedTipo!=="undefined"?pedTipo:"aqui"));
+      if(calc.eligible){
+        var t=el("vTotal");
+        if(t)t.innerHTML="Subtotal: "+money(calc.subtotal)+"<br>🎟️ "+esc(p.name)+": <b>−"+money(calc.discount)+"</b>"+(p.type==="envio_gratis"?" (envío $0)":"")+"<br>Total: <b>"+money(calc.subtotal-calc.discount)+"</b>";
+        var mini=el("comandaTotalMini");
+        if(mini)mini.textContent=money(calc.subtotal-calc.discount);
+      }
+    }
+  }
+};
+document.querySelectorAll("#tipoBtns .app-pick").forEach(function(b){
+  b.addEventListener("click",function(){setTimeout(renderVCart,0)});
+});
+/* ---------- reclamo de cupo + registro ---------- */
+function pendClaims(){try{var a=JSON.parse(localStorage.getItem(PEND_CLAIM_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function pendClaimsSave(a){try{localStorage.setItem(PEND_CLAIM_KEY,JSON.stringify(a))}catch(e){}}
+function claimResultOk(r){
+  if(r===false)return false;
+  var o=Array.isArray(r)?r[0]:r;
+  if(o&&typeof o==="object"&&(o.ok===false||o.redeemed===false||o.claimed===false))return false;
+  return true;
+}
+function claimPromo(p,orderKey){
+  if(typeof TEST_MODE!=="undefined"&&TEST_MODE){p.used++;cacheSave();return Promise.resolve(true)}
+  return sb("rpc/lt_redeem_promo",{method:"POST",body:JSON.stringify({p_promo_id:p.id,p_order_key:String(orderKey)})})
+    .then(function(r){
+      if(!claimResultOk(r))return false;
+      p.used++;cacheSave();return true;
+    })
+    .catch(function(err){
+      var msg=String((err&&err.serverMsg)||(err&&err.message)||"");
+      if(/cupo|agotad|sin lugares/i.test(msg))return false;
+      /* Sin conexión o RPC aún no instalado: el pedido no se frena;
+         el reclamo queda en cola y se reintenta al volver la red. */
+      var q=pendClaims();q.push({promoId:p.id,orderKey:String(orderKey)});pendClaimsSave(q);
+      p.used++;cacheSave();return true;
+    });
+}
+function retryClaims(){
+  var q=pendClaims();if(!q.length||(typeof TEST_MODE!=="undefined"&&TEST_MODE))return;
+  var left=[],chain=Promise.resolve();
+  q.forEach(function(c){
+    chain=chain.then(function(){
+      return sb("rpc/lt_redeem_promo",{method:"POST",body:JSON.stringify({p_promo_id:c.promoId,p_order_key:c.orderKey})})
+        .catch(function(){left.push(c)});
+    });
+  });
+  chain.then(function(){pendClaimsSave(left)});
+}
+var _insertOrder4738=insertOrder;
+insertOrder=function(order){
+  var phoneEl=el("vPhone");
+  var phone=phoneEl?phoneEl.value.replace(/\D/g,""):"";
+  if(phone.length===12&&phone.indexOf("52")===0)phone=phone.slice(2);
+  if(order&&order.channel==="mostrador"&&order.status==="nuevo"&&phone.length===10){
+    order.notes=(order.notes?String(order.notes)+" | ":"")+"Tel: "+phone;
+  }
+  var finish=function(){
+    return _insertOrder4738(order).then(function(r){
+      if(phoneEl)phoneEl.value="";
+      if(order.paid&&cfg.loyalty.enabled)earnLoyalty(order,phone||phoneOfOrderSafe(order));
+      return r;
+    });
+  };
+  if(!order||order.channel!=="mostrador"||order.status!=="nuevo"||!appliedId)return finish();
+  if(window.LT4718&&LT4718.ownerConsulting&&LT4718.ownerConsulting())return finish(); /* solo consulta: no reclamar cupo */
+  var p=promoById(appliedId);
+  if(!p)return finish();
+  var calc=calcPromo(p,order.items||[],channelOfOrder(order));
+  if(!calc.eligible){
+    alert2("🎟️ La promoción ya no aplica",esc(calc.reason)+" Quítala de la comanda o ajusta el pedido; no se registró nada.");
+    return Promise.reject(new Error("promo_no_aplica"));
+  }
+  if(!order.id&&typeof genUuid==="function")order.id=genUuid();
+  return claimPromo(p,order.id).then(function(ok){
+    if(!ok){
+      alert2("🎟️ Cupo agotado","La promoción <b>"+esc(p.name)+"</b> ya no tiene cupo. Quítala de la comanda para registrar sin promo.");
+      throw new Error("promo_cupo_agotado");
+    }
+    order.subtotal_cents=calc.subtotal;
+    order.discount_cents=calc.discount;
+    order.promo_applied=false; /* no es folio: su descuento no se recalcula como 5/10% */
+    order.shipping_cents=p.type==="envio_gratis"?0:(order.shipping_cents||0);
+    order.total_cents=calc.subtotal-calc.discount+order.shipping_cents;
+    var marker="PROMO_V2:"+p.id+" · "+p.name;
+    var ix=0;
+    if(p.product){for(var i=0;i<order.items.length;i++){if(order.items[i].name===p.product){ix=i;break}}}
+    if(order.items[ix])order.items[ix].specs=(order.items[ix].specs?order.items[ix].specs+" · ":"")+marker;
+    appliedId=null;
+    return finish();
+  });
+};
+/* ---------- lealtad: saldo, canje y acumulación ---------- */
+function phoneOfOrderSafe(o){try{return typeof phoneOfOrder==="function"?phoneOfOrder(o):""}catch(e){return""}}
+function cleanPhone(v){var d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.indexOf("52")===0)d=d.slice(2);if(d.length===13&&d.indexOf("521")===0)d=d.slice(3);return d}
+function balanceCentsOf(r){
+  var o=Array.isArray(r)?r[0]:r;
+  if(typeof o==="number")return Math.round(o);
+  if(o&&typeof o==="object"){
+    if(o.balance_cents!=null)return Math.round(+o.balance_cents||0);
+    if(o.balance!=null)return Math.round((+o.balance||0)*100);
+    if(o.saldo_cents!=null)return Math.round(+o.saldo_cents||0);
+    if(o.saldo!=null)return Math.round((+o.saldo||0)*100);
+  }
+  return null;
+}
+function orderHasPromo(o){
+  if(!o)return false;
+  if((+o.discount_cents||0)>0)return true;
+  return (o.items||[]).some(function(i){
+    return /PROMO_V2:|LEALTAD:/.test(String(i.specs||""))||(typeof isPromoMolletesLine==="function"&&isPromoMolletesLine(i));
+  });
+}
+function syncLoyBox(){
+  var box=el("loyBox");if(!box)return;
+  var show=cfg.loyalty.enabled&&typeof payTarget!=="undefined"&&payTarget&&
+    !(typeof isAppChannel==="function"&&isAppChannel(payTarget.channel))&&
+    !(typeof splitCtx!=="undefined"&&splitCtx);
+  box.classList.toggle("hidden",!show);
+}
+var _openPay=openPay;
+openPay=function(o,preset){
+  _openPay(o,preset);
+  var box=el("loyBox");if(!box)return;
+  syncLoyBox();
+  if(!cfg.loyalty.enabled){box.classList.add("hidden");return}
+  var ph=el("loyPhone");if(ph)ph.value=phoneOfOrderSafe(o)||"";
+  var bal=el("loyBalTxt");if(bal)bal.textContent="";
+  var msg=el("loyMsg");if(msg)msg.textContent=orderHasPromo(o)?"Este pedido ya trae promoción/descuento: el canje de lealtad no se junta.":"";
+  var amt=el("loyRedeemAmt");if(amt)amt.value="";
+  if(ph&&ph.value.length===10)queryBalance();
+};
+function queryBalance(){
+  var ph=el("loyPhone"),bal=el("loyBalTxt");
+  if(!ph||!bal)return Promise.resolve(null);
+  var phone=cleanPhone(ph.value);
+  if(phone.length!==10){bal.textContent="Escribe el teléfono de 10 dígitos.";return Promise.resolve(null)}
+  bal.textContent="Consultando saldo…";
+  return sb("rpc/lt_loyalty_balance",{method:"POST",body:JSON.stringify({p_phone:phone})})
+    .then(function(r){
+      var c=balanceCentsOf(r);
+      bal.innerHTML=c==null?"Saldo no disponible todavía.":("Saldo: <b>"+money(c)+"</b>"+(cfg.loyalty.minRedeem>0?(" · mínimo para canjear "+money(Math.round(cfg.loyalty.minRedeem*100))):""));
+      return c;
+    })
+    .catch(function(){bal.textContent="No se pudo consultar el saldo (revisa conexión/SQL de lealtad).";return null});
+}
+function redeemLoyalty(){
+  var o=(typeof payTarget!=="undefined")?payTarget:null;
+  var msg=el("loyMsg");
+  if(!o||!cfg.loyalty.enabled)return;
+  if(window.LT4718&&LT4718.ownerConsulting&&LT4718.ownerConsulting()){if(msg)msg.textContent="Turno sin abrir · solo consulta. Abre el turno para canjear.";return}
+  if(orderHasPromo(o)){if(msg)msg.textContent="Este pedido ya trae promoción/descuento: el canje no se junta.";return}
+  var phone=cleanPhone(el("loyPhone").value);
+  if(phone.length!==10){if(msg)msg.textContent="Escribe el teléfono de 10 dígitos.";return}
+  var amtCents=Math.round(num(el("loyRedeemAmt").value,0)*100);
+  if(amtCents<=0){if(msg)msg.textContent="Escribe cuánto saldo quiere canjear ($).";return}
+  if(cfg.loyalty.minRedeem>0&&amtCents<Math.round(cfg.loyalty.minRedeem*100)){
+    if(msg)msg.textContent="El canje mínimo es "+money(Math.round(cfg.loyalty.minRedeem*100))+".";return;
+  }
+  if(amtCents>(o.total_cents||0)){if(msg)msg.textContent="El canje no puede pasar el total "+money(o.total_cents||0)+".";return}
+  var btn=el("loyRedeemBtn");btn.disabled=true;
+  queryBalance().then(function(bal){
+    if(bal!=null&&amtCents>bal)throw new Error("Saldo insuficiente: tiene "+money(bal)+".");
+    return sb("rpc/lt_loyalty_redeem",{method:"POST",body:JSON.stringify({p_phone:phone,p_amount_cents:amtCents,p_order_key:String(o.id||o.folio||"")})});
+  }).then(function(r){
+    if(!claimResultOk(r))throw new Error("El canje fue rechazado (saldo o vigencia).");
+    var items=(o.items||[]).map(function(i){return Object.assign({},i)});
+    if(items[0])items[0].specs=(items[0].specs?items[0].specs+" · ":"")+"LEALTAD: canje "+money(amtCents);
+    var body={items:items,discount_cents:(+o.discount_cents||0)+amtCents,total_cents:Math.max(0,(o.total_cents||0)-amtCents)};
+    return patchOrder(o,body).then(function(){
+      o.items=items;o.discount_cents=body.discount_cents;o.total_cents=body.total_cents;
+      var pt=el("payTxt");
+      if(pt)pt.innerHTML="Pedido <b>#"+esc(o.folio||o.id)+"</b> · "+esc(o.customer_name||"")+" · Total <b>"+money(o.total_cents)+"</b> (canje lealtad −"+money(amtCents)+")";
+      if(typeof paySyncCalc==="function")paySyncCalc();
+      if(msg)msg.innerHTML="<span class='ok'>✓ Canje aplicado: −"+money(amtCents)+". Total a cobrar "+money(o.total_cents)+".</span>";
+      queryBalance();
+    });
+  }).catch(function(err){
+    if(msg)msg.innerHTML="<span class='err'>"+esc(err&&err.message?err.message:"No se pudo canjear.")+"</span>";
+  }).then(function(){btn.disabled=false});
+}
+function earnedSet(){try{return JSON.parse(localStorage.getItem(EARNED_KEY)||"{}")}catch(e){return{}}}
+function earnLoyalty(o,phone){
+  if(!cfg.loyalty.enabled||!o)return;
+  if(typeof isAppChannel==="function"&&isAppChannel(o.channel))return;
+  phone=cleanPhone(phone||phoneOfOrderSafe(o));
+  if(phone.length!==10)return;
+  var key=String(o.id||o.folio||"");
+  if(!key)return;
+  var done=earnedSet();
+  if(done[key])return;
+  done[key]=1;
+  try{localStorage.setItem(EARNED_KEY,JSON.stringify(done))}catch(e){}
+  var amt=Math.max(0,+o.total_cents||0);
+  sb("rpc/lt_loyalty_earn",{method:"POST",body:JSON.stringify({p_phone:phone,p_amount_cents:amt,p_order_key:key})})
+    .catch(function(){
+      var q=[];try{q=JSON.parse(localStorage.getItem(EARNED_KEY+"_q")||"[]")}catch(e){}
+      q.push({phone:phone,amount:amt,key:key});
+      try{localStorage.setItem(EARNED_KEY+"_q",JSON.stringify(q))}catch(e){}
+    });
+}
+function retryEarns(){
+  var q=[];try{q=JSON.parse(localStorage.getItem(EARNED_KEY+"_q")||"[]")}catch(e){}
+  if(!q.length||!cfg.loyalty.enabled)return;
+  var left=[],chain=Promise.resolve();
+  q.forEach(function(c){
+    chain=chain.then(function(){
+      return sb("rpc/lt_loyalty_earn",{method:"POST",body:JSON.stringify({p_phone:c.phone,p_amount_cents:c.amount,p_order_key:c.key})})
+        .catch(function(){left.push(c)});
+    });
+  });
+  chain.then(function(){try{localStorage.setItem(EARNED_KEY+"_q",JSON.stringify(left))}catch(e){}});
+}
+var _patchPayOrder=patchPayOrder;
+patchPayOrder=function(o,full,fb){
+  return _patchPayOrder(o,full,fb).then(function(r){
+    if(full&&full.paid===true&&cfg.loyalty.enabled){
+      var ph=el("loyPhone");
+      earnLoyalty(o,(ph&&cleanPhone(ph.value).length===10)?ph.value:phoneOfOrderSafe(o));
+    }
+    return r;
+  });
+};
+/* ---------- navegación / drawer: reorganización SOLO Ivan ---------- */
+var _openViewReal4738=openViewReal;
+openViewReal=function(name){
+  if(name==="promos"&&!isIvan()){
+    alert2("Solo Ivan","Promociones y lealtad es solo para Ivan como dueño.");
+    return;
+  }
+  _openViewReal4738(name);
+  if(name==="promos"){
+    loadCfg().then(function(){
+      var jobs=[];
+      if(typeof loadSupplies==="function")jobs.push(loadSupplies());
+      if(typeof loadRecipes==="function")jobs.push(loadRecipes());
+      return Promise.all(jobs).catch(function(){});
+    }).then(function(){if(!formOpen)renderAdmin()});
+    renderAdmin();
+  }
+};
+var navSnapshot=null,drawerGrouped=false,createdGroups=[];
+function snapshotNav(){
+  var nav=document.querySelector("#drawer nav");if(!nav||navSnapshot)return;
+  navSnapshot=[];
+  var cur=null;
+  Array.prototype.forEach.call(nav.children,function(node){
+    if(node.classList&&node.classList.contains("dw-group-h")){cur={header:node,group:null,buttons:[]};navSnapshot.push(cur)}
+    else if(node.classList&&node.classList.contains("dw-group")){
+      if(!cur){cur={header:null,group:null,buttons:[]};navSnapshot.push(cur)}
+      cur.group=node;
+      cur.buttons=Array.prototype.slice.call(node.querySelectorAll(":scope > button"));
+    }
+  });
+}
+function makeGroup(nav,key,label,open){
+  var h=document.createElement("button");
+  h.type="button";h.className="dw-group-h";h.setAttribute("data-dwg",key);
+  h.innerHTML=label+" <span class='dw-ar'>"+(open?"▾":"▸")+"</span>";
+  var g=document.createElement("div");
+  g.className="dw-group"+(open?" open":"");g.id="dwg-"+key;
+  h.addEventListener("click",function(){
+    var willOpen=!g.classList.contains("open");
+    nav.querySelectorAll(".dw-group").forEach(function(x){x.classList.remove("open")});
+    nav.querySelectorAll(".dw-group-h .dw-ar").forEach(function(a){a.textContent="▸"});
+    if(willOpen){g.classList.add("open");var ar=h.querySelector(".dw-ar");if(ar)ar.textContent="▾"}
+  });
+  nav.appendChild(h);nav.appendChild(g);
+  createdGroups.push(h);createdGroups.push(g);
+  return g;
+}
+function groupDrawerIvan(){
+  var nav=document.querySelector("#drawer nav");if(!nav||drawerGrouped)return;
+  snapshotNav();
+  var plan=[
+    ["gDinero","💵 Dinero",true,["dwCorte","dwNomina","dwApps","dwCompras","dwTicket"]],
+    ["gVentas","🧾 Ventas",false,["dwAnalisis","dwHistorial"]],
+    ["gOperacion","🍳 Operación",false,["dwPromos","dwCatalogo","dwConfig","dwSupplies","dwRuta","dwConsumo","dwInsumos"]],
+    ["gAyudaIvan","ℹ️ Ayuda y sesión",false,["dwInfo","dwTestMode","dwLock","dwLogout"]]
+  ];
+  var btns={};
+  plan.forEach(function(gr){gr[3].forEach(function(id){btns[id]=el(id)})});
+  nav.innerHTML="";createdGroups=[];
+  plan.forEach(function(gr){
+    var g=makeGroup(nav,gr[0],gr[1],gr[2]);
+    gr[3].forEach(function(id){if(btns[id])g.appendChild(btns[id])});
+  });
+  var cat=el("dwCatalogo");if(cat)cat.textContent="🚫 Disponibilidad / Catálogo";
+  var com=el("dwCompras");if(com)com.textContent="🛒 Gastos / Compras";
+  drawerGrouped=true;
+}
+function restoreDrawer(){
+  var nav=document.querySelector("#drawer nav");if(!nav||!drawerGrouped||!navSnapshot)return;
+  nav.innerHTML="";
+  navSnapshot.forEach(function(part){
+    if(part.header)nav.appendChild(part.header);
+    if(part.group){
+      nav.appendChild(part.group);
+      part.buttons.forEach(function(b){part.group.appendChild(b)});
+    }
+  });
+  var cat=el("dwCatalogo");if(cat)cat.textContent="📋 Catálogo";
+  var com=el("dwCompras");if(com)com.textContent="🛒 Compras y gastos";
+  createdGroups=[];drawerGrouped=false;
+}
+function syncDrawer(){
+  var promos=el("dwPromos"),apps=el("dwApps");
+  if(promos)promos.style.display=isIvan()?"":"none";
+  if(apps)apps.style.display=(isIvan()||roleNow()==="caja")?"":"none";
+  if(isIvan())groupDrawerIvan();else restoreDrawer();
+  if(drawerGrouped){
+    document.querySelectorAll("#drawer nav .dw-group").forEach(function(g){
+      var any=Array.prototype.some.call(g.querySelectorAll(":scope > button"),function(b){return b.style.display!=="none"});
+      g.style.display=any?"":"none";
+      var h=document.querySelector("#drawer nav .dw-group-h[data-dwg='"+g.id.replace("dwg-","")+"']");
+      if(h)h.style.display=any?"":"none";
+    });
+  }
+}
+function bindDrawerButtons(){
+  var p=el("dwPromos");
+  if(p&&!p.__lt4738){p.__lt4738=1;p.addEventListener("click",function(){
+    closeDrawer();
+    guardOwner(function(){openViewReal("promos")});
+  })}
+  var a=el("dwApps");
+  if(a&&!a.__lt4738){a.__lt4738=1;a.addEventListener("click",function(){
+    closeDrawer();openViewReal("corte");
+    setTimeout(function(){
+      var s=el("appsSettle");
+      if(s){
+        var acc=s.closest?s.closest(".acc"):null;
+        if(acc)acc.classList.add("open");
+        if(s.scrollIntoView)s.scrollIntoView({block:"start"});
+      }
+    },350);
+  })}
+  var lb=el("loyBalanceBtn");
+  if(lb&&!lb.__lt4738){lb.__lt4738=1;lb.addEventListener("click",queryBalance)}
+  var lr=el("loyRedeemBtn");
+  if(lr&&!lr.__lt4738){lr.__lt4738=1;lr.addEventListener("click",redeemLoyalty)}
+}
+cacheLoad();
+snapshotNav();
+bindDrawerButtons();
+syncDrawer();
+renderPromoBox();
+syncLoyBox();
+setInterval(function(){syncDrawer();syncLoyBox()},1500);
+setTimeout(function(){loadCfg();retryClaims();retryEarns()},1800);
+window.__ltPromosV2={cfg:function(){return cfg},calc:calcPromo,load:loadCfg,renderAdmin:renderAdmin};
 })();
 </script>
 </body>
