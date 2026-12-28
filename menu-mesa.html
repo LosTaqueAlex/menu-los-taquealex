@@ -337,7 +337,8 @@ var CATS = [
  {n:"Tacos Dorados", p:65, img:"tacos", d:"4 tacos gigantes que puedes repartir entre pollo o carne, acompañados de queso, crema, lechuga, cebolla, aguacate y salsa.", m:"<b>A repartir:</b> Pollo y Carne (4 en total)."},
  {n:"Enchiladas", p:75, img:"enchi", d:"4 piezas de tortilla rellenas de pollo desmenuzado, bañadas con salsa de la casa, acompañadas de crema, queso y cebolla."},
  {n:"Enchiladas Gratinadas", p:90, img:"enchi", d:"4 piezas de tortilla rellenas de pollo desmenuzado, bañadas con salsa de la casa y aderezadas con queso mozzarella gratinado."},
- {n:"Molletes Especiales", p:75, img:"enchi", d:"3 mitades de pan rellenas de longaniza y frijoles, bañadas con una costra de queso mozzarella y pico de gallo."},
+ {n:"Promo 2x1 Molletes Especiales", p:90, img:"enchi", d:"2 órdenes de Molletes Especiales por $90 en total. Solo hoy lunes 28 de diciembre, recogiendo en tienda antes de la 1:00 PM. No se junta con otra promoción."},
+  {n:"Molletes Especiales", p:75, img:"enchi", d:"3 mitades de pan rellenas de longaniza y frijoles, bañadas con una costra de queso mozzarella y pico de gallo."},
  {n:"Milanesa de Pollo", p:90, img:"club", d:"2 piezas de milanesa empanizada de pollo, acompañada de ensalada de la casa y una porción de papas a la francesa."},
  {n:"Club Sándwich", p:95, img:"club", d:"2 sándwiches de tres pisos, elaborados con jamón, queso americano, queso mozzarella, cebolla, jitomate, lechuga y rajas de chile. Acompañado de papas a la francesa y sus aderezos."},
  {n:"Cereal Preparado", p:35, img:"hotcakes", d:"Vaso de 16 oz preparado con fruta de temporada, elección de cereal y yogurt disponible."},
@@ -379,7 +380,9 @@ var IMG = {hero:"data:image/webp;base64,UklGRihgAQBXRUJQVlA4IBxgAQBQ1gSdASogAxUC
 var ALT = {hero:"Tacos recién hechos para compartir", tacos:"Tacos al pastor con piña, cebolla, cilantro y limón", chila:"Chilaquiles con salsa, crema, queso, cebolla y huevo", huevos:"Huevos al gusto con frijoles y salsa", hotcakes:"Hotcakes con miel y mantequilla", torta:"Torta mexicana en bolillo con aguacate y jitomate", enchi:"Enchiladas de pollo con queso gratinado y crema", club:"Sándwich tipo club con papas a la francesa", agua:"Aguas frescas bien frías"};
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function promoMolletesMesaOk(){try{var d=new Date();var ds=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Mexico_City",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d);var h=0,m=0;parts.forEach(function(x){if(x.type==="hour")h=parseInt(x.value,10)||0;if(x.type==="minute")m=parseInt(x.value,10)||0});return ds==="2026-12-28"&&(h*60+m)<780}catch(e){return false}}
 function itemHTML(it){
+  if(it.n==="Promo 2x1 Molletes Especiales"&&!promoMolletesMesaOk())return "";
   var price = it.p!==null && it.p!==undefined ? "$"+it.p+(it.pu?"<small>"+esc(it.pu)+"</small>":"") : esc(it.pl||"");
   var badge = REC_NAMES[it.n] ? '<span class="badge fav">★ El favorito</span>' : '';
   var h = '<article class="item" data-search="'+esc((it.n+" "+it.d).toLowerCase())+'">'
@@ -395,7 +398,7 @@ function itemsOf(cat){ var out=[]; if(cat.items) out=out.concat(cat.items); if(c
 
 var root = document.getElementById("menuRoot");
 
-/* ===== v47.33 (precios 2027 automáticos de v47.31) =====
+/* ===== v47.37 (promo 2x1 molletes SOLO HOY 28-dic-2026 hasta la 1:00 PM; precios 2027 automáticos de v47.31) =====
    Entran en vigor el 1-ene-2027 07:00 hora de México
    (America/Mexico_City, UTC-6 = 13:00 UTC), sin importar la zona
    del aparato. Antes de ese momento todo sigue con precios 2026.
@@ -418,6 +421,7 @@ function ltProgramarCambioPrecios(){
   }
 }
 ltProgramarCambioPrecios();
+(function(){var fin=Date.UTC(2026,11,28,18,0,0);var falta=fin-Date.now();if(falta>0&&falta<7*24*3600*1000)setTimeout(function(){try{location.reload()}catch(e){}},falta+600)})();
 
 function ltAplicarPrecios2027Mesa(){
   if(!ltPrecios2027Activos())return false;
