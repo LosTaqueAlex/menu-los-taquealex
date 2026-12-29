@@ -1979,7 +1979,7 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN de Ivan, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.41</b> · Última actualización: <b>29 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.42</b> · Última actualización: <b>29 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -4108,7 +4108,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-29-v47.41-movil";
+var POS_VERSION="2026-12-29-v47.42-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -21039,7 +21039,7 @@ window.__lt4740api={forecast:forecast,admPlan:ADM_PLAN,admFooter:ADM_FOOTER,favI
 </script>
 
 <style id="lt-v4741-css">
-/* v47.41 corrección navegación/configuración */
+/* v47.42 corrección navegación/configuración */
 #drawerWrap{position:fixed;inset:0;z-index:400}
 #drawer{position:absolute;top:0;left:0;bottom:0;height:100%;max-height:none;display:block!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;touch-action:pan-y!important;overscroll-behavior:contain;box-sizing:border-box;padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
 #drawer nav{display:flex;flex-direction:column;gap:8px}
@@ -21057,7 +21057,7 @@ dialog{max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-a
 @media(max-width:560px){.lt4741-grid{grid-template-columns:1fr}}
 </style>
 <script id="lt-v4741">
-/* v47.41: causa raíz menú pegado = tres sincronizadores cada 1.5 s
+/* v47.42: causa raíz menú pegado = tres sincronizadores cada 1.5 s
    (drawer v47.38, administrativo v47.40 e Importar) tocaban display/
    movían botones del cajón abierto; en WebView eso mata el gesto y
    regresa el scroll. Aquí: scroll protegido, toque directo por
@@ -21098,7 +21098,7 @@ document.addEventListener("click",function(ev){
  if(!b||!ACTIONS[b.id])return;
  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
  if(typeof closeDrawer==="function")closeDrawer();
- try{ACTIONS[b.id]()}catch(e){console.error("v47.41 menú",b.id,e)}
+ try{ACTIONS[b.id]()}catch(e){console.error("v47.42 menú",b.id,e)}
 },true);
 /* Diálogos: siempre con ✕ visible y cierre tocando fuera */
 document.querySelectorAll("dialog").forEach(function(d){
@@ -21169,6 +21169,111 @@ function buildCfgHub(){
 }
 buildCfgHub();setInterval(buildCfgHub,2000);
 window.__lt4741={buildCfgHub:buildCfgHub,actions:Object.keys(ACTIONS),cfg:CFG.length};
+})();
+</script>
+
+<style id="lt-v4742-css">
+/* v47.42 menú plano claro de Ivan: sin acordeón ni barras negras */
+#drawer{background:#FFFDF7!important;color:#171310}
+#drawer nav .dw-group-h{background:#FFF6E3!important;color:#171310!important;border:1px solid #E7D9B8!important}
+#drawer nav .dw-group-h .dw-ar{color:#8C6228!important}
+body.lt-role-dueno .badge-r2{background:#FFF3D6!important;color:#171310!important;border:1.5px solid #C9A227}
+.lt4740-kind.on{background:#FFF3D6!important;color:#171310!important;border-color:#C9A227!important}
+#ltAdmSearchRow{display:flex;gap:8px}
+#ltAdmSearchRow input{flex:1;min-width:0;min-height:52px;font-size:16.5px;padding:10px 14px;border:1.5px solid #E7D9B8;border-radius:14px;background:#fff;color:#171310;box-sizing:border-box}
+.lt42-head{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#8C6228;margin:14px 2px 2px;pointer-events:none}
+#drawer nav button.lt42-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:60px;padding:12px 14px;background:#fff!important;color:#171310!important;border:1.5px solid #E7D9B8!important;border-radius:14px;text-align:left;touch-action:pan-y;white-space:normal}
+#drawer nav button.lt42-row b{font-size:16.5px;font-weight:900}
+#drawer nav button.lt42-row small{font-size:13.5px;font-weight:600;color:#6B5D4F;line-height:1.3}
+#drawer nav button.lt42-row:active{background:#FFF3D6!important}
+.lt42-parked{display:none!important}
+</style>
+<script id="lt-v4742">
+/* v47.42: menú plano de Ivan. Causa raíz: tres sincronizadores
+   (v47.38/v47.40/Importar) rearmaban el cajón y el acordeón
+   negro escondía opciones; los encabezados bloqueaban el toque.
+   Aquí lista directa estable: se construye una vez, buscador
+   filtra, un solo handler por delegación. */
+(function(){
+"use strict";
+function el(id){return document.getElementById(id)}
+function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function isIvan(){try{var u=window.LT4718&&LT4718.current?LT4718.current():null;return !!(u&&u.role==="dueno")}catch(e){return document.body.classList.contains("lt-role-dueno")}}
+function scrollToId(id){[420,1300].forEach(function(ms){setTimeout(function(){var e=el(id);if(!e)return;var a=e.closest?e.closest(".acc"):null;if(a)a.classList.add("open");if(e.scrollIntoView)e.scrollIntoView({block:"start"})},ms)})}
+var ACTIONS={
+ corte:function(){openViewReal("corte")},
+ apps:function(){openViewReal("corte");setTimeout(function(){var s=el("appsSettle");if(s){var a=s.closest?s.closest(".acc"):null;if(a)a.classList.add("open");s.scrollIntoView({block:"start"})}},450)},
+ nomina:function(){openViewReal("nomina")},
+ compras:function(){openViewReal("compras")},
+ ticket:function(){openViewReal("ticket")},
+ analisis:function(){if(typeof openView==="function")openView("analisis");else openViewReal("analisis")},
+ historial:function(){openViewReal("historial")},
+ corregir:function(){openViewReal("corte");scrollToId("paidList")},
+ promos:function(){if(typeof guardOwner==="function")guardOwner(function(){openViewReal("promos")});else openViewReal("promos")},
+ catalogo:function(){openViewReal("catalogo")},
+ insumos:function(){openViewReal("insumos")},
+ faltantes:function(){var b=el("dwInsumos");if(b)b.click()},
+ importar:function(){var b=el("dwImport");if(b)b.click()},
+ consumo:function(){openViewReal("consumo")},
+ usuarios:function(){openViewReal("config");scrollToId("ltUsersAdmin")},
+ ruta:function(){openViewReal("ruta")},
+ config:function(){openViewReal("config");if(window.__lt4741&&__lt4741.buildCfgHub)setTimeout(__lt4741.buildCfgHub,60)},
+ dias:function(){openViewReal("config");scrollToId("closedDaysList")},
+ pruebas:function(){var b=el("dwTestMode");if(b)b.click()},
+ info:function(){openViewReal("info")},
+ bloquear:function(){var b=el("dwLock");if(b)b.click()},
+ salir:function(){var b=el("dwLogout");if(b)b.click()}
+};
+var PLAN=[
+ ["Dinero",[["corte","🧮 Corte de caja","Cuánto debe haber en caja y cierre"],["apps","📱 Apps por cobrar","DiDi, Uber y Rappi: cuánto te deben"],["nomina","💵 Nómina","Pago semanal de Christov y Midory"],["compras","🛒 Gastos y compras","Registrar y ver gastos"],["ticket","🎫 Leer ticket / nota","Foto de un ticket para registrar la compra"],["analisis","📊 Análisis del mes","Ventas, gastos y ganancia"],["historial","🧾 Historial de comandas","Buscar comandas"],["corregir","🔧 Corregir pago","Solo tú: método de un cobro registrado"]]],
+ ["Promociones",[["promos","🎟️ Promociones","Crear promos por día, horario y canal"]]],
+ ["Productos e insumos",[["catalogo","🚫 Disponibilidad y catálogo","Apagar productos agotados"],["insumos","🌽 Insumos y recetas","Fotos, compras, existencias y recetas"],["faltantes","🧾 Reportar faltantes","Lista de insumos que faltan"],["importar","📥 Importar / exportar","Productos e insumos en CSV o Excel"]]],
+ ["Equipo",[["consumo","🍽️ Consumo del equipo","Lo que el equipo toma o se prepara"],["usuarios","👥 Usuarios y PINs","Crear usuarios, roles y reiniciar PIN"],["ruta","🗺️ Ruta de reparto","Pedidos a domicilio en el mapa"]]],
+ ["Configuración",[["config","⚙️ Configuración general","Todo lo configurable del sistema"],["dias","📅 Días cerrados","Marcar días sin servicio"],["pruebas","🧪 Modo de pruebas","Practicar sin tocar datos reales"],["info","ℹ️ Información","Ayuda, versión y cómo funciona"],["bloquear","🔒 Bloquear pantalla","Pedir PIN para volver a entrar"],["salir","🚪 Cerrar sesión","Salir de tu usuario"]]]
+];
+function buildFlat(){
+ if(!isIvan())return;
+ var nav=document.querySelector("#drawer nav");if(!nav)return;
+ if(nav.querySelector(".lt42-row")&&el("ltAdmSearchRow"))return;
+ var parked=document.createElement("div");parked.className="lt42-parked";parked.id="lt42Parked";
+ Array.prototype.slice.call(nav.childNodes).forEach(function(n){parked.appendChild(n)});
+ nav.innerHTML="";
+ var sr=document.createElement("div");sr.id="ltAdmSearchRow";
+ sr.innerHTML="<input id='ltAdmSearch' type='search' placeholder='🔎 Buscar opción… ej. nómina' aria-label='Buscar opción'>";
+ nav.appendChild(sr);
+ var empty=document.createElement("div");empty.id="ltAdmEmpty";empty.className="hidden";empty.textContent="Sin opciones para esa búsqueda.";nav.appendChild(empty);
+ PLAN.forEach(function(gr){
+  var h=document.createElement("div");h.className="lt42-head";h.textContent=gr[0];nav.appendChild(h);
+  gr[1].forEach(function(row){
+   var b=document.createElement("button");b.type="button";b.className="lt42-row";b.setAttribute("data-act",row[0]);
+   b.setAttribute("data-k",norm(gr[0]+" "+row[1]+" "+row[2]));
+   b.innerHTML="<b>"+row[1]+"</b><small>"+row[2]+"</small>";
+   nav.appendChild(b);
+  });
+ });
+ nav.appendChild(parked);
+ var inp=el("ltAdmSearch");
+ if(inp)inp.addEventListener("input",function(){
+  var q=norm(inp.value).trim(),any=false,head=null,headShown=0;
+  Array.prototype.forEach.call(nav.children,function(n){
+   if(n.classList.contains("lt42-head")){if(head)head.style.display=headShown?"":"none";head=n;headShown=0;return}
+   if(n.classList.contains("lt42-row")){var hit=!q||n.getAttribute("data-k").indexOf(q)>=0;n.style.display=hit?"":"none";if(hit){headShown++;any=true}}
+  });
+  if(head)head.style.display=headShown?"":"none";
+  empty.classList.toggle("hidden",any);
+ });
+}
+document.addEventListener("click",function(ev){
+ var b=ev.target&&ev.target.closest?ev.target.closest("#drawer nav button.lt42-row"):null;
+ if(!b)return;
+ ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+ var act=b.getAttribute("data-act");
+ if(typeof closeDrawer==="function")closeDrawer();
+ try{if(ACTIONS[act])ACTIONS[act]()}catch(e){console.error("v47.42 menú",act,e)}
+},true);
+buildFlat();
+setInterval(buildFlat,700);
+window.__lt4742={actions:Object.keys(ACTIONS),plan:PLAN};
 })();
 </script>
 </body>
