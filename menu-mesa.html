@@ -239,7 +239,7 @@ footer b{color:var(--ink)}
 }
 
 </style>
-<style id="ltV4738mesa">/* v47.39 · marcador v47.50 · promos vigentes hoy, solo informativo: lista limpia, bronce marca */
+<style id="ltV4738mesa">/* v47.39 · marcador v47.51 · promos vigentes hoy, solo informativo: lista limpia, bronce marca */
 .pv2mesa{max-width:1100px;margin:14px auto 0;padding:0 16px}
 .pv2mesa-in{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .pv2mesa h2{margin:0 0 2px;font-size:18px;color:var(--ink)}
@@ -812,17 +812,18 @@ function productBlocked(name,off){off=off||state.off;if(norm(name).indexOf("chil
 function cartOffFound(cart,off){var found=[];(cart||[]).forEach(function(ci){var texts=[];if(norm(ci.name).indexOf("chilaquil")>=0)texts.push(ci.name);String(ci.specs||"").split(" · ").forEach(function(x){if(x.indexOf("Nota:")!==0)texts.push(x)});texts.forEach(function(x){if(isOff(x,off)&&found.indexOf(x)<0)found.push(x)})});return found}
 /* Promos tienda/local: calculo identico al servidor (por renglon) */
 function mxNowParts(d){d=d||new Date();try{var ds=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);var hm=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Mexico_City",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);return{date:ds,time:hm}}catch(e){return{date:"",time:""}}}
-function promoEligible(p,cart,sub,nowParts,reserved){
+function promoEligible(p,cart,sub,nowParts,reserved,lockedAt){
   if(!p||!p.name||p.id==null)return null;
   if(p.posOnly===true||p.posOnly===1||p.posOnly==="true"||String(p.type||"").trim()==="pos_bundle"||String(p.channel||"").trim()==="pos_tienda")return null; /* v47.50 solo POS */
   if(p.active===false||p.active===0||p.active==="false"||p.active==="0")return null;
   if(["recoger","tienda","todos"].indexOf(String(p.channel||"todos"))<0)return null;
   if(["2x1","3x1","2xprecio","pct","compra_ahorra"].indexOf(p.type)<0)return null;
   var np=nowParts||mxNowParts();
-  if(p.dateFrom&&np.date<String(p.dateFrom).slice(0,10))return null;
-  if(p.dateTo&&np.date>String(p.dateTo).slice(0,10))return null;
-  if(p.timeFrom&&np.time<String(p.timeFrom).slice(0,5))return null;
-  if(p.timeTo&&np.time>String(p.timeTo).slice(0,5))return null;
+  /* v47.51 Promo respetada: si se agregó dentro del bloque, vale
+     esa hora de ingreso aunque se envíe/cobre después. */
+  var lp=lockedAt&&lockedAt[p.id]?lockedAt[p.id]:null;
+  function inWin(x){return !(p.dateFrom&&x.date<String(p.dateFrom).slice(0,10))&&!(p.dateTo&&x.date>String(p.dateTo).slice(0,10))&&!(p.timeFrom&&x.time<String(p.timeFrom).slice(0,5))&&!(p.timeTo&&x.time>String(p.timeTo).slice(0,5))}
+  if(!inWin(np)&&!(lp&&inWin(lp)))return null;
   var cupo=Math.floor(+p.cupo||0),used=Math.floor(+p.used||0);
   if(cupo>0&&used>=cupo)return null;
   if((+p.minBuy||0)>0&&sub<Math.round((+p.minBuy)*100))return null;
@@ -850,11 +851,11 @@ function promoEligible(p,cart,sub,nowParts,reserved){
   });
   return{promo:p,disc:disc,lineIx:lines.length?lines[0].ix:0,alloc:alloc};
 }
-function totals(cart,promos,nowParts){
+function totals(cart,promos,nowParts,lockedAt){
   var sub=0;(cart||[]).forEach(function(ci){sub+=ci.qty*ci.unit_price_cents});
   var reserved={},applied=[],disc=0;
   (promos||[]).forEach(function(p){
-    var c=promoEligible(p,cart,sub,nowParts,reserved);
+    var c=promoEligible(p,cart,sub,nowParts,reserved,lockedAt);
     if(!c)return;
     reserved=c.alloc||reserved;disc+=c.disc;applied.push(c);
   });
@@ -864,7 +865,7 @@ function totals(cart,promos,nowParts){
 function buildItems(cart,promoCalc){
   var items=(cart||[]).map(function(ci,ix){
     var specs=ci.specs||"";
-    (Array.isArray(promoCalc)?promoCalc:(promoCalc?[promoCalc]:[])).forEach(function(pc){if(ix===pc.lineIx){var mk="PROMO_V2:"+pc.promo.id+" · "+pc.promo.name;if(specs.indexOf(mk)<0)specs=specs?(specs+" · "+mk):mk}});
+    (Array.isArray(promoCalc)?promoCalc:(promoCalc?[promoCalc]:[])).forEach(function(pc){if(ix===pc.lineIx){var lp=state.promoLockedAt&&state.promoLockedAt[pc.promo.id];var mk="PROMO_V2:"+pc.promo.id+" · "+pc.promo.name+(lp?" · Promo respetada, ingreso "+lp.time:"");if(specs.indexOf(mk)<0)specs=specs?(specs+" · "+mk):mk}});
     return{name:ci.name,qty:ci.qty,unit_price_cents:ci.unit_price_cents,specs:specs};
   });
   var qPromo=0;items.forEach(function(i){if(i.name==="Promo 2x1 Molletes Especiales")qPromo+=i.qty});
@@ -872,7 +873,7 @@ function buildItems(cart,promoCalc){
   return items;
 }
 function buildOrder(o){
-  var t=totals(o.cart,o.promos,o.nowParts);
+  var t=totals(o.cart,o.promos,o.nowParts,o.lockedAt||state.promoLockedAt);
   var notes="MESA "+o.mesa+" · Ronda "+(o.round||1)+" · Pedido desde la mesa (QR) · Paga al final en caja · Tel: "+o.phone;
   var cn=cleanNote(o.note,120);if(cn)notes+=" · Nota del cliente: "+cn;
   return{channel:"mesa",status:"nuevo",
@@ -888,6 +889,14 @@ function buildOrder(o){
 window.__ltMesaPedir={validMesa:validMesa,normalizePhone:normalizePhone,totals:totals,
   promoEligible:promoEligible,buildOrder:buildOrder,buildItems:buildItems,
   cartOffFound:cartOffFound,productBlocked:productBlocked,state:state};
+function lockMesaPromos(t){
+  state.promoLockedAt=state.promoLockedAt||{};
+  var applied=(t&&t.promos)||[];
+  applied.forEach(function(c){if(!state.promoLockedAt[c.promo.id])state.promoLockedAt[c.promo.id]=mxNowParts()});
+  Object.keys(state.promoLockedAt).forEach(function(id){
+    if(!applied.some(function(c){return String(c.promo.id)===String(id)}))delete state.promoLockedAt[id];
+  });
+}
 /* ---------- UI ---------- */
 function sb(path,opts){opts=opts||{};opts.headers=Object.assign({"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},opts.headers||{});
   var ctl=null,tm=null;if(!opts.signal&&typeof AbortController!=="undefined"){try{ctl=new AbortController();opts.signal=ctl.signal;tm=setTimeout(function(){try{ctl.abort()}catch(e){}},15000)}catch(e){}}
@@ -911,7 +920,7 @@ function renderCartBar(){
   var n=0;state.cart.forEach(function(ci){n+=ci.qty});
   var bar=$("ltCartBar");if(!bar)return;
   bar.hidden=!n;
-  if(n){var t=totals(state.cart,state.promos);
+  if(n){var t=totals(state.cart,state.promos,null,state.promoLockedAt);lockMesaPromos(t);
     $("ltCartTxt").textContent="Ver mi pedido ("+n+")"+(state.mesa?" · Mesa "+state.mesa:"");
     $("ltCartTotal").textContent=money(t.total_cents)+(t.discount_cents?" · promo −"+money(t.discount_cents):"");
   }
