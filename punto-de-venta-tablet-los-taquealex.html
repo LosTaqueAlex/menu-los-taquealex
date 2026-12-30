@@ -1125,7 +1125,19 @@ body.lt-role-dueno #promoV2Box .adv {min-height:52px}
 body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;flex-wrap:wrap;
   font-weight:800;font-size:16.5px}
 </style>
-</head>
+<style id="ltSimpleAdd49">
+#pDlg h3{font-size:24px;line-height:1.15}
+#pDlg #pDesc{font-size:15px;margin:4px 0 10px}
+#pDlg .opt>span{font-size:16px;font-weight:800}
+#pDlg .chip{min-height:54px;padding:12px 18px;font-size:16px}
+#pDlg #pAdd{min-height:64px;font-size:18px;font-weight:900;flex:1}
+#pDlg #pPriceRow{font-size:19px;margin:10px 0 4px}
+#pDlg details.lt-extras{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+#pDlg details.lt-extras>summary{font-weight:800;font-size:16px;min-height:44px;cursor:pointer}
+#posBundleDlg .chip{min-height:54px;padding:12px 18px;font-size:16px}
+#posBundleDlg details.lt-extras{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+#posBundleDlg details.lt-extras>summary{font-weight:800;font-size:16px;min-height:44px;cursor:pointer}
+</style></head>
 <body>
 <div id="bgDecor" aria-hidden="true"></div>
 
@@ -1813,7 +1825,7 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN de Ivan, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.48</b> · Última actualización: <b>30 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.49</b> · Última actualización: <b>30 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -2086,8 +2098,8 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
   <div id="pOpts"></div>
   <div id="pUnits" class="hidden"></div>
   <label id="pUnitRow" class="hidden" style="gap:8px;align-items:center;margin-top:10px;font-weight:700;cursor:pointer"><input type="checkbox" id="pUnitMode" style="width:22px;height:22px;vertical-align:middle"> Cada uno diferente <span class="small" style="font-weight:400">(elegir las opciones por unidad, sin agregar de uno en uno)</span></label>
-  <label for="pNotes">Notas / especificaciones</label>
-  <textarea id="pNotes" rows="2" placeholder="Ej. bien dorados, poca salsa…" readonly data-guard></textarea>
+  <details class="lt-extras"><summary>Nota opcional</summary>
+  <textarea id="pNotes" rows="2" placeholder="Ej. bien dorados, poca salsa…" readonly data-guard></textarea></details>
   <div id="pQtyRow">
     <label for="pQty">Cantidad</label>
     <div class="qty-step">
@@ -2095,10 +2107,9 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
       <input type="number" id="pQty" value="1" min="1" max="30" inputmode="numeric" enterkeyhint="done" readonly data-guard>
       <button type="button" class="qty-btn" id="pQtyPlus" aria-label="Agregar uno">+</button>
     </div>
-    <p class="small" style="margin:4px 0 0">Teclea la cantidad y confirma con la palomita ✓ del teclado: agrega el producto igual que el botón de abajo.</p>
   </div>
   <p id="pDlgMsg" class="err" style="margin:6px 0 0;min-height:18px"></p>
-  <p id="pPriceRow">Precio: <b id="pPrice"></b></p>
+  <p id="pPriceRow">Total: <b id="pPrice"></b></p>
   <div class="dlg-actions">
     <button value="cancel" formnovalidate>Cancelar</button>
     <button id="pAdd" value="ok" style="background:var(--red);color:#fff;border:0">Agregar a la comanda</button>
@@ -2834,14 +2845,14 @@ var CAT=[
 {n:"Paquete Familiar El Taquealazo",e:20,p:449,d:"12 tacos a repartir + 2 L de agua fresca + papas a la francesa.",opts:CARNES,ol:"Carne principal",tacos:12}]},
 {id:"desayunos-completos",name:"Desayunos Completos",eta:10,items:[
 {n:"Paquete Huevos al Gusto",p:85,d:"Huevos con proteína a elegir, frijoles, tortillas, fruta y bebida.",opts:["Jamón","Salchicha","Longaniza","A la Mexicana","Pechuga","Chuleta","Bistec","Suadero","Pastor","Campechano"],ol:"Proteína",bebida:1},
-{n:"Paquete Hotcakes Completo",p:85,d:"Hotcakes con mantequilla, fruta y bebida. Acompañamiento incluido a elegir: lechera, miel de maple o cajeta.",bebida:1,acomp:1}]},
+{n:"Paquete Hotcakes Completo",p:85,d:"Hotcakes con mantequilla, fruta y bebida. Topping opcional incluido: lechera, miel de maple o cajeta; o solitos, sin topping.",bebida:1,acomp:1}]},
 {id:"chilaquiles",name:"Chilaquiles",eta:10,items:[
    {n:"Chilaquiles Solos",p:null,d:"Totopos con salsa a elegir, crema, queso, cebolla y bolillo.",vars:[["Chicos",25],["Grandes",45]],salsa:1,consin:["Crema","Cebolla","Queso"],extra:[["Huevo",20],["Pollo",20],["Longaniza",20],["Chuleta",20],["Suadero",25],["Bistec",25],["Campechano",25],["Pastor",25]]},
 {n:"Paquete Chilaquiles",p:85,d:"Chilaquiles con proteína, fruta y bebida.",opts:["Huevo","Pollo / Pechuga","Longaniza","Chuleta","Suadero","Bistec","Campechano","Pastor"],ol:"Proteína",salsa:1,consin:["Crema","Cebolla","Queso"],bebida:1},
 {n:"Paquete Chilaquilero Express",p:65,d:"Chilaquiles chicos con carne a elegir + agua fresca 1/2 L.",opts:CARNES,ol:"Carne",salsa:1,consin:["Crema","Cebolla","Queso"]},
 {n:"Familiar Chilaquilero",e:20,p:329,d:"4 órdenes grandes a repartir + 2 L de agua fresca.",opts:["Huevo","Pollo / Pechuga","Longaniza","Chuleta","Suadero","Bistec","Campechano","Pastor"],ol:"Proteína principal",salsa:1,consin:["Crema","Cebolla","Queso"],reparto:4}]},
 {id:"almuerzos",name:"Desayunos y Casi Almuerzos",eta:10,items:[
-{n:"Hotcakes (3 Piezas)",p:65,d:"Con mantequilla. Acompañamiento incluido a elegir: lechera, miel de maple o cajeta.",acomp:1},
+{n:"Hotcakes (3 Piezas)",p:65,d:"Con mantequilla. Topping opcional incluido: lechera, miel de maple o cajeta; o solitos, sin topping.",acomp:1},
 {n:"Tortas Sencillas",p:35,d:"Bolillo con jamón, salchicha o huevo, mayonesa, lechuga, jitomate, cebolla, aguacate y rajas.",opts:["Jamón","Salchicha","Huevo"],ol:"Relleno",consin:["Mayonesa","Lechuga","Jitomate","Cebolla","Aguacate","Rajas"]},
 {n:"Sincronizadas Jamón y Queso",p:70,d:"2 sincronizadas con frijoles y lechuga, papas y pico de gallo.",consin:["Frijoles","Pico de gallo"]},
 {n:"Cuernito de Jamón y Queso",p:65,d:"Cuernito grande con jamón, queso americano y papas."},
@@ -3946,7 +3957,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-30-v47.48";
+var POS_VERSION="2026-12-30-v47.49";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -5621,7 +5632,7 @@ function chipGroup(label,vals,single,sel){
     b.textContent=off?(v+" · Agotado"):v;
     if(off){b.disabled=true;b.classList.add("off")}
     b.addEventListener("click",function(){
-      if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
+      if(single){var _was=b.classList.contains("on");c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});if(!(_was&&/Topping opcional/.test(label)))b.classList.add("on")}
       else{b.classList.toggle("on")}
       updPrice();
     });
@@ -5792,7 +5803,7 @@ function blockChips(vals,single,isOn,onPick,useOff,offFn){
     if(off){b.disabled=true;b.classList.add("off")}
     b.addEventListener("click",function(){
       onPick(v);
-      if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
+      if(single){var _was=b.classList.contains("on");c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});if(!(_was&&/Topping opcional/.test(label)))b.classList.add("on")}
       else b.classList.toggle("on");
     });
     c.appendChild(b);
@@ -5857,7 +5868,10 @@ function openProduct(it,appMode){
   cur.dblocks=null;cur.dblocksEl=null;cur.dblocksErr=false;
   var qr=$("pQtyRow");if(qr)qr.classList.toggle("hidden",cur.multi);
   var box=$("pOpts");box.innerHTML="";cur.groups=[];
-  function push(k,el){cur.groups.push({k:k,el:el});box.appendChild(el)}
+  var extrasBox=document.createElement("details");extrasBox.className="lt-extras";extrasBox.innerHTML="<summary>Extras opcionales</summary>";
+  function push(k,el){cur.groups.push({k:k,el:el});
+    if(k==="sin"||k==="free"||k==="extra"||k==="quesillo")extrasBox.appendChild(el);
+    else box.appendChild(el)}
   if(it.vars&&cur.multi)push("multi",protStepperGroup(it));
   else if(it.vars)push("var",chipGroup("Tamaño / carne a elegir",it.vars.map(function(v){return v[0]}),true,[firstAvail(it.vars.map(function(v){return v[0]}))]));
   if(cur.packPer&&it.opts)push("pack",packStepperGroup(it));
@@ -5879,12 +5893,13 @@ function openProduct(it,appMode){
   if(it.free)push("free",chipGroup("Extras SIN costo (agregar)",it.free,false,[]));
   if(it.extra)push("extra",chipGroup(cur.appMode?"Proteína extra":"Proteína extra (+$)",it.extra.map(function(e){return cur.appMode?e[0]:(e[0]+" +$"+e[1])}),false,[]));
   if(it.quesillo)push("quesillo",chipGroup(cur.appMode?"Quesillo extra":"Quesillo extra +$"+QUESILLO_PRECIO,["Sí, agregar quesillo"],false,[]));
-  if(it.acomp)push("acomp",chipGroup("Acompañamiento incluido — elige uno (sin costo)",acompLabels(cur.appMode),true,[]));
+  if(it.acomp)push("acomp",chipGroup("Topping opcional incluido — máximo uno; sin elegir van solitos (sin costo)",acompLabels(cur.appMode),true,[]));
   /* Modo «cada uno diferente»: para productos con opciones cuando
      son 2 o más iguales pero cada uno con lo suyo (ej. 2 chilaquiles
      sencillos, uno con bistec y otro con pollo). Arranca apagado. */
   cur.ublocks=null;
   var uOk=!cur.multi&&!cur.packPer&&!cur.dblocks&&(it.vars||it.opts||it.salsa||it.consin||it.free||it.extra||it.quesillo||it.bebida);
+  if(extrasBox.children.length>1)box.appendChild(extrasBox);
   var uRow=$("pUnitRow");if(uRow)uRow.classList.toggle("hidden",!uOk);
   var uChk=$("pUnitMode");if(uChk)uChk.checked=false;
   var uBox=$("pUnits");if(uBox){uBox.innerHTML="";uBox.classList.add("hidden")}
@@ -5909,7 +5924,7 @@ function buildUnitGroups(it,appMode,container){
   if(it.free)push("free",chipGroup("Extras SIN costo (agregar)",it.free,false,[]));
   if(it.extra)push("extra",chipGroup(appMode?"Proteína extra":"Proteína extra (+$)",it.extra.map(function(e){return appMode?e[0]:(e[0]+" +$"+e[1])}),false,[]));
   if(it.quesillo)push("quesillo",chipGroup(appMode?"Quesillo extra":"Quesillo extra +$"+QUESILLO_PRECIO,["Sí, agregar quesillo"],false,[]));
-  if(it.acomp)push("acomp",chipGroup("Acompañamiento incluido — elige uno (sin costo)",acompLabels(appMode),true,[]));
+  if(it.acomp)push("acomp",chipGroup("Topping opcional incluido — máximo uno; sin elegir van solitos (sin costo)",acompLabels(appMode),true,[]));
   return groups;
 }
 function renderUnitBlocks(){
@@ -5973,7 +5988,7 @@ function curPrice(){return priceForGroups(cur.it,cur.groups)}
 function specsForGroups(groups){
   var specs=[];
   groups.forEach(function(g){
-    var s=g.el.getSel();if(!s.length)return;
+    var s=g.el.getSel();if(!s.length){if(g.k==="acomp")specs.push("Sin topping, solitos");return}
     if(g.k==="var"||g.k==="opt")specs.push(s[0]);
     if(g.k==="salsa")specs.push("Salsa: "+s[0]);
     if(g.k==="bebida")specs.push("Bebida: "+s[0]);
@@ -6006,13 +6021,13 @@ function updPrice(){
   }
   if(cur.dblocks){
     syncDesayunoCount();
-    $("pPrice").textContent=money(pc(curPrice()*(+($("pQty").value)||1)));
+    $("pPrice").textContent=money(pc(curPrice()*(+($("pQty").value)||1)));if(!cur.appMode)$("pAdd").textContent="Agregar · "+$("pPrice").textContent;
     return;
   }
   if(cur.ublocks){
     syncUnitCount();
     for(var ub=0;ub<cur.ublocks.length;ub++){
-      var ug=(cur.ublocks[ub].groups||[]).filter(function(x){return x.k==="acomp"||x.k==="bebida"})[0];
+      var ug=(cur.ublocks[ub].groups||[]).filter(function(x){return x.k==="bebida"})[0];
       if(ug&&!ug.el.getSel().length){var mu=$("pDlgMsg");if(mu)mu.textContent="Unidad "+(ub+1)+": elige "+(ug.k==="acomp"?"el acompañamiento incluido (lechera, miel de maple o cajeta)":"la bebida incluida")+".";return}
     }
     var totU=0;
@@ -6020,7 +6035,7 @@ function updPrice(){
     $("pPrice").textContent=money(pc(totU));
     return;
   }
-  $("pPrice").textContent=money(pc(curPrice()*(+($("pQty").value)||1)));
+  $("pPrice").textContent=money(pc(curPrice()*(+($("pQty").value)||1)));if(!cur.appMode)$("pAdd").textContent="Agregar · "+$("pPrice").textContent;
 }
 $("pQty").addEventListener("input",updPrice);
 /* ===== Cantidad con − / + y palomita del teclado (mejoras A y B) =====
@@ -6087,7 +6102,7 @@ function confirmProductAdd(){
     }
     var shared=[];
     cur.groups.forEach(function(g){
-      var s=g.el.getSel();if(!s.length)return;
+      var s=g.el.getSel();if(!s.length){if(g.k==="acomp")specs.push("Sin topping, solitos");return}
       if(g.k==="salsa")shared.push("Salsa: "+s[0]);
       if(g.k==="sin")shared.push("SIN: "+s.join(", "));
       if(g.k==="free")shared.push("Con: "+s.join(", "));
@@ -6116,7 +6131,7 @@ function confirmProductAdd(){
     cur.it.opts.forEach(function(nm){var c=cur.packCounts[nm]||0;if(c)partsP.push(c+" de "+nm)});
     var specsP=[targetP+" "+uP.p+": "+partsP.join(", ")];
     cur.groups.forEach(function(g){
-      var s=g.el.getSel();if(!s.length)return;
+      var s=g.el.getSel();if(!s.length){if(g.k==="acomp")specs.push("Sin topping, solitos");return}
       if(g.k==="salsa")specsP.push("Salsa: "+s[0]);
       if(g.k==="sin")specsP.push("SIN: "+s.join(", "));
       if(g.k==="free")specsP.push("Con: "+s.join(", "));
@@ -6155,7 +6170,7 @@ function confirmProductAdd(){
   if(cur.ublocks){
     syncUnitCount();
     for(var ub=0;ub<cur.ublocks.length;ub++){
-      var ug=(cur.ublocks[ub].groups||[]).filter(function(x){return x.k==="acomp"||x.k==="bebida"})[0];
+      var ug=(cur.ublocks[ub].groups||[]).filter(function(x){return x.k==="bebida"})[0];
       if(ug&&!ug.el.getSel().length){var mu=$("pDlgMsg");if(mu)mu.textContent="Unidad "+(ub+1)+": elige "+(ug.k==="acomp"?"el acompañamiento incluido (lechera, miel de maple o cajeta)":"la bebida incluida")+".";return}
     }
     var itU=cur.it,appU=cur.appMode,notesU=$("pNotes").value.trim();
@@ -6172,13 +6187,6 @@ function confirmProductAdd(){
   }
   /* Bebida incluida: sin bebida elegida NO se agrega (es obligatoria);
      el chip viene preseleccionado, esto es el candado por si acaso. */
-  if(cur.it.acomp){
-    var bgA=cur.groups.filter(function(x){return x.k==="acomp"})[0];
-    if(!bgA||!bgA.el.getSel().length){
-      var mbA=$("pDlgMsg");if(mbA)mbA.textContent="Elige el acompañamiento incluido: lechera, miel de maple o cajeta.";
-      return;
-    }
-  }
   if(cur.it.bebida){
     var bgB=cur.groups.filter(function(x){return x.k==="bebida"})[0];
     if(!bgB||!bgB.el.getSel().length){
@@ -6188,7 +6196,7 @@ function confirmProductAdd(){
   }
   var it=cur.it,specs=[];
   cur.groups.forEach(function(g){
-    var s=g.el.getSel();if(!s.length)return;
+    var s=g.el.getSel();if(!s.length){if(g.k==="acomp")specs.push("Sin topping, solitos");return}
     if(g.k==="var"||g.k==="opt")specs.push(s[0]);
     if(g.k==="salsa")specs.push("Salsa: "+s[0]);
     if(g.k==="bebida")specs.push("Bebida: "+s[0]);
@@ -18618,7 +18626,7 @@ var CH_LABEL2={recoger:"Para recoger",tienda:"En tienda",envio:"A domicilio",tod
 var CACHE_KEY=(typeof TEST_MODE!=="undefined"&&TEST_MODE)?"lt_test_promos_v2":"lt_pos_promos_v2";
 var PEND_CLAIM_KEY=(typeof TEST_MODE!=="undefined"&&TEST_MODE)?"lt_test_promo_claims":"lt_pos_promo_claims";
 function defCfg(){return{promos:[],loyalty:{enabled:false,pct:1,minRedeem:20}}}
-var cfg=defCfg(),cfgLoaded=false,editingId=null,appliedId=null,formOpen=false;
+var cfg=defCfg(),cfgLoaded=false,editingId=null,appliedId=null,appliedIds=[],formOpen=false;
 function num(v,d){var n=parseFloat(v);return isNaN(n)?(d||0):n}
 function normCfg(j){
   var c=defCfg();
@@ -18631,7 +18639,7 @@ function normCfg(j){
       channel:CH_LABEL2[p.channel]?p.channel:"todos",
       cupo:Math.max(0,Math.round(num(p.cupo,0))),used:Math.max(0,Math.round(num(p.used,0))),
       active:p.active===true,
-      /* v47.48 paquetes automáticos 30/31: no perderlos al
+      /* v47.49 paquetes automáticos 30/31: no perderlos al
          guardar desde el apartado (normCfg es la única puerta). */
       posOnly:(p.posOnly===true||p.type==="pos_bundle"||p.channel==="pos_tienda"),
       qtyReq:Math.max(0,Math.round(num(p.qtyReq,0))),
@@ -18703,7 +18711,7 @@ function promoState(p){
 function channelOfTipo(tipo){return tipo==="recoger"?"recoger":(tipo==="domicilio"?"envio":"tienda")}
 function channelOfOrder(o){return o&&o.delivery_type==="recoger"?"recoger":(o&&o.delivery_type==="domicilio"?"envio":"tienda")}
 function cartSubtotal(items){return (items||[]).reduce(function(a,i){return a+(+i.unit_price_cents||0)*(+i.qty||1)},0)}
-function calcPromo(p,items,channelKey){
+function calcPromo(p,items,channelKey,reserved){
   var sub=cartSubtotal(items);
   var fail=function(reason){return{eligible:false,reason:reason,discount:0,subtotal:sub,qty:0,unit:0}};
   if(!p.active)return fail("La promoción está pausada.");
@@ -18728,14 +18736,16 @@ function calcPromo(p,items,channelKey){
       return fail("Solo en tienda (comer aquí, recoger o para llevar): no aplica a domicilio ni en apps.");
   }else if(p.channel!=="todos"&&p.channel!==channelKey)return fail("Solo aplica "+(CH_LABEL2[p.channel]||p.channel).toLowerCase()+".");
   if(p.type==="envio_gratis"&&channelKey!=="envio")return fail("El envío gratis solo aplica a domicilio.");
-  if((items||[]).some(function(i){return typeof isPromoMolletesLine==="function"&&isPromoMolletesLine(i)}))
-    return fail("Ya trae la promo 2x1 de molletes: ninguna promo se junta con otra.");
   if(p.minBuy>0&&sub<p.minBuy*100)return fail("Compra mínima "+money(Math.round(p.minBuy*100))+": faltan "+money(Math.round(p.minBuy*100)-sub)+".");
-  if(p.type==="pos_bundle")return calcPosBundle(p,items,sub,fail);
-  var qty=0,unit=null;
+  if(p.type==="pos_bundle")return calcPosBundle(p,items,sub,fail,reserved);
+  reserved=reserved||{};
+  var qty=0,unit=null,avail=[];
   if(p.product){
-    (items||[]).forEach(function(i){
-      if(i.name===p.product&&!i.free){qty+=(+i.qty||1);var u=+i.unit_price_cents||0;if(unit==null||u<unit)unit=u}
+    (items||[]).forEach(function(i,ix){
+      if(i.name===p.product&&!i.free&&!(typeof isPromoMolletesLine==="function"&&isPromoMolletesLine(i))){
+        var q=Math.max(0,(+i.qty||1)-(reserved[ix]||0));
+        if(q>0){avail.push({item:i,ix:ix,qty:q});qty+=q;var u=+i.unit_price_cents||0;if(unit==null||u<unit)unit=u}
+      }
     });
     if(!qty)return fail("Falta el producto: "+p.product+".");
   }
@@ -18752,9 +18762,25 @@ function calcPromo(p,items,channelKey){
   }
   discount=Math.max(0,Math.min(discount,sub));
   if(p.type!=="envio_gratis"&&discount<=0)return fail("Con esta comanda el descuento sale en $0.");
-  return{eligible:true,reason:"",discount:discount,subtotal:sub,qty:qty,unit:unit};
+  var usedQty=p.type==="2x1"||p.type==="2xprecio"?Math.floor(qty/2)*2:(p.type==="3x1"?Math.floor(qty/3)*3:(p.type==="envio_gratis"?1:(p.product?qty:0)));
+  var alloc={};Object.keys(reserved).forEach(function(k){alloc[k]=reserved[k]});
+  var need=usedQty;
+  avail.slice().sort(function(a,b){return a.item.unit_price_cents-b.item.unit_price_cents||a.ix-b.ix}).forEach(function(en){
+    if(need<=0)return;var take=Math.min(need,en.qty);alloc[en.ix]=(alloc[en.ix]||0)+take;need-=take;
+  });
+  return{eligible:true,reason:"",discount:discount,subtotal:sub,qty:qty,unit:unit,alloc:alloc,lineIx:avail.length?avail[0].ix:-1};
 }
 function promoById(id){return cfg.promos.filter(function(p){return p.id===id})[0]||null}
+function appliedCalcs(items,chKey){
+  var reserved={},out=[],keep=[];
+  appliedIds.forEach(function(id){
+    var p=promoById(id);if(!p)return;
+    var c=calcPromo(p,items,chKey,reserved);
+    if(c.eligible){reserved=c.alloc||reserved;out.push({p:p,c:c});keep.push(id)}
+  });
+  appliedIds=keep;appliedId=keep.length?keep[0]:null;
+  return out;
+}
 /* ---------- apartado Promociones (solo Ivan) ---------- */
 function productOptions(sel){
   var h="<option value=''>— Sin producto específico —</option>";
@@ -18797,7 +18823,7 @@ function renderAdmin(){
   var box=el("promosBody");if(!box)return;
   if(!isIvan()){box.innerHTML="";return}
   var h="";
-  h+="<p class='small'>Solo tú. Una promo por pedido, no se junta con otra.</p>";
+  h+="<p class='small'>Solo tú. Las promos se juntan entre sí.</p>";
   h+="<button class='adv green' type='button' id='promoNewBtn' style='min-height:56px;font-size:17px'>🎟️ Crear promoción</button>";
   h+="<div id='promoFormBox'></div>";
   if(!cfg.promos.length){
@@ -18828,7 +18854,7 @@ function renderAdmin(){
     askConfirm("🗑 Borrar promoción","Borrar <b>"+esc(p.name)+"</b> para siempre. Los pedidos ya registrados no cambian. Pide tu PIN.","Borrar",function(){
       guardOwner(function(){
         cfg.promos=cfg.promos.filter(function(x){return x.id!==p.id});
-        if(appliedId===p.id)appliedId=null;
+        appliedIds=appliedIds.filter(function(x){return x!==p.id});appliedId=appliedIds.length?appliedIds[0]:null;
         cacheSave();renderAdmin();renderPromoBox();saveCfg();
       });
     });
@@ -18960,7 +18986,7 @@ function renderRecommendations(){
   })});
 }
 
-/* ---------- v47.48 · PAQUETES AUTOMÁTICOS SOLO POS (pos_bundle) ----------
+/* ---------- v47.49 · PAQUETES AUTOMÁTICOS SOLO POS (pos_bundle) ----------
    Contrato (SQL paso 42 siembra los bloques; el POS solo los lee):
    {id:"posauto-…",name,type:"pos_bundle",channel:"pos_tienda",
     posOnly:true,value:<precio del paquete en $>,
@@ -18978,7 +19004,7 @@ function renderRecommendations(){
    - Descuento = suma de precios NORMALES de catálogo de los
      renglones del paquete − value. Los extras que el cliente agregue
      (quesillo, proteína extra) se cobran aparte: no entran al
-     descuento. Una promo por pedido; no se junta con folios ni con
+     descuento. Las promos se juntan entre sí; el folio no va sobre productos en promo, ni con
      la promo de molletes. Marcador PROMO_V2:<id> · <nombre> en el
      renglón principal al registrar (insertOrder, abajo). */
 function isPosBundle(p){return !!(p&&(p.type==="pos_bundle"||p.posOnly===true||p.channel==="pos_tienda"))}
@@ -19044,7 +19070,6 @@ function bundleNormalCents(b){
 function lineMatchesBundle(i,b){
   if(!i||i.name!==b.name||i.free)return false;
   if(typeof isPromoMolletesLine==="function"&&isPromoMolletesLine(i))return false;
-  if(/PROMO_V2:/.test(String(i.specs||"")))return false;
   if(!b.variant)return true;
   var segs=String(i.specs||"").split(" · ").map(function(x){return x.trim()});
   return segs.indexOf(b.variant)>=0;
@@ -19053,18 +19078,25 @@ function lineMatchesBundle(i,b){
    (nombre exacto + variante en specs, como los crea el diálogo de
    Venta: Tacos/Longaniza, Agua Fresca/1/2 Litro,
    Chilaquiles Solos/Grandes). */
-function calcPosBundle(p,items,sub,fail){
+function calcPosBundle(p,items,sub,fail,reserved){
   var reqs=bundleItemsOf(p);
   if(!reqs.length)return fail("Este paquete no trae productos configurados.");
-  var normal=0,missing=[];
+  reserved=reserved||{};
+  var normal=0,missing=[],alloc={};
+  Object.keys(reserved).forEach(function(k){alloc[k]=reserved[k]});
   reqs.forEach(function(b){
-    var have=0,minUnit=null;
-    (items||[]).forEach(function(i){
+    var have=0,minUnit=null,cands=[];
+    (items||[]).forEach(function(i,ix){
       if(lineMatchesBundle(i,b)){
-        have+=(+i.qty||1);
+        var q=Math.max(0,(+i.qty||1)-(alloc[ix]||0));
+        if(q>0){cands.push({item:i,ix:ix,qty:q});have+=q}
         var u=+i.unit_price_cents||0;
         if(minUnit==null||u<minUnit)minUnit=u;
       }
+    });
+    var need=b.qty;
+    cands.sort(function(a,c){return a.item.unit_price_cents-c.item.unit_price_cents||a.ix-c.ix}).forEach(function(en){
+      if(need<=0)return;var take=Math.min(need,en.qty);alloc[en.ix]=(alloc[en.ix]||0)+take;need-=take;
     });
     if(have<b.qty)missing.push(bundleItemLabel({name:b.name,qty:b.qty-have,variant:b.variant}));
     var nc=bundleNormalCents(b);
@@ -19076,7 +19108,7 @@ function calcPosBundle(p,items,sub,fail){
   if(discount<=0)return fail("Con estos precios el paquete no da descuento.");
   discount=Math.min(discount,sub);
   return{eligible:true,reason:"",discount:discount,subtotal:sub,qty:1,unit:normal,
-    bundle:true,normal:normal,mainName:reqs[0].name,mainVariant:reqs[0].variant||""};
+    bundle:true,normal:normal,mainName:reqs[0].name,mainVariant:reqs[0].variant||"",alloc:alloc};
 }
 var dismissedBundle={};
 function cartSig(items){
@@ -19109,7 +19141,7 @@ function renderPosBundleBar(){
       var normal=bundleItemsOf(p).reduce(function(a,b){
         var nc=bundleNormalCents(b);return a+(nc==null?0:nc*b.qty);
       },0);
-      var enComanda=appliedId===p.id;
+      var enComanda=appliedIds.indexOf(p.id)>=0;
       h+="<button type='button' class='adv' data-posbundle='"+esc(p.id)+"' style='width:100%;min-height:64px;margin:0 0 8px;text-align:left;font-size:17px;line-height:1.3'"+(tipo==="domicilio"?" disabled":"")+">"+
         (enComanda?"✓ En la comanda · ":"🎟️ ")+esc(p.name)+
         "<span style='display:block;font-weight:700;font-size:14px;opacity:.92'>"+
@@ -19152,7 +19184,7 @@ function bundleChips(label,vals,single,sel){
     b.textContent=off?(v+" · Agotado"):v;
     if(off){b.disabled=true;b.classList.add("off")}
     b.addEventListener("click",function(){
-      if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
+      if(single){var _was=b.classList.contains("on");c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});if(!(_was&&/Topping opcional/.test(label)))b.classList.add("on")}
       else b.classList.toggle("on");
     });
     c.appendChild(b);
@@ -19189,19 +19221,8 @@ function openPosBundle(p){
     alert2("🎟️ Promo solo en tienda","<b>"+esc(p.name)+"</b> aplica comer aquí, para recoger o para llevar en tienda. A domicilio y en apps no aplica.");
     return;
   }
-  if(appliedId===p.id){
-    alert2("🎟️ Ya está en la comanda","<b>"+esc(p.name)+"</b> ya está aplicada. Es una promo por pedido.");
-    return;
-  }
-  if(appliedId){
-    var otra=promoById(appliedId);
-    alert2("🎟️ Una promo por pedido","La comanda ya trae <b>"+esc(otra?otra.name:"otra promoción")+
-      "</b>. Quítala primero si quieres esta: ninguna promo se junta con otra.");
-    return;
-  }
-  var items=(typeof state!=="undefined"?state.vcart:[])||[];
-  if(items.some(function(i){return typeof isPromoMolletesLine==="function"&&isPromoMolletesLine(i)})){
-    alert2("🎟️ Una promo por pedido","La comanda ya trae la promo de molletes: ninguna promo se junta con otra.");
+  if(appliedIds.indexOf(p.id)>=0){
+    alert2("🎟️ Ya está en la comanda","<b>"+esc(p.name)+"</b> ya está aplicada. Puedes juntarla con otras promos.");
     return;
   }
   var reqs=bundleItemsOf(p),blocks=[];
@@ -19242,19 +19263,23 @@ function openPosBundle(p){
     head.style.cssText="margin:14px 0 2px;font-size:17px";
     head.textContent=bundleItemLabel(req)+(req.name==="Agua Fresca"?" · sabor del día":"");
     box.appendChild(head);
+    var extrasBox=null;
     function push(k,label,vals,single,sel,required){
       if(!vals||!vals.length)return;
       var g=bundleChips(label,vals,single,sel||[]);
       bl.groups.push({k:k,el:g,required:!!required,label:label});
-      box.appendChild(g);
+      if(k==="sin"||k==="free"||k==="extra"||k==="quesillo"){
+        if(!extrasBox){extrasBox=document.createElement("details");extrasBox.className="lt-extras";extrasBox.innerHTML="<summary>Extras opcionales</summary>";box.appendChild(extrasBox)}
+        extrasBox.appendChild(g);
+      }else box.appendChild(g);
     }
     if(it.opts)push("opt",it.ol||"A elegir",it.opts,true,[firstAvailSafe(it.opts)],true);
     if(it.salsa)push("salsa","Salsa",["Rojos","Verdes","Divorciados"],true,
       [firstAvailSafe(["Rojos","Verdes","Divorciados"])],true);
     if(it.bebida&&typeof DESAYUNO_BEBIDAS!=="undefined")
       push("bebida","Bebida incluida",DESAYUNO_BEBIDAS,true,[firstAvailSafe(DESAYUNO_BEBIDAS)],true);
-    if(it.acomp)push("acomp","Acompañamiento incluido — elige uno (sin costo)",
-      (typeof acompLabels==="function"?acompLabels():["Lechera","Miel de maple","Cajeta"]),true,[],true);
+    if(it.acomp)push("acomp","Topping opcional incluido — máximo uno; sin elegir van solitos (sin costo)",
+      (typeof acompLabels==="function"?acompLabels():["Lechera","Miel de maple","Cajeta"]),true,[],false);
     if(it.consin)push("sin","Quitar (SIN…)",it.consin,false,[]);
     if(it.free)push("free","Extras SIN costo (agregar)",it.free,false,[]);
     if(it.extra)push("extra","Proteína extra a precio normal (+$)",
@@ -19289,7 +19314,7 @@ function openPosBundle(p){
       var it=bl.it,req=bl.req,specs=[],extraPesos=0;
       if(req.variant)specs.push(req.variant);
       bl.groups.forEach(function(g){
-        var s=g.el.getSel();if(!s.length)return;
+        var s=g.el.getSel();if(!s.length){if(g.k==="acomp")specs.push("Sin topping, solitos");return}
         if(g.k==="opt")specs.push(s[0]);
         else if(g.k==="salsa")specs.push("Salsa: "+s[0]);
         else if(g.k==="bebida")specs.push("Bebida: "+s[0]);
@@ -19315,7 +19340,7 @@ function openPosBundle(p){
         specs:specs.join(" · "),eta:it.eta,
         prepKey:(typeof prepKeyOf==="function"?prepKeyOf(it):undefined)});
     });
-    appliedId=p.id;
+    if(appliedIds.indexOf(p.id)<0)appliedIds.push(p.id);appliedId=appliedIds[0];
     delete dismissedBundle[p.id];
     dlg.close();
     renderVCart();
@@ -19328,63 +19353,54 @@ function renderPromoBox(){
   renderPosBundleBar();
   var box=el("promoV2Box");if(!box)return;
   var items=(typeof state!=="undefined"?state.vcart:[])||[];
-  if(!items.length||!cfg.promos.length){box.classList.add("hidden");box.innerHTML="";appliedId=null;renderPosBundleBar();return}
+  if(!items.length||!cfg.promos.length){box.classList.add("hidden");box.innerHTML="";appliedIds=[];appliedId=null;renderPosBundleBar();return}
   box.classList.remove("hidden");
   var chKey=channelOfTipo(typeof pedTipo!=="undefined"?pedTipo:"aqui");
-  var applied=appliedId?promoById(appliedId):null;
-  var calc=applied?calcPromo(applied,items,chKey):null;
-  if(applied&&!calc.eligible){
-    if(isPosBundle(applied))items.forEach(function(i){
-      i.specs=String(i.specs||"").split(" · ").filter(function(x){
-        return x.indexOf("🎟️ Promo POS:")!==0;
-      }).join(" · ");
-    });
-    appliedId=null;applied=null;calc=null;
-  }
-  if(!applied&&items.length){
-    /* Paquete automático: si los productos ya están en la comanda
-       (los agregó a mano) el descuento se aplica solo, salvo que
-       el equipo lo haya quitado en esta misma comanda. */
-    var sig=cartSig(items);
-    var auto=vigentesPosBundle(cfg.promos,mxToday(),mxNowMin()).filter(function(p){
-      return dismissedBundle[p.id]!==sig&&calcPromo(p,items,chKey).eligible;
-    })[0];
-    if(auto){appliedId=auto.id;applied=auto;calc=calcPromo(auto,items,chKey)}
-  }
-  if(applied){
-    box.innerHTML="<div class='lt-promo-applied'><span class='lt-state on'>🎟️ "+esc(applied.name)+"</span>"+
-      "<span>"+(applied.type==="envio_gratis"?"Envío $0":"Descuento −"+money(calc.discount))+"</span>"+
-      "<button class='btn-ghost' type='button' id='promoV2Clear' style='min-height:48px'>Quitar promo</button></div>"+
-      "<p class='small' style='margin:6px 0 0'>Una promo por pedido. El total de abajo ya trae el descuento.</p>";
-    el("promoV2Clear").addEventListener("click",function(){
-      if(isPosBundle(applied)){
-        dismissedBundle[applied.id]=cartSig(items);
-        /* Quitar la marca visible del renglón principal. */
-        items.forEach(function(i){
-          i.specs=String(i.specs||"").split(" · ").filter(function(x){
-            return x.indexOf("🎟️ Promo POS:")!==0;
-          }).join(" · ");
-        });
-      }
-      appliedId=null;renderVCart();
-    });
-    renderPosBundleBar();
-    return;
-  }
-  var eligible=cfg.promos.map(function(p){return{p:p,c:calcPromo(p,items,chKey)}}).filter(function(x){return x.c.eligible});
-  if(!eligible.length){
-    box.innerHTML="<button class='btn-ghost' type='button' id='promoV2Btn' style='width:100%;min-height:52px;font-weight:800'>🎟️ Promociones</button>"+
-      "<div id='promoV2List' class='hidden'><p class='small' style='margin:8px 0 0'>Ninguna promoción aplica a esta comanda todavía (producto, canal, horario, compra mínima o cupo).</p></div>";
-  }else{
-    box.innerHTML="<button class='adv' type='button' id='promoV2Btn'>🎟️ Aplicar promoción ("+eligible.length+")</button>"+
+  var applied=appliedCalcs(items,chKey);
+  /* Paquetes automáticos vigentes: se aplican solos y se juntan
+     entre sí si las piezas alcanzan, salvo quitados en esta comanda. */
+  var sig=cartSig(items),reserved={};
+  applied.forEach(function(x){reserved=x.c.alloc||reserved});
+  vigentesPosBundle(cfg.promos,mxToday(),mxNowMin()).forEach(function(p){
+    if(appliedIds.indexOf(p.id)>=0||dismissedBundle[p.id]===sig)return;
+    var c=calcPromo(p,items,chKey,reserved);
+    if(c.eligible){appliedIds.push(p.id);reserved=c.alloc||reserved;applied.push({p:p,c:c})}
+  });
+  appliedId=appliedIds.length?appliedIds[0]:null;
+  var eligible=cfg.promos.filter(function(p){return appliedIds.indexOf(p.id)<0})
+    .map(function(p){return{p:p,c:calcPromo(p,items,chKey,reserved)}})
+    .filter(function(x){return x.c.eligible});
+  var h="";
+  applied.forEach(function(x){
+    h+="<div class='lt-promo-applied'><span class='lt-state on'>🎟️ "+esc(x.p.name)+"</span>"+
+      "<span>"+(x.p.type==="envio_gratis"?"Envío $0":"Descuento −"+money(x.c.discount))+"</span>"+
+      "<button class='btn-ghost' type='button' data-clear-promo='"+esc(x.p.id)+"' style='min-height:48px'>Quitar</button></div>";
+  });
+  if(applied.length)h+="<p class='small' style='margin:6px 0 0'>Las promos se juntan entre sí. El total de abajo ya trae los descuentos.</p>";
+  if(eligible.length){
+    h+="<button class='adv' type='button' id='promoV2Btn' style='width:100%;min-height:52px;margin-top:8px'>🎟️ Aplicar otra promoción ("+eligible.length+")</button>"+
       "<div id='promoV2List' class='hidden'>"+eligible.map(function(x){
         return "<button class='btn-ghost' type='button' data-apply-promo='"+esc(x.p.id)+"' style='width:100%;min-height:54px;margin-top:8px;text-align:left;font-weight:800'>🎟️ "+esc(x.p.name)+" — "+(x.p.type==="envio_gratis"?"envío $0":"−"+money(x.c.discount))+"</button>";
       }).join("")+"</div>";
+  }else if(!applied.length){
+    h+="<button class='btn-ghost' type='button' id='promoV2Btn' style='width:100%;min-height:52px;font-weight:800'>🎟️ Promociones</button>"+
+      "<div id='promoV2List' class='hidden'><p class='small' style='margin:8px 0 0'>Ninguna promoción aplica a esta comanda todavía (producto, canal, horario, compra mínima o cupo).</p></div>";
   }
-  el("promoV2Btn").addEventListener("click",function(){el("promoV2List").classList.toggle("hidden")});
+  box.innerHTML=h;
+  var btn=el("promoV2Btn");
+  if(btn)btn.addEventListener("click",function(){el("promoV2List").classList.toggle("hidden")});
+  box.querySelectorAll("[data-clear-promo]").forEach(function(b){b.addEventListener("click",function(){
+    var id=b.getAttribute("data-clear-promo"),pr=promoById(id);
+    if(pr&&isPosBundle(pr))dismissedBundle[id]=cartSig(items);
+    appliedIds=appliedIds.filter(function(x){return x!==id});
+    appliedId=appliedIds.length?appliedIds[0]:null;
+    renderVCart();
+  })});
   box.querySelectorAll("[data-apply-promo]").forEach(function(b){b.addEventListener("click",function(){
-    appliedId=b.getAttribute("data-apply-promo");
-    delete dismissedBundle[appliedId];
+    var id=b.getAttribute("data-apply-promo");
+    if(appliedIds.indexOf(id)<0)appliedIds.push(id);
+    appliedId=appliedIds[0];
+    delete dismissedBundle[id];
     renderVCart();
   })});
   renderPosBundleBar();
@@ -19394,16 +19410,16 @@ renderVCart=function(){
   _renderVCart();
   var items=(typeof state!=="undefined"?state.vcart:[])||[];
   renderPromoBox();
-  if(appliedId&&items.length){
-    var p=promoById(appliedId);
-    if(p){
-      var calc=calcPromo(p,items,channelOfTipo(typeof pedTipo!=="undefined"?pedTipo:"aqui"));
-      if(calc.eligible){
-        var t=el("vTotal");
-        if(t)t.innerHTML="Subtotal: "+money(calc.subtotal)+"<br>🎟️ "+esc(p.name)+": <b>−"+money(calc.discount)+"</b>"+(p.type==="envio_gratis"?" (envío $0)":"")+"<br>Total: <b>"+money(calc.subtotal-calc.discount)+"</b>";
-        var mini=el("comandaTotalMini");
-        if(mini)mini.textContent=money(calc.subtotal-calc.discount);
-      }
+  if(appliedIds.length&&items.length){
+    var applied=appliedCalcs(items,channelOfTipo(typeof pedTipo!=="undefined"?pedTipo:"aqui"));
+    if(applied.length){
+      var sub=applied[0].c.subtotal,disc=applied.reduce(function(a,x){return a+x.c.discount},0);
+      var t=el("vTotal");
+      if(t)t.innerHTML="Subtotal: "+money(sub)+applied.map(function(x){
+        return "<br>🎟️ "+esc(x.p.name)+": <b>−"+money(x.c.discount)+"</b>"+(x.p.type==="envio_gratis"?" (envío $0)":"");
+      }).join("")+"<br>Total: <b>"+money(sub-disc)+"</b>";
+      var mini=el("comandaTotalMini");
+      if(mini)mini.textContent=money(sub-disc);
     }
   }
 };
@@ -19453,36 +19469,46 @@ insertOrder=function(order){
       return r;
     });
   };
-  if(!order||order.channel!=="mostrador"||order.status!=="nuevo"||!appliedId)return finish();
-  if(window.LT4718&&LT4718.ownerConsulting&&LT4718.ownerConsulting())return finish(); /* solo consulta: no reclamar cupo */
-  var p=promoById(appliedId);
-  if(!p)return finish();
-  var calc=calcPromo(p,order.items||[],channelOfOrder(order));
-  if(!calc.eligible){
-    alert2("🎟️ La promoción ya no aplica",esc(calc.reason)+" Quítala de la comanda o ajusta el pedido; no se registró nada.");
+  if(!order||order.channel!=="mostrador"||order.status!=="nuevo"||!appliedIds.length)return finish();
+  if(window.LT4718&&LT4718.ownerConsulting&&LT4718.ownerConsulting())return finish();
+  var applied=appliedCalcs(order.items||[],channelOfOrder(order));
+  if(applied.length!==appliedIds.length){
+    alert2("🎟️ Una promoción ya no aplica","Revisa las promos de la comanda o ajusta el pedido; no se registró nada.");
     return Promise.reject(new Error("promo_no_aplica"));
   }
   if(!order.id&&typeof genUuid==="function")order.id=genUuid();
-  return claimPromo(p,order.id).then(function(ok){
+  var chain=Promise.resolve(true);
+  applied.forEach(function(x){
+    chain=chain.then(function(ok){
+      if(!ok)return false;
+      return claimPromo(x.p,order.id);
+    });
+  });
+  return chain.then(function(ok){
     if(!ok){
-      alert2("🎟️ Cupo agotado","La promoción <b>"+esc(p.name)+"</b> ya no tiene cupo. Quítala de la comanda para registrar sin promo.");
+      alert2("🎟️ Cupo agotado","Una de las promociones ya no tiene cupo. Quítala de la comanda para registrar sin esa promo.");
       throw new Error("promo_cupo_agotado");
     }
-    order.subtotal_cents=calc.subtotal;
-    order.discount_cents=calc.discount;
-    order.promo_applied=false; /* no es folio: su descuento no se recalcula como 5/10% */
-    order.shipping_cents=p.type==="envio_gratis"?0:(order.shipping_cents||0);
-    order.total_cents=calc.subtotal-calc.discount+order.shipping_cents;
-    var marker="PROMO_V2:"+p.id+" · "+p.name;
-    var ix=0;
-    if(isPosBundle(p)&&bundleItemsOf(p).length){
-      var main=bundleItemsOf(p)[0];
-      for(var i=0;i<order.items.length;i++){
-        if(lineMatchesBundle(order.items[i],main)||order.items[i].name===main.name){ix=i;break}
-      }
-    }else if(p.product){for(var i=0;i<order.items.length;i++){if(order.items[i].name===p.product){ix=i;break}}}
-    if(order.items[ix])order.items[ix].specs=(order.items[ix].specs?order.items[ix].specs+" · ":"")+marker;
-    appliedId=null;
+    var sub=applied[0].c.subtotal;
+    var disc=Math.min(sub,applied.reduce(function(a,x){return a+x.c.discount},0));
+    order.subtotal_cents=sub;
+    order.discount_cents=disc;
+    order.promo_applied=false;
+    if(applied.some(function(x){return x.p.type==="envio_gratis"}))order.shipping_cents=0;
+    order.total_cents=sub-disc+(order.shipping_cents||0);
+    applied.forEach(function(x){
+      var marker="PROMO_V2:"+x.p.id+" · "+x.p.name;
+      var ix=(x.c.lineIx!=null&&x.c.lineIx>=0)?x.c.lineIx:0;
+      if(isPosBundle(x.p)&&bundleItemsOf(x.p).length){
+        var main=bundleItemsOf(x.p)[0];
+        for(var i=0;i<order.items.length;i++){
+          if(lineMatchesBundle(order.items[i],main)||order.items[i].name===main.name){ix=i;break}
+        }
+      }else if(x.p.product){for(var i=0;i<order.items.length;i++){if(order.items[i].name===x.p.product){ix=i;break}}}
+      if(order.items[ix]&&String(order.items[ix].specs||"").indexOf(marker)<0)
+        order.items[ix].specs=(order.items[ix].specs?order.items[ix].specs+" · ":"")+marker;
+    });
+    appliedIds=[];appliedId=null;
     return finish();
   });
 };
@@ -19617,7 +19643,7 @@ setInterval(function(){
   var m=mxNowMin();
   if(m!==_bundleMin){
     _bundleMin=m;
-    if(appliedId)renderVCart();else renderPromoBox();
+    if(appliedIds.length)renderVCart();else renderPromoBox();
   }else renderPosBundleBar();
   if(_bundleTick%4===0&&document.visibilityState==="visible"&&typeof session!=="undefined"&&session.token)loadCfg();
 },15000);
@@ -20515,7 +20541,7 @@ function applyAdminMenu(){
 }
 function removeAdminMenu(){
   var nav=document.querySelector("#drawer nav");if(!nav)return;
-  /* v47.48: al salir Ivan, quitar su menú en grupos y restaurar
+  /* v47.49: al salir Ivan, quitar su menú en grupos y restaurar
      el nav del equipo; nunca dejar opciones de Ivan visibles. */
   if(nav.querySelector(".lt45-group")){
     var parked45=nav.querySelector(".lt42-parked");
@@ -21761,7 +21787,7 @@ document.addEventListener("click",function(ev){
  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
  var act=b.getAttribute("data-act");
  if(typeof closeDrawer==="function")closeDrawer();
- try{if(ACTIONS[act])ACTIONS[act]()}catch(e){console.error("v47.48 menú",act,e)}
+ try{if(ACTIONS[act])ACTIONS[act]()}catch(e){console.error("v47.49 menú",act,e)}
 },true);
 buildFlat();
 document.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("#menuBtn,#drawerBtn,[data-open-drawer]"))setTimeout(buildFlat,60)},true);
