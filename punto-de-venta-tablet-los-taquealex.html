@@ -1330,6 +1330,7 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
           <p class="small" id="appEta" style="margin-top:10px"></p>
           <button class="adv green" id="appSend" type="button" style="margin-top:8px">Registrar pedido y enviar a cocina</button>
         </div>
+        <div id="posBundleBar" class="hidden" style="border:1.5px solid var(--gold);border-radius:14px;padding:12px;margin:10px 0 4px;background:#FFFDF7"></div>
         <div class="cats" id="vCats"></div>
         <div class="grid" id="vGrid"></div>
     </div>
@@ -1811,7 +1812,7 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN de Ivan, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.42</b> · Última actualización: <b>29 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.44</b> · Última actualización: <b>29 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -1824,7 +1825,7 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
       <button class="btn-ghost" id="infoShowAll" type="button">Ver todos los temas</button>
     </div>
     <div id="infoList">
-<div class="acc info-topic" data-k="importar exportar csv excel xlsx plantilla errores loyverse deshacer precios insumos"><button class="acc-h" type="button">📥 Importar / exportar CSV y Excel (solo Ivan) <span class="acc-ar">▾</span></button><div class="acc-b"><p><b>☰ → 📥 Importar / exportar, solo Ivan con su PIN.</b> Descarga la plantilla CSV o Excel, llena precios de productos o insumos/inventario y sube el archivo (.csv o .xlsx). Primero ves la <b>vista previa con errores marcados renglón por renglón</b> (precio vacío o no numérico, nombre vacío, duplicado en el archivo, producto nuevo que requiere alta en catálogo): nada se guarda hasta confirmar con tu PIN, y puedes importar solo los correctos. Los duplicados actualizan, no crean otro. El precio importado entra de inmediato en menú digital, mesa y POS y sustituye también el precio 2027 programado de ese producto; las comandas abiertas conservan su precio. <b>Deshacer última importación</b> revierte a como estaba. Exporta catálogo/precios, insumos y ventas del mes en CSV limpio para Excel. Clientes todavía no: no hay tabla segura de clientes.</p></div></div><div class="acc info-topic" data-k="promociones promo 2x1 3x1 envio gratis compra ahorra cupo colores verde rojo ambar administracion ivan"><button class="acc-h" type="button">🎟️ Promociones y colores (solo Ivan) <span class="acc-ar">▾</span></button><div class="acc-b"><p><b>Promociones (☰ → 🎟️ Promociones, solo Ivan con su PIN; Midory y Christov ni ven el botón).</b> Sin promos sembradas: Ivan crea las suyas (nombre, producto, tipo 2x1 / 3x1 / 2 por $ / % / envío gratis / compra y ahorra, valor, compra mínima, fechas, horarios, canal recoger/tienda/envío/todos, cupo y activa). Se guardan en el servidor (settings <b>promos_v2</b>) y se reflejan al instante. En <b>Venta</b>, la comanda trae «🎟️ Aplicar promoción» solo si alguna aplica; una promo por pedido, nunca se junta con otra ni con la de molletes, y el descuento va en el total y en el desglose de Cobrar. El cupo se reclama al registrar; sin conexión el reclamo queda en cola y se reintenta solo. «Qué conviene promocionar» usa el margen precio vs costo de receta registrado; sin costo completo dice «sin costo registrado» y nada se activa solo.</p><p><b>Colores (solo vista Ivan administrador; el equipo y la tablet principal quedan como están):</b> blanco/negro/bronce de marca es lo neutro; <b>verde solo confirmar/OK</b>; <b>rojo solo alerta o borrar</b>; <b>ámbar solo espera</b> (contadores y por cobrar). El menú ☰ de Ivan se ordena en <b>Dinero</b> (Corte, Nómina, Apps, Gastos/Compras), <b>Ventas</b> (Análisis, Historial) y <b>Operación</b> (Promociones, Disponibilidad/Catálogo, Configuración, Insumos). La pantalla principal sigue sin montos.</p></div></div>
+<div class="acc info-topic" data-k="importar exportar csv excel xlsx plantilla errores loyverse deshacer precios insumos"><button class="acc-h" type="button">📥 Importar / exportar CSV y Excel (solo Ivan) <span class="acc-ar">▾</span></button><div class="acc-b"><p><b>☰ → 📥 Importar / exportar, solo Ivan con su PIN.</b> Descarga la plantilla CSV o Excel, llena precios de productos o insumos/inventario y sube el archivo (.csv o .xlsx). Primero ves la <b>vista previa con errores marcados renglón por renglón</b> (precio vacío o no numérico, nombre vacío, duplicado en el archivo, producto nuevo que requiere alta en catálogo): nada se guarda hasta confirmar con tu PIN, y puedes importar solo los correctos. Los duplicados actualizan, no crean otro. El precio importado entra de inmediato en menú digital, mesa y POS y sustituye también el precio 2027 programado de ese producto; las comandas abiertas conservan su precio. <b>Deshacer última importación</b> revierte a como estaba. Exporta catálogo/precios, insumos y ventas del mes en CSV limpio para Excel. Clientes todavía no: no hay tabla segura de clientes.</p></div></div><div class="acc info-topic" data-k="promociones promo 2x1 3x1 envio gratis compra ahorra cupo colores verde rojo ambar administracion ivan"><button class="acc-h" type="button">🎟️ Promociones y colores (solo Ivan) <span class="acc-ar">▾</span></button><div class="acc-b"><p><b>Promociones (☰ → 🎟️ Promociones, solo Ivan con su PIN; Midory y Christov ni ven el botón).</b> Sin promos sembradas: Ivan crea las suyas (nombre, producto, tipo 2x1 / 3x1 / 2 por $ / % / envío gratis / compra y ahorra, valor, compra mínima, fechas, horarios, canal recoger/tienda/envío/todos, cupo y activa). Se guardan en el servidor (settings <b>promos_v2</b>) y se reflejan al instante. En <b>Venta</b>, la comanda trae «🎟️ Aplicar promoción» solo si alguna aplica; una promo por pedido, nunca se junta con otra ni con la de molletes, y el descuento va en el total y en el desglose de Cobrar. El cupo se reclama al registrar; sin conexión el reclamo queda en cola y se reintenta solo. Además, los <b>paquetes automáticos 30/31</b> (30 y 31 de diciembre, por bloques de horario) se prenden y se apagan solos en <b>Venta</b>: botones grandes para agregar el paquete completo en un toque y aviso discreto de la siguiente promo. Aplican en tienda por POS (comer aquí, recoger o para llevar) y en el menú digital solo para recoger; nunca a domicilio ni en apps. Ivan los pausa o les cambia precio, fecha y horario aquí mismo con su PIN. «Qué conviene promocionar» usa el margen precio vs costo de receta registrado; sin costo completo dice «sin costo registrado» y nada se activa solo.</p><p><b>Colores (solo vista Ivan administrador; el equipo y la tablet principal quedan como están):</b> blanco/negro/bronce de marca es lo neutro; <b>verde solo confirmar/OK</b>; <b>rojo solo alerta o borrar</b>; <b>ámbar solo espera</b> (contadores y por cobrar). El menú ☰ de Ivan se ordena en <b>Dinero</b> (Corte, Nómina, Apps, Gastos/Compras), <b>Ventas</b> (Análisis, Historial) y <b>Operación</b> (Promociones, Disponibilidad/Catálogo, Configuración, Insumos). La pantalla principal sigue sin montos.</p></div></div>
 <div class="acc info-topic" data-k="modo pruebas practica practicar ensayo simulacro no se guarda borrar terminar pruebas datos reales separar contaminar cierre prueba"><button class="acc-h" type="button">🧪 Modo de pruebas <span class="acc-ar">▾</span></button><div class="acc-b"><p>El <b>Modo de pruebas</b> es una ejecución separada y desechable para <b>practicar</b> sin contaminar los datos reales: está en <b>☰ → 📊 Administración → 🧪 Modo de pruebas</b> (solo Ivan lo abre). Sirve para ensayar el sistema, capacitar a alguien o probar un cierre de caja sin miedo.</p><p><b>Qué NO se guarda:</b> nada de lo que hagas adentro llega a la base de datos — ni ventas, ni estados de Cocina, ni cobros, ni gastos, ni compras, ni la caja (abrir, cerrar o reabrir), ni cierres, ni insumos, recetas, disponibilidad o historial de precios. Todo vive solo en un almacén de práctica de esta tablet (claves <b>lt_test_</b>) que <b>arranca vacío</b> cada vez; el único dato compartido es el catálogo de productos, que es el mismo.</p><p>Mientras está activo se ve la franja permanente <b>«🧪 MODO PRUEBAS · Nada de esto se guarda»</b> en todas las pantallas. Los <b>pedidos reales del menú digital NO aparecen</b> adentro: siguen llegando a la base con normalidad y los verás al salir; el sondeo y la sincronización reales quedan en pausa y la bandeja de salida real no se toca. El <b>cierre de caja de prueba no cierra la sesión</b>: simula el flujo completo, incluido el reporte de insumos, y termina con el aviso «Cierre de prueba terminado» quedándote dentro de las pruebas.</p><p><b>Cómo se sale:</b> la ÚNICA salida es el botón <b>«Terminar pruebas»</b> de la franja (o el de Cerrar sesión, que en pruebas lleva al mismo lugar). Al confirmar, <b>todo lo de práctica se borra por completo</b> y vuelves al sistema real, con tus datos reales intactos. Cerrar sesión normal no está disponible dentro de pruebas.</p><p><b>Si la app se cierra o la tablet se reinicia</b> con el modo activo, al abrir <b>sigues en modo pruebas</b>, con tu práctica intacta: nadie cae al sistema real por accidente. Y cada entrada nueva empieza de cero, sin arrastrar restos de una práctica anterior.</p><p><b>📱 Menú de prueba:</b> también puedes probar el menú digital de punta a punta con este enlace: <b>https://lostaquealex.github.io/menu-los-taquealex/sistema-los-taquealex.html?prueba=1</b> <button type="button" class="btn-ghost" id="testMenuCopyBtn2" style="min-height:34px;padding:2px 10px">📋 Copiar enlace</button> <button type="button" class="btn-ghost" id="testMenuShareBtn2" style="min-height:34px;padding:2px 10px">📤 Compartir</button> <span id="testMenuCopyMsg2" class="small" role="status"></span><span class="test-qr"><canvas id="testMenuQr2" width="264" height="264" role="img" aria-label="Código QR del enlace del menú de prueba"></canvas><span class="qr-cap small">Escanea este código con la cámara de tu celular para abrir el menú de prueba ahí.</span></span>Abre este enlace en un celular para hacer pedidos de prueba: llegan aquí, a la cocina de pruebas, y no son reales. Se trabajan en Cocina como cualquier comanda (aceptar con su tiempo, preparar, entregar con la barrera de cobro), pero <b>no descuentan almacén</b>; al <b>Terminar pruebas</b> se borran también de la nube, y en el sistema real <b>nunca aparecen</b>.</p></div></div>
 <div class="acc info-topic" data-k="sin internet offline local sincronizar luz conexion pendientes folio local trabajar sin internet senal de vida heartbeat tablet comunicada"><button class="acc-h" type="button">📴 Trabajar sin internet <span class="acc-ar">▾</span></button><div class="acc-b"><p>Si se va la <b>luz o el internet</b> y el turno ya está abierto, sigue trabajando <b>normal</b>: Venta, Cocina, cobros, gastos, insumos y consumo funcionan con los datos <b>guardados en esta tablet</b>. Si el turno no está abierto, ábrelo con el fondo: queda guardado en esta tablet y se sincroniza al volver internet.</p><p>Arriba verás la barra ámbar <b>«📴 Sin internet — trabajando local»</b> con el conteo de <b>pendientes por sincronizar</b>. Los pedidos que crees sin conexión nacen con folio local <b>L-1, L-2…</b> y la insignia <b>«📴 Local · por sincronizar»</b>.</p><p>Todo cambio queda en la <b>bandeja de salida</b> de la tablet. Al volver el internet, el sistema <b>sincroniza todo solo, en orden y sin duplicar</b>, los folios locales se cambian por los folios normales, las insignias se quitan y aparece el aviso <b>«✅ Ya se sincronizó todo»</b>. Los pedidos del menú digital que hayan entrado mientras tanto <b>aparecen solos</b> al reconectar.</p><p>Para que la app <b>abra sin conexión</b> debe haber entrado <b>al menos una vez con internet</b> en esta tablet (la sesión y la app quedan guardadas). Si la tablet se apaga, al prenderla abre la app como siempre: entrará en modo local.</p><p>Mientras hay internet, la tablet deja una <b>señal de vida</b> automática cada minuto: así el menú de clientes puede detectar si la tablet está comunicada y avisar a los clientes si se cae la comunicación.</p></div></div>
 <div class="acc info-topic" data-k="actualizar sistema version nueva boton recargar sin cerrar sesion ultima version publicada refrescar"><button class="acc-h" type="button">↻ Actualizar el sistema <span class="acc-ar">▾</span></button><div class="acc-b"><p>Cuando se publica una mejora, <b>NO hay que cerrar sesión</b> para tomarla: toca el botón <b>«↻ Actualizar»</b> de la barra de arriba y el sistema carga la última versión publicada, volviendo a entrar <b>con la misma sesión</b>.</p><p>Tu sesión, tu usuario y tu PIN se quedan tal cual: actualizar solo refresca la pantalla del sistema; no borra pedidos, gastos, cortes ni ningún dato del negocio.</p><p>Si hay <b>pedidos registrados sin internet</b> pendientes de sincronizar, <b>se conservan</b> en esta tablet y se sincronizan solos cuando vuelva la conexión: actualizar no los pierde.</p><p>Cuando hay una versión nueva esperando, el botón lo avisa con un <b>punto dorado y el texto «Nueva versión»</b>: tócalo cuando puedas, entre pedidos.</p></div></div>
@@ -3940,7 +3941,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-29-v47.42";
+var POS_VERSION="2026-12-29-v47.44";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -18587,8 +18588,8 @@ window.addEventListener("online",function(){loadPayroll(true)});
 function el(id){return document.getElementById(id)}
 function isIvan(){try{var u=window.LT4718&&LT4718.current?LT4718.current():null;return !!(u&&u.role==="dueno")}catch(e){return false}}
 function roleNow(){try{var u=window.LT4718&&LT4718.current?LT4718.current():null;return u?u.role:null}catch(e){return null}}
-var TYPE_LABEL={"2x1":"2x1","3x1":"3x1","2xprecio":"2 por $","pct":"% de descuento","envio_gratis":"Envío gratis","compra_ahorra":"Compra y ahorra"};
-var CH_LABEL2={recoger:"Para recoger",tienda:"En tienda",envio:"A domicilio",todos:"Todos los canales"};
+var TYPE_LABEL={"2x1":"2x1","3x1":"3x1","2xprecio":"2 por $","pct":"% de descuento","envio_gratis":"Envío gratis","compra_ahorra":"Compra y ahorra","pos_bundle":"Paquete POS (automática)"};
+var CH_LABEL2={recoger:"Para recoger",tienda:"En tienda",envio:"A domicilio",todos:"Todos los canales",pos_tienda:"Solo POS · aquí/recoger"};
 var CACHE_KEY=(typeof TEST_MODE!=="undefined"&&TEST_MODE)?"lt_test_promos_v2":"lt_pos_promos_v2";
 var PEND_CLAIM_KEY=(typeof TEST_MODE!=="undefined"&&TEST_MODE)?"lt_test_promo_claims":"lt_pos_promo_claims";
 function defCfg(){return{promos:[],loyalty:{enabled:false,pct:1,minRedeem:20}}}
@@ -18604,7 +18605,17 @@ function normCfg(j){
       timeFrom:String(p.timeFrom||""),timeTo:String(p.timeTo||""),
       channel:CH_LABEL2[p.channel]?p.channel:"todos",
       cupo:Math.max(0,Math.round(num(p.cupo,0))),used:Math.max(0,Math.round(num(p.used,0))),
-      active:p.active===true};
+      active:p.active===true,
+      /* v47.44 paquetes automáticos 30/31: no perderlos al
+         guardar desde el apartado (normCfg es la única puerta). */
+      posOnly:(p.posOnly===true||p.type==="pos_bundle"||p.channel==="pos_tienda"),
+      qtyReq:Math.max(0,Math.round(num(p.qtyReq,0))),
+      variant:String(p.variant||""),
+      bundleItems:(Array.isArray(p.bundleItems)?p.bundleItems:[])
+        .filter(function(b){return b&&b.name})
+        .map(function(b){return{name:String(b.name),
+          qty:Math.max(1,Math.round(num(b.qty,1))),
+          variant:String(b.variant||"")}})};
   });
   if(j.loyalty&&typeof j.loyalty==="object")c.loyalty={enabled:j.loyalty.enabled===true,
     pct:num(j.loyalty.pct,1),minRedeem:num(j.loyalty.minRedeem,20)};
@@ -18621,7 +18632,7 @@ function loadCfg(){
       if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){v=null}}
       if(v){cfg=normCfg(v);cacheSave()}
     }
-    cfgLoaded=true;renderPromoBox();if(el("t-promos")&&!el("t-promos").classList.contains("hidden"))renderAdmin();
+    cfgLoaded=true;renderPromoBox();if(!formOpen&&el("t-promos")&&!el("t-promos").classList.contains("hidden"))renderAdmin();
     return cfg;
   }).catch(function(){cfgLoaded=true;renderPromoBox();return cfg});
 }
@@ -18655,6 +18666,13 @@ function promoState(p){
   if(p.dateFrom&&today<p.dateFrom)return{key:"wait",label:"Programada"};
   if(p.dateTo&&today>p.dateTo)return{key:"off",label:"Vencida"};
   if(p.cupo>0&&p.used>=p.cupo)return{key:"wait",label:"Cupo agotado"};
+  if(typeof isPosBundle==="function"&&isPosBundle(p)){
+    var w=posBundleWindow(p,today,mxNowMin());
+    if(w.state==="on")return{key:"on",label:"Activa ahora"};
+    if(w.state==="future")return{key:"wait",label:"Programada "+(w.time||"")};
+    if(w.state==="cupo")return{key:"wait",label:"Cupo agotado"};
+    return{key:"off",label:"Fuera de horario"};
+  }
   return{key:"on",label:"Activa"};
 }
 function channelOfTipo(tipo){return tipo==="recoger"?"recoger":(tipo==="domicilio"?"envio":"tienda")}
@@ -18668,17 +18686,27 @@ function calcPromo(p,items,channelKey){
   if(p.dateFrom&&today<p.dateFrom)return fail("Todavía no empieza (desde el "+p.dateFrom+").");
   if(p.dateTo&&today>p.dateTo)return fail("Ya venció (hasta el "+p.dateTo+").");
   var tf=timeMin(p.timeFrom),tt=timeMin(p.timeTo),now=mxNowMin();
-  if(tf!=null&&tt!=null){
+  if(isPosBundle(p)){
+    /* Bloques automáticos: fin EXCLUSIVO (timeFrom<=ahora<timeTo). */
+    if(tf!=null&&now<tf)return fail("Empieza a las "+p.timeFrom+".");
+    if(tt!=null&&now>=tt)return fail("Era hasta las "+p.timeTo+" (ya venció).");
+  }else if(tf!=null&&tt!=null){
     var inTime=tf<=tt?(now>=tf&&now<=tt):(now>=tf||now<=tt);
     if(!inTime)return fail("Fuera de horario ("+p.timeFrom+"–"+p.timeTo+").");
   }else if(tf!=null&&now<tf)return fail("Empieza a las "+p.timeFrom+".");
   else if(tt!=null&&now>tt)return fail("Era hasta las "+p.timeTo+".");
   if(p.cupo>0&&p.used>=p.cupo)return fail("Cupo agotado ("+p.used+" de "+p.cupo+").");
-  if(p.channel!=="todos"&&p.channel!==channelKey)return fail("Solo aplica "+(CH_LABEL2[p.channel]||p.channel).toLowerCase()+".");
+  if(isPosBundle(p)){
+    /* Solo tienda: comer aquí / para llevar (tienda) o recoger.
+       Nunca domicilio, apps ni menú remoto. */
+    if(channelKey!=="tienda"&&channelKey!=="recoger")
+      return fail("Solo en tienda (comer aquí, recoger o para llevar): no aplica a domicilio ni en apps.");
+  }else if(p.channel!=="todos"&&p.channel!==channelKey)return fail("Solo aplica "+(CH_LABEL2[p.channel]||p.channel).toLowerCase()+".");
   if(p.type==="envio_gratis"&&channelKey!=="envio")return fail("El envío gratis solo aplica a domicilio.");
   if((items||[]).some(function(i){return typeof isPromoMolletesLine==="function"&&isPromoMolletesLine(i)}))
     return fail("Ya trae la promo 2x1 de molletes: ninguna promo se junta con otra.");
   if(p.minBuy>0&&sub<p.minBuy*100)return fail("Compra mínima "+money(Math.round(p.minBuy*100))+": faltan "+money(Math.round(p.minBuy*100)-sub)+".");
+  if(p.type==="pos_bundle")return calcPosBundle(p,items,sub,fail);
   var qty=0,unit=null;
   if(p.product){
     (items||[]).forEach(function(i){
@@ -18711,13 +18739,22 @@ function productOptions(sel){
   });
   return h;
 }
-function typeOptions(sel){return Object.keys(TYPE_LABEL).map(function(k){return "<option value='"+k+"'"+(k===sel?" selected":"")+">"+TYPE_LABEL[k]+"</option>"}).join("")}
-function channelOptions(sel){return Object.keys(CH_LABEL2).map(function(k){return "<option value='"+k+"'"+(k===sel?" selected":"")+">"+CH_LABEL2[k]+"</option>"}).join("")}
+function typeOptions(sel){return Object.keys(TYPE_LABEL).filter(function(k){return k!=="pos_bundle"||k===sel}).map(function(k){return "<option value='"+k+"'"+(k===sel?" selected":"")+">"+TYPE_LABEL[k]+"</option>"}).join("")}
+function channelOptions(sel){return Object.keys(CH_LABEL2).filter(function(k){return k!=="pos_tienda"||k===sel}).map(function(k){return "<option value='"+k+"'"+(k===sel?" selected":"")+">"+CH_LABEL2[k]+"</option>"}).join("")}
 function valueHint(type){
   return{"2xprecio":"Precio por las 2, en $ (ej. 90).","pct":"% de descuento (ej. 10).",
-    "compra_ahorra":"Descuento en $."}[type]||"";
+    "compra_ahorra":"Descuento en $.","pos_bundle":"Precio del paquete completo, en $ (ej. 69)."}[type]||"";
 }
 function promoSummary(p){
+  if(isPosBundle(p)){
+    var bb=[TYPE_LABEL[p.type]||p.type,bundleSummary(p),
+      "paquete "+money(Math.round(p.value*100)),"POS aquí/recoger · menú solo recoger"];
+    var vg=(p.dateFrom||"")+(p.dateTo&&p.dateTo!==p.dateFrom?(" → "+p.dateTo):"");
+    if(vg.trim())bb.push(vg);
+    if(p.timeFrom||p.timeTo)bb.push((p.timeFrom||"")+"–"+(p.timeTo||"")+" (fin exclusivo)");
+    bb.push(p.cupo>0?("quedan "+Math.max(0,p.cupo-p.used)+" de "+p.cupo):("usados "+p.used));
+    return bb.join(" · ");
+  }
   var bits=[TYPE_LABEL[p.type]||p.type];
   if(p.product)bits.push(p.product);
   if(p.type==="2xprecio")bits.push("2 por "+money(Math.round(p.value*100)));
@@ -18783,7 +18820,10 @@ function drawForm(p){
   var box=el("promoFormBox");if(!box)return;
   p=p||{name:"",product:"",type:"2x1",value:0,minBuy:0,dateFrom:mxToday(),dateTo:mxToday(),timeFrom:"",timeTo:"13:00",channel:"recoger",cupo:0,used:0,active:true};
   box.innerHTML="<div class='lt-promo-card'><h4>"+(editingId?"✏️ Editar promoción":"🎟️ Nueva promoción")+"</h4>"+
-    "<p class='small' style='margin:0 0 8px'><b>1.</b> Producto &nbsp; <b>2.</b> Tipo &nbsp; <b>3.</b> Guardar. Ya viene: <b>hoy, para recoger, hasta la 1:00 PM</b>.</p>"+
+    (p.type==="pos_bundle"
+      ?"<p class='small' style='margin:0 0 8px'><b>Paquete automático 30/31:</b> "+esc(bundleSummary(p))+
+       ". Los productos del paquete no se editan aquí; sí puedes cambiar <b>precio del paquete, fecha, horario y activa/pausada</b> (con tu PIN). Aplica solo en tienda (comer aquí, recoger o para llevar), nunca a domicilio ni en apps, y se prende/apaga solo por horario (fin exclusivo).</p>"
+      :"<p class='small' style='margin:0 0 8px'><b>1.</b> Producto &nbsp; <b>2.</b> Tipo &nbsp; <b>3.</b> Guardar. Ya viene: <b>hoy, para recoger, hasta la 1:00 PM</b>.</p>")+
     "<div class='lt-form-grid'>"+
     "<div><label for='pfProduct'>1 · Producto</label><select id='pfProduct'>"+productOptions(p.product)+"</select></div>"+
     "<div><label for='pfType'>2 · Tipo</label><select id='pfType'>"+typeOptions(p.type)+"</select></div>"+
@@ -18804,7 +18844,7 @@ function drawForm(p){
     "<div class='lt-promo-actions'><button class='adv green' type='button' id='pfSave'>3 · Guardar promoción (PIN)</button>"+
     "<button class='btn-ghost' type='button' id='pfCancel'>Cancelar</button></div></div>";
   var syncValue=function(){
-    var t=el("pfType").value,needs=(t==="2xprecio"||t==="pct"||t==="compra_ahorra");
+    var t=el("pfType").value,needs=(t==="2xprecio"||t==="pct"||t==="compra_ahorra"||t==="pos_bundle");
     el("pfValueWrap").style.display=needs?"":"none";
     el("pfValueHint").textContent=valueHint(t);
   };
@@ -18826,6 +18866,12 @@ function drawForm(p){
         timeFrom:el("pfTimeFrom").value,timeTo:el("pfTimeTo").value,
         channel:el("pfChannel").value,cupo:Math.max(0,Math.round(num(el("pfCupo").value,0))),
         used:old?old.used:0,active:el("pfActive").checked};
+      if(type==="pos_bundle"&&old){
+        /* Paquete automático: productos fijos, canal forzado. */
+        np.channel="pos_tienda";np.posOnly=true;
+        np.product=old.product||(bundleItemsOf(old)[0]||{}).name||product;
+        np.bundleItems=bundleItemsOf(old);np.qtyReq=old.qtyReq||0;np.variant=old.variant||"";
+      }
       if(old){cfg.promos=cfg.promos.map(function(x){return x.id===old.id?np:x})}
       else cfg.promos.push(np);
       formOpen=false;editingId=null;
@@ -18888,22 +18934,414 @@ function renderRecommendations(){
     adminMsg("Prellenado y <b>apagado</b>: revísalo y guarda con tu PIN.","");
   })});
 }
+
+/* ---------- v47.44 · PAQUETES AUTOMÁTICOS SOLO POS (pos_bundle) ----------
+   Contrato (SQL paso 42 siembra los bloques; el POS solo los lee):
+   {id:"posauto-…",name,type:"pos_bundle",channel:"pos_tienda",
+    posOnly:true,value:<precio del paquete en $>,
+    bundleItems:[{name:"<nombre EXACTO de catálogo>",qty:1,
+                  variant:"<variante exacta si aplica>"}],
+    dateFrom:dateTo:"2026-12-30",timeFrom:"08:00",timeTo:"12:00",
+    cupo:0,used:0,active:true}
+   - Solo POS en tienda: pedTipo "aqui" (comer aquí / para llevar en
+     tienda) o "recoger". NUNCA domicilio, apps ni menú remoto: el
+     menú digital no conoce este tipo y calcPromo lo rechaza fuera
+     de tienda/recoger.
+   - Se prenden/apagan solos por fecha+hora de México, fin
+     EXCLUSIVO: vigente si timeFrom <= ahora < timeTo (a las 12:00
+     en punto ya manda el bloque de las 12:00, no el de la mañana).
+   - Descuento = suma de precios NORMALES de catálogo de los
+     renglones del paquete − value. Los extras que el cliente agregue
+     (quesillo, proteína extra) se cobran aparte: no entran al
+     descuento. Una promo por pedido; no se junta con folios ni con
+     la promo de molletes. Marcador PROMO_V2:<id> · <nombre> en el
+     renglón principal al registrar (insertOrder, abajo). */
+function isPosBundle(p){return !!(p&&(p.type==="pos_bundle"||p.posOnly===true||p.channel==="pos_tienda"))}
+function bundleItemsOf(p){
+  if(p&&Array.isArray(p.bundleItems)&&p.bundleItems.length)return p.bundleItems;
+  if(p&&p.product)return[{name:p.product,qty:Math.max(1,Math.round(num(p.qtyReq,1))),variant:String(p.variant||"")}];
+  return[];
+}
+function bundleItemLabel(b){
+  var n=String(b.name||"");
+  if(b.variant&&n==="Tacos")return (b.qty>1?b.qty+" tacos de ":"Taco de ")+String(b.variant).toLowerCase();
+  if(b.variant&&n==="Agua Fresca")return "Agua Fresca "+b.variant;
+  if(b.variant)return (b.qty>1?b.qty+" × ":"")+n+" "+b.variant;
+  return (b.qty>1?b.qty+" × ":"")+n;
+}
+function bundleSummary(p){return bundleItemsOf(p).map(bundleItemLabel).join(" + ")}
+/* Ventana de vigencia pura (probable): today "YYYY-MM-DD", nowMin
+   minutos del día en México. Fin exclusivo para pos_bundle. */
+function posBundleWindow(p,today,nowMin){
+  if(!p||!p.active)return{state:"off"};
+  if(p.dateFrom&&today<p.dateFrom)return{state:"future",date:p.dateFrom,time:p.timeFrom||"00:00"};
+  if(p.dateTo&&today>p.dateTo)return{state:"past"};
+  var tf=timeMin(p.timeFrom),tt=timeMin(p.timeTo);
+  if(tf!=null&&nowMin<tf)return{state:"future",date:today,time:p.timeFrom};
+  if(tt!=null&&nowMin>=tt)return{state:"past"};
+  if(p.cupo>0&&p.used>=p.cupo)return{state:"cupo"};
+  return{state:"on"};
+}
+function nextPosBundle(list,today,nowMin){
+  var fut=(list||[]).filter(isPosBundle).map(function(p){
+    return{p:p,w:posBundleWindow(p,today,nowMin)};
+  }).filter(function(x){return x.w.state==="future"});
+  fut.sort(function(a,b){
+    var ka=a.w.date+" "+a.w.time,kb=b.w.date+" "+b.w.time;
+    return ka<kb?-1:(ka>kb?1:String(a.p.name).localeCompare(String(b.p.name)));
+  });
+  return fut.length?fut[0]:null;
+}
+function vigentesPosBundle(list,today,nowMin){
+  return (list||[]).filter(isPosBundle).filter(function(p){
+    return posBundleWindow(p,today,nowMin).state==="on";
+  }).sort(function(a,b){
+    var ka=(a.timeFrom||"")+" "+a.name,kb=(b.timeFrom||"")+" "+b.name;
+    return ka<kb?-1:(ka>kb?1:0);
+  });
+}
+function catalogItem(name){
+  var all=(typeof ALL!=="undefined"?ALL:[]);
+  for(var i=0;i<all.length;i++)if(all[i].n===name)return all[i];
+  return null;
+}
+/* Precio normal de catálogo (centavos) de un renglón del paquete:
+   variante exacta si la trae; si no está en catálogo, null. */
+function bundleNormalCents(b){
+  var it=catalogItem(b.name);if(!it)return null;
+  if(it.vars&&it.vars.length){
+    for(var i=0;i<it.vars.length;i++)
+      if(it.vars[i][0]===b.variant)return pc(it.vars[i][1]);
+    return null;
+  }
+  return it.p!=null?pc(it.p):null;
+}
+function lineMatchesBundle(i,b){
+  if(!i||i.name!==b.name||i.free)return false;
+  if(typeof isPromoMolletesLine==="function"&&isPromoMolletesLine(i))return false;
+  if(/PROMO_V2:/.test(String(i.specs||"")))return false;
+  if(!b.variant)return true;
+  var segs=String(i.specs||"").split(" · ").map(function(x){return x.trim()});
+  return segs.indexOf(b.variant)>=0;
+}
+/* Cálculo del paquete contra la comanda: exige TODOS los renglones
+   (nombre exacto + variante en specs, como los crea el diálogo de
+   Venta: Tacos/Longaniza, Agua Fresca/1/2 Litro,
+   Chilaquiles Solos/Grandes). */
+function calcPosBundle(p,items,sub,fail){
+  var reqs=bundleItemsOf(p);
+  if(!reqs.length)return fail("Este paquete no trae productos configurados.");
+  var normal=0,missing=[];
+  reqs.forEach(function(b){
+    var have=0,minUnit=null;
+    (items||[]).forEach(function(i){
+      if(lineMatchesBundle(i,b)){
+        have+=(+i.qty||1);
+        var u=+i.unit_price_cents||0;
+        if(minUnit==null||u<minUnit)minUnit=u;
+      }
+    });
+    if(have<b.qty)missing.push(bundleItemLabel({name:b.name,qty:b.qty-have,variant:b.variant}));
+    var nc=bundleNormalCents(b);
+    if(nc==null)nc=minUnit||0;
+    normal+=nc*b.qty;
+  });
+  if(missing.length)return fail("Falta para el paquete: "+missing.join(" + ")+".");
+  var discount=normal-Math.round(p.value*100);
+  if(discount<=0)return fail("Con estos precios el paquete no da descuento.");
+  discount=Math.min(discount,sub);
+  return{eligible:true,reason:"",discount:discount,subtotal:sub,qty:1,unit:normal,
+    bundle:true,normal:normal,mainName:reqs[0].name,mainVariant:reqs[0].variant||""};
+}
+var dismissedBundle={};
+function cartSig(items){
+  return (items||[]).map(function(i){
+    return i.name+"|"+(i.specs||"")+"|"+(+i.qty||1)+"|"+(+i.unit_price_cents||0);
+  }).join(";;");
+}
+function fmtBundleDay(d,today){
+  if(!d||d===today)return "hoy";
+  var m=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var p=String(d).split("-");
+  return (+p[2])+"-"+(m[(+p[1])-1]||p[1]);
+}
+/* Barra de paquetes en Venta: botones grandes de los vigentes ahora
+   (1 toque = paquete completo a la comanda) + «Siguiente: HH:MM
+   nombre» discreto. En apps no se muestra nunca. */
+function renderPosBundleBar(){
+  var bar=el("posBundleBar");if(!bar)return;
+  var chEl=el("vChannel");
+  if(chEl&&chEl.value==="apps"){bar.classList.add("hidden");bar.innerHTML="";return}
+  var today=mxToday(),now=mxNowMin();
+  var vig=vigentesPosBundle(cfg.promos,today,now);
+  var nxt=nextPosBundle(cfg.promos,today,now);
+  if(!vig.length&&!nxt){bar.classList.add("hidden");bar.innerHTML="";return}
+  var tipo=(typeof pedTipo!=="undefined"?pedTipo:"aqui");
+  var h="";
+  if(vig.length){
+    h+="<div style='font-weight:900;font-size:17px;margin:2px 0 8px'>🎟️ Promos de ahora · solo en tienda (comer aquí, recoger o para llevar)</div>";
+    vig.forEach(function(p){
+      var normal=bundleItemsOf(p).reduce(function(a,b){
+        var nc=bundleNormalCents(b);return a+(nc==null?0:nc*b.qty);
+      },0);
+      var enComanda=appliedId===p.id;
+      h+="<button type='button' class='adv' data-posbundle='"+esc(p.id)+"' style='width:100%;min-height:64px;margin:0 0 8px;text-align:left;font-size:17px;line-height:1.3'"+(tipo==="domicilio"?" disabled":"")+">"+
+        (enComanda?"✓ En la comanda · ":"🎟️ ")+esc(p.name)+
+        "<span style='display:block;font-weight:700;font-size:14px;opacity:.92'>"+
+        esc(bundleSummary(p))+" · paquete <b>"+money(Math.round(p.value*100))+"</b>"+
+        (normal>Math.round(p.value*100)?" (normal "+money(normal)+")":"")+
+        " · "+esc(p.timeFrom||"")+"–"+esc(p.timeTo||"")+"</span></button>";
+    });
+    if(tipo==="domicilio")
+      h+="<p class='small' style='margin:0 0 6px'>Estas promos son solo en tienda: cambia el tipo a «Comer aquí» o «Para recoger». A domicilio y en apps no aplican.</p>";
+  }
+  if(nxt){
+    var same=cfg.promos.filter(isPosBundle).filter(function(p){
+      var w=posBundleWindow(p,today,now);
+      return w.state==="future"&&w.date===nxt.w.date&&w.time===nxt.w.time;
+    }).length;
+    h+="<p class='small' style='margin:2px 0 0'>Siguiente: "+esc(fmtBundleDay(nxt.w.date,today))+" "+
+      esc(nxt.w.time)+" · "+esc(nxt.p.name)+(same>1?" (+"+(same-1)+" más a esa hora)":"")+"</p>";
+  }
+  bar.innerHTML=h;
+  bar.classList.remove("hidden");
+  bar.querySelectorAll("[data-posbundle]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=promoById(b.getAttribute("data-posbundle"));
+      if(p)openPosBundle(p);
+    });
+  });
+}
+/* Chips propios del diálogo del paquete (mismas clases que Venta,
+   sin tocar el diálogo de producto): respeta agotados. */
+function bundleChips(label,vals,single,sel){
+  var w=document.createElement("div");w.className="opt";
+  var s=document.createElement("span");s.textContent=label;w.appendChild(s);
+  var c=document.createElement("div");c.className="chips";
+  vals.forEach(function(v){
+    var b=document.createElement("button");b.type="button";
+    var off=(typeof ingOffLabel==="function"&&ingOffLabel(v));
+    b.className="chip"+(!off&&sel.indexOf(v)>=0?" on":"");
+    b.textContent=off?(v+" · Agotado"):v;
+    if(off){b.disabled=true;b.classList.add("off")}
+    b.addEventListener("click",function(){
+      if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
+      else b.classList.toggle("on");
+    });
+    c.appendChild(b);
+  });
+  w.appendChild(c);
+  w.getSel=function(){
+    return Array.prototype.map.call(c.querySelectorAll(".chip.on"),function(x){return x.textContent});
+  };
+  return w;
+}
+function firstAvailSafe(vals){
+  if(typeof firstAvail==="function")return firstAvail(vals);
+  return vals[0];
+}
+/* 1 toque en el botón grande: abre SOLO las elecciones que el
+   paquete necesita (carne de la torta, acompañamiento de hotcakes,
+   salsa/SIN de chilaquiles y enchiladas, cebolla/cilantro y
+   quesillo en tacos, SIN de molletes) con las opciones existentes
+   del catálogo. El agua no trae sabores en el catálogo POS: entra
+   como Agua Fresca 1/2 Litro (sabor del día), sin inventar sabores.
+   Al confirmar entran TODOS los renglones a precio normal y la
+   promo queda aplicada: el total ya sale al precio del paquete. */
+function openPosBundle(p){
+  var today=mxToday(),now=mxNowMin();
+  var w=posBundleWindow(p,today,now);
+  if(w.state!=="on"){
+    alert2("🎟️ Promo fuera de horario","<b>"+esc(p.name)+"</b> es "+
+      esc(fmtBundleDay(p.dateFrom||today,today))+" de "+esc(p.timeFrom||"")+
+      " a "+esc(p.timeTo||"")+". Se prende y se apaga sola.");
+    renderPosBundleBar();return;
+  }
+  var tipo=(typeof pedTipo!=="undefined"?pedTipo:"aqui");
+  if(tipo==="domicilio"){
+    alert2("🎟️ Promo solo en tienda","<b>"+esc(p.name)+"</b> aplica comer aquí, para recoger o para llevar en tienda. A domicilio y en apps no aplica.");
+    return;
+  }
+  if(appliedId===p.id){
+    alert2("🎟️ Ya está en la comanda","<b>"+esc(p.name)+"</b> ya está aplicada. Es una promo por pedido.");
+    return;
+  }
+  if(appliedId){
+    var otra=promoById(appliedId);
+    alert2("🎟️ Una promo por pedido","La comanda ya trae <b>"+esc(otra?otra.name:"otra promoción")+
+      "</b>. Quítala primero si quieres esta: ninguna promo se junta con otra.");
+    return;
+  }
+  var items=(typeof state!=="undefined"?state.vcart:[])||[];
+  if(items.some(function(i){return typeof isPromoMolletesLine==="function"&&isPromoMolletesLine(i)})){
+    alert2("🎟️ Una promo por pedido","La comanda ya trae la promo de molletes: ninguna promo se junta con otra.");
+    return;
+  }
+  var reqs=bundleItemsOf(p),blocks=[];
+  for(var ri=0;ri<reqs.length;ri++){
+    var it=catalogItem(reqs[ri].name);
+    if(!it){
+      alert2("🎟️ Paquete no disponible","No encontré <b>"+esc(reqs[ri].name)+"</b> en el catálogo del POS.");
+      return;
+    }
+    if(typeof productUnavailable==="function"&&productUnavailable(it)){
+      alert2("🚫 Agotado","<b>"+esc(it.n)+"</b> está marcado como agotado: el paquete no se puede agregar ahorita.");
+      return;
+    }
+    blocks.push({req:reqs[ri],it:it,groups:[]});
+  }
+  var dlg=el("posBundleDlg");
+  if(!dlg){
+    dlg=document.createElement("dialog");dlg.id="posBundleDlg";
+    document.body.appendChild(dlg);
+  }
+  var normal=reqs.reduce(function(a,b){
+    var nc=bundleNormalCents(b);return a+(nc==null?0:nc*b.qty);
+  },0);
+  dlg.innerHTML="<h3 style='margin:0 0 4px;font-size:21px'>🎟️ "+esc(p.name)+"</h3>"+
+    "<p class='small' style='margin:0 0 6px'>"+esc(bundleSummary(p))+
+    " · paquete <b>"+money(Math.round(p.value*100))+"</b>"+
+    (normal>Math.round(p.value*100)?" (normal "+money(normal)+", ahorras "+money(normal-Math.round(p.value*100))+")":"")+
+    " · solo en tienda, hasta las "+esc(p.timeTo||"")+".</p>"+
+    "<div id='posBundleOpts'></div>"+
+    "<p class='small' id='posBundleMsg' style='color:var(--red,#B3261E);font-weight:800;min-height:18px;margin:6px 0 0'></p>"+
+    "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px'>"+
+    "<button type='button' class='adv green' id='posBundleAdd' style='flex:1 1 200px;min-height:58px;font-size:17px'>Agregar paquete "+money(Math.round(p.value*100))+"</button>"+
+    "<button type='button' class='btn-ghost' id='posBundleCancel' style='min-height:58px'>Cancelar</button></div>";
+  var box=el("posBundleOpts");
+  blocks.forEach(function(bl){
+    var it=bl.it,req=bl.req;
+    var head=document.createElement("h4");
+    head.style.cssText="margin:14px 0 2px;font-size:17px";
+    head.textContent=bundleItemLabel(req)+(req.name==="Agua Fresca"?" · sabor del día":"");
+    box.appendChild(head);
+    function push(k,label,vals,single,sel,required){
+      if(!vals||!vals.length)return;
+      var g=bundleChips(label,vals,single,sel||[]);
+      bl.groups.push({k:k,el:g,required:!!required,label:label});
+      box.appendChild(g);
+    }
+    if(it.opts)push("opt",it.ol||"A elegir",it.opts,true,[firstAvailSafe(it.opts)],true);
+    if(it.salsa)push("salsa","Salsa",["Rojos","Verdes","Divorciados"],true,
+      [firstAvailSafe(["Rojos","Verdes","Divorciados"])],true);
+    if(it.bebida&&typeof DESAYUNO_BEBIDAS!=="undefined")
+      push("bebida","Bebida incluida",DESAYUNO_BEBIDAS,true,[firstAvailSafe(DESAYUNO_BEBIDAS)],true);
+    if(it.acomp)push("acomp","Acompañamiento incluido — elige uno (sin costo)",
+      (typeof acompLabels==="function"?acompLabels():["Lechera","Miel de maple","Cajeta"]),true,[],true);
+    if(it.consin)push("sin","Quitar (SIN…)",it.consin,false,[]);
+    if(it.free)push("free","Extras SIN costo (agregar)",it.free,false,[]);
+    if(it.extra)push("extra","Proteína extra (+$)",
+      it.extra.map(function(e){return e[0]+" +$"+e[1]}),false,[]);
+    if(it.quesillo)push("quesillo","Quesillo extra +$"+(typeof QUESILLO_PRECIO!=="undefined"?QUESILLO_PRECIO:15),
+      ["Sí, agregar quesillo"],false,[]);
+    if(!bl.groups.length){
+      var ok=document.createElement("p");ok.className="small";ok.style.margin="2px 0 0";
+      ok.textContent="Sin elecciones: entra tal cual.";
+      box.appendChild(ok);
+    }
+  });
+  el("posBundleCancel").addEventListener("click",function(){dlg.close()});
+  el("posBundleAdd").addEventListener("click",function(){
+    /* Si el bloque venció con el diálogo abierto, no se agrega. */
+    if(posBundleWindow(p,mxToday(),mxNowMin()).state!=="on"){
+      dlg.close();
+      alert2("🎟️ La promo ya venció","<b>"+esc(p.name)+"</b> era hasta las "+esc(p.timeTo||"")+
+        ". No se agregó nada; la siguiente promo se prende sola.");
+      renderPosBundleBar();return;
+    }
+    for(var bi=0;bi<blocks.length;bi++){
+      for(var gi=0;gi<blocks[bi].groups.length;gi++){
+        var g=blocks[bi].groups[gi];
+        if(g.required&&!g.el.getSel().length){
+          el("posBundleMsg").textContent="Elige: "+g.label+" ("+bundleItemLabel(blocks[bi].req)+").";
+          return;
+        }
+      }
+    }
+    blocks.forEach(function(bl,ix){
+      var it=bl.it,req=bl.req,specs=[],extraPesos=0;
+      if(req.variant)specs.push(req.variant);
+      bl.groups.forEach(function(g){
+        var s=g.el.getSel();if(!s.length)return;
+        if(g.k==="opt")specs.push(s[0]);
+        else if(g.k==="salsa")specs.push("Salsa: "+s[0]);
+        else if(g.k==="bebida")specs.push("Bebida: "+s[0]);
+        else if(g.k==="acomp")specs.push("Acompañamiento incluido: "+s[0]);
+        else if(g.k==="sin")specs.push("SIN: "+s.join(", "));
+        else if(g.k==="free")specs.push("Con: "+s.join(", "));
+        else if(g.k==="extra"){
+          specs.push("Extra: "+s.join(", "));
+          s.forEach(function(x){(it.extra||[]).forEach(function(e){
+            if(x.indexOf(e[0])===0)extraPesos+=e[1];
+          })});
+        }
+        else if(g.k==="quesillo"){
+          var qp=(typeof QUESILLO_PRECIO!=="undefined"?QUESILLO_PRECIO:15);
+          specs.push("Quesillo extra +$"+qp);extraPesos+=qp;
+        }
+      });
+      if(ix===0)specs.push("🎟️ Promo POS: "+p.name);
+      var baseCents=bundleNormalCents(req);
+      if(baseCents==null)baseCents=pc(it.p||0);
+      state.vcart.push({name:it.n,qty:req.qty,
+        unit_price_cents:baseCents+pc(extraPesos),
+        specs:specs.join(" · "),eta:it.eta,
+        prepKey:(typeof prepKeyOf==="function"?prepKeyOf(it):undefined)});
+    });
+    appliedId=p.id;
+    delete dismissedBundle[p.id];
+    dlg.close();
+    renderVCart();
+  });
+  if(typeof dlg.showModal==="function"&&!dlg.open)dlg.showModal();
+}
+
 /* ---------- Venta: aplicar promo elegible en la comanda ---------- */
 function renderPromoBox(){
+  renderPosBundleBar();
   var box=el("promoV2Box");if(!box)return;
   var items=(typeof state!=="undefined"?state.vcart:[])||[];
-  if(!items.length||!cfg.promos.length){box.classList.add("hidden");box.innerHTML="";appliedId=null;return}
+  if(!items.length||!cfg.promos.length){box.classList.add("hidden");box.innerHTML="";appliedId=null;renderPosBundleBar();return}
   box.classList.remove("hidden");
   var chKey=channelOfTipo(typeof pedTipo!=="undefined"?pedTipo:"aqui");
   var applied=appliedId?promoById(appliedId):null;
   var calc=applied?calcPromo(applied,items,chKey):null;
-  if(applied&&!calc.eligible){appliedId=null;applied=null;calc=null}
+  if(applied&&!calc.eligible){
+    if(isPosBundle(applied))items.forEach(function(i){
+      i.specs=String(i.specs||"").split(" · ").filter(function(x){
+        return x.indexOf("🎟️ Promo POS:")!==0;
+      }).join(" · ");
+    });
+    appliedId=null;applied=null;calc=null;
+  }
+  if(!applied&&items.length){
+    /* Paquete automático: si los productos ya están en la comanda
+       (los agregó a mano) el descuento se aplica solo, salvo que
+       el equipo lo haya quitado en esta misma comanda. */
+    var sig=cartSig(items);
+    var auto=vigentesPosBundle(cfg.promos,mxToday(),mxNowMin()).filter(function(p){
+      return dismissedBundle[p.id]!==sig&&calcPromo(p,items,chKey).eligible;
+    })[0];
+    if(auto){appliedId=auto.id;applied=auto;calc=calcPromo(auto,items,chKey)}
+  }
   if(applied){
     box.innerHTML="<div class='lt-promo-applied'><span class='lt-state on'>🎟️ "+esc(applied.name)+"</span>"+
       "<span>"+(applied.type==="envio_gratis"?"Envío $0":"Descuento −"+money(calc.discount))+"</span>"+
       "<button class='btn-ghost' type='button' id='promoV2Clear' style='min-height:48px'>Quitar promo</button></div>"+
       "<p class='small' style='margin:6px 0 0'>Una promo por pedido. El total de abajo ya trae el descuento.</p>";
-    el("promoV2Clear").addEventListener("click",function(){appliedId=null;renderVCart()});
+    el("promoV2Clear").addEventListener("click",function(){
+      if(isPosBundle(applied)){
+        dismissedBundle[applied.id]=cartSig(items);
+        /* Quitar la marca visible del renglón principal. */
+        items.forEach(function(i){
+          i.specs=String(i.specs||"").split(" · ").filter(function(x){
+            return x.indexOf("🎟️ Promo POS:")!==0;
+          }).join(" · ");
+        });
+      }
+      appliedId=null;renderVCart();
+    });
+    renderPosBundleBar();
     return;
   }
   var eligible=cfg.promos.map(function(p){return{p:p,c:calcPromo(p,items,chKey)}}).filter(function(x){return x.c.eligible});
@@ -18918,8 +19356,11 @@ function renderPromoBox(){
   }
   el("promoV2Btn").addEventListener("click",function(){el("promoV2List").classList.toggle("hidden")});
   box.querySelectorAll("[data-apply-promo]").forEach(function(b){b.addEventListener("click",function(){
-    appliedId=b.getAttribute("data-apply-promo");renderVCart();
+    appliedId=b.getAttribute("data-apply-promo");
+    delete dismissedBundle[appliedId];
+    renderVCart();
   })});
+  renderPosBundleBar();
 }
 var _renderVCart=renderVCart;
 renderVCart=function(){
@@ -19007,7 +19448,12 @@ insertOrder=function(order){
     order.total_cents=calc.subtotal-calc.discount+order.shipping_cents;
     var marker="PROMO_V2:"+p.id+" · "+p.name;
     var ix=0;
-    if(p.product){for(var i=0;i<order.items.length;i++){if(order.items[i].name===p.product){ix=i;break}}}
+    if(isPosBundle(p)&&bundleItemsOf(p).length){
+      var main=bundleItemsOf(p)[0];
+      for(var i=0;i<order.items.length;i++){
+        if(lineMatchesBundle(order.items[i],main)||order.items[i].name===main.name){ix=i;break}
+      }
+    }else if(p.product){for(var i=0;i<order.items.length;i++){if(order.items[i].name===p.product){ix=i;break}}}
     if(order.items[ix])order.items[ix].specs=(order.items[ix].specs?order.items[ix].specs+" · ":"")+marker;
     appliedId=null;
     return finish();
@@ -19133,9 +19579,27 @@ snapshotNav();
 bindDrawerButtons();
 syncDrawer();
 renderPromoBox();
-setInterval(function(){syncDrawer()},1500);
+renderPosBundleBar();
+/* Reloj de bloques automáticos: cada 15 s se revisa la hora (al
+   cambiar el minuto se re-pinta Venta: el bloque vencido se apaga y
+   el siguiente se prende solo) y cada ~60 s se relee promos_v2 por
+   si Ivan pausó/cambió algo en otro aparato. */
+var _bundleTick=0,_bundleMin=mxNowMin();
+setInterval(function(){
+  _bundleTick++;
+  var m=mxNowMin();
+  if(m!==_bundleMin){
+    _bundleMin=m;
+    if(appliedId)renderVCart();else renderPromoBox();
+  }else renderPosBundleBar();
+  if(_bundleTick%4===0&&document.visibilityState==="visible"&&typeof session!=="undefined"&&session.token)loadCfg();
+},15000);
+(function(){
+  var vcEl=el("vChannel");
+  if(vcEl)vcEl.addEventListener("change",function(){setTimeout(renderPosBundleBar,0)});
+})();
 setTimeout(function(){loadCfg();retryClaims()},1800);
-window.__ltPromosV2={cfg:function(){return cfg},calc:calcPromo,load:loadCfg,renderAdmin:renderAdmin};
+window.__ltPromosV2={cfg:function(){return cfg},calc:calcPromo,load:loadCfg,renderAdmin:renderAdmin,normCfg:normCfg,isPosBundle:isPosBundle,posBundleWindow:posBundleWindow,nextPosBundle:nextPosBundle,vigentesPosBundle:vigentesPosBundle,bundleItemsOf:bundleItemsOf,renderPosBundleBar:renderPosBundleBar};
 })();
 </script>
 <script>
