@@ -1993,7 +1993,7 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN de Ivan, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.49</b> · Última actualización: <b>30 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.50</b> · Última actualización: <b>30 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -3041,8 +3041,8 @@ var CAT=[
 {n:"Coctel de Fruta",p:45,d:"Fruta de temporada, dulce o salada.",opts:["Dulce (con chantilly)","Salado (con limón y Tajín)"],ol:"Sabor"}]},
 {id:"tacos-tortas",name:"Tacos y Tortas",eta:10,items:[
 {n:"Tacos",e:6,p:null,d:"Carne a elegir. Cebolla y cilantro son extras SIN costo: agrégalos si los quieres. Quesillo extra +$15.",vars:[["Pechuga",30],["Longaniza",30],["Chuleta",30],["Pastor",30],["Campechanos",32],["Suadero",32],["Bistec",32]],free:["Cebolla","Cilantro"],quesillo:1},
-{n:"Torta Básica",e:8,p:50,d:"De salchicha, jamón o huevo, con chiles toreados. Quesillo extra +$15.",opts:["Salchicha","Jamón","Huevo"],ol:"A elegir",quesillo:1},
-{n:"Torta Especial",e:8,p:58,d:"La especial de la casa, con chiles toreados. Quesillo extra +$15.",opts:["Campechana","Arrachera"],ol:"A elegir",quesillo:1},
+{n:"Torta Clásica",e:8,p:50,d:"Bolillo con salchicha, jamón o huevo, jitomate, cebolla, lechuga, aguacate, chiles y papas naturales fritas. Quesillo extra +$15.",opts:["Salchicha","Jamón","Huevo"],ol:"A elegir",quesillo:1},
+{n:"Taque Torta",e:8,p:65,d:"Bolillo con la carne que elijas, jitomate, cebolla, lechuga, aguacate, chiles y papas naturales fritas. Quesillo extra +$15.",opts:["Suadero","Bistec","Pechuga","Chuleta","Longaniza","Pastor","Campechano","Arrachera"],ol:"A elegir",quesillo:1},
 {n:"Orden de Cebollitas",p:55,d:"Para acompañar tus tacos."},
 {n:"Orden de Guacamole",p:60,d:"Recién hecho."},
 {n:"Orden de Papas a la Francesa",p:70,d:"Crujientes y doradas."}]},
@@ -3067,7 +3067,7 @@ var CAT=[
    2027). Un pedido programado antes para después: aplica el precio
    vigente AL MOMENTO DE ORDENAR, congelado en la comanda. */
 var LT_PRECIOS_2027_DESDE=Date.UTC(2027,0,1,13,0,0);
-var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Básica":55,"Torta Especial":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
+var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Clásica":55,"Taque Torta":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
 var LT_VARS_2027={"Chilaquiles Solos":{"Chicos":29,"Grandes":52},"Tacos":{"Pechuga":33,"Longaniza":33,"Chuleta":33,"Pastor":33,"Campechanos":35,"Suadero":35,"Bistec":35},"Agua Fresca":{"1/2 Litro":28,"1 Litro":39}};
 var LT_EXTRA_2027={"Huevo":22,"Pollo":22,"Longaniza":22,"Chuleta":22,"Suadero":28,"Bistec":28,"Campechano":28,"Pastor":28};
 var QUESILLO_PRECIO=(Date.now()>=LT_PRECIOS_2027_DESDE)?17:15;
@@ -4125,7 +4125,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-30-v47.49-movil";
+var POS_VERSION="2026-12-30-v47.50-movil";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -18669,7 +18669,7 @@ function normCfg(j){
       channel:CH_LABEL2[p.channel]?p.channel:"todos",
       cupo:Math.max(0,Math.round(num(p.cupo,0))),used:Math.max(0,Math.round(num(p.used,0))),
       active:p.active===true,
-      /* v47.49 paquetes automáticos 30/31: no perderlos al
+      /* v47.50 paquetes automáticos 30/31: no perderlos al
          guardar desde el apartado (normCfg es la única puerta). */
       posOnly:(p.posOnly===true||p.type==="pos_bundle"||p.channel==="pos_tienda"),
       qtyReq:Math.max(0,Math.round(num(p.qtyReq,0))),
@@ -19016,7 +19016,7 @@ function renderRecommendations(){
   })});
 }
 
-/* ---------- v47.49 · PAQUETES AUTOMÁTICOS SOLO POS (pos_bundle) ----------
+/* ---------- v47.50 · PAQUETES AUTOMÁTICOS SOLO POS (pos_bundle) ----------
    Contrato (SQL paso 42 siembra los bloques; el POS solo los lee):
    {id:"posauto-…",name,type:"pos_bundle",channel:"pos_tienda",
     posOnly:true,value:<precio del paquete en $>,
@@ -20252,7 +20252,7 @@ setInterval(function(){
    de la casa (con opciones abre su diálogo; sin opciones suma). */
 var USO_KEY=function(){return prefix()+"uso_productos_v1"};
 var LAST_KEY=function(){return prefix()+"ultima_comanda_v1"};
-var SEED_USO={"Chilaquiles Solos":80,"Tacos":75,"Paquete Chilaquiles":60,"Paquete Antojo Individual":55,"Paquete Chilaquilero Express":50,"Molletes Especiales":40,"Torta Básica":35,"Café Soluble":30,"Coca-Cola 600 ml":25,"Agua Fresca":20};
+var SEED_USO={"Chilaquiles Solos":80,"Tacos":75,"Paquete Chilaquiles":60,"Paquete Antojo Individual":55,"Paquete Chilaquilero Express":50,"Molletes Especiales":40,"Torta Clásica":35,"Café Soluble":30,"Coca-Cola 600 ml":25,"Agua Fresca":20};
 function usoMap(){var m=lsGet(USO_KEY(),null);if(!m||typeof m!=="object"){m=Object.assign({},SEED_USO);lsSet(USO_KEY(),m)}return m}
 function favItems(){
   var m=usoMap();
@@ -20571,7 +20571,7 @@ function applyAdminMenu(){
 }
 function removeAdminMenu(){
   var nav=document.querySelector("#drawer nav");if(!nav)return;
-  /* v47.49: al salir Ivan, quitar su menú en grupos y restaurar
+  /* v47.50: al salir Ivan, quitar su menú en grupos y restaurar
      el nav del equipo; nunca dejar opciones de Ivan visibles. */
   if(nav.querySelector(".lt45-group")){
     var parked45=nav.querySelector(".lt42-parked");
@@ -21817,7 +21817,7 @@ document.addEventListener("click",function(ev){
  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
  var act=b.getAttribute("data-act");
  if(typeof closeDrawer==="function")closeDrawer();
- try{if(ACTIONS[act])ACTIONS[act]()}catch(e){console.error("v47.49 menú",act,e)}
+ try{if(ACTIONS[act])ACTIONS[act]()}catch(e){console.error("v47.50 menú",act,e)}
 },true);
 buildFlat();
 document.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("#menuBtn,#drawerBtn,[data-open-drawer]"))setTimeout(buildFlat,60)},true);

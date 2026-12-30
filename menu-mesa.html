@@ -239,7 +239,7 @@ footer b{color:var(--ink)}
 }
 
 </style>
-<style id="ltV4738mesa">/* v47.39 · marcador v47.49 · promos vigentes hoy, solo informativo: lista limpia, bronce marca */
+<style id="ltV4738mesa">/* v47.39 · marcador v47.50 · promos vigentes hoy, solo informativo: lista limpia, bronce marca */
 .pv2mesa{max-width:1100px;margin:14px auto 0;padding:0 16px}
 .pv2mesa-in{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .pv2mesa h2{margin:0 0 2px;font-size:18px;color:var(--ink)}
@@ -361,8 +361,8 @@ var CATS = [
   {n:"Tacos", p:null, pl:"$30 – $32", img:"tacos", d:"Tacos con la carne de tu elección, con cebolla y cilantro al gusto. Agrégales quesillo extra por $15.", v:[["Pechuga","$30"],["Longaniza","$30"],["Chuleta","$30"],["Pastor","$30"],["Campechanos","$32"],["Suadero","$32"],["Bistec","$32"]]},
  ]},
  {t:"Tortas", items:[
-  {n:"Torta Básica", p:50, img:"torta", d:"Torta de salchicha, jamón o huevo. Todas nuestras tortas llevan chiles toreados.", m:"<b>A elegir:</b> Salchicha, Jamón o Huevo. Quesillo extra +$15."},
-  {n:"Torta Especial", p:58, img:"torta", d:"La especial de la casa, con chiles toreados.", m:"<b>A elegir:</b> Campechana o Arrachera. Quesillo extra +$15."},
+  {n:"Torta Clásica", p:50, img:"torta", d:"Bolillo con salchicha, jamón o huevo, jitomate, cebolla, lechuga, aguacate, chiles y papas naturales fritas.", m:"<b>A elegir:</b> Salchicha, Jamón o Huevo. Quesillo extra +$15."},
+  {n:"Taque Torta", p:65, img:"torta", d:"Bolillo con la carne que elijas, jitomate, cebolla, lechuga, aguacate, chiles y papas naturales fritas.", m:"<b>A elegir:</b> Suadero, Bistec, Pechuga, Chuleta, Longaniza, Pastor, Campechano o Arrachera. Quesillo extra +$15."},
  ]},
  {t:"Complementos", items:[
   {n:"Orden de Cebollitas", p:55, img:"tacos", d:"Orden de cebollitas para acompañar tus tacos."},
@@ -422,7 +422,7 @@ var root = document.getElementById("menuRoot");
    2027). Un pedido programado antes para después: aplica el precio
    vigente AL MOMENTO DE ORDENAR, congelado en la comanda. */
 var LT_PRECIOS_2027_DESDE=Date.UTC(2027,0,1,13,0,0);
-var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Básica":55,"Torta Especial":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
+var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Clásica":55,"Taque Torta":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
 var LT_VARS_2027={"Chilaquiles Solos":{"Chicos":29,"Grandes":52},"Tacos":{"Pechuga":33,"Longaniza":33,"Chuleta":33,"Pastor":33,"Campechanos":35,"Suadero":35,"Bistec":35},"Agua Fresca":{"1/2 Litro":28,"1 Litro":39}};
 var LT_EXTRA_2027={"Huevo":22,"Pollo":22,"Longaniza":22,"Chuleta":22,"Suadero":28,"Bistec":28,"Campechano":28,"Pastor":28};
 var QUESILLO_PRECIO=(Date.now()>=LT_PRECIOS_2027_DESDE)?17:15;
@@ -546,7 +546,7 @@ window.addEventListener("online",ltOnlineUI);window.addEventListener("offline",l
 var LT_SUPABASE_URL="https://aczzvjhhrataxrgioone.supabase.co";
 var LT_SUPABASE_KEY="sb_publishable_5yos5rIodzAF7XJne3Wc4g_HtUTBiHj";
 function ltMoneyMesa(c){c=Math.round(c)||0;var p=Math.floor(Math.abs(c)/100),r=Math.abs(c)%100;return (c<0?"-$":"$")+p+(r?"."+(r<10?"0":"")+r:"")}
-/* v47.49: promos SOLO POS en tienda (pos_bundle/posOnly/pos_tienda)
+/* v47.50: promos SOLO POS en tienda (pos_bundle/posOnly/pos_tienda)
    nunca se muestran ni se aplican en mesa: precio normal, sin anuncios. */
 function ltPromoPosOnlyMesa(x){return !!x&&(x.posOnly===true||x.posOnly===1||x.posOnly==="true"||String(x.type||"").trim()==="pos_bundle"||String(x.channel||"").trim()==="pos_tienda")}
 function ltPromoV2DescMesa(x){
@@ -781,8 +781,8 @@ var OPTS={
  "Cereal Preparado":[G("Cereal","one",["Froot Loops","Zucaritas","Choco Krispis","Pop Corns"])],
  "Coctel de Fruta":[G("Sabor","one",["Dulce (con chantilly)","Salado (con limón y Tajín)"])],
  "Tacos":[G("Extras sin costo","toggles",["Agregar cebolla","Agregar cilantro"]),G("Quesillo extra","quesillo",["Quesillo extra"])],
- "Torta Básica":[G("A elegir","one",["Salchicha","Jamón","Huevo"]),G("Quesillo extra","quesillo",["Quesillo extra"])],
- "Torta Especial":[G("A elegir","one",["Campechana","Arrachera"]),G("Quesillo extra","quesillo",["Quesillo extra"])],
+ "Torta Clásica":[G("A elegir","one",["Salchicha","Jamón","Huevo"]),G("Quesillo extra","quesillo",["Quesillo extra"])],
+ "Taque Torta":[G("A elegir","one",["Suadero","Bistec","Pechuga","Chuleta","Longaniza","Pastor","Campechano","Arrachera"]),G("Quesillo extra","quesillo",["Quesillo extra"])],
  "Refrescos 600 ml":[G("Sabor","one",["Sprite lima-limón","Fresca toronja","Senzao guaraná","Fanta naranja","Sidral Mundet manzana"])]
 };
 var state={cart:[],mesa:null,mesaFromQr:false,name:"",phone:"",note:"",pay:"efectivo",
@@ -814,7 +814,7 @@ function cartOffFound(cart,off){var found=[];(cart||[]).forEach(function(ci){var
 function mxNowParts(d){d=d||new Date();try{var ds=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);var hm=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Mexico_City",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);return{date:ds,time:hm}}catch(e){return{date:"",time:""}}}
 function promoEligible(p,cart,sub,nowParts,reserved){
   if(!p||!p.name||p.id==null)return null;
-  if(p.posOnly===true||p.posOnly===1||p.posOnly==="true"||String(p.type||"").trim()==="pos_bundle"||String(p.channel||"").trim()==="pos_tienda")return null; /* v47.49 solo POS */
+  if(p.posOnly===true||p.posOnly===1||p.posOnly==="true"||String(p.type||"").trim()==="pos_bundle"||String(p.channel||"").trim()==="pos_tienda")return null; /* v47.50 solo POS */
   if(p.active===false||p.active===0||p.active==="false"||p.active==="0")return null;
   if(["recoger","tienda","todos"].indexOf(String(p.channel||"todos"))<0)return null;
   if(["2x1","3x1","2xprecio","pct","compra_ahorra"].indexOf(p.type)<0)return null;

@@ -616,7 +616,7 @@ var WA = "5662695324";
 /* ===== Versión visible del menú (m8, v45; v46) =====
    Marcador único de versión: se muestra en el pie del menú y permite
    saber qué versión está sirviendo el navegador sin comparar md5. */
-var MENU_VERSION="2026-12-30-v47.49";
+var MENU_VERSION="2026-12-30-v47.50";
 /* ===== Transferencia (v47.20): DATO FALTANTE =====
    Ivan aún no ha dado la CLABE/cuenta. NO inventar ninguna: llenar estas
    tres constantes con el dato real y el menú la muestra sola en el
@@ -672,8 +672,8 @@ var CAT=[
 {n:"Coctel de Fruta",p:45,d:"Fruta de temporada, dulce o salada.",opts:["Dulce (con chantilly)","Salado (con limón y Tajín)"],ol:"Sabor"}]},
 {id:"tacos-tortas",name:"Tacos y Tortas",eta:10,items:[
 {n:"Tacos",p:null,d:"Pide los tacos que quieras, mezclando carnes: cada una a su precio. Cebolla y cilantro son extras SIN costo: agrégalos si los quieres. Quesillo extra +$15.",vars:[["Suadero",32],["Bistec",32],["Campechanos",32],["Pechuga",30],["Longaniza",30],["Chuleta",30],["Pastor",30]],free:["Cebolla","Cilantro"],quesillo:1,repartoLibre:1},
-{n:"Torta Básica",p:50,d:"De salchicha, jamón o huevo, con chiles toreados. Quesillo extra +$15.",opts:["Salchicha","Jamón","Huevo"],ol:"A elegir",quesillo:1},
-{n:"Torta Especial",p:58,d:"La especial de la casa, con chiles toreados. Quesillo extra +$15.",opts:["Campechana","Arrachera"],ol:"A elegir",quesillo:1},
+{n:"Torta Clásica",p:50,d:"Bolillo con salchicha, jamón o huevo, jitomate, cebolla, lechuga, aguacate, chiles y papas naturales fritas. Quesillo extra +$15.",opts:["Salchicha","Jamón","Huevo"],ol:"A elegir",quesillo:1},
+{n:"Taque Torta",p:65,d:"Bolillo con la carne que elijas, jitomate, cebolla, lechuga, aguacate, chiles y papas naturales fritas. Quesillo extra +$15.",opts:["Suadero","Bistec","Pechuga","Chuleta","Longaniza","Pastor","Campechano","Arrachera"],ol:"A elegir",quesillo:1},
 {n:"Orden de Cebollitas",p:55,d:"Para acompañar tus tacos."},
 {n:"Orden de Guacamole",p:60,d:"Recién hecho."},
 {n:"Orden de Papas a la Francesa",p:70,d:"Crujientes y doradas."}]},
@@ -698,7 +698,7 @@ var CAT=[
    2027). Un pedido programado antes para después: aplica el precio
    vigente AL MOMENTO DE ORDENAR, congelado en la comanda. */
 var LT_PRECIOS_2027_DESDE=Date.UTC(2027,0,1,13,0,0);
-var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Básica":55,"Torta Especial":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
+var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Clásica":55,"Taque Torta":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
 var LT_VARS_2027={"Chilaquiles Solos":{"Chicos":29,"Grandes":52},"Tacos":{"Pechuga":33,"Longaniza":33,"Chuleta":33,"Pastor":33,"Campechanos":35,"Suadero":35,"Bistec":35},"Agua Fresca":{"1/2 Litro":28,"1 Litro":39}};
 var LT_EXTRA_2027={"Huevo":22,"Pollo":22,"Longaniza":22,"Chuleta":22,"Suadero":28,"Bistec":28,"Campechano":28,"Pastor":28};
 var QUESILLO_PRECIO=(Date.now()>=LT_PRECIOS_2027_DESDE)?17:15;
@@ -822,7 +822,7 @@ function parsePromosV2(v){
   var list=Array.isArray(v.promos)?v.promos:[];
   list.forEach(function(x){
     if(!x||typeof x!=="object"||x.id==null||x.id===""||!x.name)return;
-    /* v47.49: paquetes automáticos 30/31 (pos_bundle) también en menú
+    /* v47.50: paquetes automáticos 30/31 (pos_bundle) también en menú
        digital SOLO para recoger; a domicilio no se muestran ni aplican
        (precio normal) y el servidor rechaza domicilio/apps/mesa. */
     var type=String(x.type||"").trim();
@@ -1086,7 +1086,7 @@ function loadPromosV2(){
   });
 }
 
-/* v47.49: precio BASE de catálogo de una pieza del paquete (sin
+/* v47.50: precio BASE de catálogo de una pieza del paquete (sin
    extras): el descuento es base − precio paquete, así la proteína
    extra/quesillo se cobran a precio normal y no salen gratis. */
 function bundleBaseCents(b){
@@ -1096,7 +1096,7 @@ function bundleBaseCents(b){
   return it.p!=null?pc(it.p):null;
 }
 function bundleDisplayName(n){return n==="Hotcakes (3 Piezas)"?"Hotcakes solos (3 piezas)":n}
-/* v47.49: agregar la promo guiada desde el menú (solo recoger):
+/* v47.50: agregar la promo guiada desde el menú (solo recoger):
    pide las elecciones de cada pieza (carne torta/tacos, salsa y
    Con/Sin chilaquiles/enchiladas, acompañamiento hotcakes, extras
    opcionales a precio normal) y mete todo al carrito con la promo
@@ -1926,8 +1926,8 @@ var PRODIMG={
 "Cereal Preparado":U("1488477181946-6428a0291777"),
 "Coctel de Fruta":U("1490474418585-ba9bad8fd0ea"),
 "Tacos":U("1551504734-5ee1c4a1479b"),
-"Torta Básica":U("1550507992-eb63ffee0847"),
-"Torta Especial":U("1550507992-eb63ffee0847"),
+"Torta Clásica":U("1550507992-eb63ffee0847"),
+"Taque Torta":U("1550507992-eb63ffee0847"),
 "Orden de Cebollitas":null,
 "Orden de Guacamole":W("Guacamole_con_totopos.jpg"),
 "Orden de Papas a la Francesa":U("1541592106381-b31e9677c0e5"),
