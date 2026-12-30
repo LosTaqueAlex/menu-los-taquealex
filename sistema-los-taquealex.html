@@ -607,7 +607,7 @@ var WA = "5662695324";
 /* ===== Versión visible del menú (m8, v45; v46) =====
    Marcador único de versión: se muestra en el pie del menú y permite
    saber qué versión está sirviendo el navegador sin comparar md5. */
-var MENU_VERSION="2026-12-29-v47.44";
+var MENU_VERSION="2026-12-30-v47.48";
 /* ===== Transferencia (v47.20): DATO FALTANTE =====
    Ivan aún no ha dado la CLABE/cuenta. NO inventar ninguna: llenar estas
    tres constantes con el dato real y el menú la muestra sola en el
@@ -663,7 +663,7 @@ var CAT=[
 {n:"Coctel de Fruta",p:45,d:"Fruta de temporada, dulce o salada.",opts:["Dulce (con chantilly)","Salado (con limón y Tajín)"],ol:"Sabor"}]},
 {id:"tacos-tortas",name:"Tacos y Tortas",eta:10,items:[
 {n:"Tacos",p:null,d:"Pide los tacos que quieras, mezclando carnes: cada una a su precio. Cebolla y cilantro son extras SIN costo: agrégalos si los quieres. Quesillo extra +$15.",vars:[["Suadero",32],["Bistec",32],["Campechanos",32],["Pechuga",30],["Longaniza",30],["Chuleta",30],["Pastor",30]],free:["Cebolla","Cilantro"],quesillo:1,repartoLibre:1},
-{n:"Torta Básica",p:50,d:"Con chiles toreados. Quesillo extra +$15.",opts:["Suadero","Bistec","Pechuga","Chuleta","Longaniza","Pastor"],ol:"Carne",quesillo:1},
+{n:"Torta Básica",p:50,d:"De salchicha, jamón o huevo, con chiles toreados. Quesillo extra +$15.",opts:["Salchicha","Jamón","Huevo"],ol:"A elegir",quesillo:1},
 {n:"Torta Especial",p:58,d:"La especial de la casa, con chiles toreados. Quesillo extra +$15.",opts:["Campechana","Arrachera"],ol:"A elegir",quesillo:1},
 {n:"Orden de Cebollitas",p:55,d:"Para acompañar tus tacos."},
 {n:"Orden de Guacamole",p:60,d:"Recién hecho."},
@@ -813,7 +813,7 @@ function parsePromosV2(v){
   var list=Array.isArray(v.promos)?v.promos:[];
   list.forEach(function(x){
     if(!x||typeof x!=="object"||x.id==null||x.id===""||!x.name)return;
-    /* v47.44: paquetes automáticos 30/31 (pos_bundle) también en menú
+    /* v47.48: paquetes automáticos 30/31 (pos_bundle) también en menú
        digital SOLO para recoger; a domicilio no se muestran ni aplican
        (precio normal) y el servidor rechaza domicilio/apps/mesa. */
     var type=String(x.type||"").trim();
@@ -951,10 +951,11 @@ function promoV2BundleCalc(cart,p,sub){
       cands.push({item:i,ix:ix});
     });
     cands.sort(function(a,c){return a.item.unit_price_cents-c.item.unit_price_cents||a.ix-c.ix});
+    var baseCents=bundleBaseCents(b);
     cands.forEach(function(en){
       if(need<=0)return;
       var avail=(en.item.qty||0)-(alloc[en.ix]||0),take=Math.min(need,avail);
-      if(take>0){alloc[en.ix]=(alloc[en.ix]||0)+take;lineCents+=take*en.item.unit_price_cents;need-=take;if(firstIx<0)firstIx=en.ix}
+      if(take>0){alloc[en.ix]=(alloc[en.ix]||0)+take;lineCents+=take*(baseCents!=null?baseCents:en.item.unit_price_cents);need-=take;if(firstIx<0)firstIx=en.ix}
     });
     if(need>0){complete=false;missing.push((b.label||b.name)+(need>1?" ×"+need:""))}
   });
@@ -1062,6 +1063,101 @@ function loadPromosV2(){
     return promoV2State();
   });
 }
+
+/* v47.48: precio BASE de catálogo de una pieza del paquete (sin
+   extras): el descuento es base − precio paquete, así la proteína
+   extra/quesillo se cobran a precio normal y no salen gratis. */
+function bundleBaseCents(b){
+  var it=null;for(var i=0;i<ALL.length;i++)if(ALL[i].n===b.name){it=ALL[i];break}
+  if(!it)return null;
+  if(it.vars){for(var j=0;j<it.vars.length;j++)if(it.vars[j][0]===b.spec)return pc(it.vars[j][1]);return null}
+  return it.p!=null?pc(it.p):null;
+}
+function bundleDisplayName(n){return n==="Hotcakes (3 Piezas)"?"Hotcakes solos (3 piezas)":n}
+/* v47.48: agregar la promo guiada desde el menú (solo recoger):
+   pide las elecciones de cada pieza (carne torta/tacos, salsa y
+   Con/Sin chilaquiles/enchiladas, acompañamiento hotcakes, extras
+   opcionales a precio normal) y mete todo al carrito con la promo
+   aplicada. Una promo por pedido. */
+function openBundleMenu(p){
+  var st=promoV2State();
+  if(st.manual&&st.selId!=null&&String(st.selId)!==String(p.id)){alert("Ya tienes otra promoción aplicada. Quítala primero: una promo por pedido.");return}
+  var blocks=[];
+  for(var ri=0;ri<(p.bundleItems||[]).length;ri++){
+    var b=p.bundleItems[ri],it=null;
+    for(var i=0;i<ALL.length;i++)if(ALL[i].n===b.name){it=ALL[i];break}
+    if(!it){alert("No encontré "+b.name+" en el menú.");return}
+    if(isProductBlocked(it.n)){alert(bundleDisplayName(it.n)+" está agotado por ahora.");return}
+    blocks.push({b:b,it:it,groups:[]});
+  }
+  var dlg=document.getElementById("bundleDlg");
+  if(!dlg){dlg=document.createElement("dialog");dlg.id="bundleDlg";document.body.appendChild(dlg)}
+  dlg.innerHTML="<h3 style='margin:0 0 4px'>🎉 "+esc(p.name.replace("Hotcakes (3 Piezas)","Hotcakes solos (3 piezas)"))+"</h3>"+
+    "<p class='small' style='margin:0 0 6px'>Solo recoger en tienda · paquete <b>"+money(Math.round(p.value*100))+"</b>. Elige cómo va cada producto; los extras se cobran a precio normal.</p>"+
+    "<div id='bundleOpts'></div><p class='small' id='bundleMsg' style='color:#B3261E;font-weight:800;min-height:18px'></p>"+
+    "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px'><button type='button' class='adv' id='bundleAdd' style='flex:1 1 200px;min-height:56px'>Agregar promo · "+money(Math.round(p.value*100))+"</button>"+
+    "<button type='button' class='cancelx' id='bundleCancel' style='min-height:56px'>Cancelar</button></div>";
+  var box=document.getElementById("bundleOpts");
+  function chips(label,vals,single,sel){
+    var w=document.createElement("div");w.className="opt";
+    var sp=document.createElement("span");sp.textContent=label;w.appendChild(sp);
+    var c=document.createElement("div");c.className="chips";
+    vals.forEach(function(v){
+      var btn=document.createElement("button");btn.type="button";
+      var off=isOptOff(v.replace(/\s*\+\$.*$/,""));
+      btn.className="chip"+(!off&&(sel||[]).indexOf(v)>=0?" on":"");
+      btn.textContent=off?(v+" · Agotado"):v;btn.disabled=!!off;
+      btn.onclick=function(){if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});btn.classList.add("on")}else btn.classList.toggle("on")};
+      c.appendChild(btn);
+    });
+    w.appendChild(c);
+    w.getSel=function(){return Array.prototype.map.call(c.querySelectorAll(".chip.on"),function(x){return x.textContent})};
+    return w;
+  }
+  blocks.forEach(function(bl){
+    var it=bl.it,b=bl.b;
+    var h=document.createElement("h4");h.style.cssText="margin:14px 0 2px";
+    h.textContent=(b.qty>1?b.qty+" × ":"")+bundleDisplayName(it.n)+(b.spec&&it.n!=="Tacos"?" "+b.spec:"")+(b.spec&&it.n==="Tacos"?" de "+b.spec.toLowerCase():"")+(it.n==="Agua Fresca"?" · sabor del día":"");
+    box.appendChild(h);
+    function push(k,label,vals,single,sel,req){if(!vals||!vals.length)return;var g=chips(label,vals,single,sel);bl.groups.push({k:k,el:g,req:!!req,label:label});box.appendChild(g)}
+    if(it.opts)push("opt",it.ol||"A elegir",it.opts,true,[it.opts[0]],true);
+    if(it.salsa)push("salsa","Salsa",["Rojos","Verdes","Divorciados"],true,["Rojos"],true);
+    if(it.bebida)push("bebida","Bebida incluida",["Agua fresca","Café"],true,["Agua fresca"],true);
+    if(it.acomp)push("acomp","Acompañamiento incluido — elige uno",["Lechera","Miel maple","Cajeta"],true,[],true);
+    if(it.consin)push("sin","Quitar (SIN…)",it.consin,false,[]);
+    if(it.free)push("free","Extras sin costo (agregar)",it.free,false,[]);
+    if(it.extra)push("extra","Proteína extra a precio normal (+$)",it.extra.map(function(e){return e[0]+" +$"+e[1]}),false,[]);
+    if(it.quesillo)push("quesillo","Quesillo extra +$"+QUESILLO_PRECIO,["Sí, agregar quesillo"],false,[]);
+    if(!bl.groups.length){var ok=document.createElement("p");ok.className="small";ok.textContent="Sin elecciones: entra tal cual.";box.appendChild(ok)}
+  });
+  document.getElementById("bundleCancel").onclick=function(){dlg.close()};
+  document.getElementById("bundleAdd").onclick=function(){
+    for(var bi=0;bi<blocks.length;bi++)for(var gi=0;gi<blocks[bi].groups.length;gi++){
+      var g=blocks[bi].groups[gi];
+      if(g.req&&!g.el.getSel().length){document.getElementById("bundleMsg").textContent="Elige: "+g.label+" ("+bundleDisplayName(blocks[bi].it.n)+").";return}
+    }
+    blocks.forEach(function(bl,ix){
+      var it=bl.it,b=bl.b,specs=[],extraPesos=0;
+      if(b.spec)specs.push(b.spec);
+      bl.groups.forEach(function(g){
+        var sel=g.el.getSel();if(!sel.length)return;
+        if(g.k==="opt")specs.push(sel[0]);
+        else if(g.k==="salsa")specs.push("Salsa: "+sel[0]);
+        else if(g.k==="bebida")specs.push("Bebida: "+sel[0]);
+        else if(g.k==="acomp")specs.push("Acompañamiento: "+sel[0]);
+        else if(g.k==="sin")specs.push("SIN: "+sel.join(", "));
+        else if(g.k==="free")specs.push("Con: "+sel.join(", "));
+        else if(g.k==="extra"){specs.push("Extra: "+sel.join(", "));sel.forEach(function(x){(it.extra||[]).forEach(function(e){if(x.indexOf(e[0])===0)extraPesos+=e[1]})})}
+        else if(g.k==="quesillo"){specs.push("Quesillo extra +$"+QUESILLO_PRECIO);extraPesos+=QUESILLO_PRECIO}
+      });
+      var base=bundleBaseCents(b);if(base==null)base=pc(it.p||0);
+      state.cart.push({name:it.n,qty:b.qty,unit_price_cents:base+pc(extraPesos),specs:specs.join(" · "),eta:it.eta||10});
+    });
+    st.selId=p.id;st.manual=true;st.off=false;
+    dlg.close();renderCart();renderPromosV2();try{updTotals()}catch(e){}
+  };
+  if(typeof dlg.showModal==="function"&&!dlg.open)dlg.showModal();
+}
 /* Sección limpia tipo lista (portada y checkout, mismo contenido según
    canal/hora actuales): una acción principal por promo, Aplicar/Quitar. */
 function renderPromosV2(){
@@ -1095,11 +1191,12 @@ function renderPromosV2(){
     else if(p.product&&!calc.productInCart)benefit="<span class='small'>Agrega "+esc(p.product)+" para activarla</span>";
     else if(p.product&&calc.productInCart)benefit="<span class='small'>Agrega otra pieza de "+esc(p.product)+" para activarla</span>";
     var showQuit=isManual||applied;
+    var btnTxt=showQuit?"Quitar":(p.type==="pos_bundle"&&!calc.bundleComplete?"Agregar promo":"Aplicar");
     rows.push("<div class='pv2card"+(applied?" applied":"")+(!v.ok?" blocked":"")+"'><div class='pv2row'><div>"
       +"<span class='pv2tag'>🎉 Promo</span> <span class='pv2name'>"+esc(p.name)+"</span><br>"
       +"<span class='small'>"+esc(promoV2Desc(p))+"</span>"
       +(benefit?"<br>"+benefit:"")
-      +"</div><button type='button' class='pv2btn"+(showQuit?" quit":"")+"' data-pv2='"+esc(String(p.id))+"' data-pv2-act='"+(showQuit?"quit":"apply")+"'>"+(showQuit?"Quitar":"Aplicar")+"</button></div></div>");
+      +"</div><button type='button' class='pv2btn"+(showQuit?" quit":"")+"' data-pv2='"+esc(String(p.id))+"' data-pv2-act='"+(showQuit?"quit":"apply")+"'>"+btnTxt+"</button></div></div>");
   });
   var html=rows.length?("<h2>🎉 Promociones</h2><p class='small pv2sub'>Una sola por pedido · no se juntan con otra promo</p>"+rows.join("")):"";
   boxes.forEach(function(b){
@@ -1113,6 +1210,8 @@ function renderPromosV2(){
         if(btn.getAttribute("data-pv2-act")==="quit"){
           st2.selId=null;st2.manual=false;st2.off=true;
         }else{
+          var pp=promoV2ById(btn.getAttribute("data-pv2"));
+          if(pp&&pp.type==="pos_bundle"&&btn.textContent==="Agregar promo"){openBundleMenu(pp);return}
           st2.selId=btn.getAttribute("data-pv2");st2.manual=true;st2.off=false;
         }
         renderPromosV2();renderCart();
@@ -1741,7 +1840,7 @@ function cartOffOptions(){var found=[];if(!state.off.length)return found;state.c
 /* Al abrir las opciones de un producto se pide una comprobación rápida de
    disponibilidad; si tarda más de ~1.2 s o falla, el diálogo se muestra con
    el último estado conocido, sin bloquear al cliente. */
-function openProductFresh(it,target,after,prefill){var opened=false;var open=function(){if(opened)return;opened=true;openProduct(it,target,after,prefill)};loadAvail().then(open);setTimeout(open,1200)}
+function openProductFresh(it,target,after,prefill){openProduct(it,target,after,prefill);loadAvail()}
 
 /* ===== Tiempos de preparación por categoría (settings.prep_times) =====
    El equipo ajusta los minutos base por categoría en el POS, con el criterio
@@ -1838,7 +1937,7 @@ function noImgEl(){var d=document.createElement("div");d.className="cimg noimg";
 var catsEl=document.getElementById("cats"),secsEl=document.getElementById("menuSecs");var _ltFirstImg=true;
 CAT.forEach(function(c,i){var b=document.createElement("button");b.textContent=c.name;if(!i)b.className="on";b.onclick=function(){document.querySelectorAll("#cats button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("sec-"+c.id).scrollIntoView({behavior:"smooth"})};catsEl.appendChild(b);
 var s=document.createElement("section");s.id="sec-"+c.id;s.innerHTML="<h2>"+c.name+"</h2>";var g=document.createElement("div");g.className="grid";
-c.items.forEach(function(it){if(it.promoMolletes&&!promoMolletesOffered())return;var d=document.createElement("div");d.className="card";d.setAttribute("data-q",normTxt(it.n+" "+it.d));if(PRODIMG[it.n]===null){d.appendChild(noImgEl())}else{var img=document.createElement("img");img.className="cimg";img.width=640;img.height=400;img.alt=it.n;img.decoding="async";if(_ltFirstImg){img.loading="eager";img.fetchPriority="high";_ltFirstImg=false}else img.loading="lazy";img.src=PRODIMG[it.n]||CATIMG[c.id];img.onerror=function(){img.onerror=null;if(img.parentNode)img.parentNode.replaceChild(noImgEl(),img)};d.appendChild(img)}var h=document.createElement("h3");h.textContent=it.n;d.appendChild(h);var _save=packageSaving(it);if(_save){var sv=document.createElement("div");sv.className="saving";sv.textContent="Ahorras "+money(pc(_save))+" vs suelto";d.appendChild(sv)}if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}var pr=document.createElement("div");pr.className="price";pr.textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));d.appendChild(pr);var ds=document.createElement("div");ds.className="desc";ds.textContent=it.d;d.appendChild(ds);var row=document.createElement("div");row.className="crow";var btn=document.createElement("button");btn.type="button";btn.className="add";btn.textContent="+";btn.setAttribute("aria-label","Agregar "+it.n+" al pedido");btn.setAttribute("data-product",it.n);btn.onclick=function(ev){ev.stopPropagation();if(isProductBlocked(it.n))return;if(isSimpleQuick(it))quickAdd(it,btn);else openProductFresh(it,state.cart,renderCart)};row.appendChild(btn);d.appendChild(row);d.onclick=function(){if(isProductBlocked(it.n))return;openProductFresh(it,state.cart,renderCart)};g.appendChild(d)});s.appendChild(g);secsEl.appendChild(s)});
+c.items.forEach(function(it){if(it.promoMolletes&&!promoMolletesOffered())return;var d=document.createElement("div");d.className="card";d.setAttribute("data-q",normTxt(it.n+" "+it.d));if(PRODIMG[it.n]===null){d.appendChild(noImgEl())}else{var img=document.createElement("img");img.className="cimg";img.width=640;img.height=400;img.alt=it.n;img.decoding="async";if(_ltFirstImg){img.loading="eager";img.fetchPriority="high";_ltFirstImg=false}else img.loading="lazy";img.src=PRODIMG[it.n]||CATIMG[c.id];img.onerror=function(){img.onerror=null;if(img.parentNode)img.parentNode.replaceChild(noImgEl(),img)};d.appendChild(img)}var h=document.createElement("h3");h.textContent=(it.n==="Hotcakes (3 Piezas)"?"Hotcakes solos (3 piezas)":it.n);d.appendChild(h);var _save=packageSaving(it);if(_save){var sv=document.createElement("div");sv.className="saving";sv.textContent="Ahorras "+money(pc(_save))+" vs suelto";d.appendChild(sv)}if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}var pr=document.createElement("div");pr.className="price";pr.textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));d.appendChild(pr);var ds=document.createElement("div");ds.className="desc";ds.textContent=it.d;d.appendChild(ds);var row=document.createElement("div");row.className="crow";var btn=document.createElement("button");btn.type="button";btn.className="add";btn.textContent="+";btn.setAttribute("aria-label","Agregar "+it.n+" al pedido");btn.setAttribute("data-product",it.n);btn.onclick=function(ev){ev.stopPropagation();if(isProductBlocked(it.n))return;if(isSimpleQuick(it))quickAdd(it,btn);else openProductFresh(it,state.cart,renderCart)};row.appendChild(btn);d.appendChild(row);d.onclick=function(){if(isProductBlocked(it.n))return;openProductFresh(it,state.cart,renderCart)};g.appendChild(d)});s.appendChild(g);secsEl.appendChild(s)});
 
 var cur=null;
 function chipGroup(label,vals,single,sel,noPre){sel=(sel||[]).filter(function(v){return !isOptOff(v)});if(single&&!sel.length&&!noPre){for(var fi=0;fi<vals.length;fi++){if(!isOptOff(vals[fi])){sel=[vals[fi]];break}}}var w=document.createElement("div");w.className="opt";w.innerHTML="<span></span>";w.querySelector("span").textContent=label;var c=document.createElement("div");c.className="chips";vals.forEach(function(v){var off=isOptOff(v);var b=document.createElement("button");b.type="button";b.setAttribute("data-v",v);b.className="chip"+((!off&&sel.indexOf(v)>=0)?" on":"")+(off?" off":"");if(off){b.disabled=true;b.appendChild(document.createTextNode(v+" "));var sm=document.createElement("small");sm.textContent="Agotado";b.appendChild(sm)}else{b.textContent=v}b.onclick=function(){if(isOptOff(v))return;showPDlgErr("");if(single){c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}else b.classList.toggle("on");if(typeof updPrice==="function"&&typeof cur!=="undefined"&&cur)updPrice();if(typeof syncMoreBtn==="function")syncMoreBtn()};c.appendChild(b)});w.appendChild(c);w.getSel=function(){return Array.prototype.map.call(c.querySelectorAll(".chip.on"),function(x){return x.getAttribute("data-v")||x.textContent})};return w}
@@ -1985,7 +2084,7 @@ function setOrdenesSel(el,ords){if(!el||!ords)return;var blocks=el.querySelector
 function applyPrefill(prefill){if(!prefill||!cur)return;var ps,first=null;
 if(prefill.tacos){var counts={};prefill.tacos.forEach(function(ix){var r=state.cart[ix];if(!r)return;var segs=(r.specs||"").split(" · ");counts[segs[0]]=(counts[segs[0]]||0)+(r.qty||0);if(!first)first=r});ps=first?parseSpecs(first.specs):parseSpecs("");document.getElementById("pNotes").value=ps.notes||"";cur.groups.forEach(function(g){if(g.k==="repartoLibre")setCounts(g.el,counts);if(g.k==="free")setChipSel(g.el,ps.free);if(g.k==="quesillo"&&ps.quesillo)setChipSel(g.el,["Sí, agregar quesillo"])});setMore(moreSelCount()>0);return}
 if(!prefill.item)return;ps=parseSpecs(prefill.item.specs);document.getElementById("pQty").value=prefill.item.qty||1;document.getElementById("pNotes").value=ps.notes||"";cur.groups.forEach(function(g){if(g.k==="var"||g.k==="opt"){if(ps.plain.length)setChipSel(g.el,[ps.plain[0]])}else if(g.k==="cereal"){if(ps.cereal)setChipSel(g.el,[ps.cereal])}else if(g.k==="salsa"){if(ps.salsa)setChipSel(g.el,[ps.salsa])}else if(g.k==="acomp"){if(ps.acomp)setChipSel(g.el,[ps.acomp])}else if(g.k==="bebida"){if(ps.bebida)setChipSel(g.el,[ps.bebida])}else if(g.k==="bebida1"){if(ps.bebida1)setChipSel(g.el,[ps.bebida1])}else if(g.k==="bebida2"){if(ps.bebida2)setChipSel(g.el,[ps.bebida2])}else if(g.k==="sin")setChipSel(g.el,ps.sin);else if(g.k==="free")setChipSel(g.el,ps.free);else if(g.k==="extra")setChipSel(g.el,ps.extra);else if(g.k==="quesillo"&&ps.quesillo)setChipSel(g.el,["Sí, agregar quesillo"]);else if(g.k==="reparto"){if(ps.reparto)setCounts(g.el,parseRepartoTxt(ps.reparto))}else if(g.k==="ordenes")setOrdenesSel(g.el,ps.ordenes)});setMore(moreSelCount()>0)}
-function openProduct(it,target,after,prefill){if(isProductBlocked(it.n))return;showPDlgErr("");cur={it:it,target:target,after:after,edit:prefill||null,groups:[]};document.getElementById("pName").textContent=it.n;document.getElementById("pDesc").textContent=it.d;document.getElementById("pNotes").value="";document.getElementById("pQty").value=1;document.getElementById("pAdd").disabled=false;var qEl=document.querySelector("#pDlg .qty");if(qEl)qEl.style.display=it.repartoLibre?"none":"";var box=document.getElementById("pOpts");box.innerHTML="";var mbox=document.getElementById("pMoreOpts");mbox.innerHTML="";cur.groups=[];
+function openProduct(it,target,after,prefill){if(isProductBlocked(it.n))return;showPDlgErr("");cur={it:it,target:target,after:after,edit:prefill||null,groups:[]};document.getElementById("pName").textContent=(it.n==="Hotcakes (3 Piezas)"?"Hotcakes solos (3 piezas)":it.n);document.getElementById("pDesc").textContent=it.d;document.getElementById("pNotes").value="";document.getElementById("pQty").value=1;document.getElementById("pAdd").disabled=false;var qEl=document.querySelector("#pDlg .qty");if(qEl)qEl.style.display=it.repartoLibre?"none":"";var box=document.getElementById("pOpts");box.innerHTML="";var mbox=document.getElementById("pMoreOpts");mbox.innerHTML="";cur.groups=[];
 if(it.vars&&it.repartoLibre){var gl={k:"repartoLibre",el:libreGroup(it)};cur.groups.push(gl);box.appendChild(gl.el);gl.el.sync()}
 else if(it.vars){var gv={k:"var",el:chipGroup("Tamaño / carne a elegir",it.vars.map(function(v){return v[0]}),true,[it.vars[0][0]])};cur.groups.push(gv);box.appendChild(gv.el)}
 if(it.ordenes){var gord={k:"ordenes",el:ordenesGroup(it)};cur.groups.push(gord);box.appendChild(gord.el);gord.el.sync()}

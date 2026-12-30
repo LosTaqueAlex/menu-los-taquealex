@@ -1288,6 +1288,7 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
           <div class="app-picks c3" id="appCobroBtns">
             <button type="button" class="app-pick" data-cobro="efectivo">💵 Efectivo recibido en caja<small>El dinero queda en la caja del local</small></button>
             <button type="button" class="app-pick" data-cobro="tarjeta">💳 Tarjeta de la app<small>No está en caja; se deposita ya menos la comisión de la app</small></button>
+            <button type="button" class="app-pick" data-cobro="transferencia">🏦 Transferencia recibida<small>La app lo marcó efectivo, pero pagaron por transferencia; no está en caja</small></button>
             <button type="button" class="app-pick" data-cobro="repartidor">🛵 Lo cobra el repartidor/app<small>Efectivo que NO queda en caja</small></button>
           </div>
           <label>2 · ¿Qué app llegó?</label>
@@ -1812,7 +1813,7 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN de Ivan, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.44</b> · Última actualización: <b>29 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.48</b> · Última actualización: <b>30 de diciembre de 2026</b>.</p>
       </div>
     </div>
   </section>
@@ -2856,7 +2857,7 @@ var CAT=[
 {n:"Coctel de Fruta",p:45,d:"Fruta de temporada, dulce o salada.",opts:["Dulce (con chantilly)","Salado (con limón y Tajín)"],ol:"Sabor"}]},
 {id:"tacos-tortas",name:"Tacos y Tortas",eta:10,items:[
 {n:"Tacos",e:6,p:null,d:"Carne a elegir. Cebolla y cilantro son extras SIN costo: agrégalos si los quieres. Quesillo extra +$15.",vars:[["Pechuga",30],["Longaniza",30],["Chuleta",30],["Pastor",30],["Campechanos",32],["Suadero",32],["Bistec",32]],free:["Cebolla","Cilantro"],quesillo:1},
-{n:"Torta Básica",e:8,p:50,d:"Con chiles toreados. Quesillo extra +$15.",opts:["Pechuga","Chuleta","Longaniza","Bistec","Suadero","Pastor"],ol:"Carne",quesillo:1},
+{n:"Torta Básica",e:8,p:50,d:"De salchicha, jamón o huevo, con chiles toreados. Quesillo extra +$15.",opts:["Salchicha","Jamón","Huevo"],ol:"A elegir",quesillo:1},
 {n:"Torta Especial",e:8,p:58,d:"La especial de la casa, con chiles toreados. Quesillo extra +$15.",opts:["Campechana","Arrachera"],ol:"A elegir",quesillo:1},
 {n:"Orden de Cebollitas",p:55,d:"Para acompañar tus tacos."},
 {n:"Orden de Guacamole",p:60,d:"Recién hecho."},
@@ -3044,13 +3045,14 @@ function payMethodKind(o){
   return m;
 }
 function appsCashCents(o){if(!o||!isAppChannel(o.channel))return 0;var sp=splitParts(o);if(sp.length)return splitMethodCents(o,"efectivo");return (isPaid(o)&&payMethodKind(o)==="efectivo")?(o.total_cents||0):0}
+function appsTransferCents(o){if(!o||!isAppChannel(o.channel)||splitParts(o).length)return 0;return (isPaid(o)&&payMethodKind(o)==="transferencia")?(o.total_cents||0):0}
 /* v47.30: en apps, lo DIGITAL ya lo cobró la plataforma: cuenta en la
    liquidación si está pagado O entregado, aunque el equipo no haya
    marcado paid. Antes un pedido tarjeta entregado sin marcar cobrado
    no contaba y el depósito real llegaba mayor que el calculado. El
    efectivo en caja sí exige paid: es dinero físico. */
 function appsCardCents(o){if(!o||!isAppChannel(o.channel))return 0;var sp=splitParts(o);if(sp.length)return splitMethodCents(o,"tarjeta");return ((isPaid(o)||o.status==="entregado"||courierPendingOK(o))&&payMethodKind(o)==="tarjeta")?(o.total_cents||0):0}
-function appOrderUnclassifiedCents(o){if(!o||!isAppChannel(o.channel)||splitParts(o).length)return 0;if(appsCardCents(o)||appsCashCents(o))return 0;return (isPaid(o)||o.status==="entregado")?(o.total_cents||0):0}
+function appOrderUnclassifiedCents(o){if(!o||!isAppChannel(o.channel)||splitParts(o).length)return 0;if(appsCardCents(o)||appsCashCents(o)||appsTransferCents(o))return 0;return (isPaid(o)||o.status==="entregado")?(o.total_cents||0):0}
 /* Propina en efectivo de UN pedido: partes en efectivo de una cuenta
    dividida, o la propina solo si el pedido se cobro en efectivo. Las
    propinas de transferencia/tarjeta NO estan en caja. */
@@ -3087,6 +3089,7 @@ function payChoiceOf(o){
   var k=payMethodKind(o);
   if(isAppChannel(o.channel)){
     if(k==="efectivo")return "efectivo_caja";
+    if(k==="transferencia")return "transferencia_app";
     if(k==="tarjeta")return "tarjeta_app";
   }
   return k;
@@ -3096,6 +3099,7 @@ function payChoiceLabel(choice){
     tarjeta_app:"💳 Tarjeta de la app (no está en caja, va al depósito)",
     efectivo_caja:"💵 Efectivo recibido en caja",
     repartidor:"🛵 "+COURIER_CASH_TXT,
+    transferencia_app:"🏦 Transferencia recibida (no está en caja; la app lo marcó efectivo)",
     efectivo:"💵 Efectivo",
     transferencia:"🏦 Transferencia",
     tarjeta:"💳 Tarjeta"
@@ -3157,11 +3161,12 @@ function payCorrectionBody(o,choice){
   if(choice==="tarjeta_app"){method="tarjeta";head="Tarjeta de la app"}
   else if(choice==="repartidor"){method="tarjeta";head=COURIER_CASH_TXT}
   else if(choice==="efectivo_caja"){method="efectivo";head="Efectivo recibido en caja"}
+  else if(choice==="transferencia_app"){method="transferencia";head="Transferencia recibida · app lo marcó efectivo"}
   else{method=choice;head=null}
   var parts=head?[head].concat(extras):extras;
   var fb={payment_method:method,payment_detail:parts.length?parts.join(" · "):null};
   var full={payment_method:method,payment_detail:fb.payment_detail,payment_pending:false,
-    transfer_ok:(choice==="transferencia")};
+    transfer_ok:(choice==="transferencia"||choice==="transferencia_app")};
   if(method!=="efectivo"){full.pay_received_cents=null;full.pay_change_cents=null}
   return{full:full,fb:fb};
 }
@@ -3199,7 +3204,7 @@ function openPayCorrection(o){
     document.getElementById("ltPayFixNo").addEventListener("click",function(){dlg.close()});
   }
   var app=isAppChannel(o.channel);
-  var choices=app?["tarjeta_app","efectivo_caja","repartidor"]:["efectivo","transferencia","tarjeta"];
+  var choices=app?["efectivo_caja","transferencia_app","tarjeta_app","repartidor"]:["efectivo","transferencia","tarjeta"];
   var current=payChoiceOf(o);
   var selected=choices.indexOf(current)>=0?current:choices[0];
   var closed=payFixDayClosed(o);
@@ -3941,7 +3946,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-29-v47.44";
+var POS_VERSION="2026-12-30-v47.48";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -5756,6 +5761,9 @@ function packStepperGroup(it){
 var HUEVOS_PROTS=["Jamón","Salchicha","Longaniza","A la Mexicana","Pechuga","Chuleta","Bistec","Suadero","Pastor","Campechano"];
 var CHILA_CONSIN=["Crema","Cebolla","Queso"];
 var DESAYUNO_BEBIDAS=["Agua fresca","Café"];
+var ACOMP_OPTS=["Lechera","Miel de maple","Cajeta"];
+function acompLabels(){return ACOMP_OPTS.slice()}
+function displayName(n){return n==="Hotcakes (3 Piezas)"?"Hotcakes solos (3 piezas)":n}
 function emptyDesayuno(){return{choice:"",prot:"",salsa:"",sin:[],bebida:""}}
 function desayunoMissing(b){
   if(!b||!b.choice)return "elige qué desayuno quiere (Huevos al Gusto, Hotcakes o Chilaquiles)";
@@ -5837,7 +5845,7 @@ function openProduct(it,appMode){
   if(chilaBlocked(it)){alert2("🚫 Chilaquiles agotados","No hay salsa roja ni salsa verde: los chilaquiles no se pueden vender hasta que vuelva alguna salsa.");return}
   if(it.cereal&&cerealsAllOff()){alert2("🚫 Cereal agotado","Se acabaron los cuatro cereales (Froot Loops, Zucaritas, Choco Krispis y Pop Corns): el Cereal Preparado no se puede vender hasta que vuelva alguno.");return}
   cur={it:it,groups:[],appMode:!!appMode};
-  $("pName").textContent=it.n;
+  $("pName").textContent=displayName(it.n);
   /* En el flujo de apps NO se muestra ningún precio: ni en la
      descripción, ni en las opciones, ni en el renglón de precio. */
   $("pDesc").textContent=cur.appMode?String(it.d||"").replace(/\s*\+\$\d+(\.\d+)?/g,""):it.d;
@@ -6003,6 +6011,10 @@ function updPrice(){
   }
   if(cur.ublocks){
     syncUnitCount();
+    for(var ub=0;ub<cur.ublocks.length;ub++){
+      var ug=(cur.ublocks[ub].groups||[]).filter(function(x){return x.k==="acomp"||x.k==="bebida"})[0];
+      if(ug&&!ug.el.getSel().length){var mu=$("pDlgMsg");if(mu)mu.textContent="Unidad "+(ub+1)+": elige "+(ug.k==="acomp"?"el acompañamiento incluido (lechera, miel de maple o cajeta)":"la bebida incluida")+".";return}
+    }
     var totU=0;
     cur.ublocks.forEach(function(b){if(b.groups)totU+=priceForGroups(cur.it,b.groups)});
     $("pPrice").textContent=money(pc(totU));
@@ -6142,6 +6154,10 @@ function confirmProductAdd(){
   }
   if(cur.ublocks){
     syncUnitCount();
+    for(var ub=0;ub<cur.ublocks.length;ub++){
+      var ug=(cur.ublocks[ub].groups||[]).filter(function(x){return x.k==="acomp"||x.k==="bebida"})[0];
+      if(ug&&!ug.el.getSel().length){var mu=$("pDlgMsg");if(mu)mu.textContent="Unidad "+(ub+1)+": elige "+(ug.k==="acomp"?"el acompañamiento incluido (lechera, miel de maple o cajeta)":"la bebida incluida")+".";return}
+    }
     var itU=cur.it,appU=cur.appMode,notesU=$("pNotes").value.trim();
     cur.ublocks.forEach(function(b,bi){
       if(!b.groups)return;
@@ -6156,6 +6172,13 @@ function confirmProductAdd(){
   }
   /* Bebida incluida: sin bebida elegida NO se agrega (es obligatoria);
      el chip viene preseleccionado, esto es el candado por si acaso. */
+  if(cur.it.acomp){
+    var bgA=cur.groups.filter(function(x){return x.k==="acomp"})[0];
+    if(!bgA||!bgA.el.getSel().length){
+      var mbA=$("pDlgMsg");if(mbA)mbA.textContent="Elige el acompañamiento incluido: lechera, miel de maple o cajeta.";
+      return;
+    }
+  }
   if(cur.it.bebida){
     var bgB=cur.groups.filter(function(x){return x.k==="bebida"})[0];
     if(!bgB||!bgB.el.getSel().length){
@@ -6173,6 +6196,7 @@ function confirmProductAdd(){
     if(g.k==="free")specs.push("Con: "+s.join(", "));
     if(g.k==="extra")specs.push("Extra: "+s.join(", "));
     if(g.k==="quesillo")specs.push("Quesillo extra +$"+QUESILLO_PRECIO);
+    if(g.k==="acomp")specs.push("Acompañamiento incluido: "+s[0]);
   });
   var notes=$("pNotes").value.trim();if(notes)specs.push("Nota: "+notes);
   var qty=+($("pQty").value)||1;
@@ -6250,7 +6274,7 @@ function drawV(c){
     if(it.promoMolletes&&!promoMolletesNowOk())return;
     if(productUnavailable(it))return;
     var d=document.createElement("div");d.className="card";
-    var h=document.createElement("h3");h.textContent=it.n;d.appendChild(h);if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}
+    var h=document.createElement("h3");h.textContent=displayName(it.n);d.appendChild(h);if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}
     var p=document.createElement("div");p.className="price";
     p.textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));
     d.appendChild(p);
@@ -6606,7 +6630,7 @@ $("appSend").addEventListener("click",function(){
   var note=$("appNote").value.trim();
   var cents=pc(amt);
   var tipC=appCalc.tip?pc(appCalc.tip):0;
-  var paidYa=(cobro==="tarjeta")||(cobro==="repartidor")||(cobro==="efectivo"&&appCalc.paid);
+  var paidYa=(cobro==="tarjeta")||(cobro==="transferencia")||(cobro==="repartidor")||(cobro==="efectivo"&&appCalc.paid);
   var recvC=null,changeC=null;
   if(cobro==="efectivo"&&appCalc.paid){
     if(appCalc.recv===""){alert2("Falta el recibido","Captura con cuánto pagó el cliente para calcular el cambio.");return}
@@ -6624,7 +6648,7 @@ $("appSend").addEventListener("click",function(){
      de ahí depende la regla del 33% en el corte. Recibido, cambio y
      propina viajan en ese mismo texto (y en sus columnas cuando la
      base ya las tenga — SQL paso 10; si aún no, se tolera su ausencia). */
-  var parts=[cobro==="repartidor"?COURIER_CASH_TXT:(cobro==="tarjeta"?"Tarjeta de la app":"Efectivo recibido en caja")];
+  var parts=[cobro==="repartidor"?COURIER_CASH_TXT:(cobro==="tarjeta"?"Tarjeta de la app":cobro==="transferencia"?"Transferencia recibida · app lo marcó efectivo":"Efectivo recibido en caja")];
   if(recvC!=null)parts.push("pagó con "+money(recvC),"cambio "+money(changeC));
   if(tipC>0)parts.push("propina "+money(tipC));
   var label="Pedido "+(CH_LABEL[ch]||ch);
@@ -6762,7 +6786,7 @@ function drawAppGrid(){
   if(!items.length){g.innerHTML="<p class='small'>Sin productos que coincidan.</p>";return}
   items.forEach(function(it){
     var d=document.createElement("div");d.className="card";
-    var h=document.createElement("h3");h.textContent=it.n;d.appendChild(h);if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}
+    var h=document.createElement("h3");h.textContent=displayName(it.n);d.appendChild(h);if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}
     var ds=document.createElement("div");ds.className="desc";
     ds.textContent=String(it.d||"").replace(/\s*\+\$\d+(\.\d+)?/g,"");
     d.appendChild(ds);
@@ -7945,7 +7969,7 @@ function drawAddExtraCat(c){
     if(productUnavailable(it))return;
     if(q&&normName(it.n).indexOf(q)<0)return;
     var d=document.createElement("div");d.className="card";
-    var h=document.createElement("h3");h.textContent=it.n;d.appendChild(h);if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}
+    var h=document.createElement("h3");h.textContent=displayName(it.n);d.appendChild(h);if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}
     var p=document.createElement("div");p.className="price";
     p.textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));
     d.appendChild(p);
@@ -8573,7 +8597,7 @@ function drawEditCat(c){
   c.items.forEach(function(it){
     if(productUnavailable(it))return;
     var d=document.createElement("div");d.className="card";
-    var h=document.createElement("h3");h.textContent=it.n;d.appendChild(h);if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}
+    var h=document.createElement("h3");h.textContent=displayName(it.n);d.appendChild(h);if(it.tag){var tg=document.createElement("div");tg.className="tagstar";tg.textContent=it.tag;d.appendChild(tg);}
     var p=document.createElement("div");p.className="price";
     p.textContent=it.p?money(pc(it.p)):"desde "+money(pc(Math.min.apply(null,it.vars.map(function(v){return v[1]}))));
     d.appendChild(p);
@@ -9025,7 +9049,7 @@ $("payYes").addEventListener("click",function(){
   /* Detalle de pago legible, guardado en el pedido. En apps arranca
      con el método ("efectivo"/"tarjeta") porque de ese texto depende
      la regla del 33% del corte. */
-  var parts=[isAppChannel(o.channel)?(m==="repartidor"?COURIER_CASH_TXT:m==="tarjeta"?"Tarjeta de la app":"Efectivo recibido en caja"):m];
+  var parts=[isAppChannel(o.channel)?(m==="repartidor"?COURIER_CASH_TXT:m==="tarjeta"?"Tarjeta de la app":m==="transferencia"?"Transferencia recibida · app lo marcó efectivo":"Efectivo recibido en caja"):m];
   if(m==="efectivo")parts.push("pagó con "+money(recvC),"cambio "+money(changeC));
   if(m==="transferencia")parts.push(payCalc.transOk?"transferencia confirmada":"transferencia sin confirmar");
   if(tipC>0)parts.push("propina "+money(tipC));
@@ -9939,7 +9963,7 @@ $("closeBtn").addEventListener("click",function(){
     var uc=(state._corte||{}).unpaidCount||0,ut=(state._corte||{}).unpaidTotal||0;
     var propC=(state._corte||{}).propinas_cents||0;
     var c=state._corte||{};
-    $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(cajaFueReabierta()?"<br>🔒 <b>Segundo cierre del día:</b> al guardar, reemplaza al cierre anterior con el corte completo y actualizado.":"")+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br>Caja inicial: <b>"+(c.caja_inicial_set?money(c.caja_inicial_cents||0):"⚠️ sin capturar (cuenta como $0)")+"</b><br>Efectivo cobrado del día: <b>"+money(c.efectivo_cobrado||0)+"</b><br>Propinas en efectivo (ya en caja): <b>"+money(c.propinas_en_efectivo_cents!=null?c.propinas_en_efectivo_cents:(c.propinas_en_efectivo||0))+"</b><br>Apps en efectivo: <b>"+money(c.appsCash||0)+" en caja</b>; su comisión ("+money(c.apps_cash_commission_cents||0)+") se descuenta del depósito semanal, no de esta caja.<br>Apps por cobrar neto acumulado: <b>"+money(c.apps_receivable_cents||0)+"</b> (no entra a caja ni bloquea el cierre).<br>Gastos del día: <b>−"+money(c.expenses||0)+"</b><br>Efectivo esperado en caja: <b>"+money(c.expected||0)+"</b><br><span class='small'>"+esc(c.expected_formula||"")+"</span><br>Propinas apartadas (total, no son venta): <b>"+money(propC)+"</b><br><br>Cuenta el efectivo de la caja y escríbelo abajo para ver si cuadra:";
+    $("cfTxt").innerHTML="¿Ya se puede cerrar la caja?"+(cajaFueReabierta()?"<br>🔒 <b>Segundo cierre del día:</b> al guardar, reemplaza al cierre anterior con el corte completo y actualizado.":"")+(pending?"<br>⚠️ Todavía hay <b>"+pending+" pedido(s) sin entregar</b>.":"")+(uc?"<br>⏳ <b>Quedan "+uc+" pedido(s) sin cobrar por "+money(ut)+"</b>. Puedes cerrar de todos modos: quedan registrados como pendientes en el corte de hoy.":"")+"<br>Confirma solo si ya no llegarán clientes de última hora.<br><br><b>Paso 1 · Falta cobrar:</b> "+(uc?uc+" pedido(s) por "+money(ut):"nada, todo cobrado")+"<br><b>Paso 2 · Efectivo que debe haber en caja:</b><br>Fondo inicial: <b>"+(c.caja_inicial_set?money(c.caja_inicial_cents||0):"⚠️ sin capturar (cuenta como $0)")+"</b><br>Efectivo cobrado del día: <b>"+money(c.efectivo_cobrado||0)+"</b><br>Propinas en efectivo (ya en caja): <b>"+money(c.propinas_en_efectivo_cents!=null?c.propinas_en_efectivo_cents:(c.propinas_en_efectivo||0))+"</b><br>Apps en efectivo: <b>"+money(c.appsCash||0)+" en caja</b>; su comisión ("+money(c.apps_cash_commission_cents||0)+") se descuenta del depósito semanal, no de esta caja.<br>Apps por cobrar neto acumulado: <b>"+money(c.apps_receivable_cents||0)+"</b> (no entra a caja ni bloquea el cierre).<br>Gastos del día: <b>−"+money(c.expenses||0)+"</b><br>Efectivo esperado en caja: <b>"+money(c.expected||0)+"</b><br><span class='small'>"+esc(c.expected_formula||"")+"</span><br>Propinas apartadas (total, no son venta): <b>"+money(propC)+"</b><br><br>Cuenta el efectivo de la caja y escríbelo abajo para ver si cuadra:";
     var cinp=$("cfCounted");if(cinp)cinp.value="";
     var cdf=$("cfDiff");if(cdf)cdf.innerHTML="";
     $("cfDlg").showModal();
@@ -9980,6 +10004,7 @@ $("cfYes").addEventListener("click",function(ev){
   $("cfDlg").close();closeBoxConfirmed();
 });
 function closeBoxConfirmed(){
+  var _cb=$("closeBtn");if(_cb){_cb.disabled=true;_cb.textContent="Guardando cierre…"}$("closeMsg").innerHTML="<span>⏳ Guardando cierre…</span>";["closeReady","closeWarn"].forEach(function(i){var e=$(i);if(e)e.classList.add("hidden")});
   var key=dateKeyLocal();
   var c=state._corte||{};
   /* SEGUNDO CIERRE (caja reabierta tras un cierre guardado): pide
@@ -10046,7 +10071,7 @@ function closeBoxConfirmed(){
       })
       .catch(function(err){
         if(isNetErr(err)){noteOffline();queueClosure();return}
-        $("closeMsg").innerHTML="<span class='err'>⚠️ No se pudo guardar el segundo cierre: la caja sigue abierta y la sesión NO se cerró. "+errMsg(err,"no se guardó el cierre")+"</span>";
+        syncCloseBtn();$("closeMsg").innerHTML="<span class='err'>⚠️ No se pudo guardar el segundo cierre: la caja sigue abierta y la sesión NO se cerró. "+errMsg(err,"no se guardó el cierre")+"</span>";
       });
     return;
   }
@@ -10054,7 +10079,7 @@ function closeBoxConfirmed(){
     .then(function(){closureDone(false)})
     .catch(function(err){
       if(isNetErr(err)){noteOffline();queueClosure();return}
-      $("closeMsg").innerHTML="<span class='err'>⚠️ No se pudo guardar el cierre (¿ya se cerró hoy?). "+errMsg(err,"no se guardó el cierre")+"</span>";
+      syncCloseBtn();$("closeMsg").innerHTML="<span class='err'>⚠️ No se pudo guardar el cierre (¿ya se cerró hoy?). "+errMsg(err,"no se guardó el cierre")+"</span>";
     });
 }
 
@@ -13401,7 +13426,7 @@ function calcAppWeeks(app,nowTs){
     var isCurrent=ws===currentStart;
     if(!inWeek.length&&!carryPending&&!isCurrent)continue;
     var card=0,cash=0,courier=0,unclass=0,counted=0;
-    inWeek.forEach(function(o){card+=appsCardCents(o);cash+=appsCashCents(o);courier+=appsCourierCents(o);unclass+=appOrderUnclassifiedCents(o);if(appsCardCents(o)||appsCashCents(o))counted++});
+    inWeek.forEach(function(o){card+=appsCardCents(o);cash+=appsCashCents(o)+appsTransferCents(o);courier+=appsCourierCents(o);unclass+=appOrderUnclassifiedCents(o);if(appsCardCents(o)||appsCashCents(o)||appsTransferCents(o))counted++});
     var net=appNetCents(card,cash,app);
     var carryIn=carryPending;carryPending=0;carrySource=null;
     weeks.push({app:app,startTs:ws,endTs:we,startKey:key,
@@ -13448,7 +13473,7 @@ function calcAppSettlement(app,cutoffTs,nowTs){
     if(cutoffTs&&ts>cutoffTs)return;
     var c=appsCardCents(o),e=appsCashCents(o),u=appOrderUnclassifiedCents(o);
     if(!c&&!e&&!u)return;
-    card2+=c;cash2+=e;courier2+=appsCourierCents(o);unclass2+=u;orders2.push(o);if(c||e)count2++;
+    card2+=c;cash2+=e+appsTransferCents(o);courier2+=appsCourierCents(o);unclass2+=u;orders2.push(o);if(c||e)count2++;
     if(earliest2===null||ts<earliest2)earliest2=ts;
     if(latest2===null||ts>latest2)latest2=ts;
   });
@@ -17315,7 +17340,7 @@ function scrubChefMoney(){
   }catch(e){}
   scrubbing=false;
 }
-setInterval(scrubChefMoney,2500);
+setInterval(scrubChefMoney,6000);
 
 /* ---------- pantalla principal (KDS) / entrada móvil ---------- */
 function activeOrders(){
@@ -18565,7 +18590,7 @@ function syncInicioExtras(){
   }
 }
 cacheLoad();syncToday();
-setInterval(syncInicioExtras,2500);
+setInterval(syncInicioExtras,8000);
 setTimeout(function(){loadPayroll();syncInicioExtras()},1500);
 window.addEventListener("online",function(){loadPayroll(true)});
 })();
@@ -18606,7 +18631,7 @@ function normCfg(j){
       channel:CH_LABEL2[p.channel]?p.channel:"todos",
       cupo:Math.max(0,Math.round(num(p.cupo,0))),used:Math.max(0,Math.round(num(p.used,0))),
       active:p.active===true,
-      /* v47.44 paquetes automáticos 30/31: no perderlos al
+      /* v47.48 paquetes automáticos 30/31: no perderlos al
          guardar desde el apartado (normCfg es la única puerta). */
       posOnly:(p.posOnly===true||p.type==="pos_bundle"||p.channel==="pos_tienda"),
       qtyReq:Math.max(0,Math.round(num(p.qtyReq,0))),
@@ -18935,7 +18960,7 @@ function renderRecommendations(){
   })});
 }
 
-/* ---------- v47.44 · PAQUETES AUTOMÁTICOS SOLO POS (pos_bundle) ----------
+/* ---------- v47.48 · PAQUETES AUTOMÁTICOS SOLO POS (pos_bundle) ----------
    Contrato (SQL paso 42 siembra los bloques; el POS solo los lee):
    {id:"posauto-…",name,type:"pos_bundle",channel:"pos_tienda",
     posOnly:true,value:<precio del paquete en $>,
@@ -19103,6 +19128,8 @@ function renderPosBundleBar(){
     h+="<p class='small' style='margin:2px 0 0'>Siguiente: "+esc(fmtBundleDay(nxt.w.date,today))+" "+
       esc(nxt.w.time)+" · "+esc(nxt.p.name)+(same>1?" (+"+(same-1)+" más a esa hora)":"")+"</p>";
   }
+  if(bar._ltSig===h&&!bar.classList.contains("hidden"))return;
+  bar._ltSig=h;
   bar.innerHTML=h;
   bar.classList.remove("hidden");
   bar.querySelectorAll("[data-posbundle]").forEach(function(b){
@@ -19230,7 +19257,7 @@ function openPosBundle(p){
       (typeof acompLabels==="function"?acompLabels():["Lechera","Miel de maple","Cajeta"]),true,[],true);
     if(it.consin)push("sin","Quitar (SIN…)",it.consin,false,[]);
     if(it.free)push("free","Extras SIN costo (agregar)",it.free,false,[]);
-    if(it.extra)push("extra","Proteína extra (+$)",
+    if(it.extra)push("extra","Proteína extra a precio normal (+$)",
       it.extra.map(function(e){return e[0]+" +$"+e[1]}),false,[]);
     if(it.quesillo)push("quesillo","Quesillo extra +$"+(typeof QUESILLO_PRECIO!=="undefined"?QUESILLO_PRECIO:15),
       ["Sí, agregar quesillo"],false,[]);
@@ -20021,7 +20048,7 @@ function syncBtn(){
 window.LT_IMPORT={parseCSV:parseCSV,validate:validate,makeXLSX:makeXLSX,parseXLSX:parseXLSX,_st:st};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);
 else mount();
-setInterval(syncBtn,1500);
+setInterval(syncBtn,5000);
 refreshOverrides(false);setInterval(function(){refreshOverrides(false)},30000);
 })();
 
@@ -20431,13 +20458,13 @@ function admNewBtn(id,title,desc,onClick){
 }
 function applyAdminMenu(){
   var nav=document.querySelector("#drawer nav");if(!nav)return;
-  if($("ltAdmSearchRow"))return;
+  if($("ltAdmSearchRow")||document.querySelector("#drawer nav .lt45-group"))return;
   /* Rescata Importar si una restauración anterior lo sacó del menú */
   var parked=$("ltAdmParked");
   if(parked&&parked.firstChild&&!$("dwImport"))nav.appendChild(parked.firstChild);
   if($("dwImport"))window.__ltDwImport4740=$("dwImport");
   var searchRow=document.createElement("div");searchRow.id="ltAdmSearchRow";
-  searchRow.innerHTML="<input id='ltAdmSearch' type='search' placeholder='🔎 Buscar opción… ej. nómina, días, promos' readonly data-guard aria-label='Buscar opción administrativa'><button type='button' class='lt4740-clear hidden' id='ltAdmClear' aria-label='Limpiar búsqueda'>✕</button>";
+  searchRow.innerHTML="<input id='lt45Search' type='search' placeholder='🔎 Buscar opción… ej. nómina, días, promos' readonly data-guard aria-label='Buscar opción administrativa'><button type='button' class='lt4740-clear hidden' id='ltAdmClear' aria-label='Limpiar búsqueda'>✕</button>";
   var empty=document.createElement("div");empty.id="ltAdmEmpty";empty.className="hidden";empty.textContent="Sin opciones para esa búsqueda.";
   nav.innerHTML="";
   nav.appendChild(searchRow);nav.appendChild(empty);
@@ -20488,6 +20515,13 @@ function applyAdminMenu(){
 }
 function removeAdminMenu(){
   var nav=document.querySelector("#drawer nav");if(!nav)return;
+  /* v47.48: al salir Ivan, quitar su menú en grupos y restaurar
+     el nav del equipo; nunca dejar opciones de Ivan visibles. */
+  if(nav.querySelector(".lt45-group")){
+    var parked45=nav.querySelector(".lt42-parked");
+    nav.querySelectorAll(".lt45-group,#lt45SearchRow,#lt45Empty").forEach(function(n){n.remove()});
+    if(parked45){while(parked45.firstChild)nav.appendChild(parked45.firstChild);parked45.remove()}
+  }
   if(!$("ltAdmSearchRow")&&!document.querySelector("#drawer nav .lt4740-admrow"))return;
   /* Importar se estaciona fuera del menú: la restauración del
      equipo reconstruye el nav y no debe perder ese botón. */
@@ -21467,7 +21501,7 @@ if(typeof patchPayOrder==="function"){
     });
   };
 }
-setInterval(function(){try{ensureLoyAdmin()}catch(e){}},4000);
+setInterval(function(){try{ensureLoyAdmin()}catch(e){}},15000);
 window.__lt4740api={forecast:forecast,admPlan:ADM_PLAN,admFooter:ADM_FOOTER,favItems:favItems,stockAlerts:stockAlerts,shopRowsData:shopRowsData,seedSupplyList:seedSupplyList,mesaOf:mesaOf,acompLabels:acompLabels,prodIcon:prodIcon,loyCfg:loyCfg,loyDirect:loyDirect};
 })();
 </script>
@@ -21601,7 +21635,7 @@ function buildCfgHub(){
    });
  });
 }
-buildCfgHub();setInterval(buildCfgHub,2000);
+buildCfgHub();setInterval(buildCfgHub,10000);
 window.__lt4741={buildCfgHub:buildCfgHub,actions:Object.keys(ACTIONS),cfg:CFG.length};
 })();
 </script>
@@ -21613,14 +21647,19 @@ window.__lt4741={buildCfgHub:buildCfgHub,actions:Object.keys(ACTIONS),cfg:CFG.le
 #drawer nav .dw-group-h .dw-ar{color:#8C6228!important}
 body.lt-role-dueno .badge-r2{background:#FFF3D6!important;color:#171310!important;border:1.5px solid #C9A227}
 .lt4740-kind.on{background:#FFF3D6!important;color:#171310!important;border-color:#C9A227!important}
-#ltAdmSearchRow{display:flex;gap:8px}
-#ltAdmSearchRow input{flex:1;min-width:0;min-height:52px;font-size:16.5px;padding:10px 14px;border:1.5px solid #E7D9B8;border-radius:14px;background:#fff;color:#171310;box-sizing:border-box}
+#lt45SearchRow{display:flex;gap:8px}
+#lt45SearchRow input{flex:1;min-width:0;min-height:52px;font-size:16.5px;padding:10px 14px;border:1.5px solid #E7D9B8;border-radius:14px;background:#fff;color:#171310;box-sizing:border-box}
 .lt42-head{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#8C6228;margin:14px 2px 2px;pointer-events:none}
 #drawer nav button.lt42-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:60px;padding:12px 14px;background:#fff!important;color:#171310!important;border:1.5px solid #E7D9B8!important;border-radius:14px;text-align:left;touch-action:pan-y;white-space:normal}
 #drawer nav button.lt42-row b{font-size:16.5px;font-weight:900}
 #drawer nav button.lt42-row small{font-size:13.5px;font-weight:600;color:#6B5D4F;line-height:1.3}
 #drawer nav button.lt42-row:active{background:#FFF3D6!important}
 .lt42-parked{display:none!important}
+.lt45-group{margin:10px 0;border:1.5px solid #E7D9B8;border-radius:16px;background:#FFFDF7;overflow:hidden}
+#drawer nav button.lt45-head{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;padding:12px 16px;background:#FFF6E3!important;color:#171310!important;border:0!important;font-size:17px;font-weight:900;text-align:left;touch-action:pan-y}
+.lt45-ar{color:#8C6228;font-size:20px}
+.lt45-body{display:none;flex-direction:column;gap:8px;padding:10px;background:#FFFDF7}
+.lt45-group.open .lt45-body{display:flex}
 </style>
 <script id="lt-v4742">
 /* v47.42: menú plano de Ivan. Causa raíz: tres sincronizadores
@@ -21668,45 +21707,64 @@ var PLAN=[
 function buildFlat(){
  if(!isIvan())return;
  var nav=document.querySelector("#drawer nav");if(!nav)return;
- if(nav.querySelector(".lt42-row")&&el("ltAdmSearchRow"))return;
+ if(nav.querySelector(".lt45-group"))return;
  var parked=document.createElement("div");parked.className="lt42-parked";parked.id="lt42Parked";
  Array.prototype.slice.call(nav.childNodes).forEach(function(n){parked.appendChild(n)});
  nav.innerHTML="";
- var sr=document.createElement("div");sr.id="ltAdmSearchRow";
- sr.innerHTML="<input id='ltAdmSearch' type='search' placeholder='🔎 Buscar opción… ej. nómina' aria-label='Buscar opción'>";
+ var sr=document.createElement("div");sr.id="lt45SearchRow";
+ sr.innerHTML="<input id='lt45Search' type='search' placeholder='🔎 Buscar opción… ej. nómina' aria-label='Buscar opción'>";
  nav.appendChild(sr);
- var empty=document.createElement("div");empty.id="ltAdmEmpty";empty.className="hidden";empty.textContent="Sin opciones para esa búsqueda.";nav.appendChild(empty);
- PLAN.forEach(function(gr){
-  var h=document.createElement("div");h.className="lt42-head";h.textContent=gr[0];nav.appendChild(h);
+ var empty=document.createElement("div");empty.id="lt45Empty";empty.className="hidden";empty.textContent="Sin opciones para esa búsqueda.";nav.appendChild(empty);
+ PLAN.forEach(function(gr,gi){
+  var wrap=document.createElement("div");wrap.className="lt45-group"+(gi===0?" open":"");
+  var h=document.createElement("button");h.type="button";h.className="lt45-head";
+  h.setAttribute("aria-expanded",gi===0?"true":"false");
+  h.innerHTML="<span>"+gr[0]+"</span><span class='lt45-ar'>"+(gi===0?"▾":"▸")+"</span>";
+  wrap.appendChild(h);
+  var body=document.createElement("div");body.className="lt45-body";
   gr[1].forEach(function(row){
    var b=document.createElement("button");b.type="button";b.className="lt42-row";b.setAttribute("data-act",row[0]);
    b.setAttribute("data-k",norm(gr[0]+" "+row[1]+" "+row[2]));
    b.innerHTML="<b>"+row[1]+"</b><small>"+row[2]+"</small>";
-   nav.appendChild(b);
+   body.appendChild(b);
   });
+  wrap.appendChild(body);nav.appendChild(wrap);
  });
  nav.appendChild(parked);
- var inp=el("ltAdmSearch");
+ var inp=el("lt45Search");
  if(inp)inp.addEventListener("input",function(){
-  var q=norm(inp.value).trim(),any=false,head=null,headShown=0;
-  Array.prototype.forEach.call(nav.children,function(n){
-   if(n.classList.contains("lt42-head")){if(head)head.style.display=headShown?"":"none";head=n;headShown=0;return}
-   if(n.classList.contains("lt42-row")){var hit=!q||n.getAttribute("data-k").indexOf(q)>=0;n.style.display=hit?"":"none";if(hit){headShown++;any=true}}
+  var q=norm(inp.value).trim(),any=false;
+  nav.querySelectorAll(".lt45-group").forEach(function(wrap){
+   var shown=0;
+   wrap.querySelectorAll(".lt42-row").forEach(function(b){
+    var hit=!q||b.getAttribute("data-k").indexOf(q)>=0;
+    b.style.display=hit?"":"none";if(hit)shown++;
+   });
+   wrap.style.display=shown?"":"none";
+   if(q&&shown){wrap.classList.add("open");var hd=wrap.querySelector(".lt45-head");if(hd){hd.setAttribute("aria-expanded","true");hd.querySelector(".lt45-ar").textContent="▾"}}
+   if(shown)any=true;
   });
-  if(head)head.style.display=headShown?"":"none";
   empty.classList.toggle("hidden",any);
  });
 }
 document.addEventListener("click",function(ev){
+ var hd=ev.target&&ev.target.closest?ev.target.closest("#drawer nav button.lt45-head"):null;
+ if(hd){
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  var wrap=hd.closest(".lt45-group");var open=wrap.classList.toggle("open");
+  hd.setAttribute("aria-expanded",open?"true":"false");
+  hd.querySelector(".lt45-ar").textContent=open?"▾":"▸";
+  return;
+ }
  var b=ev.target&&ev.target.closest?ev.target.closest("#drawer nav button.lt42-row"):null;
  if(!b)return;
  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
  var act=b.getAttribute("data-act");
  if(typeof closeDrawer==="function")closeDrawer();
- try{if(ACTIONS[act])ACTIONS[act]()}catch(e){console.error("v47.42 menú",act,e)}
+ try{if(ACTIONS[act])ACTIONS[act]()}catch(e){console.error("v47.48 menú",act,e)}
 },true);
 buildFlat();
-setInterval(buildFlat,700);
+document.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("#menuBtn,#drawerBtn,[data-open-drawer]"))setTimeout(buildFlat,60)},true);
 window.__lt4742={actions:Object.keys(ACTIONS),plan:PLAN};
 })();
 </script>
