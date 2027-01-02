@@ -616,7 +616,7 @@ var WA = "5662695324";
 /* ===== Versión visible del menú (m8, v45; v46) =====
    Marcador único de versión: se muestra en el pie del menú y permite
    saber qué versión está sirviendo el navegador sin comparar md5. */
-var MENU_VERSION="2026-12-30-v47.51";
+var MENU_VERSION="2027-01-02-v47.52";
 /* ===== Transferencia (v47.20): DATO FALTANTE =====
    Ivan aún no ha dado la CLABE/cuenta. NO inventar ninguna: llenar estas
    tres constantes con el dato real y el menú la muestra sola en el
@@ -697,7 +697,7 @@ var CAT=[
    menú, un carrito sin confirmar se vuelve a armar ya con precios
    2027). Un pedido programado antes para después: aplica el precio
    vigente AL MOMENTO DE ORDENAR, congelado en la comanda. */
-var LT_PRECIOS_2027_DESDE=Date.UTC(2027,0,1,13,0,0);
+var LT_PRECIOS_2027_DESDE=Date.UTC(2099,0,1,13,0,0)/*v47.52 precios 2026 por orden de Ivan 2-ene-2027*/;
 var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Clásica":55,"Taque Torta":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
 var LT_VARS_2027={"Chilaquiles Solos":{"Chicos":29,"Grandes":52},"Tacos":{"Pechuga":33,"Longaniza":33,"Chuleta":33,"Pastor":33,"Campechanos":35,"Suadero":35,"Bistec":35},"Agua Fresca":{"1/2 Litro":28,"1 Litro":39}};
 var LT_EXTRA_2027={"Huevo":22,"Pollo":22,"Longaniza":22,"Chuleta":22,"Suadero":28,"Bistec":28,"Campechano":28,"Pastor":28};
@@ -896,7 +896,7 @@ function promoV2PromisedDate(cart,deliv,ctx){
       return null;
     }
   }catch(e){}
-  /* v47.51: «lo antes posible» manda la hora de ingreso/confirmación,
+  /* v47.52: «lo antes posible» manda la hora de ingreso/confirmación,
      no la estimada de recogida: si metió la promo 11:59, se respeta
      aunque cocina/cobro/recogida pasen de las 12:00. */
   return new Date();
@@ -933,7 +933,7 @@ function promoV2Vigencia(p,deliv,promised){
   if(promoV2State().exhaustedIds.indexOf(String(p.id))>=0)return {ok:false,reason:"cupo"};
   if(p.cupo>0&&p.used>=p.cupo)return {ok:false,reason:"cupo"};
   if(!promoV2ChannelOk(p,deliv))return {ok:false,reason:"canal"};
-  /* v47.51 Promo respetada: vale la hora en que se agregó/confirmó
+  /* v47.52 Promo respetada: vale la hora en que se agregó/confirmó
      (lock) o la programada; cobrar/recoger después no la quita. */
   var lock=promoV2Lock(p);
   if(lock&&promoV2WindowOk(p,lock))return {ok:true,reason:"",locked:true};

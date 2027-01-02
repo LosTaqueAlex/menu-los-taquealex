@@ -1825,7 +1825,7 @@ body.lt-role-dueno .lt-promo-applied {display:flex;gap:8px;align-items:center;fl
           <span class="lab">Restablecer ajustes<small>Vuelve TODA esta configuración a sus valores de fábrica. No borra el PIN de Ivan, ni el número de Ivan, ni pedidos, gastos o cortes.</small></span>
           <button type="button" class="btn-ghost" id="cfgReset">Restablecer ajustes</button>
         </div>
-        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.51</b> · Última actualización: <b>30 de diciembre de 2026</b>.</p>
+        <p class="small" style="margin:10px 0 0">Versión del sistema <b>v47.52</b> · Última actualización: <b>2 de enero de 2027</b>.</p>
       </div>
     </div>
   </section>
@@ -2893,7 +2893,7 @@ var CAT=[
    menú, un carrito sin confirmar se vuelve a armar ya con precios
    2027). Un pedido programado antes para después: aplica el precio
    vigente AL MOMENTO DE ORDENAR, congelado en la comanda. */
-var LT_PRECIOS_2027_DESDE=Date.UTC(2027,0,1,13,0,0);
+var LT_PRECIOS_2027_DESDE=Date.UTC(2099,0,1,13,0,0)/*v47.52 precios 2026 por orden de Ivan 2-ene-2027*/;
 var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Clásica":55,"Taque Torta":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
 var LT_VARS_2027={"Chilaquiles Solos":{"Chicos":29,"Grandes":52},"Tacos":{"Pechuga":33,"Longaniza":33,"Chuleta":33,"Pastor":33,"Campechanos":35,"Suadero":35,"Bistec":35},"Agua Fresca":{"1/2 Litro":28,"1 Litro":39}};
 var LT_EXTRA_2027={"Huevo":22,"Pollo":22,"Longaniza":22,"Chuleta":22,"Suadero":28,"Bistec":28,"Campechano":28,"Pastor":28};
@@ -3006,7 +3006,7 @@ var eligibleSubtotalCents=function(items,editSession){
   return (items||[]).reduce(function(a,i){return a+promoBaseCents(i,editSession)},0);
 };
 var frozenPromoDiscountCents=function(o,items,editSession){
-  /* v47.51 Promo respetada: si la comanda ya traía promo, su descuento
+  /* v47.52 Promo respetada: si la comanda ya traía promo, su descuento
      queda bloqueado; editar o cobrar después del bloque no lo quita
      ni lo recalcula por horario. Lo agregado después no suma promo. */
   if(o&&typeof promoV2NameOf==="function"&&promoV2NameOf(o)){
@@ -3964,7 +3964,7 @@ window.addEventListener("online",function(){noteOnline();if(document.visibilityS
    sesión: solo se refresca el service worker y la Cache Storage de la
    app (claves «lt-pos…»). La bandeja de salida (pedidos sin conexión)
    persiste tras recargar, así que actualizar es seguro. */
-var POS_VERSION="2026-12-30-v47.51";
+var POS_VERSION="2027-01-02-v47.52";
 var UPD_FLAG="lt_pos_upd_from"; /* bandera SOLO en sessionStorage */
 var updChecking=false,updLastCheck=0;
 
@@ -18723,7 +18723,7 @@ function calcPromo(p,items,channelKey,reserved,at){
   var sub=cartSubtotal(items);
   var fail=function(reason){return{eligible:false,reason:reason,discount:0,subtotal:sub,qty:0,unit:0}};
   if(!p.active)return fail("La promoción está pausada.");
-  /* v47.51: at = ingreso bloqueado al agregar la promo a la comanda;
+  /* v47.52: at = ingreso bloqueado al agregar la promo a la comanda;
      con at manda esa hora, no la de registrar/cobrar. */
   var today=at&&at.date?at.date:mxToday();
   if(p.dateFrom&&today<p.dateFrom)return fail("Todavía no empieza (desde el "+p.dateFrom+").");

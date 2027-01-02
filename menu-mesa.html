@@ -239,7 +239,7 @@ footer b{color:var(--ink)}
 }
 
 </style>
-<style id="ltV4738mesa">/* v47.39 · marcador v47.51 · promos vigentes hoy, solo informativo: lista limpia, bronce marca */
+<style id="ltV4738mesa">/* v47.39 · marcador v47.52 · promos vigentes hoy, solo informativo: lista limpia, bronce marca */
 .pv2mesa{max-width:1100px;margin:14px auto 0;padding:0 16px}
 .pv2mesa-in{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .pv2mesa h2{margin:0 0 2px;font-size:18px;color:var(--ink)}
@@ -421,7 +421,7 @@ var root = document.getElementById("menuRoot");
    menú, un carrito sin confirmar se vuelve a armar ya con precios
    2027). Un pedido programado antes para después: aplica el precio
    vigente AL MOMENTO DE ORDENAR, congelado en la comanda. */
-var LT_PRECIOS_2027_DESDE=Date.UTC(2027,0,1,13,0,0);
+var LT_PRECIOS_2027_DESDE=Date.UTC(2099,0,1,13,0,0)/*v47.52 precios 2026 por orden de Ivan 2-ene-2027*/;
 var LT_PRECIOS_2027={"Paquete Antojo Individual":120,"Combo Pareja Taquera":220,"Desayuno en Pareja":190,"Paquete Familiar El Taquealazo":495,"Paquete Huevos al Gusto":95,"Paquete Hotcakes Completo":95,"Paquete Chilaquiles":95,"Paquete Chilaquilero Express":75,"Familiar Chilaquilero":365,"Hotcakes (3 Piezas)":75,"Tortas Sencillas":39,"Sincronizadas Jamón y Queso":80,"Cuernito de Jamón y Queso":75,"Cuernito de Pollo":85,"Tacos Dorados":75,"Enchiladas":85,"Enchiladas Gratinadas":100,"Molletes Especiales":85,"Milanesa de Pollo":100,"Club Sándwich":105,"Cereal Preparado":39,"Coctel de Fruta":50,"Torta Clásica":55,"Taque Torta":65,"Orden de Cebollitas":65,"Orden de Guacamole":70,"Orden de Papas a la Francesa":80,"Café Soluble":17,"Té":11,"Capuchino":39,"Licuado":39,"Jarritos de Vidrio":20,"Coca-Cola de Vidrio":22,"Refrescos 600 ml":24,"Coca-Cola 600 ml":26};
 var LT_VARS_2027={"Chilaquiles Solos":{"Chicos":29,"Grandes":52},"Tacos":{"Pechuga":33,"Longaniza":33,"Chuleta":33,"Pastor":33,"Campechanos":35,"Suadero":35,"Bistec":35},"Agua Fresca":{"1/2 Litro":28,"1 Litro":39}};
 var LT_EXTRA_2027={"Huevo":22,"Pollo":22,"Longaniza":22,"Chuleta":22,"Suadero":28,"Bistec":28,"Campechano":28,"Pastor":28};
@@ -819,7 +819,7 @@ function promoEligible(p,cart,sub,nowParts,reserved,lockedAt){
   if(["recoger","tienda","todos"].indexOf(String(p.channel||"todos"))<0)return null;
   if(["2x1","3x1","2xprecio","pct","compra_ahorra"].indexOf(p.type)<0)return null;
   var np=nowParts||mxNowParts();
-  /* v47.51 Promo respetada: si se agregó dentro del bloque, vale
+  /* v47.52 Promo respetada: si se agregó dentro del bloque, vale
      esa hora de ingreso aunque se envíe/cobre después. */
   var lp=lockedAt&&lockedAt[p.id]?lockedAt[p.id]:null;
   function inWin(x){return !(p.dateFrom&&x.date<String(p.dateFrom).slice(0,10))&&!(p.dateTo&&x.date>String(p.dateTo).slice(0,10))&&!(p.timeFrom&&x.time<String(p.timeFrom).slice(0,5))&&!(p.timeTo&&x.time>String(p.timeTo).slice(0,5))}
